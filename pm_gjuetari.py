@@ -98,6 +98,17 @@ def data(s):
 def lek(x):
     return f"{x:,.0f} L".replace(",", ".")
 
+def pastro(t):
+    """Heq thonjëzat, dy pikat në fillim dhe hapësirat e tepërta, pa e prerë tekstin."""
+    t = re.sub(r"[“”„\"«»]", "", t or "")
+    t = re.sub(r"\s+", " ", t).strip(" :-–.")
+    return t[:1].upper() + t[1:]
+
+def rresht_tenderi(r, f, ofro, shtese=""):
+    return (f"{r['_kat'][:2]} {pastro(r.get('Objekti_i_prokurimit'))}\n"
+            f"     🏛️ {pastro(r.get('Autoriteti_kontraktues'))}\n"
+            f"     💰 {fondi_tekst(f, ofro)}   ⏰ mbyllet {r.get('Data_e_mbylljes','')}{shtese}")
+
 def fondi_tekst(f, ofro):
     """Teksti për fondin dhe ofertën; disa tendera të vegjël s'e publikojnë fondin."""
     if f <= 0:
@@ -115,7 +126,7 @@ def dergo_permbledhjen(cfg):
         return
     msg = f"📋 PËRMBLEDHJA E DITËS – {date.today().strftime('%d.%m.%Y')}\n"
     for sek, rr in PERMBLEDHJA.items():
-        msg += f"\n{sek}\n" + "\n".join(rr) + "\n"
+        msg += f"\n━━━━━━━━━━━━\n{sek}\n\n" + "\n\n".join(rr) + "\n"
     telegram(cfg, msg.strip())
     PERMBLEDHJA.clear()
 
@@ -213,9 +224,8 @@ def radari_tenderave(cfg, gj):
             if mbyllet and mbyllet >= sot and not anulluar:
                 f, z, h = oferta(r)
                 ofro = f * (1 - z - cfg.get("ZBRITJE_SHTESE", 0.02))
-                para = f" · herën e kaluar: {h[-1][1][:25]}" if h else ""
-                shto("🆕 TENDERA TË RINJ", [f"• {r['Autoriteti_kontraktues'].strip()[:40]} — {r['Objekti_i_prokurimit'].strip()[:60]}\n"
-                                          f"   {fondi_tekst(f, ofro)} · mbyllet {r.get('Data_e_mbylljes','')[:5]}{para}"])
+                para = f"\n     📊 herën e kaluar e fitoi {pastro(h[-1][1])}" if h else ""
+                shto("🆕 TENDERA TË RINJ", [rresht_tenderi(r, f, ofro, para)])
         if ref:
             pare.add(ref)
 
@@ -228,7 +238,8 @@ def radari_tenderave(cfg, gj):
             if "_kat" in r and r.get("Fituesi") and ref not in fitues_pare and r["_kat"].startswith(("🖨️", "📠")):
                 f, v = numer(r.get("Fondi_limit")), numer(r.get("Vlera_e_fituesit"))
                 if f > 0 and v > 0:
-                    rez.append(f"• {r['Autoriteti_kontraktues'].strip()[:35]}: {r['Fituesi'].strip()[:25]}, {(1-v/f)*100:.0f}% nën fond")
+                    rez.append(f"• {pastro(r['Objekti_i_prokurimit'])}\n     🏛️ {pastro(r['Autoriteti_kontraktues'])}\n"
+                               f"     🏆 {pastro(r['Fituesi'])} me {lek(v)} ({(1-v/f)*100:.0f}% nën fondin)")
         shto("🏆 KUSH FITOI (tonera/printera)", rez[:6])
     fitues_pare |= {r.get("Numri_i_references", "").strip() for r in rreshtat if r.get("Fituesi")}
 
@@ -238,9 +249,8 @@ def radari_tenderave(cfg, gj):
         rendi = {k[0]: i for i, k in enumerate(KATEGORITE)}
         for r in sorted(hapur, key=lambda r: (rendi.get(r["_kat"], 99), -numer(r.get("Fondi_limit"))))[:12]:
             f, z, _ = oferta(r)
-            rreshta.append(f"{r['_kat'][:2]} {r['Autoriteti_kontraktues'].strip()[:40]} — {r['Objekti_i_prokurimit'].strip()[:55]}\n"
-                           f"   {fondi_tekst(f, f*(1-z-0.02))} · mbyllet {r.get('Data_e_mbylljes','')[:5]}")
-        shto(f"📂 TENDERA TË HAPUR TANI ({len(hapur)}, të gjithë te tenderat_e_hapur.csv)", rreshta)
+            rreshta.append(rresht_tenderi(r, f, f * (1 - z - 0.02)))
+        shto(f"📂 TENDERA TË HAPUR TANI – {len(hapur)} gjithsej (lista e plotë te tenderat_e_hapur.csv)", rreshta)
 
     # --- skedar Excel me të hapurit (CSV, hapet me Excel)
     with open(os.path.join(DIR, "tenderat_e_hapur.csv"), "w", encoding="utf-8-sig", newline="") as fo:
@@ -311,7 +321,8 @@ def analizat(cfg, gj, rreshtat, rreshtat_vjeter, sot, zbritje_kat):
     if sinjale:
         sinjale.sort(reverse=True)
         shto("📆 BLEJNË TONERA SË SHPEJTI (shko para tenderit)",
-             [f"• {aut[:45]} — rreth {pritet.strftime('%d.%m')}, ~{lek(fond)}" + (f", e fitoi {ef[2][:25]}" if ef[2] else "")
+             [f"• {pastro(aut)}\n     📅 pritet rreth {pritet.strftime('%d.%m.%Y')}   💰 ~{lek(fond)}"
+              + (f"\n     🏆 herën e kaluar: {pastro(ef[2])}" if ef[2] else "")
               for fond, aut, pritet, n, ef in sinjale[:6]])
     kal_rreshta.sort(key=lambda x: (x[1][3:], x[1][:2]))
     ruaj_csv("kalendari_i_tonerave.csv",
@@ -613,7 +624,7 @@ def firmat_qe_punesojne(cfg, gj):
     if not te_reja:
         return
     shto("🏢 FIRMA QË PUNËSOJNË STAF ZYRE (u duhen PC, printer, toner)",
-         [f"• {f[:35]} — {v[0][0][:40]}" for f, v in list(te_reja.items())[:8]])
+         [f"• {pastro(f)} – kërkon {pastro(v[0][0])}" for f, v in list(te_reja.items())[:8]])
 
 # ================================================================ nisja
 def main():
