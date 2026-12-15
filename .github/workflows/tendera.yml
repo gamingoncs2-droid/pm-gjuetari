@@ -1,0 +1,30 @@
+name: Tenderat e APP
+on:
+  schedule:
+    - cron: "17 6 * * *"     # çdo ditë 07:17 ora e Tiranës (dimër)
+  workflow_dispatch: {}       # butoni "Run workflow" për ta nisur me dorë
+permissions:
+  contents: write
+jobs:
+  kontrollo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kontrollo tenderat
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          VETEM_TENDERA: "1"
+        run: python pm_gjuetari.py
+      - name: Ruaj gjendjen dhe skedarët Excel
+        run: |
+          git config user.name "pm-gjuetari"
+          git config user.email "pm-gjuetari@users.noreply.github.com"
+          git add gjendja.json *.csv 2>/dev/null || true
+          git reset -q app_*.csv 2>/dev/null || true
+          git commit -qm "Tenderat $(date +%d.%m.%Y)" || echo "Asgjë e re"
+          git push || true
