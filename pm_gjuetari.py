@@ -98,6 +98,12 @@ def data(s):
 def lek(x):
     return f"{x:,.0f} L".replace(",", ".")
 
+def fondi_tekst(f, ofro):
+    """Teksti për fondin dhe ofertën; disa tendera të vegjël s'e publikojnë fondin."""
+    if f <= 0:
+        return "fondi s'është publikuar"
+    return f"{lek(f)} · ofro ~{lek(ofro)}"
+
 PERMBLEDHJA = {}   # seksionet e mesazhit të vetëm ditor
 
 def shto(seksioni, rreshta):
@@ -209,7 +215,7 @@ def radari_tenderave(cfg, gj):
                 ofro = f * (1 - z - cfg.get("ZBRITJE_SHTESE", 0.02))
                 para = f" · herën e kaluar: {h[-1][1][:25]}" if h else ""
                 shto("🆕 TENDERA TË RINJ", [f"• {r['Autoriteti_kontraktues'].strip()[:40]} — {r['Objekti_i_prokurimit'].strip()[:60]}\n"
-                                          f"   {lek(f)} · mbyllet {r.get('Data_e_mbylljes','')[:5]} · ofro ~{lek(ofro)}{para}"])
+                                          f"   {fondi_tekst(f, ofro)} · mbyllet {r.get('Data_e_mbylljes','')[:5]}{para}"])
         if ref:
             pare.add(ref)
 
@@ -232,7 +238,7 @@ def radari_tenderave(cfg, gj):
         for r in sorted(hapur, key=lambda r: -numer(r.get("Fondi_limit")))[:10]:
             f, z, _ = oferta(r)
             rreshta.append(f"• {r['Autoriteti_kontraktues'].strip()[:40]} — {r['Objekti_i_prokurimit'].strip()[:55]}\n"
-                           f"   {lek(f)} · mbyllet {r.get('Data_e_mbylljes','')[:5]} · ofro ~{lek(f*(1-z-0.02))}")
+                           f"   {fondi_tekst(f, f*(1-z-0.02))} · mbyllet {r.get('Data_e_mbylljes','')[:5]}")
         shto(f"📂 TENDERA TË HAPUR TANI ({len(hapur)}, të gjithë te tenderat_e_hapur.csv)", rreshta)
 
     # --- skedar Excel me të hapurit (CSV, hapet me Excel)
@@ -242,7 +248,7 @@ def radari_tenderave(cfg, gj):
         for r in hapur:
             f, z, _ = oferta(r)
             w.writerow([r["_kat"], r.get("Data_e_mbylljes", ""), r["Autoriteti_kontraktues"].strip(),
-                        r["Objekti_i_prokurimit"].strip(), round(f), round(f * (1 - z - 0.02)),
+                        r["Objekti_i_prokurimit"].strip(), round(f) or "", round(f * (1 - z - 0.02)) or "",
                         r.get("Numri_i_references", "")])
 
     try:
