@@ -43,7 +43,7 @@ KATEGORITE = [
 # Tendera që s'kanë lidhje (ujësjellës, rrugë, ndërtim, mjekësi...) — hidhen gjithmonë
 PA_LIDHJE = (r"uj[eë]sjell|kanaliz|\bkuz\b|rrug|nd[eë]rtim|supervizion|projektim|rehabilit|rikonstruk|\bct\b|shiring|kontrast|"
              r"reagent|cil[eë]si(s[eë])? s[eë] ajrit|monitorim|qendra multifunksion|multifunksional(e)? (zhvillimi|sport)|salla|"
-             r"elektrik|ndri[cç]im|radio|kondicioner|ngrohje|automjet|karburant|ushqim|mjek[eë]sor|barna|pastrim|uniform|mobilim|"
+             r"elektrik|ndri[cç]im|radio|kondicion|philips|siemens health|rezonanc|ultratingu|ekograf|rontgen|röntgen|sall[eë]n|sall[eë]s|ngrohje|automjet|karburant|ushqim|mjek[eë]sor|barna|pastrim|uniform|mobilim|"
              r"shtypshkrim|botim|gazet|fotografi|certifikat|[cç]ertifikat|sh[eë]ndet[eë]sor|trares")
 
 def kategoria(objekti, cpv):
@@ -235,9 +235,10 @@ def radari_tenderave(cfg, gj):
     # --- herën e parë: vetëm 10 tenderat e hapur me fondin më të madh
     if hera_pare:
         rreshta = []
-        for r in sorted(hapur, key=lambda r: -numer(r.get("Fondi_limit")))[:10]:
+        rendi = {k[0]: i for i, k in enumerate(KATEGORITE)}
+        for r in sorted(hapur, key=lambda r: (rendi.get(r["_kat"], 99), -numer(r.get("Fondi_limit"))))[:12]:
             f, z, _ = oferta(r)
-            rreshta.append(f"• {r['Autoriteti_kontraktues'].strip()[:40]} — {r['Objekti_i_prokurimit'].strip()[:55]}\n"
+            rreshta.append(f"{r['_kat'][:2]} {r['Autoriteti_kontraktues'].strip()[:40]} — {r['Objekti_i_prokurimit'].strip()[:55]}\n"
                            f"   {fondi_tekst(f, f*(1-z-0.02))} · mbyllet {r.get('Data_e_mbylljes','')[:5]}")
         shto(f"📂 TENDERA TË HAPUR TANI ({len(hapur)}, të gjithë te tenderat_e_hapur.csv)", rreshta)
 
