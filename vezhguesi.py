@@ -45,6 +45,8 @@ def merr(url, timeout=60, json_=False):
 
 def lloji(emri, kat=""):
     t = f"{emri} {kat}"
+    if re.search(r"boj|toner|ink|kartu|ribbon|ribon|drum|konsumab", kat, re.I) and not re.match(r"\s*(printer|multifunks)", emri, re.I):
+        return "Toner/Bojë"
     if TONER_RX.search(emri) and not re.search(r"^\s*printer", emri, re.I):
         return "Toner/Bojë"
     if PRINTER_RX.search(t):
@@ -128,7 +130,14 @@ def woo(emri_dyqanit, baza):
 def neptun():
     dalja = []
     for faqja in ("Printer1.nspx", "printer-multifunksional.nspx", "printer.nspx"):
-        h = merr(f"https://www.neptun.al/{faqja}?items=100").replace("&quot;", '"')
+        h = None
+        for u in (f"https://www.neptun.al/{faqja}", f"https://neptun.al/{faqja}", f"https://www.neptun.al/{faqja.lower()}"):
+            try:
+                h = merr(u).replace("&quot;", '"'); break
+            except Exception as e:
+                print("  Neptun", u, e)
+        if h is None:
+            raise RuntimeError("Neptun nuk u hap")
         pos = [m.start() for m in re.finditer(r'\{"Id":(\d+),"Title":"', h)]
         for n, p in enumerate(pos):
             s = h[p:pos[n + 1] if n + 1 < len(pos) else p + 8000]
