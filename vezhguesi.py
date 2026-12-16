@@ -214,7 +214,9 @@ def globe():
     dalja, pare = [], set()
     _filtro = True
     tani = datetime.now(timezone.utc).isoformat()
-    for q in ("printer", "multifunksional", "toner", "bojë", "boje", "kartuç", "skaner", "shirit", "drum"):
+    for q in ("printer", "printera", "multifunksional", "toner", "bojë", "boje", "ink", "cartridge", "kartuç", "skaner", "shirit", "drum",
+              "HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantum", "Lexmark", "Samsung",
+              "laserjet", "deskjet", "smart tank", "ecotank", "pixma", "i-sensys", "TN-", "CF", "CE", "W1", "W2", "CRG", "GI-", "103", "664", "305", "652"):
         lista = merr(f"https://globe.al/api/products?includeOutOfStock=true&q={urllib.parse.quote(q)}", json_=True)
         for x in lista:
             if x["id"] in pare: continue
@@ -286,7 +288,9 @@ def infosoft():
 
 def gjirafamall():
     baza, dalja, pare = "https://gjirafamall.al", [], set()
-    for q in ("printer", "multifunksional", "toner", "bojë printeri", "kartuçë", "skaner"):
+    for q in ("printer", "printera", "multifunksional", "toner", "bojë printeri", "bojë", "ink", "cartridge", "kartuçë", "skaner",
+              "HP printer", "Canon printer", "Epson printer", "Brother printer", "Xerox", "Kyocera", "Pantum",
+              "HP toner", "HP ink", "Canon ink", "Epson ink", "Epson 103", "Brother toner", "Canon toner", "ecotank", "smart tank", "pixma"):
         for p in range(1, 15):
             h = merr(f"{baza}/search?q={urllib.parse.quote(q)}&pagenumber={p}")
             if _lexo_kuti("GjirafaMall", baza, h, pare, dalja) == 0: break
