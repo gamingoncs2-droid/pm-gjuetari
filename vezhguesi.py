@@ -257,7 +257,7 @@ def _lexo_kuti(dyqani, baza, h, pare, dalja, kat=""):
         if not tm: continue
         emri = html.unescape(re.sub(r"\s+", " ", tm.group(2))).strip()
         if not emri or not I_FUSHES.search(emri): continue
-        cm = re.search(r'class="[^"]*(?:actual-price|(?<!old-)price font-bold)[^"]*"[^>]*>(.*?)<', b, re.S)
+        cm = re.search(r'class="[^"]*(?:actual-price|(?<!old-)price font-bold|price main)[^"]*"[^>]*>(.*?)<', b, re.S)
         if not cm:
             cm = re.search(r'class="price(?! old)[^"]*"[^>]*>(.*?)<', b, re.S)
         if not cm: continue
@@ -286,14 +286,64 @@ def infosoft():
             time.sleep(1)
     return dalja
 
-def gjirafamall():
-    baza, dalja, pare = "https://gjirafamall.al", [], set()
+def _gjirafa(emri, baza, kategorite=()):
+    dalja, pare = [], set()
+    for k in kategorite:
+        for p in range(1, 40):
+            h = merr(f"{baza}{k}?pagenumber={p}")
+            if _lexo_kuti(emri, baza, h, pare, dalja) == 0: break
+            time.sleep(1)
     for q in ("printer", "printera", "multifunksional", "toner", "bojë printeri", "bojë", "ink", "cartridge", "kartuçë", "skaner",
               "HP printer", "Canon printer", "Epson printer", "Brother printer", "Xerox", "Kyocera", "Pantum",
               "HP toner", "HP ink", "Canon ink", "Epson ink", "Epson 103", "Brother toner", "Canon toner", "ecotank", "smart tank", "pixma"):
         for p in range(1, 15):
             h = merr(f"{baza}/search?q={urllib.parse.quote(q)}&pagenumber={p}")
-            if _lexo_kuti("GjirafaMall", baza, h, pare, dalja) == 0: break
+            if _lexo_kuti(emri, baza, h, pare, dalja) == 0: break
+            time.sleep(1)
+    return dalja
+
+def gjirafamall(): return _gjirafa("GjirafaMall", "https://gjirafamall.al")
+def gjirafa50(): return _gjirafa("Gjirafa50", "https://gjirafa50.al", ("/printer-ngjyra", "/multifunksional"))
+
+# ------------------------------------------------------------------ Shopify (products.json)
+def shopify(emri, baza):
+    dalja = []
+    for p in range(1, 60):
+        d = merr(f"{baza}/products.json?limit=250&page={p}", json_=True)
+        lista = (d or {}).get("products") if isinstance(d, dict) else None
+        if not lista: break
+        for x in lista:
+            em = str(x.get("title", "")).strip()
+            if not I_FUSHES.search(em + " " + str(x.get("product_type", ""))): continue
+            v = (x.get("variants") or [{}])[0]
+            c = round(float(v.get("price") or 0)); o = round(float(v.get("compare_at_price") or 0))
+            dalja.append(dict(dyqani=emri, id=f"{emri}:{x['id']}", emri=em, kategoria=str(x.get("product_type", "")),
+                              cmimi=c, cmimi_rregullt=o if o > c else None, monedha="ALL", stok=bool(v.get("available", True)),
+                              sasia=None, kodi=str(v.get("sku") or ""), link=f"{baza}/products/{x.get('handle','')}"))
+        time.sleep(1)
+    return dalja
+
+# ------------------------------------------------------------------ Planet Computers (Magento)
+def planet():
+    baza, dalja, pare = "https://www.planetcomputers.al", [], set()
+    for k in ("/paisje-periferike/printer-scanner.html", "/paisje-periferike/fotokopje.html", "/paisje-periferike/tonera.html"):
+        for p in range(1, 40):
+            h = merr(f"{baza}{k}?p={p}&product_list_limit=36")
+            te_reja = 0
+            for b in re.split(r'class="[^"]*product-item-info', h or "")[1:]:
+                n = re.search(r'product-grid-item__name-link"[^>]*title="([^"]+)"', b) or re.search(r'class="product-item-link"[^>]*>\s*([^<]+)<', b)
+                pid = re.search(r'data-product-id="(\d+)"', b)
+                fin = re.search(r'data-price-amount="([\d.]+)"\s+data-price-type="finalPrice"', b)
+                old = re.search(r'data-price-amount="([\d.]+)"\s+data-price-type="oldPrice"', b)
+                ln = re.search(r'href="([^"]+\.html)"', b)
+                if not (n and pid and fin) or pid.group(1) in pare or not I_FUSHES.search(n.group(1)): continue
+                pare.add(pid.group(1)); te_reja += 1
+                c = round(float(fin.group(1))); o = round(float(old.group(1))) if old else 0
+                dalja.append(dict(dyqani="Planet Computers", id=f"Planet:{pid.group(1)}", emri=html.unescape(n.group(1)).strip(),
+                                  kategoria=k, cmimi=c, cmimi_rregullt=o if o > c else None, monedha="ALL",
+                                  stok=not re.search(r"out-of-stock|stock unavailable|jashtë stok", b, re.I), sasia=None, kodi="",
+                                  link=ln.group(1) if ln else baza + k))
+            if te_reja == 0: break
             time.sleep(1)
     return dalja
 
@@ -365,7 +415,10 @@ def main():
 
     # Neptun dhe Office Solution nuk lejojnë lidhje nga serverat e GitHub-it (404/403), ndaj nuk janë aktive.
     burimet = [(e, (lambda e=e, b=b: woo(e, b))) for e, b in WOO] + [
-        ("Globe", globe), ("GjirafaMall", gjirafamall), ("Toner & Toner", tonerandtoner)]
+        ("Globe", globe), ("GjirafaMall", gjirafamall), ("Toner & Toner", tonerandtoner),
+        ("Gjirafa50", gjirafa50), ("Planet Computers", planet),
+        ("Digital Albania", lambda: shopify("Digital Albania", "https://digialbania.com")),
+        ("Blingu", lambda: shopify("Blingu", "https://blingu.al"))]
     # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).
     te_reja, dyqane_ok, gabime = {}, set(), []
     for emri, fn in burimet:
