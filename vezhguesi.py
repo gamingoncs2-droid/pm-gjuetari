@@ -18,9 +18,11 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
       "Accept": "text/html,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "sq-AL,sq;q=0.9,en;q=0.8"}
 
 PRINTER_RX = re.compile(r"printer|printera|multifunks|mfp|ecotank|laserjet|deskjet|officejet|smart tank|i-sensys|pixma|"
-                        r"workcentre|phaser|versalink|fotokopj|plotter|skaner|scanner|termik|thermal|etiket|label|"
+                        r"workcentre|phaser|versalink|fotokopjuese|makin[eë] fotokop|plotter\b|skaner|scanner|"
                         r"\b(dcp|mfc|hl)-?[a-z]?\d", re.I)
-TONER_RX = re.compile(r"toner|boj[eë]|bojra|ink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|shishe|bottle|"
+JO_PRINTER = re.compile(r"^\s*(etiket|rulon|let[eë]r|kab[eë]ll|kabllo|cable|router|switch|ups\b|mbajt[eë]se|stand|"
+                        r"ngjit[eë]s|zarf)|(barcode|barkod)(?!.*printer)|lexues|rulon per|rulon p[eë]r|etiketa (termike|rulon)", re.I)
+TONER_RX = re.compile(r"toner|shirit|boj[eë]|bojra|ink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|shishe|bottle|"
                       r"\b(tn|dr|bt|btd|gi|pg|cl|cf|ce|w\d{4}|106r|006r|101r|113r)-?\w*\d", re.I)
 MARKAT = ["HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantum", "Samsung", "Lexmark", "Konica",
           "Toshiba", "Sharp", "OKI", "Zebra", "Bixolon", "Rongta", "Xprinter", "Godex", "TSC", "Olivetti", "Develop", "Dymo"]
@@ -45,11 +47,13 @@ def merr(url, timeout=60, json_=False):
 
 def lloji(emri, kat=""):
     t = f"{emri} {kat}"
+    if JO_PRINTER.search(emri) and not re.search(r"printer", emri, re.I):
+        return "Tjetër"
     if re.search(r"boj|toner|ink|kartu|ribbon|ribon|drum|konsumab", kat, re.I) and not re.match(r"\s*(printer|multifunks)", emri, re.I):
         return "Toner/Bojë"
     if TONER_RX.search(emri) and not re.search(r"^\s*printer", emri, re.I):
         return "Toner/Bojë"
-    if PRINTER_RX.search(t):
+    if PRINTER_RX.search(emri):
         return "Printer"
     if TONER_RX.search(t):
         return "Toner/Bojë"
