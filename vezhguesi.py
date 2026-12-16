@@ -78,6 +78,7 @@ LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
  ("Kancelari & Letër", r"let[eë]r|paper\b|zarf|dosje|fletore|stilolaps|laps\b|gom[eë]|ngjit[eë]s|zymb|kapëse|kapese|marker|laminator|shredder|grir[eë]se letre|makin[eë] llogaritëse|calculator|etiket|rulon"),
 ]
 LLOJET = [(n, re.compile(r, re.I)) for n, r in LLOJET]
+CANTA = dict(LLOJET)["Çanta & Mbrojtëse"]
 
 # Për tregjet e mëdha (Globe, Gjirafa, Blingu) mbajmë gjithçka teknologji, jo rroba/ushqime etj.
 IT_RX = re.compile(I_FUSHES.pattern + r"|laptop|notebook|kompjuter|computer|\bpc\b|monitor|\bssd\b|nvme|\bhdd\b|hard ?disk|\bram\b|ddr[345]|"
@@ -85,8 +86,12 @@ IT_RX = re.compile(I_FUSHES.pattern + r"|laptop|notebook|kompjuter|computer|\bpc
     r"router|\bswitch\b|access point|\bups\b|webcam|mikrofon|altoparlant|speaker|tablet|procesor|karte grafike|\brtx\b|ryzen|intel|"
     r"flash|memorie|power ?bank|karikues|\bhub\b|wi-?fi|modem|kamer|playstation|ps5|xbox|nintendo|televizor|\btv\b|soundbar|smartwatch|telefon|iphone|samsung galaxy", re.I)
 
+EUR_LEK = 91
+
 def lloji(emri, kat=""):
     t = f"{emri} {kat}"
+    if CANTA.search(emri) and not re.match(r"\s*(laptop|notebook|kompjuter|telefon|tablet)\b", emri, re.I):
+        return "Çanta & Mbrojtëse"
     if re.search(r"\b3d\b|filament|resin", emri, re.I):
         return "Printer 3D & Filament"
     if re.search(r"fytyr|l[eë]kur|kozmetik|\bface\b", emri, re.I):
@@ -529,6 +534,11 @@ def main():
             if e is not None:
                 gabime.append(f"{emri}: {e}"); print("GABIM", emri, e); continue
             for p in lista:
+                if p.get("monedha") == "EUR":  # p.sh. iStore: kthehet në lekë me kursin e përafërt
+                    p["cmimi"] = round((p["cmimi"] or 0) * EUR_LEK) or None
+                    p["cmimi_rregullt"] = round(p["cmimi_rregullt"] * EUR_LEK) if p.get("cmimi_rregullt") else None
+                    p["monedha"] = "ALL (nga €)"
+                if p.get("cmimi") is not None and p["cmimi"] < 100: p["cmimi"] = None  # çmim 0 / i pavërtetë
                 p["lloji"] = lloji(p["emri"], p["kategoria"])
                 p["marka"] = marka(p["emri"])
                 p["modeli"] = modeli(p["emri"])
