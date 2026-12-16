@@ -6,7 +6,7 @@ gjen çdo ndryshim (çmim, model i ri, model i hequr, stok) dhe:
   • dërgon një mesazh në Telegram me ndryshimet
   • rifreskon faqen docs/index.html (GitHub Pages) me të gjithë produktet dhe historikun
 """
-import html, json, os, re, sys, time, html, urllib.request, urllib.parse, urllib.error
+import json, os, re, sys, time, html, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone, timedelta
 
 DIR = os.path.dirname(os.path.abspath(__file__))
@@ -306,13 +306,13 @@ def tonerandtoner():
             if not h: break
             te_reja = 0
             for blok in re.split(r'<div class="image">', h)[1:]:
-                m = re.search(r'product_id=(\d+)"[^>]*>([^<]{3,})</a>', blok)
+                m = re.search(r'product_id=(\d+)[^"]*"[^>]*>([^<]{3,})</a>', blok)
                 c = re.search(r'class="price">(.*?)</div>', blok, re.S)
                 if not m or not c: continue
                 pid = m.group(1)
                 if pid in pare: continue
                 pare.add(pid); te_reja += 1
-                tx = re.sub(r"<[^>]+>", " ", c.group(1))
+                tx = re.sub(r"<[^>]+>", " ", re.sub(r'<span class="price-tax">.*?</span>', "", c.group(1), flags=re.S))
                 nr = [int(x.replace(".", "")) for x in re.findall(r"(\d{1,3}(?:\.\d{3})+|\d+)\s*Lek", tx)]
                 if not nr: continue
                 akt = min(nr); rr = max(nr) if len(nr) > 1 and max(nr) > akt else None
