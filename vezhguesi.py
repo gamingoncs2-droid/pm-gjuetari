@@ -22,7 +22,7 @@ PRINTER_RX = re.compile(r"printer|printera|multifunksion(al)? (laser|inkjet|ngjy
                         r"\b(dcp|mfc|hl)-?[a-z]?\d", re.I)
 JO_PRINTER = re.compile(r"^\s*(etiket|rulon|let[eë]r|kab[eë]ll|kabllo|cable|router|switch|ups\b|mbajt[eë]se|stand|"
                         r"ngjit[eë]s|zarf)|(barcode|barkod)(?!.*printer)|lexues|rulon per|rulon p[eë]r|etiketa (termike|rulon)", re.I)
-TONER_RX = re.compile(r"toner|shirit|ngjyr[eë] printeri|boj[eë]|bojra|ink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|shishe|bottle|"
+TONER_RX = re.compile(r"toner|shirit|ngjyr[eë] printeri|boj[eë]|bojra|\bink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|shishe|bottle|"
                       r"\b(tn|dr|bt|btd|gi|pgi|cli|pg|cl|cf|ce|w\d{4}|106r|006r|101r|113r)-?\w*\d|kartrixh|karikator boj|ngjyr[eë] (hp|canon|epson|brother|p[eë]r inkjet)|\b\d{2,3}xl\b", re.I)
 MARKAT = ["HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantum", "Samsung", "Lexmark", "Konica",
           "Toshiba", "Sharp", "OKI", "Zebra", "Bixolon", "Rongta", "Xprinter", "Godex", "TSC", "Olivetti", "Develop", "Dymo"]
