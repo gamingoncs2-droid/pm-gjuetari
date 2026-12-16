@@ -53,7 +53,7 @@ I_FUSHES = re.compile(r"printer|printera|fotokopj|ecotank|laserjet|deskjet|offic
 
 LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
  ("Kabllo & Adaptorë", r"\b(kab[eë]ll|kabllo|cable|kabel)\b|hdmi|\bvga\b|displayport|\bdvi\b|adapt[oe]r|konvertues|converter|\bhub\b|docking|dock station|zgjatues|priz[eë]|fish[eë]|sdoppiatore|splitter|patch cord|rj45|\botg\b"),
- ("Çanta & Mbrojtëse", r"k[eë]ll[eë]f|mb[eë]shtjell[eë]s|kas[eë].{0,40}(iphone|samsung|galaxy|xiaomi|redmi|pixel)|(armor|pitaka|benks|spigen|otterbox|uag\b).{0,40}(iphone|samsung|galaxy)|tempered glass|xham mbrojt|screen protector|\bgrip\b.{0,20}(iphone|phone)|magsafe (case|wallet)|\b[cç]ant[eëa]|backpack|\bbag\b|sleeve|kuti mbrojt|mbrojt[eë]se (ekrani|laptopi|telefoni)|screen protector|\bcase\b (for|p[eë]r) (laptop|iphone|samsung|tablet)|cover\b"),
+ ("Çanta & Mbrojtëse", r"lens protector|camera lens|protector|k[eë]ll[eë]f|mb[eë]shtjell[eë]s|kas[eë].{0,40}(iphone|samsung|galaxy|xiaomi|redmi|pixel)|(armor|pitaka|benks|spigen|otterbox|uag\b).{0,40}(iphone|samsung|galaxy)|tempered glass|xham mbrojt|screen protector|\bgrip\b.{0,20}(iphone|phone)|magsafe (case|wallet)|\b[cç]ant[eëa]|backpack|\bbag\b|sleeve|kuti mbrojt|mbrojt[eë]se (ekrani|laptopi|telefoni)|screen protector|\bcase\b (for|p[eë]r) (laptop|iphone|samsung|tablet)|cover\b"),
  ("Bateri laptopi", r"bateri.{0,25}(laptop|notebook|hp|dell|lenovo|asus|acer|toshiba|apple|macbook)|(laptop|notebook).{0,20}(bateri|battery)|battery (for|per|për) "),
  ("Karikues laptopi", r"karikues.{0,25}(laptop|notebook|hp|dell|lenovo|asus|acer|macbook|usb-?c \d+w)|(laptop|notebook).{0,20}(karikues|charger|adapter)|ac adapter"),
  ("Tastierë & Maus", r"\bmaus\b|\bmouse\b|tastier|keyboard|mousepad|maus ?pad"),
@@ -502,6 +502,28 @@ def telegram(tekst):
         time.sleep(1)
 
 
+
+def faqja_kompakte(te_reja, hist, tani, dyqane_ok, gabime):
+    """Skedar i vogël për faqen: vetëm çfarë i duhet faqes, në formë tabele."""
+    ak = [p for p in te_reja.values() if p.get("mungon", 0) < 2 and p.get("cmimi")]
+    dy = sorted({p["dyqani"] for p in ak}); ll = sorted({p["lloji"] for p in ak})
+    di, li = {d: i for i, d in enumerate(dy)}, {l: i for i, l in enumerate(ll)}
+    hosti = {}
+    for p in ak:
+        lk = p.get("link") or ""
+        if lk.count("/") >= 3: hosti.setdefault(p["dyqani"], "/".join(lk.split("/")[:3]))
+    hh = [hosti.get(d, "") for d in dy]
+    def lidhja(p):
+        lk = p.get("link") or ""; h = hosti.get(p["dyqani"], "")
+        return lk[len(h):] if h and lk.startswith(h) else lk
+    rr = [[di[p["dyqani"]], li[p["lloji"]], p["emri"], p["cmimi"], p.get("cmimi_rregullt") or 0, 1 if p.get("stok") else 0,
+           p.get("sasia") if p.get("sasia") is not None else -1, lidhja(p), p.get("modeli") or ""] for p in ak]
+    shkruaj(os.path.join(DOCS, "p.json"), {"t": tani, "d": dy, "h": hh, "l": ll, "g": gabime, "p": rr})
+    nn = [[n["koha"], n["lloji"], n["dyqani"], n["emri"], n.get("tipi", ""), n.get("link", ""), n.get("cmimi") or n.get("ne") or 0, n.get("nga") or 0]
+          for n in hist[:2000]]
+    shkruaj(os.path.join(DOCS, "n.json"), nn)
+
+
 def main():
     tani = datetime.now(TIRANE).strftime("%Y-%m-%d %H:%M")
     vjeter = {p["id"]: p for p in lexo(F_PROD, {}).get("produktet", [])}
@@ -581,6 +603,7 @@ def main():
     shkruaj(F_PROD, {"versioni": VERSIONI, "rifreskuar": tani, "dyqanet": sorted(dyqane_ok), "gabime": gabime,
                      "produktet": sorted(te_reja.values(), key=lambda p: (p["dyqani"], p["emri"]))})
     shkruaj(F_HIST, hist)
+    faqja_kompakte(te_reja, hist, tani, dyqane_ok, gabime)
 
     # ---- Telegram
     faqja = os.environ.get("FAQJA", "")
