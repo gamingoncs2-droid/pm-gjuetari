@@ -84,6 +84,10 @@ WOO = [
     ("A&A Albcanon", "https://store.albcanon.com"),
     ("Euro Office", "https://eurooffice.al"),
     ("German Computers", "https://www.germancomputers.al"),
+    ("R&R Tech (CRS)", "https://crs.al"),
+    ("Universal", "https://universal.al"),
+    ("GoTech", "https://gotech.al"),
+    ("American Computers", "https://american-pc.com"),
 ]
 KAT_RX = re.compile(r"print|multif|skan|scan|fotokop|plotter|laser|inkjet|toner|boj|kartu|drum|receipt|label|thermal|termik", re.I)
 KAT_JO = re.compile(r"letr|leter|paper|kancel|zarf|kabllo|cable|3d|filament|camera|kamera", re.I)
@@ -197,6 +201,89 @@ def officesolution():
     return dalja
 
 
+
+# ------------------------------------------------------------------ Globe (API e vetë faqes)
+def globe():
+    dalja, pare = [], set()
+    tani = datetime.now(timezone.utc).isoformat()
+    for q in ("printer", "multifunksional", "toner", "bojë", "boje", "kartuç", "skaner", "shirit", "drum"):
+        lista = merr(f"https://globe.al/api/products?includeOutOfStock=true&q={urllib.parse.quote(q)}", json_=True)
+        for x in lista:
+            if x["id"] in pare: continue
+            pare.add(x["id"])
+            cm = float(x.get("price") or 0)
+            akt = cm
+            if x.get("salePrice") and 0 < float(x["salePrice"]) < akt: akt = float(x["salePrice"])
+            if x.get("offerPrice") and (x.get("offerFrom") or "") <= tani <= (x.get("offerTo") or "9999") and 0 < float(x["offerPrice"]) < akt:
+                akt = float(x["offerPrice"])
+            kat = " / ".join(x.get("categories") or []) if isinstance(x.get("categories"), list) else str(x.get("category") or "")
+            st = x.get("stock")
+            dalja.append(dict(dyqani="Globe", id=f"Globe:{x['id']}", emri=str(x.get("name", "")).strip(), kategoria=kat,
+                              cmimi=round(akt), cmimi_rregullt=round(cm) if akt < cm else None, monedha="ALL",
+                              stok=(st or 0) > 0 if isinstance(st, (int, float)) else bool(st), sasia=st if isinstance(st, (int, float)) else None,
+                              kodi=x.get("sku") or "", link=f"https://globe.al/products/{x['id']}"))
+        time.sleep(1)
+    return dalja
+
+
+# ------------------------------------------------------------------ dyqane me faqe HTML (nopCommerce)
+def _nr(t):
+    t = re.sub(r"[^\d.,]", "", t or "")
+    if re.search(r"\.\d{2}$", t): t = t[:-3]
+    return int(re.sub(r"[^\d]", "", t) or 0)
+
+def _kuti(h):
+    """Ndan faqen në kutitë e produkteve (atributi data-productid)."""
+    pos = [m.start() for m in re.finditer(r'data-productid="(\d+)"', h)]
+    for n, p in enumerate(pos):
+        yield re.search(r'data-productid="(\d+)"', h[p:]).group(1), h[p:pos[n + 1] if n + 1 < len(pos) else p + 6000]
+
+def _lexo_kuti(dyqani, baza, h, pare, dalja, kat=""):
+    te_reja = 0
+    for pid, b in _kuti(h):
+        if pid in pare: continue
+        tm = re.search(r'class="[^"]*product-title[^"]*"[^>]*>(?:\s*<a[^>]*href="([^"]+)"[^>]*>)?(.*?)<', b, re.S)
+        if not tm: continue
+        emri = html.unescape(re.sub(r"\s+", " ", tm.group(2))).strip()
+        if not emri: continue
+        cm = re.search(r'class="[^"]*(?:actual-price|(?<!old-)price font-bold)[^"]*"[^>]*>(.*?)<', b, re.S)
+        if not cm:
+            cm = re.search(r'class="price(?! old)[^"]*"[^>]*>(.*?)<', b, re.S)
+        if not cm: continue
+        old = re.search(r'class="[^"]*old-price[^"]*"[^>]*>(.*?)<', b, re.S)
+        link = tm.group(1) or (re.search(r'href="([^"]+)"', b) or [None, ""])[1]
+        pare.add(pid); te_reja += 1
+        c, o = _nr(cm.group(1)), _nr(old.group(1)) if old else 0
+        dalja.append(dict(dyqani=dyqani, id=f"{dyqani}:{pid}", emri=emri, kategoria=kat, cmimi=c,
+                          cmimi_rregullt=o if o and o != c else None, monedha="ALL",
+                          stok=not re.search(r"out-of-stock|jashtë stok|nuk ka në stok|s'ka", b, re.I), sasia=None,
+                          kodi="", link=urllib.parse.urljoin(baza, link)))
+    return te_reja
+
+def infosoft():
+    baza, dalja, pare, radha, vizituar = "https://shop.infosoftoffice.al", [], set(), ["/sc", "/sd", "/om", "/on"], set()
+    while radha:
+        k = radha.pop(0)
+        if k in vizituar: continue
+        vizituar.add(k)
+        for p in range(1, 20):
+            h = merr(f"{baza}{k}?pagesize=100&pagenumber={p}")
+            if p == 1:
+                for sub in re.findall(r'class="sub-category-item".*?href="(/[^"?]+)"', h, re.S):
+                    radha.append(sub)
+            if _lexo_kuti("Infosoft Office", baza, h, pare, dalja) == 0: break
+            time.sleep(1)
+    return dalja
+
+def gjirafamall():
+    baza, dalja, pare = "https://gjirafamall.al", [], set()
+    for q in ("printer", "multifunksional", "toner", "bojë printeri", "kartuçë", "skaner"):
+        for p in range(1, 15):
+            h = merr(f"{baza}/search?q={urllib.parse.quote(q)}&pagenumber={p}")
+            if _lexo_kuti("GjirafaMall", baza, h, pare, dalja) == 0: break
+            time.sleep(1)
+    return dalja
+
 # ------------------------------------------------------------------ krahasimi dhe njoftimet
 def lexo(path, default):
     try:
@@ -238,7 +325,8 @@ def main():
     hera_pare = not vjeter
 
     # Neptun dhe Office Solution nuk lejojnë lidhje nga serverat e GitHub-it (404/403), ndaj nuk janë aktive.
-    burimet = [(e, (lambda e=e, b=b: woo(e, b))) for e, b in WOO]
+    burimet = [(e, (lambda e=e, b=b: woo(e, b))) for e, b in WOO] + [
+        ("Globe", globe), ("Infosoft Office", infosoft), ("GjirafaMall", gjirafamall)]
     te_reja, dyqane_ok, gabime = {}, set(), []
     for emri, fn in burimet:
         try:
@@ -256,6 +344,8 @@ def main():
             gabime.append(f"{emri}: {e}")
             print("GABIM", emri, e)
 
+    dyqane_vjeter = {p["dyqani"] for p in vjeter.values()}
+    dyqane_te_reja = sorted(d for d in dyqane_ok if d not in dyqane_vjeter) if not hera_pare else []
     ndryshime = []
     def ngjarje(lloj, p, **kw):
         ndryshime.append(dict(koha=tani, lloji=lloj, dyqani=p["dyqani"], id=p["id"], emri=p["emri"],
@@ -266,7 +356,7 @@ def main():
         p["pare_heren_e_pare"] = (v or {}).get("pare_heren_e_pare") or tani
         p["mungon"] = 0
         if not v:
-            if not hera_pare: ngjarje("I RI", p, cmimi=p["cmimi"])
+            if not hera_pare and p["dyqani"] not in dyqane_te_reja: ngjarje("I RI", p, cmimi=p["cmimi"])
             continue
         if v.get("cmimi") and p["cmimi"] and v["cmimi"] != p["cmimi"]:
             ngjarje("ÇMIMI", p, nga=v["cmimi"], ne=p["cmimi"], ndryshimi=round((p["cmimi"] - v["cmimi"]) / v["cmimi"] * 100, 1))
@@ -298,6 +388,10 @@ def main():
                  + "\n\nNga tani të vjen këtu çdo ndryshim: çmim, model i ri, model i hequr, stok."
                  + (f"\n\nFaqja me të gjitha: {faqja}" if faqja else ""))
         return
+    if dyqane_te_reja:
+        nr = {d: sum(1 for p in te_reja.values() if p["dyqani"] == d and p["lloji"] != "Tjetër") for d in dyqane_te_reja}
+        telegram("➕ U shtuan dyqane të reja te vëzhguesi:\n" + "\n".join(f"• {d}: {n} printera/tonera" for d, n in nr.items())
+                 + (f"\n\n{faqja}" if faqja else ""))
     rel = [n for n in ndryshime if n["tipi"] != "Tjetër"]
     if not rel: return
     ikona = {"ÇMIMI": "💰", "I RI": "🆕", "U HOQ": "❌", "MBAROI": "🔴", "NË STOK": "🟢"}
