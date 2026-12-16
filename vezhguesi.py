@@ -508,7 +508,7 @@ def telegram(tekst):
 
 def faqja_kompakte(te_reja, hist, tani, dyqane_ok, gabime):
     """Skedar i vogël për faqen: vetëm çfarë i duhet faqes, në formë tabele."""
-    ak = [p for p in te_reja.values() if p.get("mungon", 0) < 2 and p.get("cmimi")]
+    ak = [p for p in te_reja.values() if p.get("mungon", 0) < (12 if p["dyqani"] in KERKIM else 2) and p.get("cmimi")]
     dy = sorted({p["dyqani"] for p in ak}); ll = sorted({p["lloji"] for p in ak})
     di, li = {d: i for i, d in enumerate(dy)}, {l: i for i, l in enumerate(ll)}
     hosti = {}
@@ -526,6 +526,8 @@ def faqja_kompakte(te_reja, hist, tani, dyqane_ok, gabime):
           for n in hist[:2000]]
     shkruaj(os.path.join(DOCS, "n.json"), nn)
 
+
+KERKIM = {"GjirafaMall", "Gjirafa50", "Globe", "Blingu"}  # dyqane që lexohen me kërkim, jo të plota
 
 def main():
     tani = datetime.now(TIRANE).strftime("%Y-%m-%d %H:%M")
@@ -583,13 +585,15 @@ def main():
         p["pare_heren_e_pare"] = (v or {}).get("pare_heren_e_pare") or tani
         p["mungon"] = 0
         if not v:
-            if not hera_pare and not zgjerim and p["dyqani"] not in dyqane_te_reja: ngjarje("I RI", p, cmimi=p["cmimi"])
+            if not hera_pare and not zgjerim and p["dyqani"] not in dyqane_te_reja and p["dyqani"] not in KERKIM: ngjarje("I RI", p, cmimi=p["cmimi"])
             continue
         if v.get("cmimi") and p["cmimi"] and v["cmimi"] != p["cmimi"]:
             ngjarje("ÇMIMI", p, nga=v["cmimi"], ne=p["cmimi"], ndryshimi=round((p["cmimi"] - v["cmimi"]) / v["cmimi"] * 100, 1))
         if v.get("stok") != p["stok"]:
             ngjarje("NË STOK" if p["stok"] else "MBAROI", p, cmimi=p["cmimi"])
-    # të hequrit: vetëm nga dyqanet që u lexuan mirë, dhe pasi mungojnë 2 herë radhazi
+    # të hequrit: vetëm nga dyqanet që u lexuan mirë, dhe pasi mungojnë 2 herë radhazi.
+    # Te dyqanet që i lexojmë me kërkim (Gjirafa, Globe, Blingu) kërkimi s'i kap gjithmonë të gjitha,
+    # ndaj atje s'njoftojmë "u hoq" dhe i mbajmë produktet 5 ditë.
     aktive = {e for e, _ in burimet}
     for pid, v in vjeter.items():
         if v["dyqani"] not in aktive: continue  # dyqan i hequr nga lista
@@ -597,9 +601,10 @@ def main():
             if pid not in te_reja: te_reja[pid] = v
             continue
         v = dict(v); v["mungon"] = v.get("mungon", 0) + 1
-        if v["mungon"] == 2 and v.get("lloji") != "Tjetër" and not zgjerim:
+        kerkim = v["dyqani"] in KERKIM
+        if v["mungon"] == 2 and v.get("lloji") != "Tjetër" and not zgjerim and not kerkim:
             ngjarje("U HOQ", v, cmimi=v.get("cmimi"))
-        if v["mungon"] < 6:
+        if v["mungon"] < (30 if kerkim else 6):
             te_reja[pid] = v
 
     hist = (ndryshime + hist)[:5000]
@@ -638,7 +643,7 @@ def main():
     for n in rel:
         if n["lloji"] == "ÇMIMI":
             shig = "⬇️" if n["ndryshimi"] < 0 else "⬆️"
-            r = f"{shig} {n['emri']}\n     {lek(n['nga'])} → {lek(n['ne'])} ({n['ndryshimi']:+.0f}%)"
+            r = f"{shig} {n['emri']}\n     {lek(n['nga'])} → {lek(n['ne'])} ({n['ndryshimi']:+.1f}%)".replace("+0.", "+0,").replace("-0.", "-0,") if abs(n['ndryshimi']) < 1 else f"{shig} {n['emri']}\n     {lek(n['nga'])} → {lek(n['ne'])} ({n['ndryshimi']:+.0f}%)"
         else:
             r = f"• {n['emri']}" + (f" — {lek(n['cmimi'])}" if n.get("cmimi") else "")
         seksione.setdefault(n["dyqani"], []).append(f"{ikona[n['lloji']]} {r}" if n["lloji"] != "ÇMIMI" else r)
