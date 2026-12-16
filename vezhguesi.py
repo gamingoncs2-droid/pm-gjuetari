@@ -17,12 +17,12 @@ TIRANE = timezone(timedelta(hours=1))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
       "Accept": "text/html,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "sq-AL,sq;q=0.9,en;q=0.8"}
 
-PRINTER_RX = re.compile(r"printer|printera|multifunks|mfp|ecotank|laserjet|deskjet|officejet|smart tank|i-sensys|pixma|"
+PRINTER_RX = re.compile(r"printer|printera|multifunksion(al)? (laser|inkjet|ngjyra|bardh|a4|a3)|mfp|ecotank|laserjet|deskjet|officejet|smart tank|i-sensys|pixma|"
                         r"workcentre|phaser|versalink|fotokopjuese|makin[eë] fotokop|plotter\b|skaner|scanner|"
                         r"\b(dcp|mfc|hl)-?[a-z]?\d", re.I)
 JO_PRINTER = re.compile(r"^\s*(etiket|rulon|let[eë]r|kab[eë]ll|kabllo|cable|router|switch|ups\b|mbajt[eë]se|stand|"
                         r"ngjit[eë]s|zarf)|(barcode|barkod)(?!.*printer)|lexues|rulon per|rulon p[eë]r|etiketa (termike|rulon)", re.I)
-TONER_RX = re.compile(r"toner|shirit|boj[eë]|bojra|ink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|shishe|bottle|"
+TONER_RX = re.compile(r"toner|shirit|ngjyr[eë] printeri|boj[eë]|bojra|ink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|shishe|bottle|"
                       r"\b(tn|dr|bt|btd|gi|pg|cl|cf|ce|w\d{4}|106r|006r|101r|113r)-?\w*\d", re.I)
 MARKAT = ["HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantum", "Samsung", "Lexmark", "Konica",
           "Toshiba", "Sharp", "OKI", "Zebra", "Bixolon", "Rongta", "Xprinter", "Godex", "TSC", "Olivetti", "Develop", "Dymo"]
@@ -45,8 +45,16 @@ def merr(url, timeout=60, json_=False):
             raise
 
 
+# Për dyqanet që i lexojmë me kërkim (Globe, GjirafaMall): mbajmë vetëm ato që janë vërtet printera/tonera
+I_FUSHES = re.compile(r"printer|printera|fotokopj|ecotank|laserjet|deskjet|officejet|pixma|i-sensys|workcentre|phaser|"
+                      r"versalink|toner|kartu[cç]|kartush|boj[eë]r?a? (printeri|p[eë]r printer|epson|hp|canon|brother)|"
+                      r"\b(epson|hp|canon|brother|xerox|kyocera|ricoh|pantum|samsung|lexmark)\b.*\b(boj|ink|shishe|drum|ribbon)|"
+                      r"ngjyr[eë] printeri|skaner (dokument|canon|epson|brother|hp|fujitsu|avision|plustek)|(canon|epson|brother|hp|fujitsu|avision|plustek).{0,20}skaner", re.I)
+
 def lloji(emri, kat=""):
     t = f"{emri} {kat}"
+    if re.search(r"fytyr|l[eë]kur|kozmetik|\bface\b|\b3d\b|filament|resin", emri, re.I):
+        return "Tjetër"
     if JO_PRINTER.search(emri) and not re.search(r"printer", emri, re.I):
         return "Tjetër"
     if re.search(r"boj|toner|ink|kartu|ribbon|ribon|drum|konsumab", kat, re.I) and not re.match(r"\s*(printer|multifunks)", emri, re.I):
@@ -85,7 +93,6 @@ WOO = [
     ("Euro Office", "https://eurooffice.al"),
     ("German Computers", "https://www.germancomputers.al"),
     ("R&R Tech (CRS)", "https://crs.al"),
-    ("Universal", "https://universal.al"),
     ("GoTech", "https://gotech.al"),
     ("American Computers", "https://american-pc.com"),
 ]
@@ -205,12 +212,14 @@ def officesolution():
 # ------------------------------------------------------------------ Globe (API e vetë faqes)
 def globe():
     dalja, pare = [], set()
+    _filtro = True
     tani = datetime.now(timezone.utc).isoformat()
     for q in ("printer", "multifunksional", "toner", "bojë", "boje", "kartuç", "skaner", "shirit", "drum"):
         lista = merr(f"https://globe.al/api/products?includeOutOfStock=true&q={urllib.parse.quote(q)}", json_=True)
         for x in lista:
             if x["id"] in pare: continue
             pare.add(x["id"])
+            if not I_FUSHES.search(str(x.get("name", ""))): continue
             cm = float(x.get("price") or 0)
             akt = cm
             if x.get("salePrice") and 0 < float(x["salePrice"]) < akt: akt = float(x["salePrice"])
@@ -245,7 +254,7 @@ def _lexo_kuti(dyqani, baza, h, pare, dalja, kat=""):
         tm = re.search(r'class="[^"]*product-title[^"]*"[^>]*>(?:\s*<a[^>]*href="([^"]+)"[^>]*>)?(.*?)<', b, re.S)
         if not tm: continue
         emri = html.unescape(re.sub(r"\s+", " ", tm.group(2))).strip()
-        if not emri: continue
+        if not emri or not I_FUSHES.search(emri): continue
         cm = re.search(r'class="[^"]*(?:actual-price|(?<!old-)price font-bold)[^"]*"[^>]*>(.*?)<', b, re.S)
         if not cm:
             cm = re.search(r'class="price(?! old)[^"]*"[^>]*>(.*?)<', b, re.S)
@@ -326,7 +335,8 @@ def main():
 
     # Neptun dhe Office Solution nuk lejojnë lidhje nga serverat e GitHub-it (404/403), ndaj nuk janë aktive.
     burimet = [(e, (lambda e=e, b=b: woo(e, b))) for e, b in WOO] + [
-        ("Globe", globe), ("Infosoft Office", infosoft), ("GjirafaMall", gjirafamall)]
+        ("Globe", globe), ("GjirafaMall", gjirafamall)]
+    # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).
     te_reja, dyqane_ok, gabime = {}, set(), []
     for emri, fn in burimet:
         try:
