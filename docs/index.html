@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer}
 .sbox .ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:19px;height:19px;opacity:.5}
 .sbox .x{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;background:#f1f5f9;border-radius:50%;width:30px;height:30px;color:var(--mut);display:none}
 /* nav: poshtë në telefon, lart në kompjuter */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(15,23,42,.06)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(15,23,42,.06)}
 .nav button{background:none;border:0;padding:7px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--mut);font-size:11px;font-weight:600}
 .nav button i{font-style:normal;font-size:20px;line-height:1.2;filter:grayscale(1);opacity:.7}
 .nav button.on{color:var(--acc)}
@@ -38,6 +38,19 @@ button{font:inherit;cursor:pointer}
   .nav button.on{background:var(--acc);color:#fff}
   .nav button i{font-size:16px}
 }
+/* ---- chat */
+#chat{display:flex;flex-direction:column;gap:10px;padding-bottom:70px}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.5}
+.msg.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:#fff;box-shadow:var(--sh);border-bottom-left-radius:4px;width:100%;max-width:100%}
+.msg.b .list{margin-top:8px;grid-template-columns:1fr}
+.msg.b .it{box-shadow:none;border:1px solid var(--line)}
+.msg .sg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.cin{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:25;display:flex;gap:8px;padding:8px 10px;background:var(--bg);max-width:1100px;margin:0 auto}
+.cin input{flex:1;border:1px solid var(--line);border-radius:999px;padding:12px 16px;font:500 16px Inter,sans-serif;outline:none;background:#fff}
+.cin input:focus{border-color:var(--acc)}
+.cin button{border:0;background:var(--acc);color:#fff;border-radius:50%;width:46px;height:46px;font-size:18px}
+@media(min-width:800px){.cin{position:sticky;bottom:10px}}
 /* ---- layout */
 main{max-width:1100px;margin:0 auto;padding:12px 10px 90px}
 .view[hidden]{display:none}
@@ -136,6 +149,7 @@ select.sel{border:1px solid var(--line);background:#fff;border-radius:999px;padd
 </div>
 <nav class="nav" id="nav">
   <button data-v="k" class="on"><i>🔎</i><span>Kërko</span></button>
+  <button data-v="c"><i>💬</i><span>Pyet</span></button>
   <button data-v="a"><i>🤖</i><span>Sa ta shes?</span></button>
   <button data-v="n"><i>🔔</i><span>Ndryshimet</span></button>
   <button data-v="d"><i>🏪</i><span>Dyqanet</span></button>
@@ -168,6 +182,10 @@ select.sel{border:1px solid var(--line);background:#fff;border-radius:999px;padd
     <div id="a_out"></div>
   </div>
 
+  <div id="v-c" class="view" hidden>
+    <div id="chat"></div>
+    <form class="cin" id="cf"><input id="ci" placeholder="p.sh. më duhet bateri për HP 250 G7" autocomplete="off" enterkeyhint="send"><button>➤</button></form>
+  </div>
   <div id="v-n" class="view" hidden></div>
   <div id="v-d" class="view" hidden></div>
 </main>
@@ -197,7 +215,7 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x==b));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!='v-'+b.dataset.v);
   $('.top').style.display=b.dataset.v=='k'?'':'none';
-  if(b.dataset.v=='n')ndryshimet(); if(b.dataset.v=='d')dyqanet(); if(b.dataset.v=='a')asis();
+  if(b.dataset.v=='n')ndryshimet(); if(b.dataset.v=='c')chatFillo(); if(b.dataset.v=='d')dyqanet(); if(b.dataset.v=='a')asis();
   scrollTo(0,0);
 });
 
@@ -356,6 +374,66 @@ function asis(){
   o.innerHTML=h;
 }
 ['#a_m','#a_k','#a_q','#a_e','#a_ev','#a_w','#a_t','#a_d','#a_z','#a_x'].forEach(s=>$(s).addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(asis,200)}));
+
+// ---------- CHAT "Pyet"
+const STOP=new Set('me mua ma mi më duhet duhen dua doja kerkoj kërkoj gjej gjeje gjemë gjeni ku ka kane kanë kush e i te të tek një nje per për sa kushton kushtojne cmim cmimi çmimi çmim a ke keni kam model modeli modelin ky kjo kete këtë ketij këtij se qe që nga the for please lutem thuaj pak mund ti bli blej shes ndonje ndonjë dicka diçka cili cila cilat cilet eshte është jane janë ne në dhe apo ose o hej pershendetje ç ç\'farë cfare çfarë me te lire lirë mire mirë më të'.split(' '));
+const SIN=[['bateri','battery','baterie'],['karikues','charger','adapter','adaptor','ushqyes','karikuesi'],['toner','boje','boja','bojra','bojera','ink','kartuc','cartridge','ngjyre','kartrixh'],['kufje','headset','headphone','earbuds'],['maus','mouse'],['tastiere','tastier','keyboard'],['laptop','laptopi','notebook','llaptop'],['kabllo','kabell','cable','kabel'],['ekran','monitor','display'],['telefon','celular','smartphone'],['printer','printeri','printera','stampante'],['ssd','m.2','nvme'],['ram','memorie ram','ddr4','ddr5']];
+let CH=[],chIn=false;
+const TIPI=[ // fjala në pyetje -> llojet e produkteve (radha ka rëndësi)
+ [/kapak|kellef|case|xham|mbrojtes|cover/, ['Çanta & Mbrojtëse']],[/cant/, ['Çanta & Mbrojtëse']],
+ [/bateri|battery/, ['Bateri laptopi','UPS & Rrymë']],[/karikues|charger|adapter|adaptor|ushqyes/, ['Karikues laptopi','UPS & Rrymë','Kabllo & Adaptorë']],
+ [/toner|boj|ink|kartu|cartridge|kartrixh|ngjyre/, ['Toner/Bojë']],[/ssd|nvme|m\.2/, ['SSD / M.2']],[/\bram\b|ddr/, ['RAM']],[/hdd|hard ?disk/, ['Hard Disk (HDD)']],
+ [/kufje|headset|headphone/, ['Kufje & Audio']],[/maus|mouse|tastier|keyboard/, ['Tastierë & Maus']],[/kabllo|kabell|cable|hdmi|vga/, ['Kabllo & Adaptorë']],
+ [/monitor|ekran/, ['Monitor']],[/printer|printeri|multifunks/, ['Printer']],[/skaner|scanner/, ['Skaner']],[/projektor/, ['Projektor']],[/\bups\b/, ['UPS & Rrymë']],
+ [/telefon|celular|iphone|samsung galaxy|redmi/, ['Telefon & Tablet']],[/tablet|ipad/, ['Telefon & Tablet']],[/laptop|notebook/, ['Laptop']],[/kompjuter|desktop|\bpc\b/, ['Kompjuter']],
+ [/router|switch|wifi/, ['Rrjet']],[/usb|flash|karte memorie/, ['USB & Karta memorie']]];
+function chatFillo(){
+  if(chIn)return;chIn=true;
+  shto('b',`Përshëndetje! Më shkruaj çfarë të duhet dhe ta gjej në të gjitha dyqanet, nga më i liri.<div class="sg">${['Bateri HP HT03XL','Karikues Lenovo 65W','Toner TN-2420','Bojë Epson 103','SSD 1TB nën 8000'].map(x=>`<button class="chip" data-s="${x}">${x}</button>`).join('')}</div>`);
+}
+function shto(k,h){const d=document.createElement('div');d.className='msg '+k;d.innerHTML=h;$('#chat').appendChild(d);
+  d.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ $('#ci').value=b.dataset.s;$('#cf').requestSubmit()});
+  d.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{ $('#q').value=b.dataset.all;$('#qx').style.display='block';fTip=-1;fAuto=true;sa=40;document.querySelector('#nav button[data-v=k]').click();kerko()});
+  setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'end'}),30);return d}
+$('#cf').onsubmit=e=>{e.preventDefault();const t=$('#ci').value.trim();if(!t)return;$('#ci').value='';shto('u',esc(t));setTimeout(()=>pergjigju(t),150)};
+function pergjigju(t){
+  if(!D){shto('b','Prit pak, po ngarkohen çmimet…');return}
+  let n=norm(t);
+  // çmimi maksimal: "nën 8000", "deri 5000", "max 10000", "< 3000"
+  let max=null;const mm=n.match(/(nen|deri|max|maksimum|<|me pak se|jo me shume se)\s*(\d[\d.,]*)\s*(k|mije|lek|l)?/);
+  if(mm){max=+mm[2].replace(/[.,]/g,'');if(mm[3]=='k'||mm[3]=='mije')max*=1000;n=n.replace(mm[0],' ')}
+  const tk=n.replace(/[?!,;:()"]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)&&!(w.length<2&&!/\d/.test(w)));
+  if(!tk.length){shto('b','Më shkruaj çfarë të duhet, p.sh. <b>bateri HP 250 G7</b>, <b>toner TN-2420</b> ose <b>karikues Dell 65W</b>.');return}
+  const gr=tk.map(w=>{const g=SIN.find(g=>g.some(x=>w.startsWith(x)||x.startsWith(w)&&w.length>=4));return g?g:[w]});
+  const kode=tk.filter(w=>/\d/.test(w)&&/[a-z]/.test(w)||/^\d{3,}$/.test(w));
+  const pikë=p=>{let s=0;for(let i=0;i<gr.length;i++){const g=gr[i];if(g.some(x=>p.n.includes(x)||(/\d/.test(x)&&p.k.includes(kod(x)))))s+=kode.includes(tk[i])?3:1}return s};
+  const tp=TIPI.find(([rx])=>rx.test(n));const lejo=tp?new Set(tp[1].map(x=>D.l.indexOf(x)).filter(i=>i>=0)):null;
+  const tipFj=tp?tk.filter(w=>tp[0].test(w)):[];
+  let r=[],maxS=0;
+  for(const p of P){if(max&&p.c>max)continue;if(lejo&&lejo.size&&!lejo.has(p.l))continue;const s=pikë(p);if(!s)continue;if(kode.length&&!kode.every(c=>p.n.includes(c)||p.k.includes(kod(c))))continue;r.push([s,p]);if(s>maxS)maxS=s}
+  const plot=gr.reduce((a,g,i)=>a+(kode.includes(tk[i])?3:1),0);
+  let sakt=r.filter(x=>x[0]==plot).map(x=>x[1]);
+  let pjes=false;
+  if(!sakt.length){sakt=r.filter(x=>x[0]==maxS&&maxS>=Math.max(1,plot-2)).map(x=>x[1]);pjes=true}
+  if(!sakt.length&&max){ // provo pa kufirin e çmimit
+    const pa=r.length?null:0; const t2=P.filter(p=>(!lejo||!lejo.size||lejo.has(p.l))&&p.s&&gr.every((g,i)=>g.some(x=>p.n.includes(x)||(/\d/.test(x)&&p.k.includes(kod(x)))))).sort((a,b)=>a.c-b.c);
+    if(t2.length){shto('b',`Nën ${L(max)} nuk ka. Më i liri me stok është <b>${esc(D.d[t2[0].d])} me ${L(t2[0].c)}</b>:<div class="list">${t2.slice(0,5).map(kartela).join('')}</div>`);return}
+  }
+  if(!sakt.length&&kode.length){ // s'ka për këtë model: trego më të afërtat pa kodin
+    const af=P.filter(p=>(!lejo||!lejo.size||lejo.has(p.l))&&(!max||p.c<=max)).map(p=>[pikë(p),p]).filter(x=>x[0]>=1).sort((a,b)=>b[0]-a[0]||b[1].s-a[1].s||a[1].c-b[1].c).slice(0,6).map(x=>x[1]);
+    if(af.length){shto('b',`Nuk e gjeta saktësisht <b>${esc(t)}</b>. ⚠️ Këto janë më të afërtat — <b>kontrollo kodin/përputhshmërinë</b> para se ta blesh:<div class="list">${af.map(kartela).join('')}</div>`);return}
+  }
+  if(!sakt.length){shto('b',`Nuk e gjeta <b>${esc(t)}</b> në asnjë dyqan nga ato që vëzhgojmë.<br>Provo vetëm me kodin (p.sh. <b>HT03XL</b>) ose me më pak fjalë.`);return}
+  const me=sakt.filter(p=>p.s).sort((a,b)=>a.c-b.c), pa=sakt.filter(p=>!p.s).sort((a,b)=>a.c-b.c);
+  const dyq=new Set(sakt.map(p=>p.d)).size;
+  let h=pjes?`S'gjeta diçka që përputhet me çdo fjalë, por këto janë më të afërtat:`:`Gjeta <b>${sakt.length}</b> produkte në <b>${dyq}</b> dyqane${max?` (deri në ${L(max)})`:''}.`;
+  if(me.length)h+=`<br>✅ Më i liri me stok: <b>${esc(D.d[me[0].d])} — ${L(me[0].c)}</b>`+(me.length>1&&me[me.length-1].c>me[0].c?`<br>Nga ${L(me[0].c)} deri ${L(me[me.length-1].c)}.`:'');
+  else h+=`<br>⚠️ Asnjë dyqan nuk e ka në stok tani. Ja ku e kanë pa stok:`;
+  const lst=(me.length?me:pa).slice(0,8);
+  h+=`<div class="list">${lst.map(kartela).join('')}</div>`;
+  if(sakt.length>lst.length)h+=`<div class="sg"><button class="chip on" data-all="${esc(tk.join(' '))}">Shiko të gjitha (${sakt.length})</button></div>`;
+  shto('b',h);
+}
 </script>
 </body>
 </html>
