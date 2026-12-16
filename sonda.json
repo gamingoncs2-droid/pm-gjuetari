@@ -1,391 +1,105 @@
 [
 {
-"d": "ccc.al",
-"st": 200,
-"url": "https://ccc.al/",
-"tit": "CCC – Laptopë, kompjuterë dhe printera në Tiranë",
-"cf": false,
-"woo": "555",
-"opencart": false,
-"presta": false,
-"nop": false
+"d": "kapedani.al",
+"err": "HTTPConnectionPool(host='kapedani.al', port=80): Max retries"
 },
 {
-"d": "atom.al",
+"d": "kapedani.com",
 "st": 200,
-"url": "https://atom.al/",
-"tit": "Home - Atom Computers",
+"url": "https://kapedani.com/",
+"tit": "",
 "cf": false,
 "opencart": false,
 "presta": false,
-"nop": false
+"gen": []
 },
 {
-"d": "kapidani.com",
+"d": "kapedani.com.al",
+"err": "HTTPConnectionPool(host='kapedani.com.al', port=80): Max ret"
+},
+{
+"d": "kapedanibateri.al",
+"err": "HTTPConnectionPool(host='kapedanibateri.al', port=80): Max r"
+},
+{
+"d": "bateri.al",
+"err": "HTTPConnectionPool(host='bateri.al', port=80): Max retries e"
+},
+{
+"d": "bateri-kapedani.al",
+"err": "HTTPConnectionPool(host='bateri-kapedani.al', port=80): Max "
+},
+{
+"d": "kapedani-shop.al",
+"err": "HTTPConnectionPool(host='kapedani-shop.al', port=80): Max re"
+},
+{
+"d": "ricoh.al",
+"err": "HTTPConnectionPool(host='ricoh.al', port=80): Max retries ex"
+},
+{
+"d": "www.ricoh.al",
+"err": "HTTPConnectionPool(host='www.ricoh.al', port=80): Max retrie"
+},
+{
+"d": "shop.ricoh.al",
+"err": "HTTPConnectionPool(host='shop.ricoh.al', port=80): Max retri"
+},
+{
+"d": "sinteza.al",
 "st": 200,
-"url": "https://kapidani.com/",
-"tit": "Kapidani PCCSERVICE | Kompjuterë, Laptopë &amp; Servis në Tiranë",
-"cf": false,
-"woo": "515",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "kapidani.al",
-"err": "HTTPConnectionPool(host='kapidani.al', port=80): Max retries"
-},
-{
-"d": "crc.al",
-"err": "HTTPConnectionPool(host='crc.al', port=80): Max retries exce"
-},
-{
-"d": "genispc.al",
-"st": 200,
-"url": "https://genispc.al/",
-"tit": "Genis Computers &#8211; Teknologji pa kompromis.",
-"cf": false,
-"woo": "182",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "itarena.al",
-"st": 200,
-"url": "https://www.itarena.al/",
-"tit": "IT Arena — Zgjidhje IT për Biznese",
-"cf": false,
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "computerpro.al",
-"st": 200,
-"url": "https://computerpro.al/",
-"tit": "Kompjuter | Laptop | Gaming Pc | Monitor | Computer PRO",
-"cf": false,
-"woo": "1520",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "redtechcomputers.al",
-"st": 200,
-"url": "https://redtechcomputers.al/",
-"tit": "RedTech IT &#8211; RTC",
+"url": "https://sinteza.al/",
+"tit": "Sinteza Â· Lajmet",
 "cf": false,
 "opencart": false,
 "presta": false,
-"nop": false
+"gen": []
 },
 {
-"d": "futuratech.al",
+"d": "sinteza.com.al",
+"err": "HTTPConnectionPool(host='sinteza.com.al', port=80): Max retr"
+},
+{
+"d": "sinteza.com",
 "st": 200,
-"url": "https://futuratech.al/",
-"tit": "Home - Futura Tech",
-"cf": false,
-"woo": "409",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "albpazar.al",
-"err": "HTTPConnectionPool(host='albpazar.al', port=80): Max retries"
-},
-{
-"d": "istore.al",
-"st": 200,
-"url": "https://istore.al/",
-"tit": "istore.al - Home",
-"cf": false,
-"woo": "132",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "albagame.al",
-"st": 200,
-"url": "https://www.albagame.al/en-xk",
-"tit": "Video Game Store - PS5, PS4, Xbox S/X, Xbox One, PC, Switch and Toys\n ",
-"cf": false,
-"shopify": 250,
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "overclockcomputers.com",
-"st": 200,
-"url": "https://overclockcomputers.com/",
-"tit": "Overclock Computers &#8211; Limitless Technology",
+"url": "https://sinteza.com/",
+"tit": "",
 "cf": false,
 "opencart": false,
 "presta": false,
-"nop": false
+"gen": []
 },
 {
-"d": "workstationtirana.com",
-"err": "HTTPConnectionPool(host='workstationtirana.com', port=80): M"
+"d": "sintezacomputers.al",
+"err": "HTTPConnectionPool(host='sintezacomputers.al', port=80): Max"
 },
 {
-"d": "itfm.al",
+"d": "sinteza-al.com",
 "st": 200,
-"url": "https://itfm.al/",
-"tit": "Faturate Mia",
+"url": "https://sinteza-al.com/",
+"tit": "Sinteza Co &#8211; iChoose! for Solution",
 "cf": false,
 "opencart": false,
 "presta": false,
-"nop": false
+"gen": [
+"WordPress 7.2",
+"Elementor 4.3.6; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap"
+]
 },
 {
-"d": "instant.al",
-"st": 200,
-"url": "https://instant.al/",
-"tit": "Software, Cybersecurity &amp; Zgjidhje IT",
-"cf": false,
-"opencart": false,
-"presta": false,
-"nop": false
+"d": "bateri-laptopi.al",
+"err": "HTTPConnectionPool(host='bateri-laptopi.al', port=80): Max r"
 },
 {
-"d": "netshopmaren.al",
-"st": 200,
-"url": "https://netshopmaren.al/",
-"tit": "Laptop, Kompjutera, Tastiera Laptopi &amp; Pjesë PC – netshopmaren",
-"cf": false,
-"woo": "112",
-"opencart": false,
-"presta": false,
-"nop": false
+"d": "bateritelaptop.al",
+"err": "HTTPConnectionPool(host='bateritelaptop.al', port=80): Max r"
 },
 {
-"d": "ccs.al",
-"st": 200,
-"url": "https://ccs.al/",
-"tit": "C.C.S Albania | Enterprise IT Systems Integrator",
-"cf": false,
-"woo": "108",
-"opencart": false,
-"presta": false,
-"nop": false
+"d": "baterilaptop.al",
+"err": "HTTPConnectionPool(host='baterilaptop.al', port=80): Max ret"
 },
 {
-"d": "fredicomputers.al",
-"st": 200,
-"url": "https://fredicomputers.al/",
-"tit": "Laptopë dhe PC në shitje në Shqipëri – Fredi Computers",
-"cf": false,
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "andromeda.al",
-"st": 403,
-"url": "https://andromeda.al/",
-"tit": "Just a moment...",
-"cf": true,
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "shop.pcstore.al",
-"st": 200,
-"url": "https://shop.pcstore.al/",
-"tit": "Home - PC Store",
-"cf": false,
-"woo": "1311",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "shpresa.al",
-"st": 200,
-"url": "https://shpresa.al/",
-"tit": "Home - Shpresa AL Computers",
-"cf": false,
-"woo": "3878",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "store.albcanon.com",
-"st": 200,
-"url": "https://store.albcanon.com/",
-"tit": "Albital Canon – Kamera Sigurie, Printera, Kompjuterë &amp; Rrjete | Dy",
-"cf": false,
-"woo": "2079",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "eurooffice.al",
-"st": 200,
-"url": "https://eurooffice.al/",
-"tit": "Euro Office Kancelari Artikuj Shkollore dhe per Zyra Tirane Shqiperi &",
-"cf": false,
-"woo": "1541",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "germancomputers.al",
-"st": 200,
-"url": "https://www.germancomputers.al/",
-"tit": "Laptop, PC Gaming dhe Telefona në Tiranë | German Computers",
-"cf": false,
-"woo": "1007",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "crs.al",
-"st": 200,
-"url": "https://crs.al/",
-"tit": "R&amp;R Tech – Laptopë, Smartphone, Kompjuterë dhe Servis në Tiranë",
-"cf": false,
-"woo": "3031",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "gotech.al",
-"st": 200,
-"url": "https://gotech.al/",
-"tit": "GoTech Electronics | Elektroshtëpiake, Smartphone &amp; Laptop",
-"cf": false,
-"woo": "1891",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "american-pc.com",
-"st": 200,
-"url": "https://american-pc.com/",
-"tit": "American Computers – Dyqan Kompjuterësh &amp; Elektronike në Tiranë",
-"cf": false,
-"woo": "1121",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "printer.al",
-"st": 200,
-"url": "https://printer.al/",
-"tit": "Printer.al Blej Printer Fotokopje ne Shpiperi",
-"cf": false,
-"woo": "15",
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "officepro.al",
-"st": 200,
-"url": "https://officepro.al/",
-"tit": "OFFICE PRO - Dyqani Juaj për Zyrë dhe Shkollë | Libra, Aksesore, Print",
-"cf": false,
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "pazaro.al",
-"err": "('Connection aborted.', RemoteDisconnected('Remote end close"
-},
-{
-"d": "www.pazaro.al",
-"err": "('Connection aborted.', RemoteDisconnected('Remote end close"
-},
-{
-"d": "koprraci.al",
-"err": "HTTPConnectionPool(host='koprraci.al', port=80): Max retries"
-},
-{
-"d": "mobilezone.al",
-"err": "HTTPSConnectionPool(host='www.mobilezone.al', port=443): Max",
-"st": 200,
-"url": "http://mobilezone.al/",
-"tit": "MOBILEZONE.AL  is Registered with Cloudys",
-"cf": false,
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "foleja.al",
-"st": 200,
-"url": "https://www.foleja.al/",
-"tit": "foleja | Dyqani online më i pajisur në Shqipëri",
-"cf": false,
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "shop.infosoftoffice.al",
-"err": "HTTPConnectionPool(host='shop.infosoftoffice.al', port=80): "
-},
-{
-"d": "albcomputers.al",
-"err": "HTTPConnectionPool(host='albcomputers.al', port=80): Max ret"
-},
-{
-"d": "alb-computers.com",
-"err": "HTTPConnectionPool(host='alb-computers.com', port=80): Max r"
-},
-{
-"d": "techno.al",
-"err": "HTTPConnectionPool(host='techno.al', port=80): Max retries e"
-},
-{
-"d": "megastore.al",
-"err": "HTTPConnectionPool(host='megastore.al', port=80): Max retrie"
-},
-{
-"d": "elektronik.al",
-"err": "HTTPConnectionPool(host='elektronik.al', port=80): Max retri"
-},
-{
-"d": "mediaplus.al",
-"st": 200,
-"url": "https://mediaplus.al/",
-"tit": "Media Plus",
-"cf": false,
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "plus.al",
-"st": 200,
-"url": "https://plus.al/",
-"tit": "Asambleja | PLUS Communication",
-"cf": false,
-"opencart": false,
-"presta": false,
-"nop": false
-},
-{
-"d": "ocean.al",
-"err": "HTTPConnectionPool(host='ocean.al', port=80): Max retries ex"
-},
-{
-"d": "computer.al",
-"err": "HTTPConnectionPool(host='computer.al', port=80): Max retries"
+"d": "laptopbateri.al",
+"err": "HTTPConnectionPool(host='laptopbateri.al', port=80): Max ret"
 }
 ]
