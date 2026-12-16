@@ -5,4 +5,4 @@ def ruaj(n,u):
     try: r=requests.get(u,headers=UA,timeout=25);t=f'<!-- {r.status_code} {r.url} {r.headers.get("content-type")} -->\n'+r.text[:300000]
     except Exception as e: t='ERR '+str(e)
     open(f'sonda/{n}.html','w').write(t)
-for n,u in [('folt','https://www.foleja.al/Teknologji/'),('folt2','https://www.foleja.al/Teknologji/?p=2'),('opc','https://officepro.al/categories/all'),('opb','https://officepro.al/categories/bojera-printeri')]: ruaj(n,u)
+for n,u in [('folp','https://www.foleja.al/Teknologji/Printere-Skenere/'),('folk','https://www.foleja.al/Teknologji/Kompjuter-Laptop-Tablet/')]: ruaj(n,u)

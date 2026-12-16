@@ -53,13 +53,19 @@ I_FUSHES = re.compile(r"printer|printera|fotokopj|ecotank|laserjet|deskjet|offic
 
 LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
  ("Kabllo & Adaptorë", r"\b(kab[eë]ll|kabllo|cable|kabel)\b|hdmi|\bvga\b|displayport|\bdvi\b|adapt[oe]r|konvertues|converter|\bhub\b|docking|dock station|zgjatues|priz[eë]|fish[eë]|sdoppiatore|splitter|patch cord|rj45|\botg\b"),
- ("Periferike", r"\bmaus\b|\bmouse\b|tastier|keyboard|kufje|headset|headphone|earbud|earphone|altoparlant|speaker|bokse|webcam|kamer[eë] web|web ?cam|mikrofon|microphone|mousepad|gamepad|joystick|controller|timon gaming|stilolaps|graphic tablet"),
- ("Karikues & UPS & Bateri", r"karikues|charger|\bups\b|stabilizator|power ?bank|bateri|battery|ushqyes|power adapter|psu\b|power supply|furnizues"),
+ ("Bateri laptopi", r"bateri.{0,25}(laptop|notebook|hp|dell|lenovo|asus|acer|toshiba|apple|macbook)|(laptop|notebook).{0,20}(bateri|battery)|battery (for|per|për) "),
+ ("Karikues laptopi", r"karikues.{0,25}(laptop|notebook|hp|dell|lenovo|asus|acer|macbook|usb-?c \d+w)|(laptop|notebook).{0,20}(karikues|charger|adapter)|ac adapter"),
+ ("Tastierë & Maus", r"\bmaus\b|\bmouse\b|tastier|keyboard|mousepad|maus ?pad"),
+ ("Kufje & Audio", r"kufje|headset|headphone|earbud|earphone|airpods|altoparlant|speaker|bokse|mikrofon|microphone|soundbar"),
+ ("Kamera web & Gaming", r"webcam|kamer[eë] web|web ?cam|gamepad|joystick|controller|timon gaming|graphic tablet"),
+ ("UPS & Rrymë", r"\bups\b|stabilizator|power ?bank|bateri|battery|karikues|charger|ushqyes|power adapter|psu\b|power supply|furnizues|zgjatues rrym"),
  ("Projektor", r"projektor|projector|ekran projeksioni|projection screen"),
  ("Laptop", r"laptop|notebook|macbook|thinkpad|elitebook|probook|zbook|ideapad|yoga\b|vivobook|zenbook|expertbook|latitude|inspiron|vostro|xps\b|pavilion|envy\b|spectre|omen\b|victus|chromebook|aspire|swift\b|nitro\b|predator|legion|\brog\b|\btuf\b|surface pro|galaxy book|thinkbook|matebook|modern 1[45]|katana|\bgf63\b"),
  ("Kompjuter", r"desktop|kompjuter|computer|\bpc\b|all[ -]?in[ -]?one|\baio\b|mini ?pc|workstation|optiplex|thinkcentre|prodesk|elitedesk|imac|mac mini|\bnuc\b|tower|server"),
  ("Monitor", r"monitor|display\b|ekran (pc|kompjuteri)"),
- ("SSD / HDD / RAM", r"\bssd\b|nvme|\bm\.2\b|\bhdd\b|hard ?dis[kq]|disk i jasht|external drive|\bram\b|ddr[2345]|sodimm|dimm|memorie (ram|kompjuteri|laptopi)"),
+ ("SSD / M.2", r"\bssd\b|nvme|\bm\.?2\b|solid state"),
+ ("RAM", r"\bram\b|ddr[2345]|sodimm|so-dimm|\bdimm\b|memorie (ram|kompjuteri|laptopi)"),
+ ("Hard Disk (HDD)", r"\bhdd\b|hard ?dis[kq]|disk i jasht|external drive|portable drive|wd (blue|purple|red|elements)|seagate|barracuda|toshiba canvio"),
  ("Komponentë PC", r"procesor|processor|\bcpu\b|ryzen|core i[3579]|intel core|karte grafike|kart[eë] grafike|graphics card|\bgpu\b|\brtx\b|\bgtx\b|radeon|motherboard|pllak[eë] am[eë]|mainboard|kas[eë]|\bcase\b|cooler|ftoh[eë]s|ventilator|fan\b|pasta termike|thermal paste|wifi card|karte rrjeti|sound card|optical drive"),
  ("USB & Karta memorie", r"\busb\b.*\d+ ?gb|flash ?drive|pendrive|karte? memorie|memory card|micro ?sd|\bsd card|\bsdxc\b|\bsdhc\b"),
  ("Rrjet", r"router|\bswitch\b|access point|range extender|repeater|\bmesh\b|modem|wi-?fi|\blan\b|ubiquiti|mikrotik|tp-link|tenda|d-link|netgear|cisco|fortinet|\bonu\b|\bsfp\b|antena"),
@@ -341,7 +347,7 @@ def _gjirafa(emri, baza, kategorite=()):
               "HP printer", "Canon printer", "Epson printer", "Brother printer", "Xerox", "Kyocera", "Pantum",
               "HP toner", "HP ink", "Canon ink", "Epson ink", "Epson 103", "Brother toner", "Canon toner", "ecotank", "smart tank", "pixma",
               "laptop", "kompjuter", "pc gaming", "all in one", "monitor", "ssd", "hard disk", "ram", "usb", "karte memorie", "kabllo hdmi", "kabllo", "adaptor", "hub", "kufje", "maus", "tastierë", "projektor", "router", "switch", "ups", "webcam", "mikrofon", "altoparlant", "karikues", "power bank", "tablet", "procesor", "karte grafike", "kamerë sigurie", "playstation"):
-        for p in range(1, 25):
+        for p in range(1, 11):
             h = merr(f"{baza}/search?q={urllib.parse.quote(q)}&pagenumber={p}")
             if _lexo_kuti(emri, baza, h, pare, dalja) == 0: break
             time.sleep(1)
@@ -474,11 +480,19 @@ def main():
         ("Albagame", lambda: shopify("Albagame", "https://albagame.al"))]
     # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).
     te_reja, dyqane_ok, gabime = {}, set(), []
-    for emri, fn in burimet:
+    import concurrent.futures as cf
+    def lexo_dyqanin(e_fn):
+        emri, fn = e_fn
         try:
             lista = fn()
-            if not lista:
-                raise RuntimeError("faqja nuk ktheu asnjë produkt")
+            if not lista: raise RuntimeError("faqja nuk ktheu asnjë produkt")
+            return emri, lista, None
+        except Exception as e:
+            return emri, None, e
+    with cf.ThreadPoolExecutor(12) as ex:  # çdo dyqan lexohet më vete, njëkohësisht
+        for emri, lista, e in ex.map(lexo_dyqanin, burimet):
+            if e is not None:
+                gabime.append(f"{emri}: {e}"); print("GABIM", emri, e); continue
             for p in lista:
                 p["lloji"] = lloji(p["emri"], p["kategoria"])
                 p["marka"] = marka(p["emri"])
@@ -486,9 +500,6 @@ def main():
                 te_reja[p["id"]] = p
             dyqane_ok.add(emri)
             print(f"{emri}: {len(lista)} produkte")
-        except Exception as e:
-            gabime.append(f"{emri}: {e}")
-            print("GABIM", emri, e)
 
     dyqane_vjeter = {p["dyqani"] for p in vjeter.values()}
     dyqane_te_reja = sorted(d for d in dyqane_ok if d not in dyqane_vjeter) if not hera_pare else []
