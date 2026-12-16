@@ -23,7 +23,7 @@ PRINTER_RX = re.compile(r"printer|printera|multifunksion(al)? (laser|inkjet|ngjy
 JO_PRINTER = re.compile(r"^\s*(etiket|rulon|let[eë]r|kab[eë]ll|kabllo|cable|router|switch|ups\b|mbajt[eë]se|stand|"
                         r"ngjit[eë]s|zarf)|(barcode|barkod)(?!.*printer)|lexues|rulon per|rulon p[eë]r|etiketa (termike|rulon)", re.I)
 TONER_RX = re.compile(r"toner|shirit|ngjyr[eë] printeri|boj[eë]|bojra|ink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|shishe|bottle|"
-                      r"\b(tn|dr|bt|btd|gi|pgi|cli|pg|cl|cf|ce|w\d{4}|106r|006r|101r|113r)-?\w*\d|kartrixh|karikator boj", re.I)
+                      r"\b(tn|dr|bt|btd|gi|pgi|cli|pg|cl|cf|ce|w\d{4}|106r|006r|101r|113r)-?\w*\d|kartrixh|karikator boj|ngjyr[eë] (hp|canon|epson|brother|p[eë]r inkjet)|\b\d{2,3}xl\b", re.I)
 MARKAT = ["HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantum", "Samsung", "Lexmark", "Konica",
           "Toshiba", "Sharp", "OKI", "Zebra", "Bixolon", "Rongta", "Xprinter", "Godex", "TSC", "Olivetti", "Develop", "Dymo"]
 
@@ -168,8 +168,11 @@ def woo(emri_dyqanit, baza):
             try:
                 prod = merr(f"{baza}/wp-json/wc/store/v1/products?per_page=100&page={p}", json_=True)
             except urllib.error.HTTPError as e:
-                if e.code == 400: break
-                raise
+                if e.code == 400 or (e.code >= 500 and dalja): break
+                if e.code >= 500:  # provo me faqe më të vogla
+                    try: prod = merr(f"{baza}/wp-json/wc/store/v1/products?per_page=50&page={2*p-1}", json_=True)
+                    except Exception: raise e
+                else: raise
             if not prod: break
             for x in prod:
                 if x["id"] in pare: continue
@@ -340,7 +343,8 @@ def _gjirafa(emri, baza, kategorite=()):
     dalja, pare = [], set()
     for k in kategorite:
         for p in range(1, 40):
-            h = merr(f"{baza}{k}?pagenumber={p}")
+            try: h = merr(f"{baza}{k}?pagenumber={p}")
+            except urllib.error.HTTPError: break
             if _lexo_kuti(emri, baza, h, pare, dalja) == 0: break
             time.sleep(1)
     for q in ("printer", "printera", "multifunksional", "toner", "bojë printeri", "bojë", "ink", "cartridge", "kartuçë", "skaner",
@@ -348,7 +352,8 @@ def _gjirafa(emri, baza, kategorite=()):
               "HP toner", "HP ink", "Canon ink", "Epson ink", "Epson 103", "Brother toner", "Canon toner", "ecotank", "smart tank", "pixma",
               "laptop", "kompjuter", "pc gaming", "all in one", "monitor", "ssd", "hard disk", "ram", "usb", "karte memorie", "kabllo hdmi", "kabllo", "adaptor", "hub", "kufje", "maus", "tastierë", "projektor", "router", "switch", "ups", "webcam", "mikrofon", "altoparlant", "karikues", "power bank", "tablet", "procesor", "karte grafike", "kamerë sigurie", "playstation"):
         for p in range(1, 11):
-            h = merr(f"{baza}/search?q={urllib.parse.quote(q)}&pagenumber={p}")
+            try: h = merr(f"{baza}/search?q={urllib.parse.quote(q)}&pagenumber={p}")
+            except urllib.error.HTTPError: break
             if _lexo_kuti(emri, baza, h, pare, dalja) == 0: break
             time.sleep(1)
     return dalja
@@ -380,10 +385,13 @@ def planet():
     baza, dalja, pare = "https://www.planetcomputers.al", [], set()
     kryesore = merr(baza + "/") or ""
     kat = sorted({u for u in re.findall(r'href="https://www\.planetcomputers\.al(/[a-z0-9\-]+/[a-z0-9\-/]+\.html)"', kryesore)})
-    kat = [k for k in kat if not any(k != j and j.startswith(k[:-5] + "/") for j in kat)] or ["/paisje-periferike/printer-scanner.html"]
+    kat = [k for k in kat if not any(k != j and j.startswith(k[:-5] + "/") for j in kat)]
+    kat += [k for k in re.findall(r'href="https://www\.planetcomputers\.al(/[a-z0-9\-]+\.html)"', kryesore) if not re.search(r"\d{3,}|-(i[3579]|ryzen|rtx|gb)\b", k)][:40]
+    kat = list(dict.fromkeys(kat + ["/paisje-periferike/printer-scanner.html", "/laptop.html", "/kompjuter.html", "/monitor.html", "/komponente-pc.html", "/paisje-periferike.html"]))
     for k in kat:
         for p in range(1, 40):
-            h = merr(f"{baza}{k}?p={p}&product_list_limit=36")
+            try: h = merr(f"{baza}{k}?p={p}&product_list_limit=36")
+            except urllib.error.HTTPError: break
             te_reja = 0
             for b in re.split(r'class="[^"]*product-item-info', h or "")[1:]:
                 n = re.search(r'product-grid-item__name-link"[^>]*title="([^"]+)"', b) or re.search(r'class="product-item-link"[^>]*>\s*([^<]+)<', b)
