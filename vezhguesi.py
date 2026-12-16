@@ -6,7 +6,7 @@ gjen çdo ndryshim (çmim, model i ri, model i hequr, stok) dhe:
   • dërgon një mesazh në Telegram me ndryshimet
   • rifreskon faqen docs/index.html (GitHub Pages) me të gjithë produktet dhe historikun
 """
-import json, os, re, sys, time, html, urllib.request, urllib.parse, urllib.error
+import html, json, os, re, sys, time, html, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone, timedelta
 
 DIR = os.path.dirname(os.path.abspath(__file__))
@@ -297,6 +297,32 @@ def gjirafamall():
             time.sleep(1)
     return dalja
 
+# ------------------------------------------------------------------ Toner & Toner (OpenCart)
+def tonerandtoner():
+    baza, dalja, pare = "https://www.tonerandtoner.al", [], set()
+    for kat_id, kat in (("264", "Tonera & Kartuça"), ("5524", "Printera"), ("5626", "New entry")):
+        for p in range(1, 80):
+            h = merr(f"{baza}/index.php?route=product/search&search=&category_id={kat_id}&sub_category=true&limit=100&page={p}")
+            if not h: break
+            te_reja = 0
+            for blok in re.split(r'<div class="image">', h)[1:]:
+                m = re.search(r'product_id=(\d+)"[^>]*>([^<]{3,})</a>', blok)
+                c = re.search(r'class="price">(.*?)</div>', blok, re.S)
+                if not m or not c: continue
+                pid = m.group(1)
+                if pid in pare: continue
+                pare.add(pid); te_reja += 1
+                tx = re.sub(r"<[^>]+>", " ", c.group(1))
+                nr = [int(x.replace(".", "")) for x in re.findall(r"(\d{1,3}(?:\.\d{3})+|\d+)\s*Lek", tx)]
+                if not nr: continue
+                akt = min(nr); rr = max(nr) if len(nr) > 1 and max(nr) > akt else None
+                dalja.append(dict(dyqani="Toner & Toner", id=f"TT:{pid}", emri=html.unescape(m.group(2)).strip(), kategoria=kat,
+                                  cmimi=akt, cmimi_rregullt=rr, monedha="ALL", stok=True, sasia=None, kodi="",
+                                  link=f"{baza}/index.php?route=product/product&product_id={pid}"))
+            if te_reja == 0: break
+            time.sleep(1)
+    return dalja
+
 # ------------------------------------------------------------------ krahasimi dhe njoftimet
 def lexo(path, default):
     try:
@@ -339,7 +365,7 @@ def main():
 
     # Neptun dhe Office Solution nuk lejojnë lidhje nga serverat e GitHub-it (404/403), ndaj nuk janë aktive.
     burimet = [(e, (lambda e=e, b=b: woo(e, b))) for e, b in WOO] + [
-        ("Globe", globe), ("GjirafaMall", gjirafamall)]
+        ("Globe", globe), ("GjirafaMall", gjirafamall), ("Toner & Toner", tonerandtoner)]
     # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).
     te_reja, dyqane_ok, gabime = {}, set(), []
     for emri, fn in burimet:
