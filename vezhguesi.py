@@ -378,7 +378,7 @@ def main():
             if pid not in te_reja: te_reja[pid] = v
             continue
         v = dict(v); v["mungon"] = v.get("mungon", 0) + 1
-        if v["mungon"] == 2:
+        if v["mungon"] == 2 and v.get("lloji") != "Tjetër" and (v["dyqani"] not in ("Globe", "GjirafaMall") or I_FUSHES.search(v["emri"])):
             ngjarje("U HOQ", v, cmimi=v.get("cmimi"))
         if v["mungon"] < 6:
             te_reja[pid] = v
