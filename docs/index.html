@@ -65,9 +65,9 @@
 
   <div id="t-krk">
     <div class="filters">
-      <input type="search" id="qk" placeholder="Shkruaj modelin: p.sh. L3250, G3410, M211dw, HL-1112, TN-2420, 135A…" style="font-size:18px;padding:12px 14px" autofocus>
+      <input type="search" id="qk" placeholder="Shkruaj çfarë kërkon: L3250, TN-2420, ThinkPad E14, SSD 1TB, kabllo HDMI, Logitech M185…" style="font-size:18px;padding:12px 14px" autofocus>
     </div>
-    <div id="rk" class="muted" style="padding:6px 2px">Shkruaj modelin e printerit ose të tonerit dhe të dalin të gjitha dyqanet që e kanë, nga më i liri te më i shtrenjti.</div>
+    <div id="rk" class="muted" style="padding:6px 2px">Shkruaj çdo produkt (printer, toner, laptop, SSD, kabllo, maus…) dhe të dalin të gjitha dyqanet që e kanë, nga më i liri te më i shtrenjti.</div>
   </div>
 
   <div id="t-asis" hidden>
@@ -96,7 +96,7 @@
     <div class="filters">
       <input type="search" id="q" placeholder="Kërko modelin, p.sh. L3250, M211, TN-2420…">
       <select id="fd"><option value="">Të gjithë dyqanet</option></select>
-      <select id="fl"><option value="Printer">Printera</option><option value="Toner/Bojë">Tonera / Bojëra</option><option value="">Gjithçka</option></select>
+      <select id="fl"><option value="">Të gjitha llojet</option></select>
       <select id="fm"><option value="">Të gjitha markat</option></select>
       <label class="muted"><input type="checkbox" id="fs"> vetëm në stok</label>
       <label class="muted"><input type="checkbox" id="fz"> vetëm me ulje</label>
@@ -111,7 +111,7 @@
   <div id="t-krah" hidden>
     <div class="filters">
       <input type="search" id="q2" placeholder="Kërko modelin…">
-      <select id="fl2"><option value="Printer">Printera</option><option value="Toner/Bojë">Tonera / Bojëra</option></select>
+      <select id="fl2"></select>
       <label class="muted"><input type="checkbox" id="fmulti" checked> vetëm modelet që i ka më shumë se 1 dyqan</label>
     </div>
     <div class="count" id="cnt2"></div>
@@ -131,7 +131,7 @@
 <script>
 const $=s=>document.querySelector(s), L=n=>n==null?'':Math.round(n).toLocaleString('de-DE')+' L';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let P=[],H=[],sortK='cmimi',sortD=1;
+let P=[],H=[],sortK='cmimi',sortD=1;const MOD=['Printer','Toner/Bojë','Skaner'];
 const fundit={};
 
 Promise.all([fetch('produktet.json?'+Date.now()).then(r=>r.json()),fetch('ndryshimet.json?'+Date.now()).then(r=>r.json()).catch(()=>[])])
@@ -143,10 +143,12 @@ Promise.all([fetch('produktet.json?'+Date.now()).then(r=>r.json()),fetch('ndrysh
   const dy=[...new Set(P.map(p=>p.dyqani))].sort(), mk=[...new Set(P.map(p=>p.marka).filter(Boolean))].sort();
   for(const s of ['#fd','#fd3'])dy.forEach(x=>$(s).insertAdjacentHTML('beforeend',`<option>${esc(x)}</option>`));
   mk.forEach(x=>$('#fm').insertAdjacentHTML('beforeend',`<option>${esc(x)}</option>`));
+  const nl={};P.forEach(p=>{if(p.mungon<2)nl[p.lloji]=(nl[p.lloji]||0)+1});
+  Object.entries(nl).sort((a,b)=>b[1]-a[1]).forEach(([k,n])=>{$('#fl').insertAdjacentHTML('beforeend',`<option value="${esc(k)}">${esc(k)} (${n})</option>`);$('#fl2').insertAdjacentHTML('beforeend',`<option value="${esc(k)}" ${k=='Printer'?'selected':''}>${esc(k)} (${n})</option>`)});
   const pr=P.filter(p=>p.lloji=='Printer'),tn=P.filter(p=>p.lloji=='Toner/Bojë');
   const sot=new Date().toISOString().slice(0,10), jave=H.filter(n=>Date.now()-new Date(n.koha.replace(' ','T'))<7*864e5);
   $('#stats').innerHTML=[
-    [pr.length,'printera gjithsej'],[tn.length,'tonera / bojëra'],[dy.length,'dyqane'],
+    [P.filter(p=>p.mungon<2).length,'produkte gjithsej'],[pr.length,'printera'],[tn.length,'tonera / bojëra'],[dy.length,'dyqane'],
     [jave.filter(n=>n.lloji=='ÇMIMI').length,'ndryshime çmimi këtë javë'],[jave.filter(n=>n.lloji=='I RI').length,'produkte të reja këtë javë']
   ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
   rProd();rKrah();rNdr();rAsis();
@@ -160,9 +162,9 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
 $('#qk').addEventListener('input',rKrk);
 function rKrk(){
   const q=$('#qk').value.trim();
-  if(q.length<2){$('#rk').innerHTML='<div class="muted" style="padding:6px 2px">Shkruaj modelin e printerit ose të tonerit dhe të dalin të gjitha dyqanet që e kanë, nga më i liri te më i shtrenjti.</div>';return}
+  if(q.length<2){$('#rk').innerHTML='<div class="muted" style="padding:6px 2px">Shkruaj çdo produkt (printer, toner, laptop, SSD, kabllo, maus…) dhe të dalin të gjitha dyqanet që e kanë, nga më i liri te më i shtrenjti.</div>';return}
   const g={};
-  for(const p of P){if(p.mungon>=2||!p.cmimi||p.lloji=='Tjetër'||!perputhet(p,q))continue;const k=p.modeli||p.emri.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,40);(g[k]=g[k]||[]).push(p)}
+  for(const p of P){if(p.mungon>=2||!p.cmimi||!perputhet(p,q))continue;const k=(MOD.includes(p.lloji)&&p.modeli)||('📦 '+p.lloji);(g[k]=g[k]||[]).push(p)}
   const gr=Object.entries(g).map(([k,ps])=>{ps.sort((a,b)=>(b.stok-a.stok)||(a.cmimi-b.cmimi));const ns=ps.filter(p=>p.stok);return {k,ps,n:new Set(ps.map(p=>p.dyqani)).size,min:Math.min(...ps.map(p=>p.cmimi)),max:Math.max(...ps.map(p=>p.cmimi)),tip:ps[0].lloji}})
     .sort((a,b)=>(b.n-a.n)||(a.k.length-b.k.length)).slice(0,40);
   if(!gr.length){$('#rk').innerHTML='<div class="muted">Asnjë dyqan nuk e ka këtë model (në dyqanet që vëzhgojmë).</div>';return}
@@ -182,8 +184,8 @@ function rProd(){
   const q=$('#q').value.trim(),d=$('#fd').value,l=$('#fl').value,m=$('#fm').value,s=$('#fs').checked,z=$('#fz').checked;
   let r=P.filter(p=>(!d||p.dyqani==d)&&(!l||p.lloji==l)&&(!m||p.marka==m)&&(!s||p.stok)&&(!z||p.cmimi_rregullt)&&perputhet(p,q)&&!(p.mungon>=2));
   r.sort((a,b)=>{const x=sortK=='hist'?(fundit[a.id]?.koha||''):a[sortK],y=sortK=='hist'?(fundit[b.id]?.koha||''):b[sortK];return (x>y?1:x<y?-1:0)*sortD});
-  $('#cnt').textContent=r.length+' produkte';
-  $('#tp tbody').innerHTML=r.slice(0,1500).map(p=>{
+  $('#cnt').textContent=r.length+' produkte'+(r.length>400?' (shfaqen 400 të parat — ngushto kërkimin)':'');
+  $('#tp tbody').innerHTML=r.slice(0,400).map(p=>{
     const f=fundit[p.id];let fh='';
     if(f){fh=f.lloji=='ÇMIMI'?`<span class="${f.ndryshimi<0?'down':'up'}">${f.ndryshimi<0?'⬇️':'⬆️'} ${L(f.nga)} → ${L(f.ne)}</span>`:esc(f.lloji);fh+=`<div class="hist">${esc(f.koha)}</div>`}
     return `<tr><td>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.emri)}</a>`:esc(p.emri)}<div class="muted">${esc(p.kodi||'')} ${p.modeli?'· '+esc(p.modeli):''}</div></td>
@@ -207,7 +209,7 @@ function rKrah(){
 function rNdr(){
   const q=$('#q3').value.trim().toLowerCase(),n=$('#fn').value,d=$('#fd3').value;
   const ik={'ÇMIMI':'💰 Çmim i ri','I RI':'🆕 Produkt i ri','U HOQ':'❌ U hoq','MBAROI':'🔴 Mbaroi stoku','NË STOK':'🟢 U kthye në stok'};
-  const r=H.filter(x=>x.tipi!='Tjetër'&&(!n||x.lloji==n)&&(!d||x.dyqani==d)&&(!q||x.emri.toLowerCase().includes(q)));
+  const r=H.filter(x=>(!n||x.lloji==n)&&(!d||x.dyqani==d)&&(!q||x.emri.toLowerCase().includes(q)));
   $('#tn tbody').innerHTML=r.slice(0,1500).map(x=>`<tr><td class="muted">${esc(x.koha)}</td><td>${esc(x.dyqani)}</td><td>${ik[x.lloji]||esc(x.lloji)}</td>
     <td>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.emri)}</a>`:esc(x.emri)}</td>
     <td class="num">${x.lloji=='ÇMIMI'?`<span class="${x.ndryshimi<0?'down':'up'}">${L(x.nga)} → ${L(x.ne)} (${x.ndryshimi>0?'+':''}${x.ndryshimi}%)</span>`:L(x.cmimi)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Ende asnjë ndryshim. Ndryshimet shfaqen këtu sapo dyqanet ndryshojnë diçka.</td></tr>';
@@ -221,7 +223,7 @@ const kod=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 let aMod='';
 const eToner=k=>/^(TN|CF|CE|CB|CC|CRG|006R|106R|MLT|W\d|TK|DR|C13|C9|T\d|LC|BT|BTD|10[1-4]$|11[0-9]$|00[0-9]$|PG|CL|GI|HP\d|\d{2,3}[AX]$)/.test(k);
 function gjej(q){const k=kod(q);if(!k)return[];
-  const r=P.filter(p=>p.cmimi&&p.mungon<2&&p.lloji!='Tjetër'&&((p.modeli&&kod(p.modeli)==k)||kod(p.modeli).startsWith(k)||kod(p.emri).includes(k)));
+  const r=P.filter(p=>p.cmimi&&p.mungon<2&&((p.modeli&&kod(p.modeli)==k)||kod(p.modeli).startsWith(k)||kod(p.emri).includes(k)));
   const ex=r.filter(p=>kod(p.modeli)==k||kod(p.modeli).startsWith(k));
   const tip=(ex[0]?.lloji)||(eToner(k)?'Toner/Bojë':'Printer');
   return (ex.length?ex:r).filter(p=>p.lloji==tip)}
