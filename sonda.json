@@ -1,10 +1,84 @@
 {
- "tt": 0,
- "tt_shembuj": [],
- "tt_kat": {},
- "globe": 88,
- "globe_lloji": {
-  "Printer": 80,
-  "Toner/Bojë": 8
- }
+ "toner": [
+  7,
+  [
+   "Toner printeri HP 145A BLACK",
+   "Toner printeri HP CB 542A/CF212A Yellow",
+   "Toner printeri HP CB 540X/CF210X Black"
+  ]
+ ],
+ "HP": [
+  115,
+  [
+   "Printer HP LaserJet Pro 4003dn 2Z609A",
+   "Printer HP LaserJet Pro 4003dw 2Z610A",
+   "Kompjuter HP AiO ProOne 240 G10 i5-1334U 9M9G2AT"
+  ]
+ ],
+ "Epson": [
+  2,
+  [
+   "Printer Epson EcoTank L3250 I",
+   "Printer Epson InkJet L3276 Multifunction"
+  ]
+ ],
+ "103": [
+  5,
+  [
+   "Frigorifer I kombinuar Miele KFN 4395 DD",
+   "Televizor QLED TCL 75\" 4K 75P7L",
+   "Soundbar JBL CINEMASB250/230"
+  ]
+ ],
+ "ink": [
+  4,
+  [
+   "Frigorifer Gorex INK 178DF",
+   "Boje Printeri HP 47 Ink Advantage 4800 Tricolor",
+   "Printer HP DeskJet AiO 4927 Ink Advantage Ultra"
+  ]
+ ],
+ "printer": [
+  89,
+  [
+   "Printer HP LaserJet Pro 4003dw 2Z610A",
+   "Printer HP LaserJet Pro 4003dn 2Z609A",
+   "Printer HP LaserJet MFP M236sdn 9YG08A"
+  ]
+ ],
+ "toner&page=2": [
+  7,
+  [
+   "Toner printeri HP 145A BLACK",
+   "Toner printeri HP CB 542A/CF212A Yellow"
+  ]
+ ],
+ "toner&pageSize=200": [
+  7,
+  [
+   "Toner printeri HP 145A BLACK",
+   "Toner printeri HP CB 542A/CF212A Yellow"
+  ]
+ ],
+ "toner&limit=200": [
+  7,
+  [
+   "Toner printeri HP 145A BLACK",
+   "Toner printeri HP CB 542A/CF212A Yellow"
+  ]
+ ],
+ "toner&take=200": [
+  7,
+  [
+   "Toner printeri HP 145A BLACK",
+   "Toner printeri HP CB 542A/CF212A Yellow"
+  ]
+ ],
+ "toner&size=200": [
+  7,
+  [
+   "Toner printeri HP 145A BLACK",
+   "Toner printeri HP CB 542A/CF212A Yellow"
+  ]
+ ]
 }
