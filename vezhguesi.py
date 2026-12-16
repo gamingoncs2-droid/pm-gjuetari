@@ -51,19 +51,55 @@ I_FUSHES = re.compile(r"printer|printera|fotokopj|ecotank|laserjet|deskjet|offic
                       r"\b(epson|hp|canon|brother|xerox|kyocera|ricoh|pantum|samsung|lexmark)\b.*\b(boj|ink|shishe|drum|ribbon)|"
                       r"ngjyr[eë] printeri|skaner (dokument|canon|epson|brother|hp|fujitsu|avision|plustek)|(canon|epson|brother|hp|fujitsu|avision|plustek).{0,20}skaner", re.I)
 
+LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
+ ("Kabllo & Adaptorë", r"\b(kab[eë]ll|kabllo|cable|kabel)\b|hdmi|\bvga\b|displayport|\bdvi\b|adapt[oe]r|konvertues|converter|\bhub\b|docking|dock station|zgjatues|priz[eë]|fish[eë]|sdoppiatore|splitter|patch cord|rj45|\botg\b"),
+ ("Periferike", r"\bmaus\b|\bmouse\b|tastier|keyboard|kufje|headset|headphone|earbud|earphone|altoparlant|speaker|bokse|webcam|kamer[eë] web|web ?cam|mikrofon|microphone|mousepad|gamepad|joystick|controller|timon gaming|stilolaps|graphic tablet"),
+ ("Karikues & UPS & Bateri", r"karikues|charger|\bups\b|stabilizator|power ?bank|bateri|battery|ushqyes|power adapter|psu\b|power supply|furnizues"),
+ ("Projektor", r"projektor|projector|ekran projeksioni|projection screen"),
+ ("Laptop", r"laptop|notebook|macbook|thinkpad|elitebook|probook|zbook|ideapad|yoga\b|vivobook|zenbook|expertbook|latitude|inspiron|vostro|xps\b|pavilion|envy\b|spectre|omen\b|victus|chromebook|aspire|swift\b|nitro\b|predator|legion|\brog\b|\btuf\b|surface pro|galaxy book|thinkbook|matebook|modern 1[45]|katana|\bgf63\b"),
+ ("Kompjuter", r"desktop|kompjuter|computer|\bpc\b|all[ -]?in[ -]?one|\baio\b|mini ?pc|workstation|optiplex|thinkcentre|prodesk|elitedesk|imac|mac mini|\bnuc\b|tower|server"),
+ ("Monitor", r"monitor|display\b|ekran (pc|kompjuteri)"),
+ ("SSD / HDD / RAM", r"\bssd\b|nvme|\bm\.2\b|\bhdd\b|hard ?dis[kq]|disk i jasht|external drive|\bram\b|ddr[2345]|sodimm|dimm|memorie (ram|kompjuteri|laptopi)"),
+ ("Komponentë PC", r"procesor|processor|\bcpu\b|ryzen|core i[3579]|intel core|karte grafike|kart[eë] grafike|graphics card|\bgpu\b|\brtx\b|\bgtx\b|radeon|motherboard|pllak[eë] am[eë]|mainboard|kas[eë]|\bcase\b|cooler|ftoh[eë]s|ventilator|fan\b|pasta termike|thermal paste|wifi card|karte rrjeti|sound card|optical drive"),
+ ("USB & Karta memorie", r"\busb\b.*\d+ ?gb|flash ?drive|pendrive|karte? memorie|memory card|micro ?sd|\bsd card|\bsdxc\b|\bsdhc\b"),
+ ("Rrjet", r"router|\bswitch\b|access point|range extender|repeater|\bmesh\b|modem|wi-?fi|\blan\b|ubiquiti|mikrotik|tp-link|tenda|d-link|netgear|cisco|fortinet|\bonu\b|\bsfp\b|antena"),
+ ("Kamera sigurie", r"kamer[eë] sigurie|security camera|\bcctv\b|\bnvr\b|\bdvr\b|ip camera|hikvision|dahua|ezviz|imou|tapo c|videocitofon|alarm"),
+ ("Telefon & Tablet", r"telefon|smartphone|iphone|galaxy [asmz]\d|redmi|poco\b|xiaomi \d|pixel \d|tablet|\bipad\b|smartwatch|or[eë] inteligjente|\bwatch\b"),
+ ("TV & Audio", r"televizor|\btv\b|soundbar|home cinema|smart tv|radio"),
+ ("Gaming", r"ps5|ps4|playstation|xbox|nintendo|switch oled|gaming chair|karrige gaming|steam deck"),
+ ("Software", r"windows 1[01]|office (365|20\d\d|home|pro)|antivirus|licen[cs]|kaspersky|eset|bitdefender|norton"),
+ ("Kancelari & Letër", r"let[eë]r|paper\b|zarf|dosje|fletore|stilolaps|laps\b|gom[eë]|ngjit[eë]s|zymb|kapëse|kapese|marker|laminator|shredder|grir[eë]se letre|makin[eë] llogaritëse|calculator|etiket|rulon"),
+]
+LLOJET = [(n, re.compile(r, re.I)) for n, r in LLOJET]
+
+# Për tregjet e mëdha (Globe, Gjirafa, Blingu) mbajmë gjithçka teknologji, jo rroba/ushqime etj.
+IT_RX = re.compile(I_FUSHES.pattern + r"|laptop|notebook|kompjuter|computer|\bpc\b|monitor|\bssd\b|nvme|\bhdd\b|hard ?disk|\bram\b|ddr[345]|"
+    r"\busb\b|hdmi|\bvga\b|displayport|kab[eë]ll|kabllo|cable|adapt|kufje|headset|headphone|\bmaus\b|mouse|tastier|keyboard|projektor|projector|"
+    r"router|\bswitch\b|access point|\bups\b|webcam|mikrofon|altoparlant|speaker|tablet|procesor|karte grafike|\brtx\b|ryzen|intel|"
+    r"flash|memorie|power ?bank|karikues|\bhub\b|wi-?fi|modem|kamer|playstation|ps5|xbox|nintendo|televizor|\btv\b|soundbar|smartwatch|telefon|iphone|samsung galaxy", re.I)
+
 def lloji(emri, kat=""):
     t = f"{emri} {kat}"
-    if re.search(r"fytyr|l[eë]kur|kozmetik|\bface\b|\b3d\b|filament|resin", emri, re.I):
+    if re.search(r"\b3d\b|filament|resin", emri, re.I):
+        return "Printer 3D & Filament"
+    if re.search(r"fytyr|l[eë]kur|kozmetik|\bface\b", emri, re.I):
         return "Tjetër"
-    if JO_PRINTER.search(emri) and not re.search(r"printer", emri, re.I):
-        return "Tjetër"
-    if re.search(r"boj|toner|ink|kartu|ribbon|ribon|drum|konsumab", kat, re.I) and not re.match(r"\s*(printer|multifunks)", emri, re.I):
-        return "Toner/Bojë"
-    if TONER_RX.search(emri) and not re.search(r"^\s*printer", emri, re.I):
-        return "Toner/Bojë"
-    if PRINTER_RX.search(emri):
-        return "Printer"
-    if TONER_RX.search(t):
+    jo = JO_PRINTER.search(emri) and not re.search(r"printer", emri, re.I)
+    if not jo:
+        if re.search(r"boj|toner|\bink\b|kartu|ribbon|ribon|drum|konsumab", kat, re.I) and not re.match(r"\s*(printer|multifunks)", emri, re.I) \
+           and not re.search(r"laptop|monitor|kompjuter|kabll|cable", emri, re.I):
+            return "Toner/Bojë"
+        if TONER_RX.search(emri) and not re.search(r"^\s*printer", emri, re.I) and not re.search(r"laptop|notebook|monitor|kabll|cable|kufje|telefon", emri, re.I):
+            return "Toner/Bojë"
+        if re.search(r"skaner|scanner", emri, re.I) and not re.search(r"printer|multifunks|barcode|barkod", emri, re.I):
+            return "Skaner"
+        if PRINTER_RX.search(emri) and not re.search(r"laptop|notebook|kabll|cable", emri, re.I):
+            return "Printer"
+    koka = " ".join(re.sub(r"^\W+", "", emri).split()[:3])  # fjalët e para tregojnë zakonisht çfarë është
+    for teksti in (koka, emri, kat):
+        for n, rx in LLOJET:
+            if rx.search(teksti): return n
+    if not jo and TONER_RX.search(t):
         return "Toner/Bojë"
     return "Tjetër"
 
@@ -95,6 +131,14 @@ WOO = [
     ("R&R Tech (CRS)", "https://crs.al"),
     ("GoTech", "https://gotech.al"),
     ("American Computers", "https://american-pc.com"),
+    ("CCC Copier Computer Center", "https://www.ccc.al"),
+    ("Kapidani", "https://kapidani.com"),
+    ("Computer Pro", "https://computerpro.al"),
+    ("Futura Tech", "https://futuratech.al"),
+    ("Genis Computers", "https://genispc.al"),
+    ("iStore", "https://istore.al"),
+    ("NetShop Maren", "https://netshopmaren.al"),
+    ("CCS", "https://ccs.al"),
 ]
 KAT_RX = re.compile(r"print|multif|skan|scan|fotokop|plotter|laser|inkjet|toner|boj|kartu|drum|receipt|label|thermal|termik", re.I)
 KAT_JO = re.compile(r"letr|leter|paper|kancel|zarf|kabllo|cable|3d|filament|camera|kamera", re.I)
@@ -110,14 +154,13 @@ def woo(emri_dyqanit, baza):
             raise
         if not c: break
         kat += c
-    ids = [str(c["id"]) for c in kat if KAT_RX.search(c["slug"] + " " + c["name"]) and not KAT_JO.search(c["slug"])]
+    ids = [""]  # të gjitha produktet e dyqanit
     emrat_kat = {c["id"]: html.unescape(c["name"]) for c in kat}
     dalja, pare = [], set()
-    for i in range(0, len(ids), 10):
-        grup = ",".join(ids[i:i + 10])
-        for p in range(1, 40):
+    for grup in ids:
+        for p in range(1, 120):
             try:
-                prod = merr(f"{baza}/wp-json/wc/store/v1/products?per_page=100&page={p}&category={grup}", json_=True)
+                prod = merr(f"{baza}/wp-json/wc/store/v1/products?per_page=100&page={p}", json_=True)
             except urllib.error.HTTPError as e:
                 if e.code == 400: break
                 raise
@@ -216,12 +259,13 @@ def globe():
     tani = datetime.now(timezone.utc).isoformat()
     for q in ("printer", "printera", "multifunksional", "toner", "bojë", "boje", "ink", "cartridge", "kartuç", "skaner", "shirit", "drum",
               "HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantum", "Lexmark", "Samsung",
-              "laserjet", "deskjet", "smart tank", "ecotank", "pixma", "i-sensys", "TN-", "CF", "CE", "W1", "W2", "CRG", "GI-", "103", "664", "305", "652"):
+              "laserjet", "deskjet", "smart tank", "ecotank", "pixma", "i-sensys", "TN-", "CF", "CE", "W1", "W2", "CRG", "GI-", "103", "664", "305", "652",
+              "laptop", "kompjuter", "pc gaming", "all in one", "monitor", "ssd", "hard disk", "ram", "usb", "karte memorie", "kabllo hdmi", "kabllo", "adaptor", "hub", "kufje", "maus", "tastierë", "projektor", "router", "switch", "ups", "webcam", "mikrofon", "altoparlant", "karikues", "power bank", "tablet", "procesor", "karte grafike", "kamerë sigurie", "playstation"):
         lista = merr(f"https://globe.al/api/products?includeOutOfStock=true&q={urllib.parse.quote(q)}", json_=True)
         for x in lista:
             if x["id"] in pare: continue
             pare.add(x["id"])
-            if not I_FUSHES.search(str(x.get("name", ""))): continue
+            if not IT_RX.search(str(x.get("name", ""))): continue
             cm = float(x.get("price") or 0)
             akt = cm
             if x.get("salePrice") and 0 < float(x["salePrice"]) < akt: akt = float(x["salePrice"])
@@ -256,7 +300,7 @@ def _lexo_kuti(dyqani, baza, h, pare, dalja, kat=""):
         tm = re.search(r'class="[^"]*product-title[^"]*"[^>]*>(?:\s*<a[^>]*href="([^"]+)"[^>]*>)?(.*?)<', b, re.S)
         if not tm: continue
         emri = html.unescape(re.sub(r"\s+", " ", tm.group(2))).strip()
-        if not emri or not I_FUSHES.search(emri): continue
+        if not emri or not IT_RX.search(emri): continue
         cm = re.search(r'class="[^"]*(?:actual-price|(?<!old-)price font-bold|price main)[^"]*"[^>]*>(.*?)<', b, re.S)
         if not cm:
             cm = re.search(r'class="price(?! old)[^"]*"[^>]*>(.*?)<', b, re.S)
@@ -295,18 +339,20 @@ def _gjirafa(emri, baza, kategorite=()):
             time.sleep(1)
     for q in ("printer", "printera", "multifunksional", "toner", "bojë printeri", "bojë", "ink", "cartridge", "kartuçë", "skaner",
               "HP printer", "Canon printer", "Epson printer", "Brother printer", "Xerox", "Kyocera", "Pantum",
-              "HP toner", "HP ink", "Canon ink", "Epson ink", "Epson 103", "Brother toner", "Canon toner", "ecotank", "smart tank", "pixma"):
-        for p in range(1, 15):
+              "HP toner", "HP ink", "Canon ink", "Epson ink", "Epson 103", "Brother toner", "Canon toner", "ecotank", "smart tank", "pixma",
+              "laptop", "kompjuter", "pc gaming", "all in one", "monitor", "ssd", "hard disk", "ram", "usb", "karte memorie", "kabllo hdmi", "kabllo", "adaptor", "hub", "kufje", "maus", "tastierë", "projektor", "router", "switch", "ups", "webcam", "mikrofon", "altoparlant", "karikues", "power bank", "tablet", "procesor", "karte grafike", "kamerë sigurie", "playstation"):
+        for p in range(1, 25):
             h = merr(f"{baza}/search?q={urllib.parse.quote(q)}&pagenumber={p}")
             if _lexo_kuti(emri, baza, h, pare, dalja) == 0: break
             time.sleep(1)
     return dalja
 
 def gjirafamall(): return _gjirafa("GjirafaMall", "https://gjirafamall.al")
-def gjirafa50(): return _gjirafa("Gjirafa50", "https://gjirafa50.al", ("/printer-ngjyra", "/multifunksional"))
+def gjirafa50(): return _gjirafa("Gjirafa50", "https://gjirafa50.al", ("/printer-ngjyra", "/multifunksional", "/laptop", "/kompjuter", "/monitor",
+                                    "/maus", "/tastiere", "/kufje-mikrofon", "/altoparlante", "/kabllo", "/disqe-te-jashtme", "/karta-memorie", "/ups-mbrojtes-per-rryme", "/aksesore"))
 
 # ------------------------------------------------------------------ Shopify (products.json)
-def shopify(emri, baza):
+def shopify(emri, baza, filtro=False):
     dalja = []
     for p in range(1, 60):
         d = merr(f"{baza}/products.json?limit=250&page={p}", json_=True)
@@ -314,7 +360,7 @@ def shopify(emri, baza):
         if not lista: break
         for x in lista:
             em = str(x.get("title", "")).strip()
-            if not I_FUSHES.search(em + " " + str(x.get("product_type", ""))): continue
+            if filtro and not IT_RX.search(em + " " + str(x.get("product_type", ""))): continue
             v = (x.get("variants") or [{}])[0]
             c = round(float(v.get("price") or 0)); o = round(float(v.get("compare_at_price") or 0))
             dalja.append(dict(dyqani=emri, id=f"{emri}:{x['id']}", emri=em, kategoria=str(x.get("product_type", "")),
@@ -326,7 +372,10 @@ def shopify(emri, baza):
 # ------------------------------------------------------------------ Planet Computers (Magento)
 def planet():
     baza, dalja, pare = "https://www.planetcomputers.al", [], set()
-    for k in ("/paisje-periferike/printer-scanner.html", "/paisje-periferike/fotokopje.html", "/paisje-periferike/tonera.html"):
+    kryesore = merr(baza + "/") or ""
+    kat = sorted({u for u in re.findall(r'href="https://www\.planetcomputers\.al(/[a-z0-9\-]+/[a-z0-9\-/]+\.html)"', kryesore)})
+    kat = [k for k in kat if not any(k != j and j.startswith(k[:-5] + "/") for j in kat)] or ["/paisje-periferike/printer-scanner.html"]
+    for k in kat:
         for p in range(1, 40):
             h = merr(f"{baza}{k}?p={p}&product_list_limit=36")
             te_reja = 0
@@ -336,7 +385,7 @@ def planet():
                 fin = re.search(r'data-price-amount="([\d.]+)"\s+data-price-type="finalPrice"', b)
                 old = re.search(r'data-price-amount="([\d.]+)"\s+data-price-type="oldPrice"', b)
                 ln = re.search(r'href="([^"]+\.html)"', b)
-                if not (n and pid and fin) or pid.group(1) in pare or not I_FUSHES.search(n.group(1)): continue
+                if not (n and pid and fin) or pid.group(1) in pare: continue
                 pare.add(pid.group(1)); te_reja += 1
                 c = round(float(fin.group(1))); o = round(float(old.group(1))) if old else 0
                 dalja.append(dict(dyqani="Planet Computers", id=f"Planet:{pid.group(1)}", emri=html.unescape(n.group(1)).strip(),
@@ -411,6 +460,9 @@ def main():
     tani = datetime.now(TIRANE).strftime("%Y-%m-%d %H:%M")
     vjeter = {p["id"]: p for p in lexo(F_PROD, {}).get("produktet", [])}
     hist = lexo(F_HIST, [])
+    VERSIONI = 2  # 2 = ndjek çdo produkt, jo vetëm printera
+    v_vjeter = lexo(F_PROD, {}).get("versioni", 1)
+    zgjerim = bool(vjeter) and v_vjeter < VERSIONI
     hera_pare = not vjeter
 
     # Neptun dhe Office Solution nuk lejojnë lidhje nga serverat e GitHub-it (404/403), ndaj nuk janë aktive.
@@ -418,7 +470,8 @@ def main():
         ("Globe", globe), ("GjirafaMall", gjirafamall), ("Toner & Toner", tonerandtoner),
         ("Gjirafa50", gjirafa50), ("Planet Computers", planet),
         ("Digital Albania", lambda: shopify("Digital Albania", "https://digialbania.com")),
-        ("Blingu", lambda: shopify("Blingu", "https://blingu.al"))]
+        ("Blingu", lambda: shopify("Blingu", "https://blingu.al", filtro=True)),
+        ("Albagame", lambda: shopify("Albagame", "https://albagame.al"))]
     # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).
     te_reja, dyqane_ok, gabime = {}, set(), []
     for emri, fn in burimet:
@@ -449,7 +502,7 @@ def main():
         p["pare_heren_e_pare"] = (v or {}).get("pare_heren_e_pare") or tani
         p["mungon"] = 0
         if not v:
-            if not hera_pare and p["dyqani"] not in dyqane_te_reja: ngjarje("I RI", p, cmimi=p["cmimi"])
+            if not hera_pare and not zgjerim and p["dyqani"] not in dyqane_te_reja: ngjarje("I RI", p, cmimi=p["cmimi"])
             continue
         if v.get("cmimi") and p["cmimi"] and v["cmimi"] != p["cmimi"]:
             ngjarje("ÇMIMI", p, nga=v["cmimi"], ne=p["cmimi"], ndryshimi=round((p["cmimi"] - v["cmimi"]) / v["cmimi"] * 100, 1))
@@ -461,13 +514,13 @@ def main():
             if pid not in te_reja: te_reja[pid] = v
             continue
         v = dict(v); v["mungon"] = v.get("mungon", 0) + 1
-        if v["mungon"] == 2 and v.get("lloji") != "Tjetër" and (v["dyqani"] not in ("Globe", "GjirafaMall") or I_FUSHES.search(v["emri"])):
+        if v["mungon"] == 2 and v.get("lloji") != "Tjetër" and not zgjerim:
             ngjarje("U HOQ", v, cmimi=v.get("cmimi"))
         if v["mungon"] < 6:
             te_reja[pid] = v
 
     hist = (ndryshime + hist)[:5000]
-    shkruaj(F_PROD, {"rifreskuar": tani, "dyqanet": sorted(dyqane_ok), "gabime": gabime,
+    shkruaj(F_PROD, {"versioni": VERSIONI, "rifreskuar": tani, "dyqanet": sorted(dyqane_ok), "gabime": gabime,
                      "produktet": sorted(te_reja.values(), key=lambda p: (p["dyqani"], p["emri"]))})
     shkruaj(F_HIST, hist)
 
@@ -481,12 +534,21 @@ def main():
                  + "\n\nNga tani të vjen këtu çdo ndryshim: çmim, model i ri, model i hequr, stok."
                  + (f"\n\nFaqja me të gjitha: {faqja}" if faqja else ""))
         return
-    if dyqane_te_reja:
-        nr = {d: sum(1 for p in te_reja.values() if p["dyqani"] == d and p["lloji"] != "Tjetër") for d in dyqane_te_reja}
-        telegram("➕ U shtuan dyqane të reja te vëzhguesi:\n" + "\n".join(f"• {d}: {n} printera/tonera" for d, n in nr.items())
+    if zgjerim:
+        nr = {}
+        for p in te_reja.values(): nr[p["lloji"]] = nr.get(p["lloji"], 0) + 1
+        telegram(f"📦 Vëzhguesi tani ndjek ÇDO produkt te {len(dyqane_ok)} dyqane: {sum(nr.values())} produkte.\n\n"
+                 + "\n".join(f"• {k}: {v}" for k, v in sorted(nr.items(), key=lambda x: -x[1]))
+                 + "\n\nNë Telegram vijnë ndryshimet e printerave dhe bojërave; gjithçka tjetër e sheh te faqja, te 'Ndryshimet'."
                  + (f"\n\n{faqja}" if faqja else ""))
-    rel = [n for n in ndryshime if n["tipi"] != "Tjetër"]
-    if not rel: return
+        return
+    if dyqane_te_reja:
+        nr = {d: sum(1 for p in te_reja.values() if p["dyqani"] == d) for d in dyqane_te_reja}
+        telegram("➕ U shtuan dyqane të reja te vëzhguesi:\n" + "\n".join(f"• {d}: {n} produkte" for d, n in nr.items())
+                 + (f"\n\n{faqja}" if faqja else ""))
+    rel = [n for n in ndryshime if n["tipi"] in ("Printer", "Toner/Bojë", "Skaner")]
+    te_tjera = len(ndryshime) - len(rel)
+    if not rel and te_tjera < 1: return
     ikona = {"ÇMIMI": "💰", "I RI": "🆕", "U HOQ": "❌", "MBAROI": "🔴", "NË STOK": "🟢"}
     seksione = {}
     for n in rel:
@@ -499,6 +561,7 @@ def main():
     msg = f"👁️ NDRYSHIME TE DYQANET – {tani}\n"
     for d, rr in seksione.items():
         msg += f"\n━━━━━━━━━━━━\n🏪 {d}\n\n" + "\n\n".join(rr[:40]) + (f"\n… edhe {len(rr)-40} të tjera" if len(rr) > 40 else "") + "\n"
+    if te_tjera: msg += f"\n➕ Edhe {te_tjera} ndryshime te produktet e tjera (laptopë, monitorë, aksesorë…) — shiko faqen, te 'Ndryshimet'.\n"
     if faqja: msg += f"\n📊 Të gjitha: {faqja}"
     telegram(msg)
 
