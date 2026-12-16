@@ -63,6 +63,7 @@ LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
  ("Projektor", r"projektor|projector|ekran projeksioni|projection screen"),
  ("Laptop", r"laptop|notebook|macbook|thinkpad|elitebook|probook|zbook|ideapad|yoga\b|vivobook|zenbook|expertbook|latitude|inspiron|vostro|xps\b|pavilion|envy\b|spectre|omen\b|victus|chromebook|aspire|swift\b|nitro\b|predator|legion|\brog\b|\btuf\b|surface pro|galaxy book|thinkbook|matebook|modern 1[45]|katana|\bgf63\b"),
  ("Kompjuter", r"desktop|kompjuter|computer|\bpc\b|all[ -]?in[ -]?one|\baio\b|mini ?pc|workstation|optiplex|thinkcentre|prodesk|elitedesk|imac|mac mini|\bnuc\b|tower|server"),
+ ("Kartë grafike", r"kart[eë] grafike|karte grafike|graphics card|geforce (rtx|gtx)|\brtx ?\d{4}\b|radeon rx|\bgtx ?\d{3,4}\b"),
  ("Monitor", r"monitor|display\b|ekran (pc|kompjuteri)"),
  ("SSD / M.2", r"\bssd\b|nvme|\bm\.?2\b|solid state"),
  ("RAM", r"\bram\b|ddr[2345]|sodimm|so-dimm|\bdimm\b|memorie (ram|kompjuteri|laptopi)"),

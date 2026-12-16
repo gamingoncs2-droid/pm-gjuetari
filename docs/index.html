@@ -196,7 +196,7 @@ const L=n=>n==null||n===''?'':Math.round(n).toLocaleString('de-DE')+' L';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/ë/g,'e').replace(/ç/g,'c').normalize('NFD').replace(/[̀-ͯ]/g,'');
 const kod=s=>norm(s).replace(/[^a-z0-9]/g,'');
-const IK={'Printer':'🖨️','Toner/Bojë':'🎨','Skaner':'📠','Laptop':'💻','Kompjuter':'🖥️','Monitor':'🖥️','Telefon & Tablet':'📱','SSD / M.2':'💾','RAM':'🧠','Hard Disk (HDD)':'🗄️','Komponentë PC':'🔧','Kabllo & Adaptorë':'🔌','Tastierë & Maus':'⌨️','Kufje & Audio':'🎧','Kamera web & Gaming':'🎮','UPS & Rrymë':'🔋','Bateri laptopi':'🔋','Karikues laptopi':'🔌','Projektor':'📽️','Rrjet':'📶','USB & Karta memorie':'💽','Kamera sigurie':'📹','TV & Audio':'📺','Gaming':'🎮','Software':'💿','Kancelari & Letër':'📎','Çanta & Mbrojtëse':'👜','Printer 3D & Filament':'🧊','Tjetër':'📦'};
+const IK={'Kartë grafike':'🎮','Printer':'🖨️','Toner/Bojë':'🎨','Skaner':'📠','Laptop':'💻','Kompjuter':'🖥️','Monitor':'🖥️','Telefon & Tablet':'📱','SSD / M.2':'💾','RAM':'🧠','Hard Disk (HDD)':'🗄️','Komponentë PC':'🔧','Kabllo & Adaptorë':'🔌','Tastierë & Maus':'⌨️','Kufje & Audio':'🎧','Kamera web & Gaming':'🎮','UPS & Rrymë':'🔋','Bateri laptopi':'🔋','Karikues laptopi':'🔌','Projektor':'📽️','Rrjet':'📶','USB & Karta memorie':'💽','Kamera sigurie':'📹','TV & Audio':'📺','Gaming':'🎮','Software':'💿','Kancelari & Letër':'📎','Çanta & Mbrojtëse':'👜','Printer 3D & Filament':'🧊','Tjetër':'📦'};
 const MOD=new Set(['Printer','Toner/Bojë','Skaner']);
 let D=null,P=[],HN=null;
 
@@ -204,7 +204,7 @@ let D=null,P=[],HN=null;
 fetch('p.json?'+Date.now()).then(r=>r.json()).then(d=>{
   D=d;
   P=d.p.map(r=>{const nm=String(r[2]).replace(/&amp;/g,'&').replace(/&#0?39;|&#8217;/g,"'").replace(/&quot;/g,'"').replace(/&#8211;/g,'–');return {d:r[0],l:r[1],emri:nm,c:r[3],o:r[4],s:r[5],q:r[6],lk:r[7]?(r[7].startsWith('http')?r[7]:d.h[r[0]]+r[7]):'',m:r[8],
-    n:norm(nm+' '+d.d[r[0]]+' '+d.l[r[1]]),k:kod(nm)+kod(r[8])}});
+    n:norm(nm+' '+d.d[r[0]]),k:kod(nm)+kod(r[8])}});
   const nd=d.d.length;
   $('#upd').textContent=`${P.length.toLocaleString('de-DE')} produkte · ${nd} dyqane · ${String(d.t).slice(11)}`;
   ndertoK();kerko();
@@ -228,10 +228,20 @@ function ndertoK(){
 $('#q').addEventListener('input',()=>{$('#qx').style.display=$('#q').value?'block':'none';clearTimeout(tmr);tmr=setTimeout(()=>{sa=40;fTip=-1;fAuto=true;kerko()},180)});
 $('#qx').onclick=()=>{$('#q').value='';$('#qx').style.display='none';fTip=-1;fAuto=true;sa=40;kerko();$('#q').focus()};
 
+const rxE=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function perp(t){ // kthen funksion që kontrollon nëse produkti përmban fjalën t
+  t=norm(t).replace(/[^a-z0-9.\-\/]/g,'');if(!t)return()=>true;
+  if(/\d/.test(t)){ // kod/numër: si fjalë e plotë, me ose pa viza/hapësira (TN-2420 = TN2420), lejon 1-2 shkronja në fund (P3 -> P3L)
+    const c=t.replace(/[^a-z0-9]/g,'');const pat=c.split(/(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])/).map(rxE).join('[-\\s./]?');
+    const rx=new RegExp('(^|[^a-z0-9])'+pat+'[a-z]{0,2}(?![a-z0-9])');return p=>rx.test(p.n);
+  }
+  const rx=new RegExp('(^|[^a-z0-9])'+rxE(t));return p=>rx.test(p.n); // fjalë: duhet të fillojë me këtë
+}
 function gjej(q){
   const tk=norm(q).split(/\s+/).filter(Boolean);
   if(!tk.length)return P;
-  return P.filter(p=>tk.every(t=>p.n.includes(t)||(/\d/.test(t)&&p.k.includes(kod(t)))));
+  const fs=tk.map(perp);
+  return P.filter(p=>fs.every(f=>f(p)));
 }
 function kerko(){
   if(!D)return;
@@ -382,7 +392,7 @@ let CH=[],chIn=false;
 const TIPI=[ // fjala në pyetje -> llojet e produkteve (radha ka rëndësi)
  [/kapak|kellef|case|xham|mbrojtes|cover/, ['Çanta & Mbrojtëse']],[/cant/, ['Çanta & Mbrojtëse']],
  [/bateri|battery/, ['Bateri laptopi','UPS & Rrymë']],[/karikues|charger|adapter|adaptor|ushqyes/, ['Karikues laptopi','UPS & Rrymë','Kabllo & Adaptorë']],
- [/toner|boj|ink|kartu|cartridge|kartrixh|ngjyre/, ['Toner/Bojë']],[/ssd|nvme|m\.2/, ['SSD / M.2']],[/\bram\b|ddr/, ['RAM']],[/hdd|hard ?disk/, ['Hard Disk (HDD)']],
+ [/kart[eë]? ?grafike|karte grafike|graphics|\bgpu\b|\brtx\b|\bgtx\b|radeon/, ['Kartë grafike','Komponentë PC']],[/toner|boj|\bink\b|kartu|cartridge|kartrixh|ngjyre/, ['Toner/Bojë']],[/ssd|nvme|m\.2/, ['SSD / M.2']],[/\bram\b|ddr/, ['RAM']],[/hdd|hard ?disk/, ['Hard Disk (HDD)']],
  [/kufje|headset|headphone/, ['Kufje & Audio']],[/maus|mouse|tastier|keyboard/, ['Tastierë & Maus']],[/kabllo|kabell|cable|hdmi|vga/, ['Kabllo & Adaptorë']],
  [/monitor|ekran/, ['Monitor']],[/printer|printeri|multifunks/, ['Printer']],[/skaner|scanner/, ['Skaner']],[/projektor/, ['Projektor']],[/\bups\b/, ['UPS & Rrymë']],
  [/telefon|celular|iphone|samsung galaxy|redmi/, ['Telefon & Tablet']],[/tablet|ipad/, ['Telefon & Tablet']],[/laptop|notebook/, ['Laptop']],[/kompjuter|desktop|\bpc\b/, ['Kompjuter']],
@@ -406,28 +416,39 @@ function pergjigju(t){
   if(!tk.length){shto('b','Më shkruaj çfarë të duhet, p.sh. <b>bateri HP 250 G7</b>, <b>toner TN-2420</b> ose <b>karikues Dell 65W</b>.');return}
   const gr=tk.map(w=>{const g=SIN.find(g=>g.some(x=>w.startsWith(x)||x.startsWith(w)&&w.length>=4));return g?g:[w]});
   const kode=tk.filter(w=>/\d/.test(w)&&/[a-z]/.test(w)||/^\d{3,}$/.test(w));
-  const pikë=p=>{let s=0;for(let i=0;i<gr.length;i++){const g=gr[i];if(g.some(x=>p.n.includes(x)||(/\d/.test(x)&&p.k.includes(kod(x)))))s+=kode.includes(tk[i])?3:1}return s};
+  const grf=gr.map(g=>g.map(perp));
+  const pikë=p=>{let s=0;for(let i=0;i<grf.length;i++){if(grf[i].some(f=>f(p)))s+=kode.includes(tk[i])?3:1}return s};
+  const kf=kode.map(perp);
+  const aks=p=>{ // aksesor PËR produktin (p.sh. "bllok uji për RTX 5090")
+    if(!tp||!/grafike|gpu|rtx|telefon|iphone|laptop|printer|monitor|kompjuter/.test(String(tp[0])))return 0;
+    const i=p.n.search(/(^|\s)(per|for|compatible|kompatib|pajtueshem)\s/);if(i<0)return 0;
+    return kode.some(c=>{const j=p.n.indexOf(norm(c).replace(/[^a-z0-9]/g,'').slice(0,3));return j>i})?1:0};
   const tp=TIPI.find(([rx])=>rx.test(n));const lejo=tp?new Set(tp[1].map(x=>D.l.indexOf(x)).filter(i=>i>=0)):null;
   const tipFj=tp?tk.filter(w=>tp[0].test(w)):[];
+  const tipIdx=tp?tk.map((w,i)=>tp[0].test(w)?i:-1).filter(i=>i>=0):[];
+  const kaTip=p=>tipIdx.every(i=>grf[i].some(f=>f(p))); // fjala e llojit (p.sh. 'tastierë') duhet të jetë te emri
   let r=[],maxS=0;
-  for(const p of P){if(max&&p.c>max)continue;if(lejo&&lejo.size&&!lejo.has(p.l))continue;const s=pikë(p);if(!s)continue;if(kode.length&&!kode.every(c=>p.n.includes(c)||p.k.includes(kod(c))))continue;r.push([s,p]);if(s>maxS)maxS=s}
+  for(const p of P){if(max&&p.c>max)continue;if(lejo&&lejo.size&&!lejo.has(p.l))continue;const s=pikë(p);if(!s)continue;if(kf.length&&!kf.every(f=>f(p)))continue;r.push([s,p]);if(s>maxS)maxS=s}
   const plot=gr.reduce((a,g,i)=>a+(kode.includes(tk[i])?3:1),0);
   let sakt=r.filter(x=>x[0]==plot).map(x=>x[1]);
   let pjes=false;
-  if(!sakt.length){sakt=r.filter(x=>x[0]==maxS&&maxS>=Math.max(1,plot-2)).map(x=>x[1]);pjes=true}
+  if(!sakt.length){sakt=r.filter(x=>x[0]==maxS&&maxS>=Math.max(2,plot-1)&&kaTip(x[1])).map(x=>x[1]);pjes=true}
   if(!sakt.length&&max){ // provo pa kufirin e çmimit
-    const pa=r.length?null:0; const t2=P.filter(p=>(!lejo||!lejo.size||lejo.has(p.l))&&p.s&&gr.every((g,i)=>g.some(x=>p.n.includes(x)||(/\d/.test(x)&&p.k.includes(kod(x)))))).sort((a,b)=>a.c-b.c);
+    const pa=r.length?null:0; const t2=P.filter(p=>(!lejo||!lejo.size||lejo.has(p.l))&&p.s&&grf.every(g=>g.some(f=>f(p)))).sort((a,b)=>a.c-b.c);
     if(t2.length){shto('b',`Nën ${L(max)} nuk ka. Më i liri me stok është <b>${esc(D.d[t2[0].d])} me ${L(t2[0].c)}</b>:<div class="list">${t2.slice(0,5).map(kartela).join('')}</div>`);return}
   }
   if(!sakt.length&&kode.length){ // s'ka për këtë model: trego më të afërtat pa kodin
-    const af=P.filter(p=>(!lejo||!lejo.size||lejo.has(p.l))&&(!max||p.c<=max)).map(p=>[pikë(p),p]).filter(x=>x[0]>=1).sort((a,b)=>b[0]-a[0]||b[1].s-a[1].s||a[1].c-b[1].c).slice(0,6).map(x=>x[1]);
+    const af=P.filter(p=>(!lejo||!lejo.size||lejo.has(p.l))&&(!max||p.c<=max)&&kf.some(f=>f(p))&&kaTip(p)).map(p=>[pikë(p),p]).filter(x=>x[0]>=4).sort((a,b)=>b[0]-a[0]||b[1].s-a[1].s||a[1].c-b[1].c).slice(0,6).map(x=>x[1]);
     if(af.length){shto('b',`Nuk e gjeta saktësisht <b>${esc(t)}</b>. ⚠️ Këto janë më të afërtat — <b>kontrollo kodin/përputhshmërinë</b> para se ta blesh:<div class="list">${af.map(kartela).join('')}</div>`);return}
   }
   if(!sakt.length){shto('b',`Nuk e gjeta <b>${esc(t)}</b> në asnjë dyqan nga ato që vëzhgojmë.<br>Provo vetëm me kodin (p.sh. <b>HT03XL</b>) ose me më pak fjalë.`);return}
-  const me=sakt.filter(p=>p.s).sort((a,b)=>a.c-b.c), pa=sakt.filter(p=>!p.s).sort((a,b)=>a.c-b.c);
+  const rend=(a,b)=>aks(a)-aks(b)||a.c-b.c;
+  const me=sakt.filter(p=>p.s).sort(rend), pa=sakt.filter(p=>!p.s).sort(rend);
+  const kryes=me.filter(p=>!aks(p));
   const dyq=new Set(sakt.map(p=>p.d)).size;
   let h=pjes?`S'gjeta diçka që përputhet me çdo fjalë, por këto janë më të afërtat:`:`Gjeta <b>${sakt.length}</b> produkte në <b>${dyq}</b> dyqane${max?` (deri në ${L(max)})`:''}.`;
-  if(me.length)h+=`<br>✅ Më i liri me stok: <b>${esc(D.d[me[0].d])} — ${L(me[0].c)}</b>`+(me.length>1&&me[me.length-1].c>me[0].c?`<br>Nga ${L(me[0].c)} deri ${L(me[me.length-1].c)}.`:'');
+  const mk=kryes.length?kryes:me;
+  if(me.length)h+=`<br>✅ Më i liri me stok: <b>${esc(D.d[mk[0].d])} — ${L(mk[0].c)}</b>`+(mk.length>1&&mk[mk.length-1].c>mk[0].c?`<br>Nga ${L(mk[0].c)} deri ${L(mk[mk.length-1].c)}.`:'')+(kryes.length&&kryes.length<me.length?`<br><span class="muted">Aksesorët (ftohës, kapakë etj.) janë në fund.</span>`:'');
   else h+=`<br>⚠️ Asnjë dyqan nuk e ka në stok tani. Ja ku e kanë pa stok:`;
   const lst=(me.length?me:pa).slice(0,8);
   h+=`<div class="list">${lst.map(kartela).join('')}</div>`;
