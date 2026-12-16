@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vëzhguesi i dyqaneve – P&M Servis</title>
+<style>
+  :root{--bg:#f4f6f9;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#e3e7ee;--acc:#1f6feb;--up:#c62828;--down:#1b8a4b;--warn:#b26a00}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#111827;color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:20px}
+  header .sub{color:#aab3c5;font-size:13px;margin-top:4px}
+  .wrap{max-width:1250px;margin:0 auto;padding:16px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat b{display:block;font-size:22px}
+  .stat span{color:var(--mut);font-size:12px}
+  .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+  .tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+  .filters input,.filters select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .filters input[type=search]{flex:1;min-width:200px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:auto}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f8fafc;font-size:12px;text-transform:uppercase;color:var(--mut);position:sticky;top:0;cursor:pointer;white-space:nowrap}
+  td.num{text-align:right;white-space:nowrap}
+  tr:hover td{background:#fafcff}
+  .old{color:var(--mut);text-decoration:line-through;font-size:12px;display:block}
+  .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:20px;background:#eef2f7;color:#3b4557;white-space:nowrap}
+  .in{background:#e6f6ec;color:var(--down)} .out{background:#fdecea;color:var(--up)}
+  .up{color:var(--up);font-weight:600} .down{color:var(--down);font-weight:600}
+  .best{background:#e6f6ec;color:var(--down);font-weight:700}
+  a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+  .muted{color:var(--mut);font-size:12px}
+  .hist{font-size:12px;color:var(--mut)}
+  .warn{background:#fff6e5;border:1px solid #f3d08a;color:var(--warn);padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:13px}
+  .count{color:var(--mut);font-size:13px;margin:6px 2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>👁️ Vëzhguesi i dyqaneve – printera dhe tonera</h1>
+  <div class="sub" id="sub">Duke ngarkuar…</div>
+</header>
+<div class="wrap">
+  <div id="gabime"></div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs">
+    <button data-t="prod" class="on">📋 Të gjitha produktet</button>
+    <button data-t="krah">⚖️ Krahaso modelet</button>
+    <button data-t="ndr">🔔 Ndryshimet</button>
+  </div>
+
+  <div id="t-prod">
+    <div class="filters">
+      <input type="search" id="q" placeholder="Kërko modelin, p.sh. L3250, M211, TN-2420…">
+      <select id="fd"><option value="">Të gjithë dyqanet</option></select>
+      <select id="fl"><option value="Printer">Printera</option><option value="Toner/Bojë">Tonera / Bojëra</option><option value="">Gjithçka</option></select>
+      <select id="fm"><option value="">Të gjitha markat</option></select>
+      <label class="muted"><input type="checkbox" id="fs"> vetëm në stok</label>
+      <label class="muted"><input type="checkbox" id="fz"> vetëm me ulje</label>
+    </div>
+    <div class="count" id="cnt"></div>
+    <div class="card"><table id="tp"><thead><tr>
+      <th data-k="emri">Produkti</th><th data-k="dyqani">Dyqani</th><th data-k="marka">Marka</th>
+      <th data-k="cmimi" class="num">Çmimi</th><th data-k="stok">Gjendja</th><th data-k="hist">Ndryshimi i fundit</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div id="t-krah" hidden>
+    <div class="filters">
+      <input type="search" id="q2" placeholder="Kërko modelin…">
+      <select id="fl2"><option value="Printer">Printera</option><option value="Toner/Bojë">Tonera / Bojëra</option></select>
+      <label class="muted"><input type="checkbox" id="fmulti" checked> vetëm modelet që i ka më shumë se 1 dyqan</label>
+    </div>
+    <div class="count" id="cnt2"></div>
+    <div class="card"><table id="tk"><thead><tr><th>Modeli</th><th>Ku shitet dhe me sa</th><th class="num">Më i liri</th><th class="num">Diferenca</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div id="t-ndr" hidden>
+    <div class="filters">
+      <input type="search" id="q3" placeholder="Kërko…">
+      <select id="fn"><option value="">Të gjitha ndryshimet</option><option>ÇMIMI</option><option>I RI</option><option>U HOQ</option><option>MBAROI</option><option>NË STOK</option></select>
+      <select id="fd3"><option value="">Të gjithë dyqanet</option></select>
+    </div>
+    <div class="card"><table id="tn"><thead><tr><th>Kur</th><th>Dyqani</th><th>Çfarë ndodhi</th><th>Produkti</th><th class="num">Çmimi</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), L=n=>n==null?'':Math.round(n).toLocaleString('de-DE')+' L';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let P=[],H=[],sortK='cmimi',sortD=1;
+const fundit={};
+
+Promise.all([fetch('produktet.json?'+Date.now()).then(r=>r.json()),fetch('ndryshimet.json?'+Date.now()).then(r=>r.json()).catch(()=>[])])
+.then(([d,h])=>{
+  P=d.produktet||[];H=h||[];
+  for(const n of H){if(!fundit[n.id])fundit[n.id]=n}
+  $('#sub').textContent='Rifreskuar: '+d.rifreskuar+' · '+(d.dyqanet||[]).length+' dyqane · rifreskohet vetë disa herë në ditë';
+  if(d.gabime&&d.gabime.length)$('#gabime').innerHTML='<div class="warn">⚠️ Këto dyqane nuk u lexuan herën e fundit (do provohen përsëri): '+esc(d.gabime.join(' · '))+'</div>';
+  const dy=[...new Set(P.map(p=>p.dyqani))].sort(), mk=[...new Set(P.map(p=>p.marka).filter(Boolean))].sort();
+  for(const s of ['#fd','#fd3'])dy.forEach(x=>$(s).insertAdjacentHTML('beforeend',`<option>${esc(x)}</option>`));
+  mk.forEach(x=>$('#fm').insertAdjacentHTML('beforeend',`<option>${esc(x)}</option>`));
+  const pr=P.filter(p=>p.lloji=='Printer'),tn=P.filter(p=>p.lloji=='Toner/Bojë');
+  const sot=new Date().toISOString().slice(0,10), jave=H.filter(n=>Date.now()-new Date(n.koha.replace(' ','T'))<7*864e5);
+  $('#stats').innerHTML=[
+    [pr.length,'printera gjithsej'],[tn.length,'tonera / bojëra'],[dy.length,'dyqane'],
+    [jave.filter(n=>n.lloji=='ÇMIMI').length,'ndryshime çmimi këtë javë'],[jave.filter(n=>n.lloji=='I RI').length,'produkte të reja këtë javë']
+  ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  rProd();rKrah();rNdr();
+});
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));
+  for(const t of ['prod','krah','ndr'])$('#t-'+t).hidden=t!=b.dataset.t;
+});
+['#q','#fd','#fl','#fm','#fs','#fz'].forEach(s=>$(s).addEventListener('input',rProd));
+['#q2','#fl2','#fmulti'].forEach(s=>$(s).addEventListener('input',rKrah));
+['#q3','#fn','#fd3'].forEach(s=>$(s).addEventListener('input',rNdr));
+document.querySelectorAll('#tp th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK==k?-sortD:1;sortK=k;rProd()});
+
+const perputhet=(p,q)=>!q||q.toLowerCase().split(/\s+/).every(w=>(p.emri+' '+p.modeli+' '+p.kodi+' '+p.dyqani).toLowerCase().replace(/[-\s]/g,'').includes(w.replace(/-/g,'')));
+
+function rProd(){
+  const q=$('#q').value.trim(),d=$('#fd').value,l=$('#fl').value,m=$('#fm').value,s=$('#fs').checked,z=$('#fz').checked;
+  let r=P.filter(p=>(!d||p.dyqani==d)&&(!l||p.lloji==l)&&(!m||p.marka==m)&&(!s||p.stok)&&(!z||p.cmimi_rregullt)&&perputhet(p,q)&&!(p.mungon>=2));
+  r.sort((a,b)=>{const x=sortK=='hist'?(fundit[a.id]?.koha||''):a[sortK],y=sortK=='hist'?(fundit[b.id]?.koha||''):b[sortK];return (x>y?1:x<y?-1:0)*sortD});
+  $('#cnt').textContent=r.length+' produkte';
+  $('#tp tbody').innerHTML=r.slice(0,1500).map(p=>{
+    const f=fundit[p.id];let fh='';
+    if(f){fh=f.lloji=='ÇMIMI'?`<span class="${f.ndryshimi<0?'down':'up'}">${f.ndryshimi<0?'⬇️':'⬆️'} ${L(f.nga)} → ${L(f.ne)}</span>`:esc(f.lloji);fh+=`<div class="hist">${esc(f.koha)}</div>`}
+    return `<tr><td>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.emri)}</a>`:esc(p.emri)}<div class="muted">${esc(p.kodi||'')} ${p.modeli?'· '+esc(p.modeli):''}</div></td>
+    <td>${esc(p.dyqani)}</td><td>${esc(p.marka)}</td>
+    <td class="num">${p.cmimi_rregullt?`<span class="old">${L(p.cmimi_rregullt)}</span>`:''}<b>${L(p.cmimi)}</b></td>
+    <td><span class="tag ${p.stok?'in':'out'}">${p.stok?'Në stok':'S’ka'}</span>${p.sasia!=null?`<div class="muted">mbeten ${p.sasia}</div>`:''}</td>
+    <td>${fh}</td></tr>`}).join('');
+}
+
+function rKrah(){
+  const q=$('#q2').value.trim(),l=$('#fl2').value,multi=$('#fmulti').checked;
+  const g={};
+  for(const p of P){if(p.lloji!=l||!p.modeli||!p.cmimi||p.mungon>=2||!perputhet(p,q))continue;(g[p.modeli]=g[p.modeli]||[]).push(p)}
+  let r=Object.entries(g).map(([m,ps])=>{ps.sort((a,b)=>a.cmimi-b.cmimi);return {m,ps,min:ps[0].cmimi,max:ps[ps.length-1].cmimi,n:new Set(ps.map(p=>p.dyqani)).size}})
+    .filter(x=>!multi||x.n>1).sort((a,b)=>(b.max-b.min)-(a.max-a.min));
+  $('#cnt2').textContent=r.length+' modele';
+  $('#tk tbody').innerHTML=r.slice(0,800).map(x=>`<tr><td><b>${esc(x.m)}</b></td><td>${x.ps.map((p,i)=>`<div><span class="tag ${i==0?'best':''}">${L(p.cmimi)}</span> ${esc(p.dyqani)} ${p.stok?'':'<span class="tag out">s’ka</span>'} – <a href="${esc(p.link)}" target="_blank" rel="noopener" class="muted">${esc(p.emri)}</a></div>`).join('')}</td>
+    <td class="num"><b>${L(x.min)}</b></td><td class="num">${x.max>x.min?L(x.max-x.min):'–'}</td></tr>`).join('');
+}
+
+function rNdr(){
+  const q=$('#q3').value.trim().toLowerCase(),n=$('#fn').value,d=$('#fd3').value;
+  const ik={'ÇMIMI':'💰 Çmim i ri','I RI':'🆕 Produkt i ri','U HOQ':'❌ U hoq','MBAROI':'🔴 Mbaroi stoku','NË STOK':'🟢 U kthye në stok'};
+  const r=H.filter(x=>x.tipi!='Tjetër'&&(!n||x.lloji==n)&&(!d||x.dyqani==d)&&(!q||x.emri.toLowerCase().includes(q)));
+  $('#tn tbody').innerHTML=r.slice(0,1500).map(x=>`<tr><td class="muted">${esc(x.koha)}</td><td>${esc(x.dyqani)}</td><td>${ik[x.lloji]||esc(x.lloji)}</td>
+    <td>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.emri)}</a>`:esc(x.emri)}</td>
+    <td class="num">${x.lloji=='ÇMIMI'?`<span class="${x.ndryshimi<0?'down':'up'}">${L(x.nga)} → ${L(x.ne)} (${x.ndryshimi>0?'+':''}${x.ndryshimi}%)</span>`:L(x.cmimi)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Ende asnjë ndryshim. Ndryshimet shfaqen këtu sapo dyqanet ndryshojnë diçka.</td></tr>';
+}
+</script>
+</body>
+</html>

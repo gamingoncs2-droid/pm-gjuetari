@@ -1,0 +1,34 @@
+name: Vëzhguesi i dyqaneve
+on:
+  schedule:
+    - cron: "23 5,8,11,14,17,20 * * *"   # 6 herë në ditë (ora e Tiranës: 06,09,12,15,18,21)
+  workflow_dispatch: {}
+  push:
+    paths: ["vezhguesi.py", ".github/workflows/dyqanet.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: dyqanet
+  cancel-in-progress: false
+jobs:
+  kontrollo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lexo dyqanet
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          FAQJA: https://gamingoncs2-droid.github.io/pm-gjuetari/
+        run: python vezhguesi.py
+      - name: Ruaj të dhënat
+        run: |
+          git config user.name "pm-gjuetari"
+          git config user.email "pm-gjuetari@users.noreply.github.com"
+          git add docs/produktet.json docs/ndryshimet.json
+          git commit -qm "Dyqanet $(date +%d.%m.%Y-%H:%M)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done

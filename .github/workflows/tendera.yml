@@ -27,4 +27,4 @@ jobs:
           git add gjendja.json *.csv 2>/dev/null || true
           git reset -q app_*.csv 2>/dev/null || true
           git commit -qm "Tenderat $(date +%d.%m.%Y)" || echo "Asgjë e re"
-          git push || true
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done

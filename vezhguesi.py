@@ -1,0 +1,306 @@
+# -*- coding: utf-8 -*-
+"""
+P&M Servis – Vëzhguesi i dyqaneve
+Lexon printerat dhe tonerat te dyqanet shqiptare, ruan çmimin dhe gjendjen,
+gjen çdo ndryshim (çmim, model i ri, model i hequr, stok) dhe:
+  • dërgon një mesazh në Telegram me ndryshimet
+  • rifreskon faqen docs/index.html (GitHub Pages) me të gjithë produktet dhe historikun
+"""
+import json, os, re, sys, time, html, urllib.request, urllib.parse, urllib.error
+from datetime import datetime, timezone, timedelta
+
+DIR = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.path.join(DIR, "docs")
+F_PROD = os.path.join(DOCS, "produktet.json")
+F_HIST = os.path.join(DOCS, "ndryshimet.json")
+TIRANE = timezone(timedelta(hours=1))
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "Accept": "text/html,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "sq-AL,sq;q=0.9,en;q=0.8"}
+
+PRINTER_RX = re.compile(r"printer|printera|multifunks|mfp|ecotank|laserjet|deskjet|officejet|smart tank|i-sensys|pixma|"
+                        r"workcentre|phaser|versalink|fotokopj|plotter|skaner|scanner|termik|thermal|etiket|label|"
+                        r"\b(dcp|mfc|hl)-?[a-z]?\d", re.I)
+TONER_RX = re.compile(r"toner|boj[eë]|bojra|ink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|shishe|bottle|"
+                      r"\b(tn|dr|bt|btd|gi|pg|cl|cf|ce|w\d{4}|106r|006r|101r|113r)-?\w*\d", re.I)
+MARKAT = ["HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantum", "Samsung", "Lexmark", "Konica",
+          "Toshiba", "Sharp", "OKI", "Zebra", "Bixolon", "Rongta", "Xprinter", "Godex", "TSC", "Olivetti", "Develop", "Dymo"]
+
+
+def merr(url, timeout=60, json_=False):
+    for prova in range(3):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                b = r.read()
+                return json.loads(b) if json_ else b.decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 502, 503, 504) and prova < 2:
+                time.sleep(10 * (prova + 1)); continue
+            raise
+        except urllib.error.URLError:
+            if prova < 2:
+                time.sleep(10); continue
+            raise
+
+
+def lloji(emri, kat=""):
+    t = f"{emri} {kat}"
+    if TONER_RX.search(emri) and not re.search(r"^\s*printer", emri, re.I):
+        return "Toner/Bojë"
+    if PRINTER_RX.search(t):
+        return "Printer"
+    if TONER_RX.search(t):
+        return "Toner/Bojë"
+    return "Tjetër"
+
+
+def marka(emri):
+    for m in MARKAT:
+        if re.search(rf"\b{re.escape(m)}\b", emri, re.I):
+            return m
+    return ""
+
+
+def modeli(emri):
+    """Kodi i modelit, për të krahasuar të njëjtin produkt në dyqane të ndryshme."""
+    e = re.sub(r"[_/,()]", " ", emri.upper().replace("–", "-"))
+    kandidate = re.findall(r"\b([A-Z]{1,5}-?[A-Z]?\d{2,5}[A-Z0-9]{0,5})\b", e)
+    if not kandidate:
+        kandidate = re.findall(r"\b(\d{4}[A-Z]{0,3})\b", e)
+    kandidate = [k for k in kandidate if not re.fullmatch(r"(A[34]|USB\d*|LAN|\d+PPM|PPM\d+|DDR\d|WIFI\d?)", k)]
+    return kandidate[0].replace("-", "") if kandidate else ""
+
+
+# ------------------------------------------------------------------ dyqanet WooCommerce
+WOO = [
+    ("PC Store", "https://shop.pcstore.al"),
+    ("Shpresa", "https://shpresa.al"),
+    ("A&A Albcanon", "https://store.albcanon.com"),
+    ("Euro Office", "https://eurooffice.al"),
+    ("German Computers", "https://www.germancomputers.al"),
+]
+KAT_RX = re.compile(r"print|multif|skan|scan|fotokop|plotter|laser|inkjet|toner|boj|kartu|drum|receipt|label|thermal|termik", re.I)
+KAT_JO = re.compile(r"letr|leter|paper|kancel|zarf|kabllo|cable|3d|filament|camera|kamera", re.I)
+
+
+def woo(emri_dyqanit, baza):
+    kat = []
+    for p in range(1, 8):
+        try:
+            c = merr(f"{baza}/wp-json/wc/store/v1/products/categories?per_page=100&page={p}", json_=True)
+        except urllib.error.HTTPError as e:
+            if e.code == 400: break
+            raise
+        if not c: break
+        kat += c
+    ids = [str(c["id"]) for c in kat if KAT_RX.search(c["slug"] + " " + c["name"]) and not KAT_JO.search(c["slug"])]
+    emrat_kat = {c["id"]: html.unescape(c["name"]) for c in kat}
+    dalja, pare = [], set()
+    for i in range(0, len(ids), 10):
+        grup = ",".join(ids[i:i + 10])
+        for p in range(1, 40):
+            try:
+                prod = merr(f"{baza}/wp-json/wc/store/v1/products?per_page=100&page={p}&category={grup}", json_=True)
+            except urllib.error.HTTPError as e:
+                if e.code == 400: break
+                raise
+            if not prod: break
+            for x in prod:
+                if x["id"] in pare: continue
+                pare.add(x["id"])
+                pr = x.get("prices") or {}
+                mu = 10 ** int(pr.get("currency_minor_unit") or 0)
+                cm = int(pr.get("price") or 0) / mu
+                cr = int(pr.get("regular_price") or 0) / mu
+                k = " / ".join(emrat_kat.get(c["id"], c.get("name", "")) for c in x.get("categories", []))
+                emri = html.unescape(re.sub(r"<[^>]+>", "", x["name"])).strip()
+                sa = (x.get("low_stock_remaining") if x.get("low_stock_remaining") is not None else None)
+                dalja.append(dict(dyqani=emri_dyqanit, id=f"{emri_dyqanit}:{x['id']}", emri=emri, kategoria=k,
+                                  cmimi=round(cm), cmimi_rregullt=round(cr) if cr and cr != cm else None,
+                                  monedha=pr.get("currency_code") or "ALL", stok=bool(x.get("is_in_stock")),
+                                  sasia=sa, kodi=x.get("sku") or "", link=x.get("permalink") or ""))
+            if len(prod) < 100: break
+            time.sleep(1)
+    return dalja
+
+
+# ------------------------------------------------------------------ Neptun
+def neptun():
+    dalja = []
+    for faqja in ("Printer1.nspx", "printer-multifunksional.nspx", "printer.nspx"):
+        h = merr(f"https://www.neptun.al/{faqja}?items=100").replace("&quot;", '"')
+        pos = [m.start() for m in re.finditer(r'\{"Id":(\d+),"Title":"', h)]
+        for n, p in enumerate(pos):
+            s = h[p:pos[n + 1] if n + 1 < len(pos) else p + 8000]
+            g = lambda k: (re.search(rf'"{k}":("([^"]*)"|[\d.]+|true|false)', s) or [None, None, None])
+            def v(k):
+                m = g(k)
+                return (m[2] if m[2] is not None else m[1]) if m[1] else ""
+            kat = re.search(r'"Category":\{"Id":\d+,"Name":"([^"]*)"[^}]*?"Url":"([^"]*)"', s)
+            urls = re.findall(r'"Url":"([^"]*)"', s)
+            purl = next((u for u in urls if kat is None or u != kat.group(2)), "")
+            pid = re.match(r'\{"Id":(\d+)', s).group(1)
+            regular, actual = float(v("RegularPrice") or 0), float(v("ActualPrice") or 0)
+            dalja.append(dict(dyqani="Neptun", id=f"Neptun:{pid}", emri=html.unescape(v("Title")).strip(),
+                              kategoria=kat.group(1) if kat else "", cmimi=round(actual or regular),
+                              cmimi_rregullt=round(regular) if regular and actual and regular != actual else None,
+                              monedha="ALL", stok=v("AvailableOnline") == "true", sasia=None, kodi=v("ProductCode"),
+                              link=f"https://www.neptun.al/categories/{kat.group(2) if kat else 'printer'}/{purl}" if purl else ""))
+        time.sleep(2)
+    unik = {}
+    for d in dalja:
+        unik.setdefault(d["id"], d)
+    return list(unik.values())
+
+
+# ------------------------------------------------------------------ Office Solution (PrestaShop)
+def officesolution():
+    dalja, baza = [], "https://officesolution.al/sq/11-bojëra-dhe-tonera-për-printera-dhe-fotokopje"
+    baza = urllib.parse.quote(baza, safe=":/")
+    pare = set()
+    for p in range(1, 30):
+        h = merr(f"{baza}?page={p}&resultsPerPage=96")
+        blloqe = re.split(r'<article[^>]+product-miniature', h)[1:]
+        if not blloqe: break
+        te_reja = 0
+        for b in blloqe:
+            idm = re.search(r'data-id-product="(\d+)"', b)
+            tm = re.search(r'product-title[^>]*>\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', b, re.S)
+            pm = re.search(r'class="price"[^>]*>(.*?)<', b, re.S)
+            if not (idm and tm and pm): continue
+            if idm.group(1) in pare: continue
+            pare.add(idm.group(1)); te_reja += 1
+            emri = html.unescape(re.sub(r"<[^>]+>", "", tm.group(2))).strip()
+            if not (TONER_RX.search(emri) or PRINTER_RX.search(emri)): continue
+            cm = int(re.sub(r"[^\d]", "", pm.group(1)) or 0)
+            rr = re.search(r'regular-price[^>]*>(.*?)<', b, re.S)
+            cr = int(re.sub(r"[^\d]", "", rr.group(1)) or 0) if rr else None
+            pa_stok = bool(re.search(r"out-of-stock|jashtë stok|Nuk ka", b, re.I))
+            dalja.append(dict(dyqani="Office Solution", id=f"OfficeSolution:{idm.group(1)}", emri=emri,
+                              kategoria="Bojëra dhe tonera", cmimi=cm, cmimi_rregullt=cr if cr and cr != cm else None,
+                              monedha="ALL", stok=not pa_stok, sasia=None, kodi="", link=tm.group(1)))
+        if te_reja == 0: break
+        time.sleep(1)
+    return dalja
+
+
+# ------------------------------------------------------------------ krahasimi dhe njoftimet
+def lexo(path, default):
+    try:
+        with open(path, encoding="utf-8") as f: return json.load(f)
+    except Exception: return default
+
+
+def shkruaj(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(path + ".tmp", path)
+
+
+def lek(x):
+    return f"{x:,.0f} L".replace(",", ".")
+
+
+def telegram(tekst):
+    tok, chat = os.environ.get("TG_TOKEN", ""), os.environ.get("TG_CHAT", "")
+    if not tok:
+        print(tekst); return
+    pjese, c = [], ""
+    for r in tekst.split("\n"):
+        if len(c) + len(r) > 3800: pjese.append(c); c = ""
+        c += r + "\n"
+    pjese.append(c)
+    for p in pjese:
+        body = urllib.parse.urlencode({"chat_id": chat, "text": p, "disable_web_page_preview": "true"}).encode()
+        try: urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=body), timeout=30)
+        except Exception as e: print("Telegram:", e)
+        time.sleep(1)
+
+
+def main():
+    tani = datetime.now(TIRANE).strftime("%Y-%m-%d %H:%M")
+    vjeter = {p["id"]: p for p in lexo(F_PROD, {}).get("produktet", [])}
+    hist = lexo(F_HIST, [])
+    hera_pare = not vjeter
+
+    burimet = [(e, (lambda e=e, b=b: woo(e, b))) for e, b in WOO] + [("Neptun", neptun), ("Office Solution", officesolution)]
+    te_reja, dyqane_ok, gabime = {}, set(), []
+    for emri, fn in burimet:
+        try:
+            lista = fn()
+            if not lista:
+                raise RuntimeError("faqja nuk ktheu asnjë produkt")
+            for p in lista:
+                p["lloji"] = lloji(p["emri"], p["kategoria"])
+                p["marka"] = marka(p["emri"])
+                p["modeli"] = modeli(p["emri"])
+                te_reja[p["id"]] = p
+            dyqane_ok.add(emri)
+            print(f"{emri}: {len(lista)} produkte")
+        except Exception as e:
+            gabime.append(f"{emri}: {e}")
+            print("GABIM", emri, e)
+
+    ndryshime = []
+    def ngjarje(lloj, p, **kw):
+        ndryshime.append(dict(koha=tani, lloji=lloj, dyqani=p["dyqani"], id=p["id"], emri=p["emri"],
+                              tipi=p.get("lloji", ""), link=p.get("link", ""), **kw))
+
+    for pid, p in te_reja.items():
+        v = vjeter.get(pid)
+        p["pare_heren_e_pare"] = (v or {}).get("pare_heren_e_pare") or tani
+        p["mungon"] = 0
+        if not v:
+            if not hera_pare: ngjarje("I RI", p, cmimi=p["cmimi"])
+            continue
+        if v.get("cmimi") and p["cmimi"] and v["cmimi"] != p["cmimi"]:
+            ngjarje("ÇMIMI", p, nga=v["cmimi"], ne=p["cmimi"], ndryshimi=round((p["cmimi"] - v["cmimi"]) / v["cmimi"] * 100, 1))
+        if v.get("stok") != p["stok"]:
+            ngjarje("NË STOK" if p["stok"] else "MBAROI", p, cmimi=p["cmimi"])
+    # të hequrit: vetëm nga dyqanet që u lexuan mirë, dhe pasi mungojnë 2 herë radhazi
+    for pid, v in vjeter.items():
+        if pid in te_reja or v["dyqani"] not in dyqane_ok:
+            if pid not in te_reja: te_reja[pid] = v
+            continue
+        v = dict(v); v["mungon"] = v.get("mungon", 0) + 1
+        if v["mungon"] == 2:
+            ngjarje("U HOQ", v, cmimi=v.get("cmimi"))
+        if v["mungon"] < 6:
+            te_reja[pid] = v
+
+    hist = (ndryshime + hist)[:5000]
+    shkruaj(F_PROD, {"rifreskuar": tani, "dyqanet": sorted(dyqane_ok), "gabime": gabime,
+                     "produktet": sorted(te_reja.values(), key=lambda p: (p["dyqani"], p["emri"]))})
+    shkruaj(F_HIST, hist)
+
+    # ---- Telegram
+    faqja = os.environ.get("FAQJA", "")
+    if hera_pare:
+        nr = {}
+        for p in te_reja.values():
+            if p["lloji"] != "Tjetër": nr[p["dyqani"]] = nr.get(p["dyqani"], 0) + 1
+        telegram("👁️ Vëzhguesi i dyqaneve u ndez.\n\n" + "\n".join(f"• {d}: {n} printera/tonera" for d, n in sorted(nr.items()))
+                 + "\n\nNga tani të vjen këtu çdo ndryshim: çmim, model i ri, model i hequr, stok."
+                 + (f"\n\nFaqja me të gjitha: {faqja}" if faqja else ""))
+        return
+    rel = [n for n in ndryshime if n["tipi"] != "Tjetër"]
+    if not rel: return
+    ikona = {"ÇMIMI": "💰", "I RI": "🆕", "U HOQ": "❌", "MBAROI": "🔴", "NË STOK": "🟢"}
+    seksione = {}
+    for n in rel:
+        if n["lloji"] == "ÇMIMI":
+            shig = "⬇️" if n["ndryshimi"] < 0 else "⬆️"
+            r = f"{shig} {n['emri']}\n     {lek(n['nga'])} → {lek(n['ne'])} ({n['ndryshimi']:+.0f}%)"
+        else:
+            r = f"• {n['emri']}" + (f" — {lek(n['cmimi'])}" if n.get("cmimi") else "")
+        seksione.setdefault(n["dyqani"], []).append(f"{ikona[n['lloji']]} {r}" if n["lloji"] != "ÇMIMI" else r)
+    msg = f"👁️ NDRYSHIME TE DYQANET – {tani}\n"
+    for d, rr in seksione.items():
+        msg += f"\n━━━━━━━━━━━━\n🏪 {d}\n\n" + "\n\n".join(rr[:40]) + (f"\n… edhe {len(rr)-40} të tjera" if len(rr) > 40 else "") + "\n"
+    if faqja: msg += f"\n📊 Të gjitha: {faqja}"
+    telegram(msg)
+
+
+if __name__ == "__main__":
+    main()
