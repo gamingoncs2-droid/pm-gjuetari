@@ -146,7 +146,7 @@ function rKrk(){
   $('#rk').innerHTML=`<div class="count">${gr.length} modele u gjetën</div>`+gr.map(x=>`<div class="grp"><h3><span>${esc(x.k)} <span class="tag">${esc(x.tip)}</span></span>
     <span class="muted">${x.n} dyqan${x.n>1?'e':''} · më i liri <b class="down">${L(x.min)}</b>${x.max>x.min?' · diferenca '+L(x.max-x.min):''}</span></h3>
     ${x.ps.map((p,i)=>`<div class="row ${p.stok&&p.cmimi==x.min?'first':''}"><div><b>${L(p.cmimi)}</b>${p.cmimi_rregullt?`<span class="old">${L(p.cmimi_rregullt)}</span>`:''}</div>
-    <div><b>${esc(p.dyqani)}</b></div><div class="nm"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.emri)}</a></div>
+    <div><b>${esc(p.dyqani)}</b>${p.cmimi>x.min?`<div class="up" style="font-size:12px">+${Math.round((p.cmimi-x.min)/x.min*100)}% mbi më të lirin</div>`:(x.n>1?'<div class="down" style="font-size:12px">më i liri</div>':'')}</div><div class="nm"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.emri)}</a></div>
     <div><span class="tag ${p.stok?'in':'out'}">${p.stok?'Në stok':'S’ka'}</span>${p.sasia!=null?`<div class="muted">${p.sasia} copë</div>`:''}</div></div>`).join('')}</div>`).join('');
 }
 ['#q2','#fl2','#fmulti'].forEach(s=>$(s).addEventListener('input',rKrah));
