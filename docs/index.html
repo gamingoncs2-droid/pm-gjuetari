@@ -57,6 +57,7 @@
   <div class="stats" id="stats"></div>
   <div class="tabs">
     <button data-t="krk" class="on">🔎 Sa e ka çdo dyqan?</button>
+    <button data-t="asis">🤖 Sa ta shes? / Ta sjell nga jashtë?</button>
     <button data-t="prod">📋 Të gjitha produktet</button>
     <button data-t="krah">⚖️ Krahaso modelet</button>
     <button data-t="ndr">🔔 Ndryshimet</button>
@@ -67,6 +68,28 @@
       <input type="search" id="qk" placeholder="Shkruaj modelin: p.sh. L3250, G3410, M211dw, HL-1112, TN-2420, 135A…" style="font-size:18px;padding:12px 14px" autofocus>
     </div>
     <div id="rk" class="muted" style="padding:6px 2px">Shkruaj modelin e printerit ose të tonerit dhe të dalin të gjitha dyqanet që e kanë, nga më i liri te më i shtrenjti.</div>
+  </div>
+
+  <div id="t-asis" hidden>
+    <div class="card" style="padding:14px">
+      <div class="filters" style="margin:0 0 8px">
+        <label>Modeli<br><input id="a_m" placeholder="p.sh. L3250, G3410, B225, TN-2420" style="font-size:17px;padding:10px;width:260px"></label>
+        <label>Me sa e blen ti? (L) <span class="muted">— bosh nëse s'e di</span><br><input id="a_k" type="number" placeholder="p.sh. 17000" style="width:150px"></label>
+        <label>Copë<br><input id="a_q" type="number" value="1" min="1" style="width:70px"></label>
+      </div>
+      <details><summary class="muted" style="cursor:pointer">🌍 Ta sjell nga jashtë? (Itali / Europë) — plotëso çmimin atje</summary>
+      <div class="filters" style="margin-top:8px">
+        <label>Çmimi atje (€)<br><input id="a_e" type="number" step="0.01" style="width:110px"></label>
+        <label><input type="checkbox" id="a_ev"> çmimi atje ka TVSH 22% brenda</label>
+        <label>Pesha (kg/copë)<br><input id="a_w" type="number" step="0.1" style="width:80px"></label>
+        <label>Transport (€/kg)<br><input id="a_t" type="number" step="0.1" value="2" style="width:80px"></label>
+        <label>Doganë (%)<br><input id="a_d" type="number" value="0" style="width:70px"></label>
+        <label>Zhdoganim + agjent për ngarkesë (L)<br><input id="a_z" type="number" value="3500" style="width:110px"></label>
+        <label>1 € =<br><input id="a_x" type="number" value="91" style="width:70px"> L</label>
+      </div>
+      <div id="a_lk" class="muted" style="font-size:13px"></div></details>
+    </div>
+    <div id="a_out" style="margin-top:12px"></div>
   </div>
 
   <div id="t-prod" hidden>
@@ -126,12 +149,12 @@ Promise.all([fetch('produktet.json?'+Date.now()).then(r=>r.json()),fetch('ndrysh
     [pr.length,'printera gjithsej'],[tn.length,'tonera / bojëra'],[dy.length,'dyqane'],
     [jave.filter(n=>n.lloji=='ÇMIMI').length,'ndryshime çmimi këtë javë'],[jave.filter(n=>n.lloji=='I RI').length,'produkte të reja këtë javë']
   ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
-  rProd();rKrah();rNdr();
+  rProd();rKrah();rNdr();rAsis();
 });
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));
-  for(const t of ['krk','prod','krah','ndr'])$('#t-'+t).hidden=t!=b.dataset.t;
+  for(const t of ['krk','asis','prod','krah','ndr'])$('#t-'+t).hidden=t!=b.dataset.t;
 });
 ['#q','#fd','#fl','#fm','#fs','#fz'].forEach(s=>$(s).addEventListener('input',rProd));
 $('#qk').addEventListener('input',rKrk);
@@ -189,6 +212,66 @@ function rNdr(){
     <td>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.emri)}</a>`:esc(x.emri)}</td>
     <td class="num">${x.lloji=='ÇMIMI'?`<span class="${x.ndryshimi<0?'down':'up'}">${L(x.nga)} → ${L(x.ne)} (${x.ndryshimi>0?'+':''}${x.ndryshimi}%)</span>`:L(x.cmimi)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Ende asnjë ndryshim. Ndryshimet shfaqen këtu sapo dyqanet ndryshojnë diçka.</td></tr>';
 }
+
+// ===== Asistenti =====
+const EU={ // çmime dyqani në Europë (€, me TVSH), dhjetor 2026 — mund t'i ndryshosh në kuti
+ 'B225':[124.99,'Itali'],'G3410':[144.99,'Letoni'],'L3250':[149.99,'Estoni'],'DCPT530DW':[253,'Spanjë'],
+ 'HL1110':[96.51,'Itali'],'HL1112':[96.51,'Itali (HL-1110)'],'TN1050':[49.62,'Itali'],'006R04399':[89,'Itali']};
+const kod=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+let aMod='';
+const eToner=k=>/^(TN|CF|CE|CB|CC|CRG|006R|106R|MLT|W\d|TK|DR|C13|C9|T\d|LC|BT|BTD|10[1-4]$|11[0-9]$|00[0-9]$|PG|CL|GI|HP\d|\d{2,3}[AX]$)/.test(k);
+function gjej(q){const k=kod(q);if(!k)return[];
+  const r=P.filter(p=>p.cmimi&&p.mungon<2&&p.lloji!='Tjetër'&&((p.modeli&&kod(p.modeli)==k)||kod(p.modeli).startsWith(k)||kod(p.emri).includes(k)));
+  const ex=r.filter(p=>kod(p.modeli)==k||kod(p.modeli).startsWith(k));
+  const tip=(ex[0]?.lloji)||(eToner(k)?'Toner/Bojë':'Printer');
+  return (ex.length?ex:r).filter(p=>p.lloji==tip)}
+const rr=n=>Math.max(0,Math.floor(n/100)*100-10); // 24.490 -> 24.390 … çmim "me 90"
+function rAsis(){
+  const q=$('#a_m').value.trim(),o=$('#a_out');
+  if(!q){o.innerHTML='<div class="muted">Shkruaj modelin. Asistenti të thotë sa e shesin të tjerët, me sa ta shesësh që të dalësh më i liri, dhe nëse ia vlen ta sjellësh nga jashtë.</div>';$('#a_lk').innerHTML='';return}
+  const k=kod(q);
+  $('#a_lk').innerHTML='Gjej çmimin atje: '+[['Trovaprezzi','https://www.trovaprezzi.it/categoria.aspx?libera='],['Idealo','https://www.idealo.it/MainSearchProductCategory.html?q='],['Amazon.it','https://www.amazon.it/s?k=']].map(([n,u])=>`<a target="_blank" href="${u}${encodeURIComponent(q)}">${n}</a>`).join(' · ');
+  const ps=gjej(q);
+  if(aMod!=k){aMod=k;const e=EU[k]||Object.entries(EU).find(([x])=>k.includes(x)||x.includes(k))?.[1];
+    $('#a_e').value=e?e[0]:'';$('#a_ev').checked=!!e;$('#a_k').dataset.v='';
+    $('#a_w').value=(ps[0]?.lloji||(/^(TN|CF|CE|CB|006R|MLT|W\d)/.test(k)?'Toner/Bojë':'Printer'))=='Printer'?(/^(L|G|DCPT|T)\d/.test(k)?5.5:8):1}
+  const qty=Math.max(1,+$('#a_q').value||1);
+  let h='';
+  if(!ps.length)h+='<div class="warn">Asnjë dyqan në Shqipëri (nga ato që lexojmë) nuk e ka këtë model. Mund të jesh i vetmi që e shet — vendos çmimin nga kostoja.</div>';
+  const st=ps.filter(p=>p.stok), baza=st.length?st:ps;
+  baza.sort((a,b)=>a.cmimi-b.cmimi); ps.sort((a,b)=>a.cmimi-b.cmimi);
+  const minS=baza[0]?.cmimi, mes=baza.length?baza[Math.floor(baza.length/2)].cmimi:null;
+  if(ps.length){
+    h+=`<div class="card" style="padding:12px"><b>🇦🇱 Në Shqipëri:</b> ${new Set(ps.map(p=>p.dyqani)).size} dyqane e kanë, ${st.length} me stok.<br>`+
+    ps.slice(0,10).map(p=>`${p.stok?'🟢':'🔴'} <b>${L(p.cmimi)}</b> — ${esc(p.dyqani)} <span class="muted">${esc(p.emri.slice(0,60))}</span>`).join('<br>')+'</div>';
+  }
+  // kostoja nga jashtë
+  let imp=null;const e=+$('#a_e').value;
+  if(e>0){const x=+$('#a_x').value||91,pa=$('#a_ev').checked?e/1.22:e,w=+$('#a_w').value||0,t=+$('#a_t').value||0,d=(+$('#a_d').value||0)/100,z=+$('#a_z').value||0;
+    const mall=pa*x,tr=w*t*x,dog=(mall+tr)*d,tv=(mall+tr+dog)*0.2,zh=z/qty;imp={mall,tr,dog,tv,zh,tot:mall+tr+dog+tv+zh}}
+  const kosto=+$('#a_k').value||imp?.tot||null;
+  // sugjerimi
+  let sug=null;
+  if(minS){sug=rr(minS*0.98);if(sug>=minS)sug=minS-10}
+  h+='<div class="card" style="padding:12px;margin-top:10px;font-size:16px;line-height:1.6"><b>🤖 Sugjerimi:</b><br>';
+  if(minS){
+    h+=`Më i liri me stok: <b>${esc(baza[0].dyqani)} me ${L(minS)}</b>. Çmimi i mesëm: ${L(mes)}.<br>`;
+    if(kosto){const fit=sug-kosto,pr=fit/sug*100;
+      if(pr>=12)h+=`👉 Shite <b>${L(sug)}</b> — je më i liri në treg dhe fiton <b>${L(fit)}</b> për copë (${pr.toFixed(0)}%).`;
+      else if(minS-kosto>0)h+=`⚠️ Nëse e shet ${L(sug)} fiton vetëm ${L(fit)} (${pr.toFixed(0)}%). Më mirë shite <b>${L(minS)}</b> (njësoj me më të lirin, fiton ${L(minS-kosto)}) dhe fito klientin me servis/garanci/dërgesë falas.`;
+      else h+=`❌ Me këtë kosto (${L(kosto)}) nuk del dot më lirë — ${esc(baza[0].dyqani)} e shet ${L(minS)}, më pak se kostoja jote. Mos e fut këtë model, ose gjej furnitor më të lirë.`;
+    } else h+=`👉 Që të dalësh më i liri: <b>${L(sug)}</b>. Shkruaj me sa e blen ti që të të them sa fiton.`;
+  } else if(kosto) h+=`Askush s'e ka me stok. Me kosto ${L(kosto)}, një çmim i mirë është <b>${L(rr(kosto*1.3)+100)}</b> (~30% fitim).`;
+  else h+='Plotëso koston ose çmimin jashtë.';
+  if(imp){h+=`<br><br><b>🌍 Nga jashtë</b> (për copë, ${qty} copë): malli ${L(imp.mall)} + transport ${L(imp.tr)} + doganë ${L(imp.dog)} + TVSH 20% ${L(imp.tv)} + zhdoganim ${L(imp.zh)} = <b>${L(imp.tot)}</b> në dorë.<br>`;
+    if(minS){const kur=minS-imp.tot;
+      if(imp.tot<minS*0.8)h+=`✅ <b>Ia vlen ta sjellësh.</b> Të del ${L(kur)} më lirë se më i liri këtu. Edhe po ta shesësh ${L(sug)}, fiton ${L(sug-imp.tot)} për copë (${((sug-imp.tot)/sug*100).toFixed(0)}%).`;
+      else if(imp.tot<minS)h+=`🟡 Del pak më lirë (${L(kur)}), por fitimi është i vogël. Ia vlen vetëm nëse sjell shumë copë njëherësh (zhdoganimi ndahet).`;
+      else h+=`❌ <b>Nuk ia vlen.</b> Të del ${L(-kur)} më shtrenjt se ${esc(baza[0].dyqani)} këtu. Më mirë bliji këtu.`}
+    if($('#a_ev').checked)h+='<br><span class="muted">Shënim: llogarita sikur furnitori jashtë të ta heqë TVSH-në italiane (faturë eksporti). Nëse nuk ta heq, paguan TVSH dy herë dhe nuk ia vlen.</span>'}
+  o.innerHTML=h+'</div>';
+}
+['#a_m','#a_k','#a_q','#a_e','#a_ev','#a_w','#a_t','#a_d','#a_z','#a_x'].forEach(s=>$(s).addEventListener('input',rAsis));
 </script>
 </body>
 </html>
