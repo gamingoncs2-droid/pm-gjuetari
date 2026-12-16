@@ -23,7 +23,7 @@ PRINTER_RX = re.compile(r"printer|printera|multifunksion(al)? (laser|inkjet|ngjy
 JO_PRINTER = re.compile(r"^\s*(etiket|rulon|let[eë]r|kab[eë]ll|kabllo|cable|router|switch|ups\b|mbajt[eë]se|stand|"
                         r"ngjit[eë]s|zarf)|(barcode|barkod)(?!.*printer)|lexues|rulon per|rulon p[eë]r|etiketa (termike|rulon)", re.I)
 TONER_RX = re.compile(r"toner|shirit|ngjyr[eë] printeri|boj[eë]|bojra|ink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|shishe|bottle|"
-                      r"\b(tn|dr|bt|btd|gi|pg|cl|cf|ce|w\d{4}|106r|006r|101r|113r)-?\w*\d", re.I)
+                      r"\b(tn|dr|bt|btd|gi|pgi|cli|pg|cl|cf|ce|w\d{4}|106r|006r|101r|113r)-?\w*\d|kartrixh|karikator boj", re.I)
 MARKAT = ["HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantum", "Samsung", "Lexmark", "Konica",
           "Toshiba", "Sharp", "OKI", "Zebra", "Bixolon", "Rongta", "Xprinter", "Godex", "TSC", "Olivetti", "Develop", "Dymo"]
 
@@ -428,6 +428,32 @@ def tonerandtoner():
             time.sleep(1)
     return dalja
 
+# ------------------------------------------------------------------ Foleja (Shopware)
+def foleja():
+    baza, dalja, pare = "https://www.foleja.al", [], set()
+    h0 = merr(baza + "/Teknologji/") or ""
+    kat = sorted(set(re.findall(r'href="(https://www\.foleja\.al/Teknologji/[^/"?#]+/)"', h0)))
+    for k in kat:
+        for p in range(1, 400):
+            h = merr(f"{k}?p={p}")
+            te_reja = 0
+            for b in re.split(r'class="card product-box', h or "")[1:]:
+                a = re.search(r'<a href="(https://www\.foleja\.al/[^"]+)"\s+title="([^"]+)"', b)
+                c = re.search(r'(?:whole-original-price|product-price)[^>]*>\s*([\d.,]+)', b)
+                if not a or not c: continue
+                pid = a.group(1).split("/")[3]
+                if pid in pare: continue
+                pare.add(pid); te_reja += 1
+                cm = int(re.sub(r"\D", "", c.group(1)) or 0)
+                lp = re.search(r'list-price-price"\s*>\s*([\d.,]+)', b)
+                rr = int(re.sub(r"\D", "", lp.group(1))) if lp else None
+                dalja.append(dict(dyqani="Foleja", id=f"Foleja:{pid}", emri=html.unescape(a.group(2)).strip(), kategoria=k.split("/")[-2].replace("-", " "),
+                                  cmimi=cm, cmimi_rregullt=rr if rr and rr > cm else None, monedha="ALL", stok=True, sasia=None, kodi=pid,
+                                  link=a.group(1)))
+            if te_reja == 0: break
+            time.sleep(1)
+    return dalja
+
 # ------------------------------------------------------------------ krahasimi dhe njoftimet
 def lexo(path, default):
     try:
@@ -477,7 +503,7 @@ def main():
         ("Gjirafa50", gjirafa50), ("Planet Computers", planet),
         ("Digital Albania", lambda: shopify("Digital Albania", "https://digialbania.com")),
         ("Blingu", lambda: shopify("Blingu", "https://blingu.al", filtro=True)),
-        ("Albagame", lambda: shopify("Albagame", "https://albagame.al"))]
+        ("Albagame", lambda: shopify("Albagame", "https://albagame.al")), ("Foleja", foleja)]
     # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).
     te_reja, dyqane_ok, gabime = {}, set(), []
     import concurrent.futures as cf
