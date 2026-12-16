@@ -1,0 +1,136 @@
+[
+ {
+  "d": "tonerandtoner.al",
+  "url": "https://tonerandtoner.al/",
+  "st": 200,
+  "titull": "Toner &amp; Toner  Tiranë, Shqiperi",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 586
+ },
+ {
+  "d": "tonerandtoner.com",
+  "url": "https://tonerandtoner.com/",
+  "st": 200,
+  "titull": "",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 0
+ },
+ {
+  "d": "toner-taxi.com",
+  "url": "https://toner-taxi.com/",
+  "st": 200,
+  "titull": "Tinte &amp; Toner im Original oder als Refill",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 210
+ },
+ {
+  "d": "europrint.al",
+  "url": "https://europrint.al/",
+  "st": 200,
+  "titull": "Botimet Europrint",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 0
+ },
+ {
+  "d": "europrint.al",
+  "url": "https://europrint.al/",
+  "st": 200,
+  "titull": "Botimet Europrint",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 0
+ },
+ {
+  "d": "euro-print.com",
+  "url": "https://euro-print.com/",
+  "st": 200,
+  "titull": "",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 0
+ },
+ {
+  "d": "eurooffice.al",
+  "url": "https://eurooffice.al/",
+  "st": 200,
+  "titull": "Euro Office Kancelari Artikuj Shkollore dhe per Zyra Tirane Shqiperi &#8211; Euro Office Kancelari Artikuj Shkollore dhe",
+  "woo": true,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 6,
+  "woo_api": 200,
+  "woo_total": "1541"
+ },
+ {
+  "d": "eurooffice.com",
+  "url": "https://eurooffice.com/",
+  "st": 403,
+  "titull": "403 Forbidden",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 0
+ },
+ {
+  "d": "bojra.al",
+  "url": "https://bojra.al/",
+  "st": 200,
+  "titull": "",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 0
+ },
+ {
+  "d": "bojra.com",
+  "url": "https://bojra.com/",
+  "st": 200,
+  "titull": "",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 0
+ },
+ {
+  "d": "tonershop.com",
+  "url": "https://tonershop.com/",
+  "st": 200,
+  "titull": "Index.htm",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 0
+ },
+ {
+  "d": "tonerstore.com",
+  "url": "https://tonerstore.com/",
+  "st": 200,
+  "titull": "Buy Toner Cartridges Online | Toner Cartridge Manufacturer\n\n | TonerStore",
+  "woo": false,
+  "shopify": false,
+  "presta": false,
+  "cf": false,
+  "toner": 110
+ }
+]
