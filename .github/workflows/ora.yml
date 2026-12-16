@@ -1,0 +1,26 @@
+name: Ora (nis rifreskimet)
+# Orari i GitHub-it (cron) shpesh vonohet ose s'niset. Kjo "orë" nis vetë vëzhguesin çdo 3 orë
+# dhe radarin e tenderave një herë në mëngjes, pastaj nis veten përsëri.
+on:
+  workflow_dispatch:
+  push: {paths: [.github/workflows/ora.yml]}
+  schedule: [{cron: "41 */6 * * *"}]   # rezervë, nëse zinxhiri ndërpritet
+permissions: {actions: write, contents: read}
+concurrency: {group: ora, cancel-in-progress: true}
+jobs:
+  ora:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+    steps:
+      - name: Nis vëzhguesin e dyqaneve
+        run: gh workflow run dyqanet.yml
+      - name: Nis radarin e tenderave (mëngjes, 07-10 në Tiranë)
+        run: |
+          h=$(TZ=Europe/Tirane date +%H)
+          if [ "$h" -ge 7 ] && [ "$h" -lt 10 ]; then gh workflow run tendera.yml; fi
+      - name: Prit 3 orë
+        run: sleep 10500
+      - name: Nis orën përsëri
+        if: always()
+        run: gh workflow run ora.yml
