@@ -544,7 +544,7 @@ def main():
         ("Gjirafa50", gjirafa50), ("Planet Computers", planet),
         ("Digital Albania", lambda: shopify("Digital Albania", "https://digialbania.com")),
         ("Blingu", lambda: shopify("Blingu", "https://blingu.al", filtro=True)),
-        ("Albagame", lambda: shopify("Albagame", "https://albagame.al")), ("Foleja", foleja)]
+        ("Foleja", foleja)]
     # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).
     te_reja, dyqane_ok, gabime = {}, set(), []
     import concurrent.futures as cf
