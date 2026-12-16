@@ -198,6 +198,8 @@ const norm=s=>String(s||'').toLowerCase().replace(/ë/g,'e').replace(/ç/g,'c').
 const kod=s=>norm(s).replace(/[^a-z0-9]/g,'');
 const IK={'Kartë grafike':'🎮','Printer':'🖨️','Toner/Bojë':'🎨','Skaner':'📠','Laptop':'💻','Kompjuter':'🖥️','Monitor':'🖥️','Telefon & Tablet':'📱','SSD / M.2':'💾','RAM':'🧠','Hard Disk (HDD)':'🗄️','Komponentë PC':'🔧','Kabllo & Adaptorë':'🔌','Tastierë & Maus':'⌨️','Kufje & Audio':'🎧','Kamera web & Gaming':'🎮','UPS & Rrymë':'🔋','Bateri laptopi':'🔋','Karikues laptopi':'🔌','Projektor':'📽️','Rrjet':'📶','USB & Karta memorie':'💽','Kamera sigurie':'📹','TV & Audio':'📺','Gaming':'🎮','Software':'💿','Kancelari & Letër':'📎','Çanta & Mbrojtëse':'👜','Printer 3D & Filament':'🧊','Tjetër':'📦'};
 const MOD=new Set(['Printer','Toner/Bojë','Skaner']);
+const stk=p=>p.s==2?'<span class="st" style="background:#f1f5f9;color:#475569">Stoku ?</span>':`<span class="st ${p.s?'y':'n'}">${p.s?(p.q>0?p.q+' copë':'Në stok'):'S’ka'}</span>`;
+const SK=p=>p.s==1?2:p.s==2?1:0; // renditja: me stok, i panjohur, pa stok
 let D=null,P=[],HN=null;
 
 // ---------- të dhënat
@@ -280,7 +282,7 @@ function kerko(){
       h+=`<div class="cmp"><div class="hd"><b>${IK[D.l[ps[0].l]]||''} ${esc(x.m)}</b><span class="pill t">${esc(D.l[ps[0].l])}</span><span class="muted">${x.n} dyqane · diferenca ${L(ps[ps.length-1].c-min)}</span></div>
       ${ps.slice(0,12).map((p,i)=>`<a class="cr ${i==0?'best':''}" href="${esc(p.lk)}" target="_blank" rel="noopener"><div><div class="p">${L(p.c)}</div>${p.o>p.c?`<div class="old">${L(p.o)}</div>`:''}</div>
         <div style="min-width:0"><div class="s">${esc(D.d[p.d])}</div><div class="nm">${esc(p.emri)}</div></div>
-        <div style="text-align:right">${i==0?'<div class="d lo">më i liri</div>':`<div class="d up">+${L(p.c-min)}</div>`}<span class="st ${p.s?'y':'n'}">${p.s?(p.q>0?p.q+' copë':'Në stok'):'S’ka'}</span></div></a>`).join('')}</div>`;
+        <div style="text-align:right">${i==0?'<div class="d lo">më i liri</div>':`<div class="d up">+${L(p.c-min)}</div>`}${stk(p)}</div></a>`).join('')}</div>`;
     }
     if(h)h='<div class="h">⚖️ Krahasimi i modelit në dyqane</div>'+h+'<div class="h">📋 Të gjitha rezultatet</div>';
   }
@@ -291,7 +293,7 @@ function kerko(){
 }
 function kartela(p){
   return `<a class="it" href="${esc(p.lk)}" target="_blank" rel="noopener"><div class="l"><div class="nm">${esc(p.emri)}</div>
-  <div class="meta"><span class="pill">${esc(D.d[p.d])}</span><span class="st ${p.s?'y':'n'}">${p.s?(p.q>0?p.q+' copë':'Në stok'):'S’ka'}</span>${p.o>p.c?`<span class="st sale">-${Math.round((p.o-p.c)/p.o*100)}%</span>`:''}</div></div>
+  <div class="meta"><span class="pill">${esc(D.d[p.d])}</span>${stk(p)}${p.o>p.c?`<span class="st sale">-${Math.round((p.o-p.c)/p.o*100)}%</span>`:''}</div></div>
   <div class="r"><div class="pr">${L(p.c)}</div>${p.o>p.c?`<div class="old">${L(p.o)}</div>`:''}</div></a>`;
 }
 function pastart(){
@@ -416,7 +418,7 @@ function kerkoPlan(q,lloji,max,vs){
   const li=lloji?D.l.indexOf(lloji):-1;
   if(li>=0){const rt=r.filter(p=>p.l==li);if(rt.length)r=rt}
   const me=r.filter(p=>p.s);if(vs!==false&&me.length)r=me;
-  return r.sort((a,b)=>b.s-a.s||a.c-b.c);
+  return r.sort((a,b)=>SK(b)-SK(a)||a.c-b.c);
 }
 async function pyetAI(t){
   const d=shto('b','<span class="muted">⏳ Po mendoj…</span>');
@@ -477,7 +479,7 @@ function pergjigju(t){
   }
   if(!sakt.length){shto('b',`Nuk e gjeta <b>${esc(t)}</b> në asnjë dyqan nga ato që vëzhgojmë.<br>Provo vetëm me kodin (p.sh. <b>HT03XL</b>) ose me më pak fjalë.`);return}
   const rend=(a,b)=>aks(a)-aks(b)||a.c-b.c;
-  const me=sakt.filter(p=>p.s).sort(rend), pa=sakt.filter(p=>!p.s).sort(rend);
+  const me=sakt.filter(p=>p.s==1).sort(rend), pa=sakt.filter(p=>p.s!=1).sort(rend);
   const kryes=me.filter(p=>!aks(p));
   const dyq=new Set(sakt.map(p=>p.d)).size;
   let h=pjes?`S'gjeta diçka që përputhet me çdo fjalë, por këto janë më të afërtat:`:`Gjeta <b>${sakt.length}</b> produkte në <b>${dyq}</b> dyqane${max?` (deri në ${L(max)})`:''}.`;

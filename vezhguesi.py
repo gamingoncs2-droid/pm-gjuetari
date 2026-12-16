@@ -403,7 +403,8 @@ def planet():
             except urllib.error.HTTPError: break
             te_reja = 0
             for b in re.split(r'class="[^"]*product-item-info', h or "")[1:]:
-                n = re.search(r'product-grid-item__name-link"[^>]*title="([^"]+)"', b) or re.search(r'class="product-item-link"[^>]*>\s*([^<]+)<', b)
+                n = (re.search(r'product-image-photo[^>]*\salt="([^"]{5,})"', b) or re.search(r'product-grid-item__name-link"[^>]*title="([^"]+)"', b)
+                     or re.search(r'product-grid-item__name-link"[^>]*>\s*([^<]+)<', b) or re.search(r'class="product-item-link"[^>]*>\s*([^<]+)<', b))
                 pid = re.search(r'data-product-id="(\d+)"', b)
                 fin = re.search(r'data-price-amount="([\d.]+)"\s+data-price-type="finalPrice"', b)
                 old = re.search(r'data-price-amount="([\d.]+)"\s+data-price-type="oldPrice"', b)
@@ -439,8 +440,8 @@ def tonerandtoner():
                 if not nr: continue
                 akt = min(nr); rr = max(nr) if len(nr) > 1 and max(nr) > akt else None
                 dalja.append(dict(dyqani="Toner & Toner", id=f"TT:{pid}", emri=html.unescape(m.group(2)).strip(), kategoria=kat,
-                                  cmimi=akt, cmimi_rregullt=rr, monedha="ALL", stok=True, sasia=None, kodi="",
-                                  link=f"{baza}/index.php?route=product/product&product_id={pid}"))
+                                  cmimi=akt, cmimi_rregullt=rr, monedha="ALL", stok=None, sasia=None, kodi="",
+                                  link=f"{baza}/index.php?route=product/product&product_id={pid}"))  # faqja s'e tregon stokun
             if te_reja == 0: break
             time.sleep(1)
     return dalja
@@ -519,7 +520,7 @@ def faqja_kompakte(te_reja, hist, tani, dyqane_ok, gabime):
     def lidhja(p):
         lk = p.get("link") or ""; h = hosti.get(p["dyqani"], "")
         return lk[len(h):] if h and lk.startswith(h) else lk
-    rr = [[di[p["dyqani"]], li[p["lloji"]], p["emri"], p["cmimi"], p.get("cmimi_rregullt") or 0, 1 if p.get("stok") else 0,
+    rr = [[di[p["dyqani"]], li[p["lloji"]], p["emri"], p["cmimi"], p.get("cmimi_rregullt") or 0, 2 if p.get("stok") is None else (1 if p.get("stok") else 0),
            p.get("sasia") if p.get("sasia") is not None else -1, lidhja(p), p.get("modeli") or ""] for p in ak]
     shkruaj(os.path.join(DOCS, "p.json"), {"t": tani, "d": dy, "h": hh, "l": ll, "g": gabime, "p": rr})
     nn = [[n["koha"], n["lloji"], n["dyqani"], n["emri"], n.get("tipi", ""), n.get("link", ""), n.get("cmimi") or n.get("ne") or 0, n.get("nga") or 0]
@@ -589,7 +590,7 @@ def main():
             continue
         if v.get("cmimi") and p["cmimi"] and v["cmimi"] != p["cmimi"]:
             ngjarje("ÇMIMI", p, nga=v["cmimi"], ne=p["cmimi"], ndryshimi=round((p["cmimi"] - v["cmimi"]) / v["cmimi"] * 100, 1))
-        if v.get("stok") != p["stok"]:
+        if v.get("stok") is not None and p["stok"] is not None and v.get("stok") != p["stok"]:
             ngjarje("NË STOK" if p["stok"] else "MBAROI", p, cmimi=p["cmimi"])
     # të hequrit: vetëm nga dyqanet që u lexuan mirë, dhe pasi mungojnë 2 herë radhazi.
     # Te dyqanet që i lexojmë me kërkim (Gjirafa, Globe, Blingu) kërkimi s'i kap gjithmonë të gjitha,
