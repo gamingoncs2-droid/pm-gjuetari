@@ -233,7 +233,8 @@ def main():
     hist = lexo(F_HIST, [])
     hera_pare = not vjeter
 
-    burimet = [(e, (lambda e=e, b=b: woo(e, b))) for e, b in WOO] + [("Neptun", neptun), ("Office Solution", officesolution)]
+    # Neptun dhe Office Solution nuk lejojnë lidhje nga serverat e GitHub-it (404/403), ndaj nuk janë aktive.
+    burimet = [(e, (lambda e=e, b=b: woo(e, b))) for e, b in WOO]
     te_reja, dyqane_ok, gabime = {}, set(), []
     for emri, fn in burimet:
         try:
