@@ -16,21 +16,30 @@ body{font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-seri
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 /* ---- top */
-.top{position:sticky;top:0;z-index:20;background:#0b1020;color:#fff;padding:12px 16px 0;padding-top:max(12px,env(safe-area-inset-top));box-shadow:0 4px 20px rgba(0,0,0,.15)}
-.top .row1{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.logo{font-size:22px}
-.brand{font-weight:800;font-size:17px;letter-spacing:-.01em}
-.upd{margin-left:auto;font-size:12px;color:#a5b4fc;text-align:right}
-.sbox{max-width:1100px;margin:10px auto 0;position:relative}
-.sbox input{width:100%;font:500 17px Inter,sans-serif;padding:14px 44px 14px 46px;border-radius:14px;border:0;outline:none;background:#fff;color:var(--ink)}
-.sbox .ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;opacity:.5}
-.sbox .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#f1f5f9;border-radius:50%;width:30px;height:30px;color:var(--mut);display:none}
-.nav{max-width:1100px;margin:8px auto 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav button{background:none;border:0;color:#c7d2fe;padding:10px 12px;font-weight:600;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}
-.nav button.on{color:#fff;border-bottom-color:#818cf8}
+.hdr{background:#0b1020;color:#fff;padding:12px 16px 4px;padding-top:max(12px,env(safe-area-inset-top))}
+.row1{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:8px;min-width:0}
+.logo{font-size:20px}
+.brand{font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.upd{margin-left:auto;font-size:11.5px;color:#a5b4fc;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.top{position:sticky;top:0;z-index:20;background:#0b1020;padding:8px 12px 10px;box-shadow:0 6px 16px rgba(11,16,32,.18)}
+.sbox{max-width:1100px;margin:0 auto;position:relative}
+.sbox input{width:100%;font:500 16px Inter,sans-serif;padding:12px 44px 12px 42px;border-radius:12px;border:0;outline:none;background:#fff;color:var(--ink)}
+.sbox .ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:19px;height:19px;opacity:.5}
+.sbox .x{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;background:#f1f5f9;border-radius:50%;width:30px;height:30px;color:var(--mut);display:none}
+/* nav: poshtë në telefon, lart në kompjuter */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(15,23,42,.06)}
+.nav button{background:none;border:0;padding:7px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--mut);font-size:11px;font-weight:600}
+.nav button i{font-style:normal;font-size:20px;line-height:1.2;filter:grayscale(1);opacity:.7}
+.nav button.on{color:var(--acc)}
+.nav button.on i{filter:none;opacity:1}
+@media(min-width:800px){
+  .nav{position:static;bottom:auto;max-width:1100px;margin:0 auto;display:flex;gap:4px;background:transparent;border:0;box-shadow:none;padding:10px 12px 0}
+  .nav button{flex-direction:row;gap:6px;font-size:14px;padding:9px 16px;border-radius:999px;background:#fff;box-shadow:var(--sh)}
+  .nav button.on{background:var(--acc);color:#fff}
+  .nav button i{font-size:16px}
+}
 /* ---- layout */
-main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
+main{max-width:1100px;margin:0 auto;padding:12px 10px 90px}
 .view[hidden]{display:none}
 .muted{color:var(--mut);font-size:13px}
 .h{font-weight:800;font-size:15px;margin:18px 4px 10px;letter-spacing:-.01em}
@@ -107,24 +116,30 @@ select.sel{border:1px solid var(--line);background:#fff;border-radius:999px;padd
 .load{display:flex;align-items:center;gap:10px;justify-content:center;padding:60px;color:var(--mut)}
 .spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
-@media(max-width:600px){.list{grid-template-columns:1fr}.cr{grid-template-columns:92px 1fr auto;padding:10px 12px}.upd{font-size:11px}}
+@media(max-width:600px){.list{grid-template-columns:1fr;gap:8px}.it{padding:10px 12px;gap:10px}.it .nm{font-size:13.5px}.it .pr{font-size:15.5px}
+ .cr{grid-template-columns:86px 1fr auto;padding:9px 12px;gap:8px}.cr .p{font-size:15px}.cr .s{font-size:13px}
+ .cmp .hd{padding:10px 12px}.cmp .hd .muted{margin-left:0;width:100%}.h{font-size:14px;margin:14px 2px 8px}
+ .tiles{grid-template-columns:repeat(3,1fr);gap:8px}.tile{padding:10px}.tile .e{font-size:20px}.tile .n{font-size:12.5px;line-height:1.25}.tile .c{font-size:11px}
+ .chip{padding:6px 11px;font-size:12.5px}.bar{gap:6px}.tog,select.sel{font-size:12.5px;padding:6px 10px}
+ .ch{grid-template-columns:70px 1fr auto;padding:9px 10px}.box{padding:14px}.frm{grid-template-columns:1fr 1fr}
+ .tbl th,.tbl td{padding:8px;font-size:13px}}
 </style>
 </head>
 <body>
+<div class="hdr"><div class="row1"><span class="logo">🏷️</span><span class="brand">Çmimet në dyqane</span><span class="upd" id="upd">duke ngarkuar…</span></div></div>
 <div class="top">
-  <div class="row1"><span class="logo">🏷️</span><span class="brand">Çmimet në dyqane</span><span class="upd" id="upd">duke ngarkuar…</span></div>
   <div class="sbox">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="q" type="text" placeholder="Kërko: L3250, TN-2420, iPhone 17, SSD 1TB…" autocomplete="off" enterkeyhint="search">
+    <input id="q" type="text" placeholder="Kërko produktin… (L3250, iPhone 17, SSD)" autocomplete="off" enterkeyhint="search">
     <button class="x" id="qx" aria-label="Fshi">✕</button>
   </div>
-  <div class="nav" id="nav">
-    <button data-v="k" class="on">🔎 Kërko</button>
-    <button data-v="a">🤖 Sa ta shes?</button>
-    <button data-v="n">🔔 Ndryshimet</button>
-    <button data-v="d">🏪 Dyqanet</button>
-  </div>
 </div>
+<nav class="nav" id="nav">
+  <button data-v="k" class="on"><i>🔎</i><span>Kërko</span></button>
+  <button data-v="a"><i>🤖</i><span>Sa ta shes?</span></button>
+  <button data-v="n"><i>🔔</i><span>Ndryshimet</span></button>
+  <button data-v="d"><i>🏪</i><span>Dyqanet</span></button>
+</nav>
 
 <main>
   <div id="v-k" class="view"><div class="load"><div class="spin"></div>Duke ngarkuar çmimet…</div></div>
@@ -170,10 +185,10 @@ let D=null,P=[],HN=null;
 // ---------- të dhënat
 fetch('p.json?'+Date.now()).then(r=>r.json()).then(d=>{
   D=d;
-  P=d.p.map(r=>{const nm=r[2];return {d:r[0],l:r[1],emri:nm,c:r[3],o:r[4],s:r[5],q:r[6],lk:r[7]?(r[7].startsWith('http')?r[7]:d.h[r[0]]+r[7]):'',m:r[8],
+  P=d.p.map(r=>{const nm=String(r[2]).replace(/&amp;/g,'&').replace(/&#0?39;|&#8217;/g,"'").replace(/&quot;/g,'"').replace(/&#8211;/g,'–');return {d:r[0],l:r[1],emri:nm,c:r[3],o:r[4],s:r[5],q:r[6],lk:r[7]?(r[7].startsWith('http')?r[7]:d.h[r[0]]+r[7]):'',m:r[8],
     n:norm(nm+' '+d.d[r[0]]+' '+d.l[r[1]]),k:kod(nm)+kod(r[8])}});
   const nd=d.d.length;
-  $('#upd').innerHTML=`${P.length.toLocaleString('de-DE')} produkte · ${nd} dyqane<br>rifreskuar ${esc(d.t)}`;
+  $('#upd').textContent=`${P.length.toLocaleString('de-DE')} produkte · ${nd} dyqane · ${String(d.t).slice(11)}`;
   ndertoK();kerko();
 }).catch(e=>{$('#v-k').innerHTML='<div class="empty"><div class="e">⚠️</div>Nuk u ngarkuan të dhënat. Rifresko faqen.</div>'});
 
@@ -181,7 +196,7 @@ fetch('p.json?'+Date.now()).then(r=>r.json()).then(d=>{
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x==b));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!='v-'+b.dataset.v);
-  $('.sbox').style.display=b.dataset.v=='k'?'':'none';
+  $('.top').style.display=b.dataset.v=='k'?'':'none';
   if(b.dataset.v=='n')ndryshimet(); if(b.dataset.v=='d')dyqanet(); if(b.dataset.v=='a')asis();
   scrollTo(0,0);
 });
