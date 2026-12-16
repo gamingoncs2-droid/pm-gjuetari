@@ -165,13 +165,13 @@ function rKrk(){
   if(q.length<2){$('#rk').innerHTML='<div class="muted" style="padding:6px 2px">Shkruaj çdo produkt (printer, toner, laptop, SSD, kabllo, maus…) dhe të dalin të gjitha dyqanet që e kanë, nga më i liri te më i shtrenjti.</div>';return}
   const g={};
   for(const p of P){if(p.mungon>=2||!p.cmimi||!perputhet(p,q))continue;const k=(MOD.includes(p.lloji)&&p.modeli)||('📦 '+p.lloji);(g[k]=g[k]||[]).push(p)}
-  const gr=Object.entries(g).map(([k,ps])=>{ps.sort((a,b)=>(b.stok-a.stok)||(a.cmimi-b.cmimi));const ns=ps.filter(p=>p.stok);return {k,ps,n:new Set(ps.map(p=>p.dyqani)).size,min:Math.min(...ps.map(p=>p.cmimi)),max:Math.max(...ps.map(p=>p.cmimi)),tip:ps[0].lloji}})
+  const gr=Object.entries(g).map(([k,ps])=>{ps.sort((a,b)=>k.startsWith('📦')?(a.cmimi-b.cmimi):((b.stok-a.stok)||(a.cmimi-b.cmimi)));const ns=ps.filter(p=>p.stok);return {k,ps,n:new Set(ps.map(p=>p.dyqani)).size,min:Math.min(...ps.map(p=>p.cmimi)),max:Math.max(...ps.map(p=>p.cmimi)),tip:ps[0].lloji}})
     .sort((a,b)=>(b.n-a.n)||(a.k.length-b.k.length)).slice(0,40);
   if(!gr.length){$('#rk').innerHTML='<div class="muted">Asnjë dyqan nuk e ka këtë model (në dyqanet që vëzhgojmë).</div>';return}
   $('#rk').innerHTML=`<div class="count">${gr.length} modele u gjetën</div>`+gr.map(x=>`<div class="grp"><h3><span>${esc(x.k)} <span class="tag">${esc(x.tip)}</span></span>
-    <span class="muted">${x.n} dyqan${x.n>1?'e':''} · më i liri <b class="down">${L(x.min)}</b>${x.max>x.min?' · diferenca '+L(x.max-x.min):''}</span></h3>
+    <span class="muted">${x.n} dyqan${x.n>1?'e':''} · ${x.k.startsWith('📦')?x.ps.length+' produkte, nga më i liri':'më i liri <b class="down">'+L(x.min)+'</b>'+(x.max>x.min?' · diferenca '+L(x.max-x.min):'')}</span></h3>
     ${x.ps.map((p,i)=>`<div class="row ${p.stok&&p.cmimi==x.min?'first':''}"><div><b>${L(p.cmimi)}</b>${p.cmimi_rregullt?`<span class="old">${L(p.cmimi_rregullt)}</span>`:''}</div>
-    <div><b>${esc(p.dyqani)}</b>${p.cmimi>x.min?`<div class="up" style="font-size:12px">+${Math.round((p.cmimi-x.min)/x.min*100)}% mbi më të lirin</div>`:(x.n>1?'<div class="down" style="font-size:12px">më i liri</div>':'')}</div><div class="nm"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.emri)}</a></div>
+    <div><b>${esc(p.dyqani)}</b>${x.k.startsWith('📦')?'':p.cmimi>x.min?`<div class="up" style="font-size:12px">+${Math.round((p.cmimi-x.min)/x.min*100)}% mbi më të lirin</div>`:(x.n>1?'<div class="down" style="font-size:12px">më i liri</div>':'')}</div><div class="nm"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.emri)}</a></div>
     <div><span class="tag ${p.stok?'in':'out'}">${p.stok?'Në stok':'S’ka'}</span>${p.sasia!=null?`<div class="muted">${p.sasia} copë</div>`:''}</div></div>`).join('')}</div>`).join('');
 }
 ['#q2','#fl2','#fmulti'].forEach(s=>$(s).addEventListener('input',rKrah));

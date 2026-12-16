@@ -53,6 +53,7 @@ I_FUSHES = re.compile(r"printer|printera|fotokopj|ecotank|laserjet|deskjet|offic
 
 LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
  ("Kabllo & Adaptorë", r"\b(kab[eë]ll|kabllo|cable|kabel)\b|hdmi|\bvga\b|displayport|\bdvi\b|adapt[oe]r|konvertues|converter|\bhub\b|docking|dock station|zgjatues|priz[eë]|fish[eë]|sdoppiatore|splitter|patch cord|rj45|\botg\b"),
+ ("Çanta & Mbrojtëse", r"\b[cç]ant[eëa]|backpack|\bbag\b|sleeve|kuti mbrojt|mbrojt[eë]se (ekrani|laptopi|telefoni)|screen protector|\bcase\b (for|p[eë]r) (laptop|iphone|samsung|tablet)|cover\b"),
  ("Bateri laptopi", r"bateri.{0,25}(laptop|notebook|hp|dell|lenovo|asus|acer|toshiba|apple|macbook)|(laptop|notebook).{0,20}(bateri|battery)|battery (for|per|për) "),
  ("Karikues laptopi", r"karikues.{0,25}(laptop|notebook|hp|dell|lenovo|asus|acer|macbook|usb-?c \d+w)|(laptop|notebook).{0,20}(karikues|charger|adapter)|ac adapter"),
  ("Tastierë & Maus", r"\bmaus\b|\bmouse\b|tastier|keyboard|mousepad|maus ?pad"),
