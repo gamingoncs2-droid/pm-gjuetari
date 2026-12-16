@@ -90,6 +90,8 @@ EUR_LEK = 91
 
 def lloji(emri, kat=""):
     t = f"{emri} {kat}"
+    if re.search(r"\b(case|kas[eë])\b", emri, re.I) and re.search(r"tower|\batx\b|\bitx\b|midi|mid-tower|gaming case|pc case", emri, re.I):
+        return "Komponentë PC"
     if CANTA.search(emri) and not re.match(r"\s*(laptop|notebook|kompjuter|telefon|tablet)\b", emri, re.I):
         return "Çanta & Mbrojtëse"
     if re.search(r"\b3d\b|filament|resin", emri, re.I):
