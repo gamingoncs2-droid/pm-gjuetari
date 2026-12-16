@@ -178,7 +178,7 @@ Promise.all([fetch('produktet.json?'+Date.now()).then(r=>r.json()),fetch('ndrysh
     [P.filter(p=>p.mungon<2).length,'produkte gjithsej'],[pr.length,'printera'],[tn.length,'tonera / bojëra'],[dy.length,'dyqane'],
     [jave.filter(n=>n.lloji=='ÇMIMI').length,'ndryshime çmimi këtë javë'],[jave.filter(n=>n.lloji=='I RI').length,'produkte të reja këtë javë']
   ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
-  rProd();rKrah();rNdr();rAsis();
+  rProd();rKrah();rNdr();rAsis();rKrk();
 });
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
