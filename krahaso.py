@@ -32,6 +32,9 @@ PAT = [
     ("Samsung",  r'\b(MLT[- ]?D\d{3}[A-Z])\b'),
     ("Lexmark",  r'\b(\d{2}[A-Z]\d{4})\b'),
 ]
+# dyqane jashtë Shqipërisë — çmimet e tyre nuk vlejnë si referencë për tregun shqiptar
+KOSOVE = {"Gjirafa50", "GjirafaMall"}
+
 TIPI_RX = re.compile(r"toner|boj|kartu|ink\b|cartridge|drum|daulle|shishe|bottle", re.I)
 ORIGJINAL_RX   = re.compile(r"origjinal|original|\bOEM\b|genuine", re.I)
 KOMPATIBEL_RX  = re.compile(r"kompatib|compatible|alternativ|rigjeneruar|remanufact|refill|rimbush", re.I)
@@ -71,15 +74,18 @@ def ndertо(items):
             "stok": bool(i.get("stok")), "link": i.get("link") or "",
             "marka": marka, "lloji": lloji_i(emri),
             "pakete": bool(PAKETE_RX.search(emri)),
+            "jashte": (i.get("dyqani") in KOSOVE),
         })
 
     out = []
     for kod, lista in grupe.items():
         dyqane = {x["dyqani"] for x in lista}
+        dyqane_al = {x["dyqani"] for x in lista if x["dyqani"] not in KOSOVE}
         if len(dyqane) < 2:
             continue
         lista.sort(key=lambda x: x["cmimi"])
-        njesi = [x for x in lista if not x["pakete"]] or lista
+        njesi = [x for x in lista if not x["pakete"] and not x["jashte"]] or \
+                [x for x in lista if not x["pakete"]] or lista
         komp = [x["cmimi"] for x in njesi if x["lloji"] == "kompatibël"]
         orig = [x["cmimi"] for x in njesi if x["lloji"] == "origjinal"]
         tjera = [x["cmimi"] for x in njesi]
@@ -88,6 +94,7 @@ def ndertо(items):
             "kodi": kod,
             "marka": lista[0]["marka"],
             "dyqane": len(dyqane),
+            "dyqane_al": len(dyqane_al),
             "me_lire": tjera[0],
             "me_shtrenjte": tjera[-1],
             "mesatarja": round(st.median(tjera)),
@@ -134,21 +141,38 @@ tr.best td.c{color:var(--ok)}
 .tag{font-size:11px;color:var(--txt2)}
 .hidden{display:none}
 .none{color:var(--txt2);padding:30px 0;text-align:center}
+.filtra{margin-top:9px;font-size:13.5px;color:var(--txt2)}
+.filtra label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;line-height:1.3}
+.filtra input{flex:none;margin:0;width:16px;height:16px}
+.jashte td{opacity:.55}
 a{color:inherit}
 </style></head><body>
 <div class="wrap">
 <h1>Krahasimi i çmimeve</h1>
-<p class="sub">__N__ kode tonerësh e bojrash që shiten në më shumë se një dyqan shqiptar · përditësuar __KUR__</p>
-<div class="search"><input id="q" type="search" placeholder="Shkruaj kodin ose markën — p.sh. CE285A, TN2320, Epson" autocomplete="off"></div>
+<p class="sub" id="sub">…</p>
+<div class="search"><input id="q" type="search" placeholder="Shkruaj kodin ose markën — p.sh. CE285A, TN2320, Epson" autocomplete="off">
+<div class="filtra"><label><input type="checkbox" id="vetemal" checked> Vetëm dyqanet në Shqipëri</label></div></div>
 <div id="out"></div>
 </div>
 <script>
-var D=__DATA__;
-var out=document.getElementById('out'), q=document.getElementById('q');
+var D=__DATA__, KUR='__KUR__';
+var out=document.getElementById('out'), q=document.getElementById('q'), vAL=document.getElementById('vetemal');
 function lek(n){return n.toLocaleString('sq-AL')+' L'}
 function card(g){
+  var vetem=vAL.checked;
+  var oferta=g.oferta.filter(function(o){return !vetem || !o.jashte});
   var d=document.createElement('div'); d.className='card';
   var h=document.createElement('div'); h.className='head';
+  var njesi=oferta.filter(function(o){return !o.pakete});
+  if(!njesi.length) njesi=oferta;
+  var ck=njesi.filter(function(o){return o.lloji==='kompatibël'}).map(function(o){return o.cmimi});
+  var og=njesi.filter(function(o){return o.lloji==='origjinal'}).map(function(o){return o.cmimi});
+  var all=njesi.map(function(o){return o.cmimi});
+  g={kodi:g.kodi,marka:g.marka,
+     komp: ck.length?[Math.min.apply(0,ck),Math.max.apply(0,ck)]:null,
+     orig: og.length?[Math.min.apply(0,og),Math.max.apply(0,og)]:null,
+     me_lire: Math.min.apply(0,all), me_shtrenjte: Math.max.apply(0,all),
+     dyqane: new Set(oferta.map(function(o){return o.dyqani})).size, oferta: oferta};
   var pj=[];
   if(g.komp) pj.push('kompatibël '+lek(g.komp[0])+(g.komp[1]!==g.komp[0]?'–'+lek(g.komp[1]):''));
   if(g.orig) pj.push('origjinal '+lek(g.orig[0])+(g.orig[1]!==g.orig[0]?'–'+lek(g.orig[1]):''));
@@ -163,7 +187,7 @@ function card(g){
   var iBest=g.oferta.findIndex(function(o){return o.stok && !o.pakete});
   if(iBest<0) iBest=0;
   g.oferta.forEach(function(o,idx){
-    rows+='<tr class="'+(idx===iBest?'best':'')+'"><td>'+o.dyqani+(o.stok?'':' <span class="tag">· pa stok</span>')+'</td>'+
+    rows+='<tr class="'+(idx===iBest?'best':(o.jashte?'jashte':''))+'"><td>'+o.dyqani+(o.stok?'':' <span class="tag">· pa stok</span>')+'</td>'+
       '<td>'+(o.link?'<a href="'+o.link+'" target="_blank" rel="noopener">'+o.emri+'</a>':o.emri)+
       (o.lloji!=='i papërcaktuar'?' <span class="tag">· '+o.lloji+'</span>':'')+
       (o.pakete?' <span class="tag">· paketë</span>':'')+'</td>'+
@@ -176,16 +200,20 @@ function card(g){
 function vizato(){
   var s=q.value.trim().toUpperCase().replace(/[\s-]/g,'');
   var lista=D;
-  if(s) lista=D.filter(function(g){
+  if(vAL.checked) lista=lista.filter(function(g){return g.dyqane_al>=2});
+  if(s) lista=lista.filter(function(g){
     return g.kodi.indexOf(s)>-1 || (g.marka||'').toUpperCase().indexOf(s)>-1 ||
            g.oferta.some(function(o){return o.emri.toUpperCase().replace(/[\s-]/g,'').indexOf(s)>-1});
   });
   out.innerHTML='';
+  var sub=document.getElementById('sub');
+  if(sub) sub.textContent=lista.length+' kode tonerësh e bojrash që shiten në më shumë se një dyqan'+
+    (vAL.checked?' shqiptar':'')+' · përditësuar '+KUR;
   if(!lista.length){out.innerHTML='<p class="none">Asgjë nuk u gjet për “'+q.value+'”.</p>';return}
   lista.slice(0,200).forEach(function(g){out.appendChild(card(g))});
   if(lista.length>200){var p=document.createElement('p');p.className='none';p.textContent='…dhe '+(lista.length-200)+' të tjera. Ngushto kërkimin.';out.appendChild(p)}
 }
-q.addEventListener('input',vizato); vizato();
+q.addEventListener('input',vizato); vAL.addEventListener('change',vizato); vizato();
 </script></body></html>"""
 
 if __name__ == "__main__":
