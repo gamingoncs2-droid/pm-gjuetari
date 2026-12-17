@@ -15,10 +15,10 @@ jobs:
     steps:
       - name: Nis vëzhguesin e dyqaneve
         run: gh workflow run dyqanet.yml
-      - name: Nis radarin e tenderave (mëngjes, 07-10 në Tiranë)
+      - name: Nis radarin e tenderave dhe të renditjes në Google (mëngjes, 07-10 në Tiranë)
         run: |
           h=$(TZ=Europe/Tirane date +%H)
-          if [ "$h" -ge 7 ] && [ "$h" -lt 10 ]; then gh workflow run tendera.yml; fi
+          if [ "$h" -ge 7 ] && [ "$h" -lt 10 ]; then gh workflow run tendera.yml; gh workflow run radari.yml; fi
       - name: Prit 3 orë
         run: sleep 10500
       - name: Nis orën përsëri

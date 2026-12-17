@@ -1,0 +1,36 @@
+name: Radari i renditjes (Google)
+
+on:
+  schedule:
+    - cron: "40 6 * * *"      # 07:40 në Tiranë (rezervë; e nis edhe "Ora")
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: {group: radari, cancel-in-progress: false}
+
+jobs:
+  raporti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Instalo
+        run: pip install -r requirements-radari.txt
+      - name: Dërgo raportin
+        env:
+          GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
+          TG_TOKEN:    ${{ secrets.TG_TOKEN }}
+          TG_CHAT:     ${{ secrets.TG_CHAT }}
+          GSC_SITE:    ${{ vars.GSC_SITE }}
+        run: python radari_renditjes.py
+      - name: Ruaj gjendjen
+        run: |
+          [ -f radari_gjendja.json ] || exit 0
+          git config user.name pm-gjuetari; git config user.email pm-gjuetari@users.noreply.github.com
+          git add radari_gjendja.json
+          git commit -m "Radari i renditjes $(date +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done
