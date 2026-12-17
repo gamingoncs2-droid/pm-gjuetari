@@ -25,10 +25,13 @@ jobs:
           TG_CHAT: ${{ secrets.TG_CHAT }}
           FAQJA: https://gamingoncs2-droid.github.io/pm-gjuetari/
         run: python vezhguesi.py
+
+      - name: Krahaso çmimet
+        run: python krahaso.py
       - name: Ruaj të dhënat
         run: |
           git config user.name "pm-gjuetari"
           git config user.email "pm-gjuetari@users.noreply.github.com"
-          git add docs/produktet.json docs/ndryshimet.json docs/p.json docs/n.json
+          git add docs/produktet.json docs/ndryshimet.json docs/p.json docs/n.json docs/krahaso.html docs/krahasimi.json
           git commit -qm "Dyqanet $(date +%d.%m.%Y-%H:%M)" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
