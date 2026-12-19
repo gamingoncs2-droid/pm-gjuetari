@@ -1,0 +1,72 @@
+{
+  "_shenim": "Kostot reale te P&M Servis. Ndryshoji kur te dish shifrat e verteta — raporti i perdor pikerisht keto.",
+
+  "valuta": {
+    "lek_per_usd": 95.0,
+    "lek_per_eur": 101.0,
+    "_burimi": "vendos kursin qe perdor banka jote; keto jane te perafert"
+  },
+
+  "kanalet_e_furnizimit": {
+    "shqiperi_shumice": {
+      "emri": "Shumice ne Shqiperi (Alba Toner, Toner & Toner)",
+      "kohe_dorezimi_dite": 1,
+      "transport_perqind": 0.0,
+      "dogane_perqind": 0.0,
+      "zbritje_nga_cmimi_i_rafit": 0.35,
+      "_shenim": "zbritje_nga_cmimi_i_rafit = sa poshte cmimit te rafit blihet me shumice. VLERESIM, jo i konfirmuar."
+    },
+    "import_be": {
+      "emri": "Import nga BE (Itali, Holande)",
+      "kohe_dorezimi_dite": 7,
+      "transport_perqind": 0.08,
+      "dogane_perqind": 0.0,
+      "_shenim": "Shqiperia ka MSA me BE-ne: dogana 0% per mallra me origjine BE me EUR.1. Transporti me kamion."
+    },
+    "import_kine": {
+      "emri": "Import nga Kina (Ninestar/G&G, FOB Zhuhai)",
+      "kohe_dorezimi_dite": 40,
+      "transport_perqind": 0.18,
+      "dogane_perqind": 0.065,
+      "_shenim": "Dogana per tonera/kartuca nga Kina. KONFIRMOJE me doganierin perpara se ta besosh."
+    }
+  },
+
+  "tvsh": 0.20,
+  "tvsh_rimbursohet": true,
+  "_tvsh_shenim": "Nese je i regjistruar per TVSH, TVSH-ja ne blerje zbritet — pra nuk eshte kosto reale. Vendos false nese nuk je.",
+
+  "kosto_financiare": {
+    "garanci_oferte_perqind": 0.02,
+    "garanci_kontrate_perqind": 0.10,
+    "kosto_vjetore_e_parase": 0.12,
+    "dite_deri_ne_pagese": 60,
+    "_shenim": "Garancia e ofertes dhe e kontrates bllokojne para. Shteti paguan me vonese."
+  },
+
+  "kosto_operative": {
+    "transport_brenda_vendit_lek": 2000,
+    "ore_pune_per_dorezim": 4,
+    "cmimi_ores_lek": 1500,
+    "sla_perqind_e_kontrates": 0.03,
+    "_shenim": "sla = sa te kushton mirembajtja/garancia gjate kontrates"
+  },
+
+  "pragjet_e_vendimit": {
+    "marzh_neto_minimal": 0.15,
+    "marzh_neto_i_mire": 0.25,
+    "fond_minimal_lek": 150000,
+    "ofertues_maksimal": 25,
+    "_shenim": "Nen marzh_neto_minimal -> NO-GO. Mbi marzh_neto_i_mire -> GO."
+  },
+
+  "oav": {
+    "pragu_i_dyshimit": 0.10,
+    "_shenim": "Nese oferta bie nen percentilin P10 te zbritjeve historike te kategorise, shenohet rrezik OAV (oferte anomalisht e ulet)."
+  },
+
+  "recency": {
+    "gjysme_jeta_dite": 365,
+    "_shenim": "Te dhenat e vjetra peshojne me pak. 365 dite = pas nje viti nje tender peshon gjysmen."
+  }
+}
