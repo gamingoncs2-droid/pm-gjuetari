@@ -243,6 +243,30 @@ def radari_tenderave(cfg, gj):
         shto("🏆 KUSH FITOI (tonera/printera)", rez[:6])
     fitues_pare |= {r.get("Numri_i_references", "").strip() for r in rreshtat if r.get("Fituesi")}
 
+    # --- gjithmonë: tenderat që mbyllen së shpejti (kujtesë e përditshme)
+    afer = []
+    for r in sorted(hapur, key=lambda r: (data(r.get("Data_e_mbylljes", "")) or sot)):
+        mb = data(r.get("Data_e_mbylljes", ""))
+        if not mb:
+            continue
+        ditet = (mb - sot).days
+        if 0 <= ditet <= 7:
+            f, z, h = oferta(r)
+            ofro = f * (1 - z - cfg.get("ZBRITJE_SHTESE", 0.02))
+            sa = "MBYLLET SOT" if ditet == 0 else ("nesër" if ditet == 1 else f"pas {ditet} ditësh")
+            para = f"\n     📊 herën e kaluar e fitoi {pastro(h[-1][1])}" if h else ""
+            afer.append(rresht_tenderi(r, f, ofro, f"\n     ⏳ {sa}" + para))
+    shto("⏳ MBYLLEN BRENDA JAVËS", afer)
+
+    # --- gjithmonë: një rresht gjendjeje, që heshtja të mos ngatërrohet me prishje
+    nga_kat = {}
+    for r in hapur:
+        nga_kat[r["_kat"]] = nga_kat.get(r["_kat"], 0) + 1
+    permbledhje_kat = " · ".join(f"{k} {v}" for k, v in sorted(nga_kat.items(), key=lambda x: -x[1]))
+    shto("📡 GJENDJA", [f"{len(hapur)} tendera të hapur · {len(afer)} mbyllen brenda javës"
+                       + (f"\n{permbledhje_kat}" if permbledhje_kat else "")
+                       + "\nLista e plotë: tenderat_e_hapur.csv"])
+
     # --- herën e parë: vetëm 10 tenderat e hapur me fondin më të madh
     if hera_pare:
         rreshta = []
