@@ -3,16 +3,16 @@ ADD GROUP;05.02.2024;Drejtoria Rajonale e Shërbimit Veterinar dhe Mbrojtjes së
 ADD GROUP;04.03.2024;Drejtoria e Ndihmes Juridike Falas;Blerje bojë për printer dhe fotokopje;364900;200500;45%;20;🖨️ TONER / BOJË
 ADD GROUP;20.03.2024;Drejtoria e Ndihmes Juridike Falas;Blerje bojë për printer dhe fotokopje;405700;202890;50%;23;🖨️ TONER / BOJË
 ADD GROUP;25.03.2024;Bashkia Devoll;Blerje Tonera;765350;382675;50%;19;🖨️ TONER / BOJË
-ADD GROUP;23.04.2024;Qendra e Sherbimit  dhe Administrimit te Mjeteve te Transportit te Policise se Shtetit;Materiale per funksionimin e pajisjeve te zyres;492333;246500;50%;27;🖨️ TONER / BOJË
 ADD GROUP;23.04.2024;Qendra Kombetare e Transfuzionit te Gjakut Tirane;"“Blerje bojra printeri,fotokopje""";398300;199150;50%;26;🖨️ TONER / BOJË
+ADD GROUP;23.04.2024;Qendra e Sherbimit  dhe Administrimit te Mjeteve te Transportit te Policise se Shtetit;Materiale per funksionimin e pajisjeve te zyres;492333;246500;50%;27;🖨️ TONER / BOJË
 ADD GROUP;15.05.2024;Njesia Vendore e Kujdesit Shendetesor Tirane;Blerje tonera;0;250000;;26;🖨️ TONER / BOJË
 ADD GROUP;24.05.2024;Drejtoria e Sherbimit te Trupit Diplomatik;Blerje tonera për printer;60200;60000;0%;25;🖨️ TONER / BOJË
 ADD GROUP;29.05.2024;Bashkia Kukes;Blerje drum dhe toner per fotokopje;516000;333800;35%;25;🖨️ TONER / BOJË
 ADD GROUP;31.07.2024;Bashkia Devoll;Blerje Drum Tonera;448600;344800;23%;12;🖨️ TONER / BOJË
 ADD GROUP;29.08.2024;Bashkia Puke;Blerje tonera per printera dhe fotokopje, Bashkia Puke,sipas fteses per oferte;220000;132000;40%;23;🖨️ TONER / BOJË
 ADD GROUP;04.09.2024;Drejtoria Rajonale e Agjencisë Kombëtare të Punësimit dhe Aftësive Elbasan;Kancelari dhe tonera;545554;338000;38%;22;🖨️ TONER / BOJË
-ADD GROUP;11.09.2024;Drejtoria e Sherbimit Spitalor Kukes;Blerje  boja printeri  për nevoja te  Drejtorinë e Shërbimit Spitalor Kukes;249663;175000;30%;20;🖨️ TONER / BOJË
 ADD GROUP;11.09.2024;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit  Vlore;Materiale per funksionimin e zyres (Toner Drum);200000;128890;36%;18;🖨️ TONER / BOJË
+ADD GROUP;11.09.2024;Drejtoria e Sherbimit Spitalor Kukes;Blerje  boja printeri  për nevoja te  Drejtorinë e Shërbimit Spitalor Kukes;249663;175000;30%;20;🖨️ TONER / BOJË
 ADD GROUP;13.09.2024;Ndermarrja e Pastrimit Kamez;Blerje Printera e Fotokopje Loti II-te;419168;304400;27%;7;📠 PRINTER / FOTOKOPJE
 ADD GROUP;19.09.2024;Reparti Ushtarak Nr.6680;Blerje materiale per funksionimin e pajisjeve te zyrave ( tonera);410875;205438;50%;27;🖨️ TONER / BOJË
 ADD GROUP;26.09.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Elbasan;Bleje boje dhe leter;390000;334800;14%;25;🖨️ TONER / BOJË
@@ -499,8 +499,8 @@ BLUEPRINT TECHNOLOGIES;18.11.2024;Agjencia Rajonale e Mjedisit Fier/Vlore/Gjirok
 BLUEPRINT TECHNOLOGIES;19.11.2024;Njesia Vendore e Kujdesit Shendetesor Tropoje;Blerje paisje elektronike;116767;116760;0%;20;💻 PC / LAPTOP
 BLUEPRINT TECHNOLOGIES;19.11.2024;Prokuroria e Rrethit Gjyqesor Shkoder;Sherbim, mirembatje  pasije fotokopje Kyocera TASKalfa 6002i dhe Kyocera 3212i;145000;140000;3%;5;🔧 SERVIS / MIRËMBAJTJE
 BLUEPRINT TECHNOLOGIES;19.11.2024;Bashkia Dropull;Inventar ekonomik (pajisje elektronike);149000;83334;44%;20;💻 PC / LAPTOP
-BLUEPRINT TECHNOLOGIES;19.11.2024;Sherbimi i Proves;Blerje Tonera per Printera e Fotokopje, per nevoja te institucionit;500000;365000;27%;24;🖨️ TONER / BOJË
 BLUEPRINT TECHNOLOGIES;19.11.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Berat;Bojë për Printim dhe Fotokopje;83333;76900;8%;20;🖨️ TONER / BOJË
+BLUEPRINT TECHNOLOGIES;19.11.2024;Sherbimi i Proves;Blerje Tonera per Printera e Fotokopje, per nevoja te institucionit;500000;365000;27%;24;🖨️ TONER / BOJË
 BLUEPRINT TECHNOLOGIES;19.11.2024;Prokuroria e Rrethit Gjyqesor Vlore;Shpenzime për mirëmbajtjen e aparateve dhe pajisjeve te zyrave;145000;144200;1%;6;🔧 SERVIS / MIRËMBAJTJE
 BLUEPRINT TECHNOLOGIES;21.11.2024;Drejtoria Rajonale Formimit Profesional Publik Gjirokaster;Blerje kompjutera per zyra;262944;131472;50%;32;📠 PRINTER / FOTOKOPJE
 BLUEPRINT TECHNOLOGIES;25.11.2024;Komisariati I Policise Tropoje;Tonera printerash dhe fotokopjesh;35000;22850;35%;12;🖨️ TONER / BOJË
@@ -510,8 +510,8 @@ BLUEPRINT TECHNOLOGIES;02.12.2024;Agjencia Shqiptare e Zhvillimit te Investimeve
 BLUEPRINT TECHNOLOGIES;02.12.2024;Drejtoria e Pergjithshme e Akreditimit;Blerje pajisje elektronike dhe telekomunikacioni;368357;262700;29%;24;💻 PC / LAPTOP
 BLUEPRINT TECHNOLOGIES;03.12.2024;Njesia Vendore e Kujdesit Shendetesor Fier;Furnizime te tjera zyre;230096;115048;50%;21;📎 KANCELARI (shpesh ka edhe tonera)
 BLUEPRINT TECHNOLOGIES;04.12.2024;Shoqëria Rajonale Ujësjellës Kanalizime Berat SH.A;Blerje tonera per fotokopje dhe printera;89517;61200;32%;26;🖨️ TONER / BOJË
-BLUEPRINT TECHNOLOGIES;05.12.2024;Agjencia Kombetare e Mbrojtjes Civile;Blerje Tonera dhe drum për Printera për nevojat e AKMC;399300;200000;50%;15;🖨️ TONER / BOJË
 BLUEPRINT TECHNOLOGIES;05.12.2024;Drejtoria Vendore e Policisë Kukës;Blerje bojë/toner për printer dhe fotokopje;62467;31250;50%;16;🖨️ TONER / BOJË
+BLUEPRINT TECHNOLOGIES;05.12.2024;Agjencia Kombetare e Mbrojtjes Civile;Blerje Tonera dhe drum për Printera për nevojat e AKMC;399300;200000;50%;15;🖨️ TONER / BOJË
 BLUEPRINT TECHNOLOGIES;10.12.2024;Prefekti i Qarkut Vlore;Blerje pajisje kompjuterike;403204;201602;50%;30;💻 PC / LAPTOP
 BLUEPRINT TECHNOLOGIES;11.12.2024;Drejtoria Rajonale Formimit Profesional Publik Gjirokaster;Blerje kompjutera zyre;131472;65736;50%;19;📠 PRINTER / FOTOKOPJE
 BLUEPRINT TECHNOLOGIES;12.12.2024;Drejtoria Vendore e Policisë Kukës;Riparim Printera dhe fotokopje;25600;22000;14%;4;🔧 SERVIS / MIRËMBAJTJE
@@ -727,8 +727,8 @@ COLOMBO;09.10.2026;Reparti Ushtarak 4002;Blerje materiale ne sherbimin e nderlid
 COLOMBO;27.10.2026;Bashkia Cerrik;Blerje bojra per bashkine Cerrik;297000;149500;50%;35;🖨️ TONER / BOJË
 COLOMBO;11.11.2026;Agjencia e Administrimit te Pasurive te Sekuestruara dhe te Konfiskuara;Blerje tonera për printera dhe fotokopje 2;559667;279850;50%;24;🖨️ TONER / BOJË
 COLOMBO;17.11.2026;Instituti i Integrimit te Perndjekurve Politike;Blerje materiale kancelarie dhe tonera;193362;110000;43%;23;🖨️ TONER / BOJË
-COLOMBO;26.11.2026;Shkolla me Status të Veçantë “Benardina Qerraxhia”;Blerje toner per printer;100100;50120;50%;26;🖨️ TONER / BOJË
 COLOMBO;26.11.2026;Ujesjelles-Kanalizime Kamez Sh.a;Mirembajtje printeri dhe paisje kompjuterike;800000;455000;43%;21;🖨️ TONER / BOJË
+COLOMBO;26.11.2026;Shkolla me Status të Veçantë “Benardina Qerraxhia”;Blerje toner per printer;100100;50120;50%;26;🖨️ TONER / BOJË
 COLOMBO;04.12.2026;Agjencia e Inteligjencës Financiare;Blerje Tonera;998299;499150;50%;23;🖨️ TONER / BOJË
 COLOMBO;09.12.2026;Drejtoria Vendore e ASHK-se Diber;Blerje bojra/tonera , per ASHK Diber viti 2026;496400;249000;50%;28;🖨️ TONER / BOJË
 INFOSOFT BUSINESS  SOLUTIONS;20.06.2024;Bashkia Fier;“Mirembajtje e Sistemit të Taksave dhe Tarifave Vendore, TAIS”,;2000000;0;;1;💿 SOFTUER / LICENSA
@@ -801,13 +801,13 @@ INFOSOFT OFFICE;29.02.2024;Bashkia Selenice;Blerje bojra printeri e kancelari;10
 INFOSOFT OFFICE;04.03.2024;Drejtoria e Spitalit Rajonal Diber;Blerje materiale kancelarie dhe tonera per Spitalin Rajonal Diber;998250;500000;50%;22;🖨️ TONER / BOJË
 INFOSOFT OFFICE;05.03.2024;Qendra Spitalore Rajonale e Tiranes Shefqet Ndroqi;“Blerje Kancelari dhe letër” në Q.S.R.T. “Shefqet Ndroqi”;999278;812700;19%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;05.03.2024;Drejtoria e Pergjithshme e Taksave dhe e Tarifave Vendore Tirane;Blerje Leter A4;1666476;1243322;25%;3;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;06.03.2024;Inspektorati Shteteror Teknik dhe Industrial;Blerje materiale kancelarie;816149;487000;40%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.03.2024;Drejtoria e Policise Qarkut Lezhe;Blerje materiale kancelarike;322813;199700;38%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.03.2024;Agjencia per Zhvillim Bujqesor dhe Rural;Shpenzime per materiale kancelarie;999474;697000;30%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.03.2024;Bashkia Devoll;Blerje Kancelari;704120;591000;16%;16;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;06.03.2024;Inspektorati Shteteror Teknik dhe Industrial;Blerje materiale kancelarie;816149;487000;40%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.03.2024;Bashkia Mat;Blerje kancelari;967680;788514;19%;3;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;07.03.2024;Drejtoria e Pergjithshme e Metrologjise dhe Kalibrimit;Blerje Kancelarie, për vitin 2024;353625;315000;11%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.03.2024;Drejtoria e Policise Qarkut Vlore;Blerje materiale kancelarie;833284;491000;41%;11;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;07.03.2024;Drejtoria e Pergjithshme e Metrologjise dhe Kalibrimit;Blerje Kancelarie, për vitin 2024;353625;315000;11%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.03.2024;Zyra e Prokurorit te Pergjithshem;“Blerje materiale kancelarie”;344286;311000;10%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;08.03.2024;Gjykata e Rrethit Gjyqesor Korce;Blerje tonera per printera dhe fotokopje;265833;141000;47%;21;🖨️ TONER / BOJË
 INFOSOFT OFFICE;08.03.2024;Shoqëria Rajonale Ujësjellës Kanalizime Elbasan SH.A;Blerje materiale kancelarie për nevojat e shoqërisë;1499601;816838;46%;3;📎 KANCELARI (shpesh ka edhe tonera)
@@ -823,8 +823,8 @@ INFOSOFT OFFICE;19.03.2024;Drejtoria e Pergjithshme e Agjencise Shteterore e Kad
 INFOSOFT OFFICE;21.03.2024;Prefekti i Qarkut Vlore;Kancelari;198577;131000;34%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.03.2024;Komisioneri per mbrojtjen nga diskriminimi;Blerje bazë materiale për institucionin e Komisionerit” (Kancelari);349694;297000;15%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.03.2024;Teatri Kombetar;Blerje materiale kancelarike;200000;111000;44%;21;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;26.03.2024;Agjencia per Mbeshtetjen e Veteqeverisjes Vendore;Blerje materiale kancelarie;384000;355000;8%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.03.2024;Reparti Ushtarak Nr. 6690;Blerje materiale kancelarike;496350;250000;50%;19;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;26.03.2024;Agjencia per Mbeshtetjen e Veteqeverisjes Vendore;Blerje materiale kancelarie;384000;355000;8%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.03.2024;Njesia Vendore e Kujdesit Shendetesor Elbasan;Blerje kancelarie;500000;250000;50%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.03.2024;Bashkia Permet;Blerje Kancelari;492132;449800;9%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;27.03.2024;Bashkia Fier;“Blerje kancelari dhe letër”;6663956;5517000;17%;4;📎 KANCELARI (shpesh ka edhe tonera)
@@ -836,8 +836,8 @@ INFOSOFT OFFICE;02.04.2024;Drejtoria e Pergjithshme e Agjencise Shteterore e Kad
 INFOSOFT OFFICE;02.04.2024;Kolegji i Posaçem i Apelimit;Blerje kancelari dhe leter;568550;456600;20%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;05.04.2024;Bashkia Sarande;Kancelari;1000000;757700;24%;23;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;08.04.2024;Agjencia e Mbikeqyerjes dhe Kontrollit;Blerje kancelari dhe bojra;416666;208333;50%;22;🖨️ TONER / BOJË
-INFOSOFT OFFICE;08.04.2024;Prokuroria e Rrethit Gjyqesor Tirane;Blerje te artikujve kancelari;990000;747000;25%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;08.04.2024;Reparti I Policise RENEA Tirane;KANCELARI;131250;95970;27%;24;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;08.04.2024;Prokuroria e Rrethit Gjyqesor Tirane;Blerje te artikujve kancelari;990000;747000;25%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;08.04.2024;Qendra Komunitare për Personat me Aftësi të Kufizuar Tiranë;Kancelari;225000;141000;37%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.04.2024;Bashkia Korce;LOTI II-BOJE PRINTERI DHE FOTOKOPJE;973267;587000;40%;8;🖨️ TONER / BOJË
 INFOSOFT OFFICE;09.04.2024;Bashkia Korce;LOTI I –KANCELARI DHE LETER;1056371;731523;31%;4;🖨️ TONER / BOJË
@@ -845,9 +845,9 @@ INFOSOFT OFFICE;12.04.2024;Universiteti i Arteve;Blerje toner për printer dhe f
 INFOSOFT OFFICE;12.04.2024;Agjencia Ekonomike Mbeshtetese;Blerje Leter Termike;725000;411000;43%;22;🧾 KASË FISKALE / ETIKETA
 INFOSOFT OFFICE;15.04.2024;Drejtoria Rajonale e Kufirit dhe Migracionit Kukes;Blerje Kancelarie;333333;191000;43%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.04.2024;Drejtoria e Pergjithshme e Objekteve Publike Tirane;Blerje kancelari;1556550;0;;2;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;17.04.2024;Drejtoria Rajonale e Trashegimise Kulturore Berat;Blerje kancelarie;210000;135000;36%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.04.2024;Keshilli i Larte i Prokurorise;Blerje kancelarie dhe letër;819328;587000;28%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.04.2024;Nderrmarrja e Sherbimeve dhe Puneve Publike;Blerje material kancelarie;691832;347000;50%;25;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;17.04.2024;Drejtoria Rajonale e Trashegimise Kulturore Berat;Blerje kancelarie;210000;135000;36%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.04.2024;Gjykata Administrative e Shkallës së Parë Lushnje;Blerje Tonerash;408247;231000;43%;19;🖨️ TONER / BOJË
 INFOSOFT OFFICE;18.04.2024;Kontrolli i Larte i Shtetit;Kancelari;747820;481000;36%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;18.04.2024;Qendra e Transferimit Te Teknologjive Bujqesore Fushe Kruje;Blerje materiale kancelarie;262957;157000;40%;22;📎 KANCELARI (shpesh ka edhe tonera)
@@ -860,15 +860,15 @@ INFOSOFT OFFICE;23.04.2024;Agjencia Rajonale e Ekstensionit Bujqesor Korçe;Bler
 INFOSOFT OFFICE;23.04.2024;Gjykata e Rrethit Gjyqesor Fier;Blerje Leter dhe Kancelari;999860;837000;16%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.04.2024;Gjykata e Rrethit Gjyqesor Durres;Blerje mallra Letër A4 për paisjet për printera e fotokopje, etj për nevoja të Gjykatës së Shkallës së Parë të Juridiksionit të Përgjithshëm Durrës;387000;341850;12%;9;📠 PRINTER / FOTOKOPJE
 INFOSOFT OFFICE;23.04.2024;Inspektorati Qendror;Blerje toner për printer, fotokopje për Inspektoratin Qendror;200000;100000;50%;21;🖨️ TONER / BOJË
-INFOSOFT OFFICE;24.04.2024;Qendra e Sherbimit  dhe Administrimit te Mjeteve te Transportit te Policise se Shtetit;Blerje Kancelari;344988;222000;36%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;24.04.2024;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Elbasan;Materiale Kancelarike;150000;119000;21%;12;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;24.04.2024;Qendra e Sherbimit  dhe Administrimit te Mjeteve te Transportit te Policise se Shtetit;Blerje Kancelari;344988;222000;36%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;24.04.2024;Inspektorati Shteteror Shendetesor Dega Elbasan;Blerje artikuj kancelarie per vitin 2024;158333;139000;12%;16;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;25.04.2024;Akademia e Shkencave;Blerje materiale kancelerie;284468;174700;39%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.04.2024;Komanda Mbeshtetese, Reparti Ushtarak Nr. 4001;BLERJE MATERIALE PËR MIRËMBAJTJEN E  PAISJEVE TË ZYRËS;513900;500000;3%;20;🔧 SERVIS / MIRËMBAJTJE
-INFOSOFT OFFICE;25.04.2024;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Durres;Blerje kancelari;602660;557000;8%;14;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;25.04.2024;Akademia e Shkencave;Blerje materiale kancelerie;284468;174700;39%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.04.2024;Drejtoria e Ndihmes Juridike Falas;Blerje materiale kancelarie dhe letër printimi;342233;271000;21%;13;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;26.04.2024;Drejtoria e Sherbimit Spitalor Mirdite;Blerje Kancelari e Tonera per Printerat”, per nevojat e Spitalit Mirdite.;300000;205000;32%;17;🖨️ TONER / BOJË
+INFOSOFT OFFICE;25.04.2024;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Durres;Blerje kancelari;602660;557000;8%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.04.2024;Drejtoria e Pergjithshme e Taksave dhe e Tarifave Vendore Tirane;Blerje kancelarie;999348;647000;35%;16;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;26.04.2024;Drejtoria e Sherbimit Spitalor Mirdite;Blerje Kancelari e Tonera per Printerat”, per nevojat e Spitalit Mirdite.;300000;205000;32%;17;🖨️ TONER / BOJË
 INFOSOFT OFFICE;26.04.2024;Autoriteti i Mediave Audiovizive;“Blerje HDD, SSD, RAM”;935667;741000;21%;24;💻 PC / LAPTOP
 INFOSOFT OFFICE;29.04.2024;Bashkia Patos;Blerje kancelari;336200;171000;49%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;30.04.2024;Agjencia e Administrimit te Pasurive te Sekuestruara dhe te Konfiskuara;Blerje materiale kancelarie;396644;203700;49%;21;📎 KANCELARI (shpesh ka edhe tonera)
@@ -881,8 +881,8 @@ INFOSOFT OFFICE;08.05.2024;Shkolla e Mesme Profesionale Beqir Cela Durres;Blerje
 INFOSOFT OFFICE;08.05.2024;Universiteti Eqrem Çabej Gjirokaster;Blerje kancelari dhe bojra per printera dhe fotokopje;999265;500000;50%;15;🖨️ TONER / BOJË
 INFOSOFT OFFICE;09.05.2024;Bashkia Kavaje;Blerje artikuj kancelarie;1355833;1151000;15%;3;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.05.2024;Qendra Kombetare Teknike Bio-Mjekesore;Blerje Kancelari;380264;200000;47%;13;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;09.05.2024;Autoriteti Kombëtar i Veterinarisë dhe Mbrojtjes së Bimëve;Blerje materiale te kancelarie;300000;161000;46%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.05.2024;Universiteti Fan Noli Korce;"Loti I ""Materiale kancelarie""";1547113;1135712;27%;5;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;09.05.2024;Autoriteti Kombëtar i Veterinarisë dhe Mbrojtjes së Bimëve;Blerje materiale te kancelarie;300000;161000;46%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.05.2024;Drejtoria e Sherbimit Spitalor Pogradec;Blerje kancelarie;791663;497700;37%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;10.05.2024;Drejtoria Vendore e Policisë Kukës;Materiale kancelarike;505832;252916;50%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;10.05.2024;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Tirane;Materiale Kancelarie;600000;346700;42%;17;📎 KANCELARI (shpesh ka edhe tonera)
@@ -897,8 +897,8 @@ INFOSOFT OFFICE;22.05.2024;Sherbimi i Proves;Blerje leter e perbere dhe karton, 
 INFOSOFT OFFICE;22.05.2024;Drejtoria Rajonale e Agjencisë Kombëtare të Punësimit dhe Aftësive Durrës;Blerje kancelarie dhe tonerash;950000;870000;8%;18;🖨️ TONER / BOJË
 INFOSOFT OFFICE;23.05.2024;Akademia e Shkencave;Blerje materiale kancelerie;312800;277000;11%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.05.2024;Reparti Ushtarak Nr.1001 Komanda e Forces Tokesore Tirane;Blerje materiale Kancelarie;999620;581000;42%;18;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;23.05.2024;Qendra Kulturore Tirana;Materiale për funksionimin e paisjeve të zyrës;151;82500;;28;🖨️ TONER / BOJË
 INFOSOFT OFFICE;23.05.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Shkoder;Blerje kancelari;269653;176700;34%;18;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;23.05.2024;Qendra Kulturore Tirana;Materiale për funksionimin e paisjeve të zyrës;151;82500;;28;🖨️ TONER / BOJË
 INFOSOFT OFFICE;24.05.2024;Drejtoria e Pergjithshme e Tatimeve;Qira operacionale (Pajisje elektronike, fotokopje, printera, etj.);45273840;0;;4;🖨️ TONER / BOJË
 INFOSOFT OFFICE;27.05.2024;Universiteti Luigj Gurakuqi Shkoder;Blerje materiale kancelarie;4466518;4399997;1%;4;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;27.05.2024;Reparti Ushtarak Nr. 1030;Blerje materiale Kancelari;614825;599000;3%;11;📎 KANCELARI (shpesh ka edhe tonera)
@@ -915,8 +915,8 @@ INFOSOFT OFFICE;05.06.2024;Komisioni i Prokurimit Publik;Furnizime dhe pajisje t
 INFOSOFT OFFICE;05.06.2024;Agjencia Rajonale e Ekstensionit Bujqesor Shkoder;Blerje kancelari;300000;194600;35%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.06.2024;Autoriteti i Mbikqyrjes Financiare;Blerje letër dhe kancelari;833332;416667;50%;22;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;10.06.2024;Gjykata e Rrethit Gjyqesor Lezhe;Blerje Tonera;188000;89000;53%;27;🖨️ TONER / BOJË
-INFOSOFT OFFICE;11.06.2024;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Lezhe;Blerje materiale kancelarie;166603;150000;10%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.06.2024;Reparti Ushtarak Nr. 6690;Blerje materiale nderlidhje tonera;205663;150000;27%;29;🖨️ TONER / BOJË
+INFOSOFT OFFICE;11.06.2024;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Lezhe;Blerje materiale kancelarie;166603;150000;10%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.06.2024;Reparti Ushtarak Nr.2001 Komanda e Forcave Detare Durres;Blerje materiale kancelarie;833;464600;;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.06.2024;Operatori i Blerjeve te Perqendruara;"Loti II  ""Materiale Kancelarie të tjera zyre""";5737948;0;;4;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.06.2024;Drejtoria Vendore e Policise Berat;Blerje materiale kancelarie per nevojat e Drejtorise Vendore te Policise Berat;201130;136000;32%;14;📎 KANCELARI (shpesh ka edhe tonera)
@@ -947,16 +947,16 @@ INFOSOFT OFFICE;04.07.2024;Bashkia Dimal;Blerje Kancelari;650000;510000;22%;14;�
 INFOSOFT OFFICE;08.07.2024;Drejtoria Rajonale e Agjencise Kombetare te Punesimit dhe Aftesive Tirane;Blerje tonera;290000;150000;48%;25;🖨️ TONER / BOJË
 INFOSOFT OFFICE;08.07.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Diber;Blerje materiale Kancelarike për nevojat e  DRSSH-Dibër;666000;465000;30%;16;🖨️ TONER / BOJË
 INFOSOFT OFFICE;08.07.2024;Keshilli i Qarkut Fier;Blere kancelarie;268753;161000;40%;13;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;08.07.2024;ECO Tirana;Blerje pjese kembimi per printer;409457;204728;50%;14;🔧 SERVIS / MIRËMBAJTJE
 INFOSOFT OFFICE;08.07.2024;Qendra Komunitare Multidisiplinare Tirane;Kancelari;458333;311000;32%;14;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;08.07.2024;ECO Tirana;Blerje pjese kembimi per printer;409457;204728;50%;14;🔧 SERVIS / MIRËMBAJTJE
 INFOSOFT OFFICE;09.07.2024;Drejtoria Rajonale e Sherbimit te Transportit Rrugor Gjirokaster;Blerje kancelari;400000;307000;23%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.07.2024;Qendra Shendetesore e Specialiteteve Nr.2;Blerje kancelari;459966;337000;27%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;10.07.2024;Drejtoria e Antiterrorit;Blerje materiale kancelarie;125000;100000;20%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.07.2024;Drejtoria e Sherbimit Spitalor Skrapar;Blerje kancelarie e tonera  per vitin 2024;200000;100000;50%;25;🖨️ TONER / BOJË
 INFOSOFT OFFICE;11.07.2024;Drejtoria Rajonale e Agjencise Kombetare te Punesimit dhe Aftesive Tirane;Blerje kancelari;532550;343600;35%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.07.2024;Operatori i Blerjeve te Perqendruara;"Loti II  ""Materiale Kancelarie të tjera zyre""";1692292;0;;4;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;12.07.2024;Operatori i Blerjeve te Perqendruara;"Loti I ""Materiale Kancelarie me bazë letre""";2893434;0;;5;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.07.2024;Institucioni i Ekzekutimit Te Vendimeve Penale Korce;Materiale Kancelarie;236855;125000;47%;12;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;12.07.2024;Operatori i Blerjeve te Perqendruara;"Loti I ""Materiale Kancelarie me bazë letre""";2893434;0;;5;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;15.07.2024;Gjykata e Rrethit Gjyqesor Tirane;Blerje Materiale Kancelarie;1516667;1086794;28%;4;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;16.07.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Kukes;Blerje Materiale Kancelarie;1000000;676000;32%;13;🖨️ TONER / BOJË
 INFOSOFT OFFICE;16.07.2024;Bashkia Mallakaster;Blerje tonera për fotokopje dhe printera;780313;390156;50%;22;🖨️ TONER / BOJË
@@ -969,28 +969,28 @@ INFOSOFT OFFICE;19.07.2024;Operatori i Blerjeve te Perqendruara;"Loti III ""Bler
 INFOSOFT OFFICE;19.07.2024;Operatori i Blerjeve te Perqendruara;"Loti I ""Materiale Kancelarie me bazë letre""";12283073;0;;6;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.07.2024;Institucioni i Ekzekutimit Te Vendimeve Penale Paraburgimi Mine Peza;Blerje Materiale Kancelarie.;166413;83206;50%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.07.2024;Drejtoria Rajonale e Sherbimit te Transportit Rrugor Sarande;Blerje kancelari per nevojat e DRSHTRR Sarande;217452;110000;49%;16;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;24.07.2024;Bashkia Lushnje;‘‘Blerje materiale kancelarie për nevojat e Bashkisë Lushnje’’;245355;179900;27%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;24.07.2024;Agjencia Kombetare e Mbrojtjes Civile;“Blerje Materiale Kancelarie” për nevoja të AKMC - së;368531;205000;44%;16;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;24.07.2024;Bashkia Lushnje;‘‘Blerje materiale kancelarie për nevojat e Bashkisë Lushnje’’;245355;179900;27%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.07.2024;Ndërmarrja e Menaxhimit të Mbetjeve Vlorë;Blerje kancelari;331650;198700;40%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;29.07.2024;Agjencia E Sigurimit të Cilësisë së Kujdesit Shëndetësor dhe Shoqëror;Blerje kancelarie;350000;214600;39%;10;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;31.07.2024;Agjencia Kombetare e Bregdetit;Blerje materiale kancelarie për nevoja të AKB-së për vitin 2024;206494;109800;47%;11;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.08.2024;Universiteti i Tiranes;Loti 1: Blerje letër e materiale kancelarie për UT;8026095;6308102;21%;4;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.08.2024;Bashkia Pustec;Blerje kancelari;213603;175700;18%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.08.2024;Kolegji i Posaçem i Apelimit;Blerje kancelari dhe letër;41317;35000;15%;9;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;06.08.2024;Zyra e Administrimit dhe Kordinimit Butrint;Blerje kancelari;399320;227000;43%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.08.2024;Klubi Sportiv Tirana;Blerje Kancelarie;283333;160000;44%;18;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;06.08.2024;Zyra e Administrimit dhe Kordinimit Butrint;Blerje kancelari;399320;227000;43%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.08.2024;Drejtoria Rajonale e Shërbimit Veterinar dhe Mbrojtjes së Bimëve Shkodër;Blerje tonera;500000;250000;50%;17;🖨️ TONER / BOJË
 INFOSOFT OFFICE;07.08.2024;Drejtoria e Policise Qarkut Elbasan;Blerje Materiale Kancelarie;399390;200000;50%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;08.08.2024;Drejtoria e Pergjithshme per Kufirin dhe Migracionin;Kerkese per blerje tonera;198879;131000;34%;17;🖨️ TONER / BOJË
 INFOSOFT OFFICE;08.08.2024;Drejtoria e Policise Qarkut Lezhe;Blerje materiale kancelarike;393700;225000;43%;11;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.08.2024;Shoqëria Rajonale Ujësjellës Kanalizime Durrës Sh.A;Blerje Materiale Kancelarie dhe te ngjashme;7999967;7691155;4%;4;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;12.08.2024;Autoriteti Kombetar i Ushqimit;Blerje kancelari;800000;731000;9%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.08.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Vlore;Blerje bojrash dhe drum për printera dhe fotokopje DRSSH Vlore.;189545;125000;34%;7;🖨️ TONER / BOJË
+INFOSOFT OFFICE;12.08.2024;Autoriteti Kombetar i Ushqimit;Blerje kancelari;800000;731000;9%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.08.2024;Shtepia e te Moshuarve Kavaje;Blerje Kancelari;500000;250000;50%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;14.08.2024;Drejtoria e Policise Qarkut Korce;Blerje Kancelari (2) Viti 2024;249000;227000;9%;10;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;16.08.2024;Agjencia e Sigurimit te Cilesise se Arsimit Parauniversitar;Blerje toner per printer dhe fotokopje;250000;150000;40%;24;🖨️ TONER / BOJË
 INFOSOFT OFFICE;16.08.2024;Shoqëria Rajonale Ujësjellës Kanalizime Sarandë SH.A;Blerje kancelari;1102870;795840;28%;4;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;16.08.2024;Sh.A Posta Shqiptare;“Blerje dram për printera”.;994200;500000;50%;23;📠 PRINTER / FOTOKOPJE
-INFOSOFT OFFICE;16.08.2024;Agjencia e Sigurimit te Cilesise se Arsimit Parauniversitar;Blerje toner per printer dhe fotokopje;250000;150000;40%;24;🖨️ TONER / BOJË
 INFOSOFT OFFICE;16.08.2024;Shoqëria Rajonale Ujësjellës Kanalizime Sarandë SH.A;Blerje bojera printeri;517200;305246;41%;6;🖨️ TONER / BOJË
 INFOSOFT OFFICE;22.08.2024;Reparti Ushtarak 4002;BLERJE MATERIALE KANCELARIE;625513;427000;32%;11;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;22.08.2024;Operatori i Blerjeve te Perqendruara;"Blerje materiale kancelarie te tjera zyre per Qëndrën Spitalore Universitare ""Nënë Tereza"" për 24 muaj, (marrëveshje kuadër)";6045565;0;;3;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1016,8 +1016,8 @@ INFOSOFT OFFICE;19.09.2024;Agjencia Kombetare e Planifikimit te Territorit;Blerj
 INFOSOFT OFFICE;20.09.2024;Agjencia Kombetare e Kontrollit te Cannabis-it;Blerje kancelari, dokumentacion, tonera;725000;591000;18%;14;🖨️ TONER / BOJË
 INFOSOFT OFFICE;24.09.2024;Drejtoria Rajonale e Agjencise Kombetare te Punesimit dhe Aftesive Shkoder;Materiale kancelarie(leter,dosje,toner etj);399979;261000;35%;23;🖨️ TONER / BOJË
 INFOSOFT OFFICE;25.09.2024;Qendra e Botimeve Zyrtare;Materiale Kancelarie 2024;175781;121000;31%;20;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;25.09.2024;Agjencia Rajonale e Ekstensionit Bujqesor Korçe;Blerje Materiale Kancelarie;300000;188700;37%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.09.2024;Sherbimi i Proves;Blerje Tonera per Printera e Fotokopje, per nevoja te institucionit.;999914;500000;50%;21;🖨️ TONER / BOJË
+INFOSOFT OFFICE;25.09.2024;Agjencia Rajonale e Ekstensionit Bujqesor Korçe;Blerje Materiale Kancelarie;300000;188700;37%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.09.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Gjirokaster;Blerje materiale kancelarie dhe tonera;218210;131000;40%;24;🖨️ TONER / BOJË
 INFOSOFT OFFICE;30.09.2024;Agjencia Kombetare e Burimeve Natyrore;Blerje materiale kancelarie;180863;125000;31%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;30.09.2024;Gjykata e Rrethit Gjyqesor Shkoder;Blerje kancelarie;199735;189900;5%;20;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1038,15 +1038,15 @@ INFOSOFT OFFICE;09.10.2024;Agjencia Kombetare e Kerkimit Shkencor dhe Inovacioni
 INFOSOFT OFFICE;09.10.2024;Agjencia Shtetërore për Shpronësimin;Blerje letër A4, A3 dhe materjale kancelarie.;236165;139000;41%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;14.10.2024;Prefekti i Qarkut Diber;Blerje kancelari per institucionin e Prefektit;250000;182000;27%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;15.10.2024;Dega e Doganes Pogradec;Blerje tonera(Drum/pajisje);300000;219000;27%;29;🖨️ TONER / BOJË
-INFOSOFT OFFICE;15.10.2024;Avokati i Shtetit;Blerje kancelari dhe Leter;416;268700;;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;15.10.2024;Ministria e Mjedisit;“Blerje materiale kancelarie dhe letër”;995780;817000;18%;12;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;15.10.2024;Drejtoria Vendore e Policise Fier;Blerje materiale zyre kancelari;77666;70000;10%;12;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;15.10.2024;Avokati i Shtetit;Blerje kancelari dhe Leter;416;268700;;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;15.10.2024;Agjencia e Mbrojtjes se Konsumatorit;Blerje Materiale Kancelarie;1576559;0;;3;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;15.10.2024;Drejtoria Vendore e Policise Fier;Blerje materiale zyre kancelari;77666;70000;10%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;15.10.2024;Sherbimi Gjeologjik Shqiptar;BLERJE KANCELARIE PER SHGJSH;250000;214600;14%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;15.10.2024;Agjencia Kombetare e Planifikimit te Territorit;Blerje tonera;555500;277750;50%;15;🖨️ TONER / BOJË
 INFOSOFT OFFICE;16.10.2024;Operatori i Sherbimeve te Kujdesit Shendetesor;Blerje kancelarie;153900;134600;13%;13;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;16.10.2024;Operatori i Blerjeve te Perqendruara;Loti 1 – Blerje materiale Kancelarie me bazë letre;5857217;0;;6;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;16.10.2024;Operatori i Blerjeve te Perqendruara;Loti 3 – Blerje letër;24564711;0;;3;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;16.10.2024;Operatori i Blerjeve te Perqendruara;Loti 1 – Blerje materiale Kancelarie me bazë letre;5857217;0;;6;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;16.10.2024;Drejtoria e Spitalit Rajonal Vlore;Blerje kancelari dhe leter per nevoja te Spitalit Rajonal  Vlore;162351;161000;1%;11;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.10.2024;Prokuroria e Posaçme Kunder Korrupsionit dhe Krimit te Organizuar;Loti i Parë “Blerje materiale kancelarie të përgjithshme”;10936971;0;;4;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.10.2024;Gjykata e Shkalles se Pare e Juridiksionit te Pergjithshem Gjirokster;Blerje letër A për printime dhe fotokopje;125000;122850;2%;11;📠 PRINTER / FOTOKOPJE
@@ -1062,18 +1062,18 @@ INFOSOFT OFFICE;22.10.2024;Zyra e permbarimit Tirane;Blerje Kancelarie;332;18670
 INFOSOFT OFFICE;22.10.2024;Shkolla e Mesme Teknologjike Hysen Çela Durres;Kancelari;416667;291000;30%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.10.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Lezhe;KANCELARI;352589;266700;24%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;28.10.2024;Akademia e Shkencave;Blerje tonera për printera dhe fotokopje;211500;161000;24%;29;🖨️ TONER / BOJË
-INFOSOFT OFFICE;28.10.2024;Autoriteti Kombëtar i Investigimit për Sigurinë e Operimit në Aviacionin Civil;Blerje materiale kancelerie per AKISA;333333;327000;2%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;28.10.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Shkoder;Blerje kancelari;264729;176700;33%;12;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;28.10.2024;Autoriteti Kombëtar i Investigimit për Sigurinë e Operimit në Aviacionin Civil;Blerje materiale kancelerie per AKISA;333333;327000;2%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;29.10.2024;Gjykata e Rrethit Gjyqesor Kukes;Blerje Tonera;125000;95000;24%;19;🖨️ TONER / BOJË
 INFOSOFT OFFICE;29.10.2024;ILLYRIAN GUARD SH.A;Kancelari;778894;400000;49%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;30.10.2024;Qendra Spitalore Rajonale Berat;Blerje kancelari, letër A4, tonera  për printera e fotokopje;398899;217700;45%;21;🖨️ TONER / BOJË
-INFOSOFT OFFICE;30.10.2024;Agjencia Kombëtare e Pyjeve;Blerje Mjete Kancelarie;295787;221600;25%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;30.10.2024;Arkivi Qendror Teknik i Ndertimit Tirane;- ‘Blerje materiale kancelari’;446397;242000;46%;16;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;30.10.2024;Agjencia Kombëtare e Pyjeve;Blerje Mjete Kancelarie;295787;221600;25%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;31.10.2024;Agjencia e Mbrojtjes se Konsumatorit;Blerje Tonera;1799998;0;;6;🖨️ TONER / BOJË
 INFOSOFT OFFICE;01.11.2024;Drejtoria Rajonale e Sherbimit Kombetar te Punesimit Lezhe;Blerje kancelari dhe tonera;210610;161000;24%;23;🖨️ TONER / BOJË
 INFOSOFT OFFICE;04.11.2024;Prokuroria e Rrethit Gjyqesor Durres;BLERJE KANCELARI;186000;111000;40%;15;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;04.11.2024;Drejtoria Vendore e Policisë Kukës;Materiale kancelarike;252916;167000;34%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;04.11.2024;Drejtoria Rajonale e Kufirit dhe Migracionit Tirane;Blerje materiale kancelarie;206600;107000;48%;18;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;04.11.2024;Drejtoria Vendore e Policisë Kukës;Materiale kancelarike;252916;167000;34%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;05.11.2024;Avokati i Popullit;“Blerje materiale për funksionimin e pajisjeve të zyrës (toner për printer  dhe fotokopje)”;994633;497316;50%;19;🖨️ TONER / BOJË
 INFOSOFT OFFICE;06.11.2024;Bashkia Lushnje;“Blerje kancelari të ndryshme për nevojat e Bashkisë Lushnje”;384750;205000;47%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.11.2024;Agjencia e Menaxhimit te Garancive dhe Kredive te Pakthyera;Kancelari + Tonera;489103;357000;27%;17;🖨️ TONER / BOJË
@@ -1085,19 +1085,19 @@ INFOSOFT OFFICE;12.11.2024;Gjykata Administrative e Shkallës së Parë Lushnje;
 INFOSOFT OFFICE;13.11.2024;Prokuroria e Rrethit Gjyqesor Shkoder;Blerje artikuj kancelarie;333239;274600;18%;10;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.11.2024;Gjykata e Shkalles se Pare e Juridiksionit te Pergjithshem Gjirokster;Blerje tonera për printera dhe paisje fotokopjuese;162333;117000;28%;16;🖨️ TONER / BOJË
 INFOSOFT OFFICE;14.11.2024;Njesia Vendore e Kujdesit Shendetesor Elbasan;Blerje kancelarie;240000;120000;50%;21;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;14.11.2024;Qendra e Inovacionit te Sigurise dhe Mbrojtjes;Blerje kancelari;873143;436572;50%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;14.11.2024;Gjykata e Rrethit Gjyqesor Sarande;Blerje tonera dhe drum per printera;222500;156600;30%;18;🖨️ TONER / BOJË
-INFOSOFT OFFICE;18.11.2024;Drejtoria Rajonale e Trashegimise Kulturore Vlore;Kancelari;167400;105000;37%;19;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;14.11.2024;Qendra e Inovacionit te Sigurise dhe Mbrojtjes;Blerje kancelari;873143;436572;50%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;18.11.2024;Bashkia Kelcyre;Blerje kancelari te ndryshme dhe tonera per printer e fotokopjues;257553;250000;3%;23;🖨️ TONER / BOJË
 INFOSOFT OFFICE;18.11.2024;Sherbimi Gjeologjik Shqiptar;FURNIZIM ME BOJRA PRINTERI PLOTERI E FOTOKOPJE PER SHGJSH;333333;234900;30%;24;🖨️ TONER / BOJË
+INFOSOFT OFFICE;18.11.2024;Drejtoria Rajonale e Trashegimise Kulturore Vlore;Kancelari;167400;105000;37%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;18.11.2024;Bashkia Himare;Shpenzime për blerjen e materialeve të kancelaris;833320;527000;37%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;19.11.2024;Dega e Doganes Kapshtice;Blerje kancelari dhe leter A4;349190;196700;44%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;19.11.2024;Operatori i Blerjeve te Perqendruara;Blerje tonera për një periudhë deri në 24 muaj - marrëveshje kuadër;64933533;0;;4;🖨️ TONER / BOJË
 INFOSOFT OFFICE;20.11.2024;Dega e Doganes Gjirokaster;Blerje Leter A4;200000;121230;39%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;21.11.2024;Agjencia Kombetare te Ujesjelles-Kanalizimeve;”Tonera printeri/fotokopje”;759550;500000;34%;27;🖨️ TONER / BOJË
 INFOSOFT OFFICE;21.11.2024;Qendra Sportive Korçe;Kancelari;333333;265000;20%;25;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;25.11.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Berat;Kancelari;166666;111000;33%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.11.2024;Gjykata Kushtetuese;Blerje artikuj kancelarie;1000000;771000;23%;12;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;25.11.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Berat;Kancelari;166666;111000;33%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.11.2024;Qendra Kombetare Terapeutike dhe Rehabilituese per Femijet Tirane;Blerje materiale kancelarie;175000;146700;16%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.11.2024;Komisioni Qendror i Zgjedhjeve;Marrje me qira pajisjeve elektronike dhe për shërbimin e printimit për nevojat e institucionit dhe për nevojat e e organizimit të zgjedhjeve për Kuvend 2025.;16720160;0;;5;📠 PRINTER / FOTOKOPJE
 INFOSOFT OFFICE;26.11.2024;Bashkia Diber;Blerje kancelarie per nevojat e Bashkise Diber 2024;994172;644600;35%;10;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1113,11 +1113,11 @@ INFOSOFT OFFICE;05.12.2024;Drejtoria e Policise Qarkut Tirane;Blerje kancelarie;
 INFOSOFT OFFICE;06.12.2024;Komisioni Qendror i Zgjedhjeve;Materiale kancelarie për institucionin dhe zgjedhjet 2025;19925158;0;;4;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.12.2024;Bashkia Lezhe;“BLERJE MATERIALE KANCELARIKE PER NEVOJA TE BASHKISE LEZHE”;3145859;2085712;34%;5;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.12.2024;Drejtoria Rajonale e Sherbimit te Transportit Rrugor Elbasan;Blerje materiale kancelarie;359218;191000;47%;28;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;11.12.2024;Autoriteti Rrugor Shqiptar;Blerje letër e artikuj kancelari;149167;120600;19%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.12.2024;Drejtoria e Pergjithshme e Policise se Shtetit;Sherbim printimi e fotokopjimi ne aparatin e DPPSH -se per nje periudhe 3-vjecare;27382333;0;;5;📠 PRINTER / FOTOKOPJE
+INFOSOFT OFFICE;11.12.2024;Autoriteti Rrugor Shqiptar;Blerje letër e artikuj kancelari;149167;120600;19%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.12.2024;Bashkia Dimal;Blerje kancelari;140000;118000;16%;25;🖨️ TONER / BOJË
-INFOSOFT OFFICE;12.12.2024;Zyra Rajonale e Sherbimit Social Shteteror Tirane;kancelari;300000;185600;38%;10;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.12.2024;Qendra e Formimit Profesional Publik Shkoder;Blerje materiale kancelari dhe tonera;190000;126000;34%;19;🖨️ TONER / BOJË
+INFOSOFT OFFICE;12.12.2024;Zyra Rajonale e Sherbimit Social Shteteror Tirane;kancelari;300000;185600;38%;10;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.12.2024;Shoqëria Rajonale Ujësjellës Kanalizime Berat SH.A;Blerje kancelari;148139;128000;14%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.12.2024;Agjencia Kombetare e Mjedisit;Blerje bojra printeri për nevoja të Agjencisë Kombëtare të Mjedisit;199000;99734;50%;23;🖨️ TONER / BOJË
 INFOSOFT OFFICE;16.12.2024;Shkolla e Mesme Industriale Pavaresia Vlore;Blerje kancelari;296100;150000;49%;17;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1132,8 +1132,8 @@ INFOSOFT OFFICE;26.12.2024;Sh.A Posta Shqiptare;Rulona letër termike për fatur
 INFOSOFT OFFICE;27.12.2024;Sh.A Posta Shqiptare;Blerje Letër Fotokopje A4;25500000;22820000;11%;4;📠 PRINTER / FOTOKOPJE
 INFOSOFT OFFICE;27.12.2024;Akademia e Shkencave;Blerje materiale kancelarie;338000;337000;0%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.01.2025;Keshilli i Larte i Prokurorise;Blerje kancelari;11666;10000;14%;16;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;22.01.2025;Agjencia Ekonomike Mbeshtetese;Blerje Materiale Kancelari;300000;217000;28%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;22.01.2025;Drejtoria Rajonale e Sigurimeve Shoqerore Vlore;Blerje bojrash dhe drum per printera dhe fotokopje;199000;120000;40%;25;🖨️ TONER / BOJË
+INFOSOFT OFFICE;22.01.2025;Agjencia Ekonomike Mbeshtetese;Blerje Materiale Kancelari;300000;217000;28%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.01.2025;Kolegji i Posaçem i Apelimit;Blerje kancelari dhe letër;405809;311000;23%;24;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;27.01.2025;Drejtoria e Policise Qarkut Elbasan;Blerje Materiale Kancelarie;898511;621000;31%;25;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;28.01.2025;Drejtoria e Spitalit Rajonal Vlore;Blerje kancelari dhe leter per nevoja te Spitalit Rajonal Vlore;999972;550000;45%;19;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1193,8 +1193,8 @@ INFOSOFT OFFICE;19.03.2025;Drejtoria e Pergjithshme e Doganave;Blerje toner/film
 INFOSOFT OFFICE;20.03.2025;Bashkia Permet;Blerje Tonera dhe Drum për printera dhe fotokopjues për Bashkinë Përmet;308133;225000;27%;25;🖨️ TONER / BOJË
 INFOSOFT OFFICE;20.03.2025;Agjencia e Shërbimeve Sociale;Materiale Kancelarie;975000;487500;50%;30;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;20.03.2025;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Elbasan;Mallra Kancelarike;250000;125000;50%;21;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;21.03.2025;Shkolla e Magjistratures;Blerje kancelari;183237;153700;16%;26;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;21.03.2025;Prefekti i Qarkut Kukes;Blerje Kancelarie;500000;289000;42%;27;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;21.03.2025;Shkolla e Magjistratures;Blerje kancelari;183237;153700;16%;26;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.03.2025;Bashkia Kolonje;Blerje kancelari e tonera për nevoja të Bashkisë Kolonjë, viti 2025;400000;219700;45%;27;🖨️ TONER / BOJË
 INFOSOFT OFFICE;25.03.2025;Bashkia Devoll;Blerje Kancelari;832530;617000;26%;27;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.03.2025;FONDACIONI “DURRAH CITY FOOTBALL ACADEMY”;Shpenzime për mjete kancelarike;201530;136000;33%;8;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1209,8 +1209,8 @@ INFOSOFT OFFICE;01.04.2025;Reparti Ushtarak Nr. 6690;Blerje materiale per funksi
 INFOSOFT OFFICE;01.04.2025;Hekurudha Shqiptare sh.a;Blerje materiale kancelarie per nevojat e HSH”;1;304600;;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.04.2025;Gjykata e Rrethit Gjyqesor Berat;“ Blerje  Leter A4 per printim e fotokopje “;325000;235000;28%;25;📠 PRINTER / FOTOKOPJE
 INFOSOFT OFFICE;02.04.2025;Drejtoria Vendore e Policise Diber;Blerje material kancelarie  për  Drejtorine Vendore të Policisë  Dibër;420;238700;;15;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;03.04.2025;Njesia Periferike HEC Vau Dejes;Blerja e bojrave pwr printerat e Njwsisw;253340;150000;41%;26;🖨️ TONER / BOJË
 INFOSOFT OFFICE;03.04.2025;Tirana Parking;Blerje materiale për funksionimin e pajisjeve të zyrës;384;191833;;27;🖨️ TONER / BOJË
+INFOSOFT OFFICE;03.04.2025;Njesia Periferike HEC Vau Dejes;Blerja e bojrave pwr printerat e Njwsisw;253340;150000;41%;26;🖨️ TONER / BOJË
 INFOSOFT OFFICE;03.04.2025;Bashkia Tropoje;Blerje bojra per printera;209508;120000;43%;20;🖨️ TONER / BOJË
 INFOSOFT OFFICE;04.04.2025;Gjykata Administrative e Shkallës së Parë Lushnje;Blerje materiale kancelarike për nevojat e Gjykatës Administrative Shkalla e Parë Lushnjë;288025;199900;31%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;04.04.2025;Drejtoria e Pergjithshme e Kopshtit Zoologjik;Kancelari;498000;297000;40%;26;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1223,12 +1223,12 @@ INFOSOFT OFFICE;08.04.2025;Zyra e Prokurorit te Pergjithshem;Blerje materiale ka
 INFOSOFT OFFICE;09.04.2025;Universiteti Aleksander Moisiu Durres;“Blerje materiale kancelarie dhe leter A4, tabela whiteboard për nevoja të  stafit dhe për organizimin e konferencave, workshopeve, projekteve me financim te brendshem, bashkefinancim,etj ”;3970396;3097288;22%;6;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.04.2025;Qendra e Formimit Profesional Publik Vlore;Blerje Materiale Kancelarie;295000;199900;32%;25;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.04.2025;Gjykata e Posaçme e Shkalles se Pare per Korrupsionin dhe Krimin e Organizuar;Kancelari;442500;417000;6%;11;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;10.04.2025;Gjykata e Shkalles se Pare e Juridiksionit te Pergjithshem Gjirokster;Blerje kancelari;170833;124700;27%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;10.04.2025;Drejtoria Rajonale e Agjencisë Kombëtare të Punësimit dhe Aftësive Fier;BERJE KANCELARIE;350000;243800;30%;22;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;10.04.2025;Gjykata e Shkalles se Pare e Juridiksionit te Pergjithshem Gjirokster;Blerje kancelari;170833;124700;27%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.04.2025;Drejtoria e Pergjithshme per Kufirin dhe Migracionin;Blerje Kancelarie;499971;277000;45%;23;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;14.04.2025;Drejtoria Vendore e ASHK-se Shkoder;Kancelari (Blerje materiale kancelarie per nevojat e DVASHK - Shkoder - viti 2025);1000000;500000;50%;23;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;14.04.2025;Instituti Kombetar i Trashegimise Kulturore;Blerje materiale kancelarie 2025;316667;158334;50%;22;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;14.04.2025;Njesia Vendore e Kujdesit Shendetesor Tropoje;Kancelari dhe tonera per printera dhe fotokopje;142000;118000;17%;22;🖨️ TONER / BOJË
+INFOSOFT OFFICE;14.04.2025;Instituti Kombetar i Trashegimise Kulturore;Blerje materiale kancelarie 2025;316667;158334;50%;22;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;15.04.2025;Agjencia e Inteligjencës Financiare;Blerje Tonera;936300;468150;50%;28;🖨️ TONER / BOJË
 INFOSOFT OFFICE;15.04.2025;Drejtoria Rajonale e Operatorit te Sherbimeve te Kujdesit Shendetesor Tirane;Toner për Printer/Fotokopje;600000;325000;46%;26;🖨️ TONER / BOJË
 INFOSOFT OFFICE;16.04.2025;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Shkoder;Blerje tonera e drum per fotokopje;350000;175000;50%;24;🖨️ TONER / BOJË
@@ -1239,12 +1239,12 @@ INFOSOFT OFFICE;22.04.2025;Reparti Ushtarak Nr.1001 Komanda e Forces Tokesore Ti
 INFOSOFT OFFICE;23.04.2025;Instituti i Ndertimit;Blerje materiale kancelarie;568780;293700;48%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.04.2025;Bashkia Kucove;"""Kancelari dhe materiale për funksionimin e pajisjeve të zyrës”";1;450000;;30;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.04.2025;Drejtoria Rajonale Formimit Profesional Publik Durres;Blerje kancelari,tonera;400000;339700;15%;23;🖨️ TONER / BOJË
-INFOSOFT OFFICE;23.04.2025;Institucioni i Ekzekutimit Te Vendimeve Penale Fushe Kruje;"Blerje materiale ""Kancelarie""";249100;156000;37%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.04.2025;Arkivi Qendror Teknik i Ndertimit Tirane;Blerje materiale kancelarie;587111;335000;43%;21;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;23.04.2025;Institucioni i Ekzekutimit Te Vendimeve Penale Fushe Kruje;"Blerje materiale ""Kancelarie""";249100;156000;37%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;24.04.2025;Agjencia Kombetare e Planifikimit te Territorit;Blerje materiale kancelarike;200000;192000;4%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;24.04.2025;Drejtoria e Pergjithshme e Mirembajtjes se Objekteve Publike;Materiale kancelarie, per Drejtorine e Pergjithshme te Mirembajtjes se Objekteve Publike;433332;231000;47%;23;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;24.04.2025;Drejtoria e Sherbimit Spitalor Tepelene;Blerje kancelarie;208333;104166;50%;27;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;24.04.2025;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Gjirokaster;Materiale per funksionimin e pajisjeve te zyrave tonera;214867;125000;42%;25;🖨️ TONER / BOJË
+INFOSOFT OFFICE;24.04.2025;Drejtoria e Sherbimit Spitalor Tepelene;Blerje kancelarie;208333;104166;50%;27;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.04.2025;Operatori i Sherbimeve te Kujdesit Shendetesor;Blerje kancelari;391700;299700;23%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.04.2025;Njesia Periferike HEC Vau Dejes;Blerja e bojrave për printerat e Njësisë;253340;126670;50%;22;🖨️ TONER / BOJË
 INFOSOFT OFFICE;28.04.2025;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit  Fier;Materiale për funksionimin e pajisjeve të zyrave(tonera);330;165000;;21;🖨️ TONER / BOJË
@@ -1259,8 +1259,8 @@ INFOSOFT OFFICE;05.05.2025;Instituti Kombetar i Trashegimise Kulturore;Blerje bo
 INFOSOFT OFFICE;05.05.2025;Reparti Ushtarak Nr.6640 Agjencia e Sistemeve te Nderlidhjes dhe Informacionit(Ish 4402);Materiale për funksionimin e pajisjeve te zyrës;997;500000;;25;🖨️ TONER / BOJË
 INFOSOFT OFFICE;05.05.2025;Bashkia Selenice;Blerje bojra kancelari per institucionin;700000;397000;43%;27;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.05.2025;Drejtoria Rajonale e Sigurimeve Shoqerore Shkoder;Blerje kancelari;220559;130000;41%;15;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;06.05.2025;Drejtoria e Pergjithshme e Metrologjise dhe Kalibrimit;Blerje materiale kancelarie;359872;294700;18%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.05.2025;Reparti Ushtarak Nr.3001 Komanda e Forcave Ajrore Tirane;Materiale Kancelarie (Zarfa);610790;305395;50%;22;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;06.05.2025;Drejtoria e Pergjithshme e Metrologjise dhe Kalibrimit;Blerje materiale kancelarie;359872;294700;18%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.05.2025;Drejtoria Vendore e ASHK-se Tirane Rurale 1;Blerje kancelari;198000;141700;28%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.05.2025;Reparti Ushtarak Nr.6002 Agjencia e Inteligjences dhe Sigurise se Mbrojtjes;blerje materiale kancelarie;452915;235600;48%;23;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.05.2025;Bashkia Shkoder;Blerje materiale kancelarie për nevojat e bashkisë;6963116;4222771;39%;6;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1275,9 +1275,9 @@ INFOSOFT OFFICE;22.05.2025;Qendra e Sherbimeve Arsimore;Blerje materiale kancele
 INFOSOFT OFFICE;22.05.2025;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Durres;Blerje tonera dhe drum;581350;518800;11%;23;🖨️ TONER / BOJË
 INFOSOFT OFFICE;23.05.2025;Drejtoria Rajonale e Kufirit dhe Migracionit Tirane;Blerje KANCELARI;254400;239000;6%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.05.2025;Drejtoria Rajonale e Sherbimit Veterinar dhe Mbrojtjes se Bimeve Vlore;Kancelari;616667;537700;13%;17;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;26.05.2025;Qendra Kombetare Terapeutike dhe Rehabilituese per Femijet Tirane;Blerje materiale kancelarie;157500;137700;13%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.05.2025;Shoqëria Rajonale Ujësjellës Kanalizime Lushnje SH.A;Blerje Bojra Printeri;111866;88000;21%;29;🖨️ TONER / BOJË
 INFOSOFT OFFICE;26.05.2025;Universiteti Ismail Qemali Vlore;“Blerje materiale kancelarie” për vitin 2025 për nevoja të Universitetit « Ismail Qemali » Vlorë;1666667;1283117;23%;5;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;26.05.2025;Qendra Kombetare Terapeutike dhe Rehabilituese per Femijet Tirane;Blerje materiale kancelarie;157500;137700;13%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.05.2025;Njesia Vendore e Kujdesit Shendetesor Lushnje;"""Blerje Bojra Kmpjuteri""";200000;100000;50%;22;🖨️ TONER / BOJË
 INFOSOFT OFFICE;26.05.2025;Drejtoria e Rajonit Jugor Gjirokaster;Blerje kancelari;998300;699000;30%;22;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.05.2025;Instituti i Mjekesise Ligjore;Blerje materiale kancelarie;192200;170000;12%;19;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1286,8 +1286,8 @@ INFOSOFT OFFICE;29.05.2025;Shkolla e Mesme Tregtare Vlore;Blerje kancelari per d
 INFOSOFT OFFICE;29.05.2025;Universiteti i Sporteve te Tiranes (ish A.E.F.S Vojo Kushi);Furnizime zyre - Kancelari;998064;500000;50%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.06.2025;Drejtoria e Pergjithshme e Burgjeve;Blerje artikuj kancelarie per Drejtorine e Pergjitshme te Burgjeve;323960;194900;40%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.06.2025;Gjykata e Rrethit Gjyqesor Tirane;Blerje Materiale Kancelarie për nevoja te GJSHPJPT;1120000;975277;13%;3;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;02.06.2025;Drejtoria Rajonale e Agjencisë Kombëtare të Punësimit dhe Aftësive Durrës;Blerje Kancelari dhe tonera;1000000;911000;9%;15;🖨️ TONER / BOJË
 INFOSOFT OFFICE;02.06.2025;Autoriteti i Mbikqyrjes se Lojrave te Fatit;Kancelari dhe Materiale te pergjithshme zyre;211666;135000;36%;15;🖨️ TONER / BOJË
+INFOSOFT OFFICE;02.06.2025;Drejtoria Rajonale e Agjencisë Kombëtare të Punësimit dhe Aftësive Durrës;Blerje Kancelari dhe tonera;1000000;911000;9%;15;🖨️ TONER / BOJË
 INFOSOFT OFFICE;03.06.2025;Drejtoria e Forces se Posaçme Operacionale;Blerje materiale kancelarie;208258;136600;34%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;03.06.2025;Qendra e Transferimit Te Teknologjive Bujqesore Fushe Kruje;blerje materiale kancelarie;303190;161000;47%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;04.06.2025;Agjencia Kombetare e Planifikimit te Territorit;Blerje leter ploteri;50000;45000;10%;6;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1319,8 +1319,8 @@ INFOSOFT OFFICE;30.06.2025;Keshilli i Qarkut Fier;Kancelri;249604;179800;28%;18;
 INFOSOFT OFFICE;30.06.2025;Agjencia Rajonale e Ekstensionit Bujqesor Lushnje;Blerje tonera;477600;238800;50%;24;🖨️ TONER / BOJË
 INFOSOFT OFFICE;30.06.2025;Agjencia e Sigurimit te Depozitave;"Blerje tonera per printer multifunksional Xerox Versalink B7030 - sasia 6 cope dhe Tonera per printer Canon MF754CDW (set me 4 tonera M; Y; C; K) - sasia 3 cope.";215000;108334;50%;24;🖨️ TONER / BOJË
 INFOSOFT OFFICE;30.06.2025;Qendra e Studimeve dhe Publikimeve per Arbereshet;Blerje tonera dhe kancelari;200000;129800;35%;21;🖨️ TONER / BOJË
-INFOSOFT OFFICE;01.07.2025;Autoriteti i Mbikqyrjes Financiare;Blerje letër dhe kancelari;422870;416667;1%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;01.07.2025;Drejtoria Vendore e ASHK-se Tirane Rurale 2;Kancelari;350000;218800;37%;17;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;01.07.2025;Autoriteti i Mbikqyrjes Financiare;Blerje letër dhe kancelari;422870;416667;1%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.07.2025;Drejtoria e Pergjithshme e Doganave;Blerje USB (memorje flash) 256 dhe 512 GB;189583;147700;22%;23;💻 PC / LAPTOP
 INFOSOFT OFFICE;02.07.2025;Prokuroria e Rrethit Gjyqesor Tirane;Blerje te artikujve kancelari;129517;65800;49%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.07.2025;Reparti I Policise RENEA Tirane;KANCELARI;267148;174908;35%;22;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1370,8 +1370,8 @@ INFOSOFT OFFICE;17.08.2025;Bashkia Vlore;Blerje bojra kompjuterike per printera 
 INFOSOFT OFFICE;21.08.2025;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Tirane;Kancelari;350000;254459;27%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;22.08.2025;Autoriteti Kombetar per Sigurine Kibernetike;Materiale për funksionimin e pajisjeve të zyrës Tonera;976240;488120;50%;17;🖨️ TONER / BOJË
 INFOSOFT OFFICE;22.08.2025;AGJENCIA KOMBETARE E FINANCIMIT TE ARSIMIT TE LARTE;Blerje Kancelari;500;250000;;21;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;25.08.2025;Drejtoria Vendore e ASHK-se Fier;blerje kancelari;791599;561700;29%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.08.2025;Keshilli i Qarkut Diber;Blerje Kancelari dhe Tonera për nevoja të Keshillit të Qarkut Dibër;289857;145833;50%;24;🖨️ TONER / BOJË
+INFOSOFT OFFICE;25.08.2025;Drejtoria Vendore e ASHK-se Fier;blerje kancelari;791599;561700;29%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.08.2025;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Korce;Blerje kancelarie;200000;147100;26%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.08.2025;Qendra e Botimeve Zyrtare;Kancelari Letër;600989;385000;36%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;27.08.2025;Tirana Parking;Blerje Kancelari;1127619;786786;30%;4;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1394,18 +1394,18 @@ INFOSOFT OFFICE;15.09.2025;Agjencia Kombetare e Mbrojtjes Civile;“Blerje  Tone
 INFOSOFT OFFICE;16.09.2025;Drejtoria Rajonale e Sigurimeve Shoqerore Elbasan;Blerje Kancelarie;356000;277100;22%;29;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.09.2025;Bashkia Diber;Blerje kancelarie per nevojat e Bashkise Diber per vitin 2025;998562;500000;50%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.09.2025;Njësia Vendore e Kujdesit Shëndetësor Berat;Kancelari;150000;79100;47%;15;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;17.09.2025;Qendra e Transferimit Te Teknologjive Bujqesore Lushnje;Blerje''Kancelari''.;181666;90833;50%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.09.2025;Drejtoria e Policise Qarkut Elbasan;Blerje Materiale Kancelarie;259109;141800;45%;17;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;17.09.2025;Qendra e Transferimit Te Teknologjive Bujqesore Lushnje;Blerje''Kancelari''.;181666;90833;50%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;18.09.2025;Agjencia e Funksioneve te Trasnferueshme Bulqizë;Blerje materiale kancelarie;167000;83500;50%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;18.09.2025;Teda Tirane Shpk;Blerje materiale kancelarie;165902;83334;50%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;22.09.2025;Agjencia e Auditimit te Programeve te Asistences Akredituar nga BE;“Blerje materiale kancelarie”;273624;188200;31%;13;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;23.09.2025;Dega e Doganes Kapshtice;Blerje tonera;243100;121550;50%;21;🖨️ TONER / BOJË
 INFOSOFT OFFICE;23.09.2025;Reparti Ushtarak Nr. 1030;Blerje materiale ne sherbimin e Kancelarise;494000;424700;14%;14;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;23.09.2025;Dega e Doganes Kapshtice;Blerje tonera;243100;121550;50%;21;🖨️ TONER / BOJË
 INFOSOFT OFFICE;24.09.2025;Drejtoria e Ndihmes Juridike Falas;BLERJE MATERIALE KANCELARIE DHE LETER PRINTIMI;391797;237000;40%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;24.09.2025;Drejtoria e Policise Qarkut Gjirokaster;Blerje Kancelari;159140;139900;12%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.09.2025;Ministria e Financave;Blerje materiale kancelarie, me bazë letër;997949;527000;47%;18;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;26.09.2025;Zyra e Prokurorit te Pergjithshem;“Blerje materiale kancelarie”, për Prokurorinë e Përgjithshme.;137752;77300;44%;9;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.09.2025;Reparti Ushtarak Nr.4030;Blerje materiale Kancelarie;495790;250000;50%;16;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;26.09.2025;Zyra e Prokurorit te Pergjithshem;“Blerje materiale kancelarie”, për Prokurorinë e Përgjithshme.;137752;77300;44%;9;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;29.09.2025;Drejtoria Vendore e ASHK-se Elbasan;Materiale për funksionimin e paisjeve të zyrës, (tonera për printera dhe fotokopje);1000000;777000;22%;22;🖨️ TONER / BOJË
 INFOSOFT OFFICE;29.09.2025;Shoqëria Rajonale Ujësjellës Kanalizime Gjirokastër SH.A;Blerje kancelarie;998400;500000;50%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;29.09.2025;Arkivi Qendror Teknik i Ndertimit Tirane;Blerje materiale kancelari;258000;148700;42%;10;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1420,8 +1420,8 @@ INFOSOFT OFFICE;06.10.2025;Drejtoria Rajonale e Shërbimit Veterinar dhe Mbrojtj
 INFOSOFT OFFICE;07.10.2025;Drejtoria Rajonale e Sherbimit Kombetar te Punesimit Korce;Blerje kancelari;179128;128100;28%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.10.2025;Institucioni i Ekzekutimit Te Vendimeve Penale Paraburgimit Durres;BLERJE MATERIALE KANCELARI;139290;74700;46%;11;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.10.2025;Autoriteti Rrugor Shqiptar;Blerje letër e artikuj kancelari;229936;115000;50%;16;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;07.10.2025;Agjencia Kombetare e Kerkimit Shkencor dhe Inovacionit;Blerje materiale kancelarie per AKKSHI-ne;106311;73700;31%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.10.2025;Qendra Spitalore e Burgjeve Tirane;Blerje materiale Kancelarie;62;49900;;12;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;07.10.2025;Agjencia Kombetare e Kerkimit Shkencor dhe Inovacionit;Blerje materiale kancelarie per AKKSHI-ne;106311;73700;31%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.10.2025;Drejtoria Vendore Zonat e Stimuluara;Kancelari;101977;77700;24%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.10.2025;Gjykata e Shkalles se Pare e Juridiksionit te Pergjithshem Gjirokster;Blerje tonera për printera dhe paisje fotokopjuese;350688;259500;26%;16;🖨️ TONER / BOJË
 INFOSOFT OFFICE;08.10.2025;Drejtoria Rajonale e Sigurimeve Shoqerore Shkoder;Blerje kancelari;112920;76700;32%;19;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1430,15 +1430,15 @@ INFOSOFT OFFICE;13.10.2025;Shkolla e Magjistratures;Blerje kancelari;67813;55900
 INFOSOFT OFFICE;13.10.2025;Drejtoria Vendore e Policisë Kukës;Materiale Kancelarike;187463;129700;31%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.10.2025;Agjencia Rajonale e Ekstensionit Bujqesor Lushnje;Blerje kancelari;356544;224900;37%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;14.10.2025;Drejtoria Rajonale e Sherbimit Veterinar dhe Mbrojtjes se Bimeve Tirane;Blerje Kancelari;85000;76700;10%;18;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;14.10.2025;Ministria e Mjedisit;"""Blerje Toner""";965912;483000;50%;22;🖨️ TONER / BOJË
 INFOSOFT OFFICE;14.10.2025;Agjencia E Sigurimit të Cilësisë së Kujdesit Shëndetësor dhe Shoqëror;Blerje Kancelari;52000;35900;31%;11;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;14.10.2025;Ministria e Mjedisit;"""Blerje Toner""";965912;483000;50%;22;🖨️ TONER / BOJË
 INFOSOFT OFFICE;14.10.2025;Komisioni Qendror i Zgjedhjeve;Shërbim për marrje me qira pajisje informatike;2800831;2698987;4%;2;📠 PRINTER / FOTOKOPJE
 INFOSOFT OFFICE;15.10.2025;Agjencia e Funksioneve te Transferueshme Bashkia Mat;Blerje kancelari;160000;89000;44%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;15.10.2025;Enti Kombëtar i Operimit Rrugor SH.A;Blerje materiale kancelarie;236530;155000;34%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;16.10.2025;Reparti Ushtarak Nr.3001 Komanda e Forcave Ajrore Tirane;Materiale kancelarie;536240;341000;36%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;20.10.2025;Komisioneri per Mbikqyrjen e Sherbimit Civil;“Blerje tonerash për printerat e institucionit Komisioneri për Mbikëqyrjen e Shërbimit Civil”;150000;85700;43%;25;🖨️ TONER / BOJË
-INFOSOFT OFFICE;20.10.2025;Sh.A Posta Shqiptare;Blerje Kancelari dhe Zarfa;16103750;9573200;41%;6;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;20.10.2025;Agjencia e Menaxhimit te Garancive dhe Kredive te Pakthyera;“Kancelari + Tonera”;326435;163218;50%;21;🖨️ TONER / BOJË
+INFOSOFT OFFICE;20.10.2025;Sh.A Posta Shqiptare;Blerje Kancelari dhe Zarfa;16103750;9573200;41%;6;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;20.10.2025;Keshilli i Larte Gjyqesor;“Blerje materiale kancelarike”, për nevojat e Këshillit të Lartë Gjyqësor, viti buxhetor 2025;52534;39000;26%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;21.10.2025;Drejtoria e Pergjithshme e Standartizimeve;“Blerje tonera për printer” për nevojat e DPS-së;205000;102500;50%;24;🖨️ TONER / BOJË
 INFOSOFT OFFICE;21.10.2025;Prokuroria e Rrethit Gjyqesor Kukes;Blerje kancelarie;383333;285700;25%;11;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1476,10 +1476,10 @@ INFOSOFT OFFICE;11.11.2025;Avokati i Shtetit;blerje materiale kancelarie dhe let
 INFOSOFT OFFICE;11.11.2025;Reparti Ushtarak Nr.2001 Komanda e Forcave Detare Durres;Blerje materiale Kancelarie;418513;267700;36%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.11.2025;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Korce;Materiale per funksionimin e zyrave viti 2025 ( tonera dhe drame);250000;125000;50%;23;🖨️ TONER / BOJË
 INFOSOFT OFFICE;12.11.2025;Njësia Vendore e Kujdesit Shëndetësor Berat;Blerje bojra printer dhe fotokopje;163000;81500;50%;27;🖨️ TONER / BOJË
-INFOSOFT OFFICE;13.11.2025;Reparti Ushtarak Nr.1001 Komanda e Forces Tokesore Tirane;MATERILE PËR FUNKSIONIMIN E PAJISJEVE TË ZYRAVE;149400;75100;50%;33;🖨️ TONER / BOJË
 INFOSOFT OFFICE;13.11.2025;Drejtoria Vendore e ASHK-se Tirane Rurale 1;Blerje Kancelari;397000;201900;49%;15;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;13.11.2025;Reparti Ushtarak Nr.4030;Blerje materiale kancelarie;249045;156700;37%;18;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;13.11.2025;Reparti Ushtarak Nr.1001 Komanda e Forces Tokesore Tirane;MATERILE PËR FUNKSIONIMIN E PAJISJEVE TË ZYRAVE;149400;75100;50%;33;🖨️ TONER / BOJË
 INFOSOFT OFFICE;13.11.2025;Drejtoria Rajonale Formimit Profesional Publik Gjirokaster;Blerje Tonera;100000;65700;34%;29;🖨️ TONER / BOJË
+INFOSOFT OFFICE;13.11.2025;Reparti Ushtarak Nr.4030;Blerje materiale kancelarie;249045;156700;37%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.11.2025;Agjencia Ekonomike Mbeshtetese;Blerje Materiale Kancelari;55000;53700;2%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;14.11.2025;Prefekti i Qarkut Lezhe;blerje kancelari;71588;47100;34%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.11.2025;Gjykata Administrative e Shkallës së Parë Lushnje;"""Blerje Letër A4"" për nevoja të Gjykatës Administrative të Shkallës së Parë Lushnje";111315;85690;23%;14;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1502,15 +1502,15 @@ INFOSOFT OFFICE;03.12.2025;Drejtoria Rajonale e Kufirit dhe Migracionit Tirane;B
 INFOSOFT OFFICE;03.12.2025;Qendra Kombetare e Biznesit;Blerje materiale kancelarie;718069;417800;42%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;04.12.2025;Institucioni i Ekzekutimit Te Vendimeve Penale Lezhe;Blerje materiale kancelarie;167641;90000;46%;8;🖨️ TONER / BOJË
 INFOSOFT OFFICE;04.12.2025;Gjykata e Rrethit Gjyqesor Elbasan;Blerje mallra letër për printera e fotokopje dhe kancelari, etj për nevojat e Gjykatës së Shkallës së Parë të Juridiksionit të Përgjithshëm Elbasan;364801;186100;49%;13;📠 PRINTER / FOTOKOPJE
-INFOSOFT OFFICE;04.12.2025;Drejtoria Rajonale e ASHK-se Kukes;Blerje tonera;300000;150000;50%;18;🖨️ TONER / BOJË
 INFOSOFT OFFICE;04.12.2025;Gjykata e Rrethit Gjyqesor Kukes;blerje tonera;104666;91000;13%;18;🖨️ TONER / BOJË
+INFOSOFT OFFICE;04.12.2025;Drejtoria Rajonale e ASHK-se Kukes;Blerje tonera;300000;150000;50%;18;🖨️ TONER / BOJË
 INFOSOFT OFFICE;05.12.2025;Drejtoria e Policise Qarkut Shkoder;Blerje Kancelari;358000;181100;49%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.12.2025;Njesia Vendore e Kujdesit Shendetesor Fier;Furnizime dhe pajisje të ndryshme zyre (artikuj kancelarie );300000;164700;45%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.12.2025;Agjencia Kombetare te Ujesjelles-Kanalizimeve;Tonera printeri/fotokopje;714900;437000;39%;19;🖨️ TONER / BOJË
 INFOSOFT OFFICE;11.12.2025;Qendra e Formimit Profesional Publik Shkoder;Blerje kancelari dhe tonera;175450;97500;44%;20;🖨️ TONER / BOJË
 INFOSOFT OFFICE;12.12.2025;Agjencia Shqiptare e Zhvillimit te Investimeve;Blerje materiale kancelarie;63898;45100;29%;17;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;12.12.2025;DEPARTAMENTI PER TEKNOLOGJINE E INFORMACIONIT;Blerje SSD;1000000;912000;9%;14;💻 PC / LAPTOP
 INFOSOFT OFFICE;12.12.2025;Drejtoria e Policise Qarkut Tirane;blerje kancelarie;264600;261700;1%;18;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;12.12.2025;DEPARTAMENTI PER TEKNOLOGJINE E INFORMACIONIT;Blerje SSD;1000000;912000;9%;14;💻 PC / LAPTOP
 INFOSOFT OFFICE;12.12.2025;Agjencia Shtetërore për Shpronësimin;Blerje Tonera për printera dhe fotokopje;249555;124778;50%;22;🖨️ TONER / BOJË
 INFOSOFT OFFICE;15.12.2025;Drejtoria e Ujitjes dhe Kullimit Durres;Blerje kancelari;90293;70000;22%;25;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;15.12.2025;Drejtoria Rajonale e Sherbimit Kombetar te Punesimit Lezhe;Materiale kancelarie ,tonera dhe leter;264100;214800;19%;14;🖨️ TONER / BOJË
@@ -1525,8 +1525,8 @@ INFOSOFT OFFICE;29.12.2025;Universiteti i Sporteve te Tiranes (ish A.E.F.S Vojo 
 INFOSOFT OFFICE;30.12.2025;Bashkia Dimal;Blerje  kancelari;375000;187500;50%;24;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.01.2026;Drejtoria Vendore e Policise Berat;Blerje materiale kancelarie per nevojat e Drejtorise Vendoret e Policise Berat;145500;91000;37%;33;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;19.01.2026;SHISH Sherbimi Informativ i Shtetit;Blerje kancelari;1;279000;;19;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;20.01.2026;Agjencia Kombetare e Planifikimit te Territorit;Blerje tonera;165817;131000;21%;28;🖨️ TONER / BOJË
 INFOSOFT OFFICE;20.01.2026;Agjencia Kombetare e Zonave te Mbrojtura;Blerje Kancelari;1000000;654700;35%;24;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;20.01.2026;Agjencia Kombetare e Planifikimit te Territorit;Blerje tonera;165817;131000;21%;28;🖨️ TONER / BOJË
 INFOSOFT OFFICE;20.01.2026;Bashkia Lushnje;“Blerje kancelari të ndryshme për nevojat e Bashkisë Lushnjë”;437358;231210;47%;27;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;21.01.2026;Drejtoria e Policise Qarkut Elbasan;Blerje Materiale Kancelarie;935886;499800;47%;22;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.01.2026;Kolegji i Posaçem i Apelimit;Blerje kancelari dhe leter;148821;89700;40%;15;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1537,8 +1537,8 @@ INFOSOFT OFFICE;29.01.2026;Drejtoria Vendore e Policise Fier;Materiale kancelari
 INFOSOFT OFFICE;30.01.2026;Drejtoria Rajonale e Sigurimeve Shoqerore Gjirokaster;Blerje materiale kancelari dhe tonera;95400;67000;30%;28;🖨️ TONER / BOJË
 INFOSOFT OFFICE;02.02.2026;Enti Kombetar i Banesave Tirane;Blerje materiale kancelarie;427604;234900;45%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.02.2026;Regjistri Detar Shqiptar sh.a;Blerje tonera dhe kancelari;297850;173000;42%;21;🖨️ TONER / BOJË
-INFOSOFT OFFICE;03.02.2026;Drejtoria Rajonale e Sigurimeve Shoqerore Durres;MATERIALE KANCELARIE;799285;497000;38%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;03.02.2026;Bashkia Roskovec;Kancelari;108315;69000;36%;24;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;03.02.2026;Drejtoria Rajonale e Sigurimeve Shoqerore Durres;MATERIALE KANCELARIE;799285;497000;38%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;03.02.2026;Bashkia Vlore;Blerje Tonerash per vitin 2026;1666380;0;;7;🖨️ TONER / BOJË
 INFOSOFT OFFICE;03.02.2026;Instituti i Policisë Shkencore;Shërbim printimi, fotokopjimi dhe skanimi në sistemin e Institutit te Policise Shkencore;900000;794800;12%;7;📠 PRINTER / FOTOKOPJE
 INFOSOFT OFFICE;05.02.2026;Universiteti i Arteve;“Blerje materiale kancelarie”;290000;154000;47%;32;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1566,8 +1566,8 @@ INFOSOFT OFFICE;24.02.2026;Qendra Spitalore Rajonale Berat;Blerje tonera per pri
 INFOSOFT OFFICE;24.02.2026;Prefekti i Qarkut Shkoder;Kancelari;248932;154000;38%;24;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.02.2026;Gjykata e Shkallës së Parë e Juridiksionit të Përgjithshëm Vlorë;Blerje materiale kancelarie;1000000;787000;21%;22;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;27.02.2026;Bashkia Fier;Blerje bojra per printera dhe fotokopje;8333333;0;;6;🖨️ TONER / BOJË
-INFOSOFT OFFICE;27.02.2026;Bashkia Kelcyre;Blerje kancelari dhe materiale te tjera;136887;97000;29%;30;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;27.02.2026;Inspektori i Larte i Drejtesise;Blerje kancelarie.;415700;333330;20%;22;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;27.02.2026;Bashkia Kelcyre;Blerje kancelari dhe materiale te tjera;136887;97000;29%;30;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.03.2026;Autoriteti i Mediave Audiovizive;Blerje tonera për printer dhe fotokopje.;131548;97000;26%;38;🖨️ TONER / BOJË
 INFOSOFT OFFICE;02.03.2026;Agjencia e Parqeve Urbane;Blerje kancelari;294710;164700;44%;25;🖨️ TONER / BOJË
 INFOSOFT OFFICE;03.03.2026;Drejtoria Vendore e Policise Diber;Blerje material kancelarie  për  Drejtorine Vendore të Policisë  Dibër.;591;323000;;17;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1584,13 +1584,13 @@ INFOSOFT OFFICE;10.03.2026;Agjencia Kombetare e Mbrojtjes Civile;“Blerje mater
 INFOSOFT OFFICE;11.03.2026;Drejtoria e Policise Qarkut Tirane;Blerje materiale kancelarie per DVP Tirane;776313;469000;40%;25;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.03.2026;Bashkia Mirdite;Blerje kancelari, bashkia Mirdite;666060;403700;39%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.03.2026;Reparti Ushtarak Nr. 6690;Blerje materiale kancelarike;326400;167000;49%;25;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;12.03.2026;Drejtoria Rajonale e Sherbimit te Transportit Rrugor Fier;Blerje Kancelarie për nevoja të DRSHTRR Fier;954391;617000;35%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.03.2026;Drejtoria e Spitalit Rajonal Durres;Blerje Kancelari me Bazë Letër dhe Materiale Kancelari dhe te tjera per zyre;819167;468000;43%;24;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;12.03.2026;Drejtoria Rajonale e Sherbimit te Transportit Rrugor Fier;Blerje Kancelarie për nevoja të DRSHTRR Fier;954391;617000;35%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.03.2026;Kolegji i Posaçem i Apelimit;Blerje kancelari dhe leter;325240;245000;25%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.03.2026;Ndermarrja e Mirembajtjes se Infrastrukturave dhe Puneve Publike Pogradec;Kancelari;356520;178300;50%;23;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.03.2026;Autoriteti i Mbikqyrjes Financiare;Blerje bojë printeri dhe fotokopje;822388;416597;49%;30;🖨️ TONER / BOJË
-INFOSOFT OFFICE;17.03.2026;Shkolla e Magjistratures;Blerje kancelari;445809;269700;40%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.03.2026;Drejtoria Rajonale e Sigurimeve Shoqerore Sarande;Blerje Kancelarie per zyra;150000;81000;46%;20;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;17.03.2026;Shkolla e Magjistratures;Blerje kancelari;445809;269700;40%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;19.03.2026;Drejtoria e Sherbimit Spitalor Korce;Blerje materiale kancelarie Spitali Korçë;994928;497464;50%;30;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;24.03.2026;Universiteti i Arteve;“Blerje toner për printer dhe fotokopje”;247500;123750;50%;32;🖨️ TONER / BOJË
 INFOSOFT OFFICE;24.03.2026;Autoriteti Rrugor Shqiptar;Blerje letër e artikuj kancelari;995727;737000;26%;16;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1602,8 +1602,8 @@ INFOSOFT OFFICE;30.03.2026;Agjencia per Mbeshtetjen e Veteqeverisjes Vendore;Ble
 INFOSOFT OFFICE;31.03.2026;Universiteti Eqrem Çabej Gjirokaster;Blerje bojë për printera dhe fotokopje;483221;241666;50%;27;🖨️ TONER / BOJË
 INFOSOFT OFFICE;31.03.2026;Instituti Kombetar i Trashegimise Kulturore;Blerje bojra printeri per nevoja te institucionit;291667;159900;45%;25;🖨️ TONER / BOJË
 INFOSOFT OFFICE;31.03.2026;Drejtoria Vendore e ASHK-se Lezhe;”Blerje materiale Kancelarike”;950;473000;;17;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;01.04.2026;Drejtoria Vendore e Policise Durres;Blerje materiale kancelarie.;334943;177000;47%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;01.04.2026;Gjykata Administrative e Shkallës së Parë Lushnje;Blerje materjale kancelarike per nevojat e Gjykates Administrative Lushnje;186178;124700;33%;11;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;01.04.2026;Drejtoria Vendore e Policise Durres;Blerje materiale kancelarie.;334943;177000;47%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;01.04.2026;Qendra e Arsimit Lushnje;Blerje materiale kancelarie dhe bojë/tonera printeri për Qendrën e Arsimit dhe institucionet arsimore;504000;264800;47%;29;🖨️ TONER / BOJË
 INFOSOFT OFFICE;01.04.2026;Ministria e Arsimit;Blerje materiale kancelarie per nevojat e Ministrise se Arsimit;980559;547000;44%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.04.2026;Drejtoria Vendore ASHK-se Tirana Veri;BLERJE KANCELARI;403467;234977;42%;19;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1629,10 +1629,10 @@ INFOSOFT OFFICE;16.04.2026;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit
 INFOSOFT OFFICE;16.04.2026;Gjykata e Rrethit Gjyqesor Berat;Blerje materiale kancelarie;108000;63700;41%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;16.04.2026;Agjensia Rajonale e Ekstensionit Bujqesor Tirane;Blerje Kancelari per vitin 2026’;577542;439000;24%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;20.04.2026;Drejtoria e Pergjithshme e Taksave dhe e Tarifave Vendore Tirane;Blerje Kancelarie;1414777;1017000;28%;4;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;20.04.2026;Gjykata e Rrethit Gjyqesor Tirane;Blerje Materiale Kancelarie;1166667;886998;24%;4;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;20.04.2026;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Tirane;Blerje materiale per funksionimin e paisjeve te zyres toner;330667;166000;50%;28;🖨️ TONER / BOJË
-INFOSOFT OFFICE;21.04.2026;Drejtoria e Policise Qarkut Gjirokaster;Blerje Kancelari;140250;107000;24%;17;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;20.04.2026;Gjykata e Rrethit Gjyqesor Tirane;Blerje Materiale Kancelarie;1166667;886998;24%;4;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;21.04.2026;Bashkia Kruje;Blerje kancelari per Bashkine Kruje;997526;579700;42%;20;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;21.04.2026;Drejtoria e Policise Qarkut Gjirokaster;Blerje Kancelari;140250;107000;24%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;21.04.2026;Gjykata e Posaçme e Apelit per Korrupsionin dhe Krimin e Organizuar;Blerje materiale kancelarie dhe letër për printer dhe fotokopje;305930;239700;22%;12;📠 PRINTER / FOTOKOPJE
 INFOSOFT OFFICE;21.04.2026;Spitali Fier;Blerje tonera;999600;499800;50%;31;🖨️ TONER / BOJË
 INFOSOFT OFFICE;21.04.2026;Inspektorati Kombetar i Mbrojtjes se Territorit;Tonera per printer dhe fotokopje;998;498884;;30;🖨️ TONER / BOJË
@@ -1657,14 +1657,14 @@ INFOSOFT OFFICE;30.04.2026;Shkolla e Magjistratures;Blerje tonera;495467;267000;
 INFOSOFT OFFICE;04.05.2026;Gjykata Administrative e Shkalles se Pare Tirane;Blerje materiale kancelarie dhe leter A4;981496;656000;33%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;05.05.2026;ECO Tirana;“Blerje materiale kancelarie”;530961;265000;50%;13;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;05.05.2026;Agrokredit.sha;BLERJE BATERI UPS PER ZYREN QENDRORE;152917;105700;31%;42;🌐 RRJET / SERVER / UPS
+INFOSOFT OFFICE;06.05.2026;Universiteti Ismail Qemali Vlore;“Blerje tonera” për nevoja të Universitetit “Ismail Qemali” Vlorë;2490329;1069700;57%;7;🖨️ TONER / BOJË
 INFOSOFT OFFICE;06.05.2026;Operatori i Blerjeve te Perqendruara;“Shërbim printimi dhe fotokopjimi për Universitetin Bujqësor të Tiranës”;2195291;0;;7;📠 PRINTER / FOTOKOPJE
 INFOSOFT OFFICE;06.05.2026;Drejtoria Rajonale e Sigurimeve Shoqerore Berat;Bojë për printim dhe fotokopje;160600;83150;48%;18;🖨️ TONER / BOJË
-INFOSOFT OFFICE;06.05.2026;Universiteti Ismail Qemali Vlore;“Blerje tonera” për nevoja të Universitetit “Ismail Qemali” Vlorë;2490329;1069700;57%;7;🖨️ TONER / BOJË
 INFOSOFT OFFICE;07.05.2026;Shkolla e Mesme Tregtare Vlore;“Blerje kancelarie” për nevoja të shkollës Tregtare Vlorë;350000;189700;46%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.05.2026;Enti Shteteror i Farerave dhe Fidaneve;Blerje Kancelari;200000;100000;50%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;08.05.2026;Drejtoria e Pergjithshme e RTSH;Blerje tonera për printera/fotokopje;1053407;517000;51%;8;🖨️ TONER / BOJË
-INFOSOFT OFFICE;12.05.2026;Drejtoria e Ujitjes dhe Kullimit Lezhe;Blerje materiale kancelarie;500000;329700;34%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.05.2026;Drejtoria Rajonale e Kufirit dhe Migracionit Korce;Blerje bojra toner;494500;247400;50%;25;🖨️ TONER / BOJË
+INFOSOFT OFFICE;12.05.2026;Drejtoria e Ujitjes dhe Kullimit Lezhe;Blerje materiale kancelarie;500000;329700;34%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.05.2026;Drejtoria Rajonale e Operatorit te Sherbimeve te Kujdesit Shendetesor Vlore;Kancelari dhe tonera;330815;207700;37%;23;🖨️ TONER / BOJË
 INFOSOFT OFFICE;13.05.2026;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit  Fier;Materiale per funksionimin e pajisjeve te zyrave(tonera);250000;125000;50%;27;🖨️ TONER / BOJË
 INFOSOFT OFFICE;14.05.2026;Klinika Stomatologjike Universitare Tirane;BLERJE KANCELARI;400000;200000;50%;31;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1673,8 +1673,8 @@ INFOSOFT OFFICE;15.05.2026;Komisioni Qendror i Zgjedhjeve;Marrje me qira pajisje
 INFOSOFT OFFICE;18.05.2026;Qendra Ekonomike e Arsimit Bashkia Kucove;“Blerje materiale Kancelarie”.;1;110000;;31;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;18.05.2026;Shkolla e Mesme Bujqesore Rakip Kryeziu Clirim;Blerje tonera dhe kancelari;175800;89700;49%;30;🖨️ TONER / BOJË
 INFOSOFT OFFICE;19.05.2026;INSTITUCIONI I EKZEKUTIMIT TE VENDIMEVE PENALE POJSKE;Blerje materiale kancelarie;207830;127700;39%;14;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;19.05.2026;Agjencia e Parqeve dhe Rekreacionit;Blerje Kancelari;708333;589700;17%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;19.05.2026;Sh.A Porti Detar Sarande;Tonera;295533;147790;50%;42;🖨️ TONER / BOJË
+INFOSOFT OFFICE;19.05.2026;Agjencia e Parqeve dhe Rekreacionit;Blerje Kancelari;708333;589700;17%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;19.05.2026;Qendra “Klubi Sportiv Tirana”;Blerje Kancelarie;583136;291568;50%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;20.05.2026;Agjencia e Funksioneve te Patransferueshme Mat;Blerje kancelari;407192;286700;30%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;20.05.2026;Kontrolli i Larte i Shtetit;Blerje kancelari;710717;498700;30%;18;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1694,14 +1694,14 @@ INFOSOFT OFFICE;26.05.2026;Njesia Vendore e Kujdesit Shendetesor Lushnje;Shpenzi
 INFOSOFT OFFICE;28.05.2026;Sh.A Porti Detar Sarande;Tonera;291917;145960;50%;40;🖨️ TONER / BOJË
 INFOSOFT OFFICE;29.05.2026;Drejtoria Rajonale e Agjencise Kombetare te Punesimit dhe Aftesive Shkoder;Materiale kancelarie(leter,dosje,toner etj);699827;459700;34%;24;🖨️ TONER / BOJË
 INFOSOFT OFFICE;01.06.2026;Drejtoria Rajonale e Sherbimit Veterinar dhe Mbrojtjes se Bimeve Tirane;Kancelari;320000;234700;27%;22;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;01.06.2026;Sh.A Posta Shqiptare;Loti i I-rë: “Blerje Letër fotokopje A4”;19465000;17895900;8%;4;📠 PRINTER / FOTOKOPJE
 INFOSOFT OFFICE;01.06.2026;Inspektorati i Mbrojtjes se Territorit, Bashkia Tirane;Blerje materiale kancelarie për Inspektoratin e Mbrojtjes së Territorit;1135943;0;;6;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;01.06.2026;Sh.A Posta Shqiptare;Loti i I-rë: “Blerje Letër fotokopje A4”;19465000;17895900;8%;4;📠 PRINTER / FOTOKOPJE
 INFOSOFT OFFICE;02.06.2026;Agjencia Telegrafike Shqiptare;Blerje e Vogel Materiale Kancelarie;40017;21700;46%;10;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.06.2026;Agjencia E Sigurimit të Cilësisë së Kujdesit Shëndetësor dhe Shoqëror;Blerje kancelarie;250000;199700;20%;14;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;03.06.2026;Enti Rregullator i Energjise;Blerje artikuj kancelarie;324000;192300;41%;9;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;03.06.2026;Drejtoria Rajonale e Sherbimit Veterinar dhe Mbrojtjes se Bimeve Vlore;Blerje  Materiale Kancelari;500000;399900;20%;18;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;03.06.2026;Njesia Vendore e Kujdesit Shendetesor Elbasan;Blerje kancelarie;600000;300000;50%;19;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;03.06.2026;Enti Rregullator i Energjise;Blerje artikuj kancelarie;324000;192300;41%;9;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;03.06.2026;Agjencia Kombetare e Shoqerise se Informacionit;Blerje tonera për printerat dhe fotokopjet e institucionit;998600;499300;50%;20;🖨️ TONER / BOJË
+INFOSOFT OFFICE;03.06.2026;Njesia Vendore e Kujdesit Shendetesor Elbasan;Blerje kancelarie;600000;300000;50%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;03.06.2026;Drejtoria Rajonale Formimit Profesional Publik Gjirokaster;"Blerje""Kancelari""";136383;71700;47%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;04.06.2026;Agjencia Rajonale e Mjedisit Fier/Vlore/Gjirokaster;Blerje kancelarish dhe materiale të ndryshme zyre;149683;86700;42%;23;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;05.06.2026;Instituti i Shendetit Publik Tirane;Blerje materiale kancelarie  për Institutin e Shëndetit Publik;498425;249900;50%;21;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1722,8 +1722,8 @@ INFOSOFT OFFICE;22.06.2026;Inspektorati Shteteror i Mbikeqyrjes se Tregut;Blerje
 INFOSOFT OFFICE;22.06.2026;Agjencia Kombetare e Planifikimit te Territorit;Blerje tonera;135000;99700;26%;21;🖨️ TONER / BOJË
 INFOSOFT OFFICE;22.06.2026;Bashkia Fier;Blerje kancelari dhe letër;5833333;4497957;23%;4;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.06.2026;Regjistri Detar Shqiptar sh.a;Blerje tonera;93630;71000;24%;18;🖨️ TONER / BOJË
-INFOSOFT OFFICE;23.06.2026;Autoriteti Kombëtar për Sigurinë e Informacionit të Klasifikuar;Blerje materiale kancelarie;266;173500;;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;23.06.2026;Agjencia per Efiçencen e Energjise;Blerje Materiale Kancelarie”;237043;159700;33%;18;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;23.06.2026;Autoriteti Kombëtar për Sigurinë e Informacionit të Klasifikuar;Blerje materiale kancelarie;266;173500;;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;26.06.2026;Ministria per Evropen dhe Punet e Jashtme;Riparim printer fotokopje, skaner, fax;500000;300000;40%;8;🔧 SERVIS / MIRËMBAJTJE
 INFOSOFT OFFICE;29.06.2026;Drejtoria e Spitalit Rajonal Lezhe;Blerje materiale kancelarie;500000;317000;37%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;30.06.2026;Komisioni i Prokurimit Publik;Blerje materiale kancelarie;430161;245000;43%;11;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1731,8 +1731,8 @@ INFOSOFT OFFICE;30.06.2026;Drejtoria e Pergjithshme e Permbarimit;Blerje kancela
 INFOSOFT OFFICE;01.07.2026;Universiteti Aleksander Xhuvani Elbasan;Blerje tonera per fotokopje e printera, drum e furra per fotokopje e printera;683767;270000;61%;8;🖨️ TONER / BOJË
 INFOSOFT OFFICE;01.07.2026;Universiteti Aleksander Xhuvani Elbasan;Blerje kancelari;2413947;1100000;54%;6;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;01.07.2026;Agjencia e Sigurimit te Cilesise se Arsimit Parauniversitar;Blerje materiale kancelarie;266489;149000;44%;20;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;01.07.2026;Qendra Kombetare e Biznesit;Blerje materiale kancelarie;999315;499658;50%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;01.07.2026;Shoqëria Rajonale Ujësjellës Kanalizime Gjirokastër SH.A;Blerje Tonera;375050;187525;50%;22;🖨️ TONER / BOJË
+INFOSOFT OFFICE;01.07.2026;Qendra Kombetare e Biznesit;Blerje materiale kancelarie;999315;499658;50%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;01.07.2026;Autoriteti i Komunikimeve Elektronike dhe Postare ( ish ERT );Blerje materiale kancelarie;999868;850000;15%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.07.2026;Bashkia Kamez;“Blerje Kancelari”;7883331;7410000;6%;8;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;03.07.2026;Drejtoria Vendore e ASHK-se Fier;Blerje tonerash;1000000;500000;50%;24;🖨️ TONER / BOJË
@@ -1740,8 +1740,8 @@ INFOSOFT OFFICE;06.07.2026;Gjykata e Shkalles se Pare e Juridiksionit te Pergjit
 INFOSOFT OFFICE;06.07.2026;Instituti Gjeografik Ushtarak;Blerje Materialeve për  funksionim paisje zyrash (tonera)”;333333;166666;50%;22;🖨️ TONER / BOJË
 INFOSOFT OFFICE;07.07.2026;Qendra e Botimeve Zyrtare;Kancelari leter 2026;189136;133700;29%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;08.07.2026;Zyra Vendore e Arsimit Parauniversitar Kruje;Blerje kancelarie;125000;99900;20%;15;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;08.07.2026;Agjencia Kombetare e Punesimit dhe Aftesive Tirane;“ Blerje tonera”;902549;496700;45%;27;🖨️ TONER / BOJË
 INFOSOFT OFFICE;08.07.2026;Dega e Doganes Gjirokaster;Blerje Leter A4;180000;100000;44%;15;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;08.07.2026;Agjencia Kombetare e Punesimit dhe Aftesive Tirane;“ Blerje tonera”;902549;496700;45%;27;🖨️ TONER / BOJË
 INFOSOFT OFFICE;09.07.2026;Reparti Ushtarak Nr. 6690;Blerje materiale kancelarie;156120;85000;46%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;10.07.2026;Ndermarrja e Pastrimit Vlorë;Pajisje kancelarike;249705;124985;50%;24;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.07.2026;Universiteti Fan Noli Korce;“Letër  format A4 për nevojat e Universitetit (Furnizime dhe materiale të tjera zyre e të përgjithshme)”;250000;193000;23%;15;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1765,8 +1765,8 @@ INFOSOFT OFFICE;30.07.2026;Drejtoria Rajonale e Sherbimit te Transportit Rrugor 
 INFOSOFT OFFICE;03.08.2026;Agjencia Kombetare e Arsimit Parauniversitar;Blerje Materiale Kancelarie;333;267000;;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;04.08.2026;Bashkia Maliq;“  Blerje materiale kancelarie”;350040;237000;32%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;04.08.2026;Drejtoria Vendore ASHK-se Tirana Jug;Blerje Kancelarie;888475;596997;33%;13;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;04.08.2026;Operatori i Blerjeve te Perqendruara;"""FV riparim dhe mirëmbajtje e pajisjeve TIK (printera dhe fotokopje të Aparatit të Ministrisë së Punëve të Brendshme”.";1007000;0;;2;🔧 SERVIS / MIRËMBAJTJE
 INFOSOFT OFFICE;04.08.2026;Drejtoria e Ujitjes dhe Kullimit Lezhe;Blerje tonera;250000;196700;21%;23;🖨️ TONER / BOJË
+INFOSOFT OFFICE;04.08.2026;Operatori i Blerjeve te Perqendruara;"""FV riparim dhe mirëmbajtje e pajisjeve TIK (printera dhe fotokopje të Aparatit të Ministrisë së Punëve të Brendshme”.";1007000;0;;2;🔧 SERVIS / MIRËMBAJTJE
 INFOSOFT OFFICE;06.08.2026;Reparti Ushtarak Nr. 6690;Materiale kancelarike;81295;77000;5%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;10.08.2026;Qendra e Formimit Profesional Publik Vlore;Blerje Materiale Kancelarie;150000;84000;44%;15;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.08.2026;Komisariati I Policise Tropoje;KANCELARI;142866;97000;32%;11;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1780,17 +1780,17 @@ INFOSOFT OFFICE;27.08.2026;Drejtoria Rajonale e ALUIZNI Berat;blerje kancelarie;
 INFOSOFT OFFICE;27.08.2026;Drejtoria e Policise Qarkut Lezhe;Blerje bojra printeri (Materiale per funksionimin e pajisjeve te zyres);104866;62000;41%;15;🖨️ TONER / BOJË
 INFOSOFT OFFICE;28.08.2026;Prefekti i Qarkut Gjirokaster;Kancelari;166313;94000;43%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;31.08.2026;ILLYRIAN GUARD SH.A;Kancelari;893087;799000;11%;23;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;01.09.2026;Ministria e Financave;Blerje materiale kancelarie me bazë letër;975000;720000;26%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;01.09.2026;Reparti Ushtarak Nr. 1030;Shpenzime per materiale per funksionimin e pajisjeve te zyrave;317100;227000;28%;25;🖨️ TONER / BOJË
+INFOSOFT OFFICE;01.09.2026;Ministria e Financave;Blerje materiale kancelarie me bazë letër;975000;720000;26%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.09.2026;Drejtoria Rajonale e Sigurimeve Shoqerore Gjirokaster;Blerje materiale kancelari dhe tonera;200800;117000;42%;15;🖨️ TONER / BOJË
 INFOSOFT OFFICE;02.09.2026;Drejtoria Rajonale e Operatorit te Sherbimeve te Kujdesit Shendetesor Tirane;Materiale kancelarie;400000;315700;21%;11;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.09.2026;Bashkia Kurbin;Blerje Bojra;1568973;1296977;17%;4;🖨️ TONER / BOJË
-INFOSOFT OFFICE;02.09.2026;Shoqëria Rajonale Ujësjellës Kanalizime Gjirokastër SH.A;Blerje kancelari;769279;477000;38%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.09.2026;Bashkia Kurbin;Blerje materiale kancelari;2322652;2097172;10%;3;🖨️ TONER / BOJË
+INFOSOFT OFFICE;02.09.2026;Shoqëria Rajonale Ujësjellës Kanalizime Gjirokastër SH.A;Blerje kancelari;769279;477000;38%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;03.09.2026;Dega e Doganes Kapshtice;Blerje tonera;347999;174000;50%;21;🖨️ TONER / BOJË
 INFOSOFT OFFICE;08.09.2026;Autoriteti i Mediave Audiovizive;“Blerje materiale kancelarie”.;387452;217000;44%;17;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;08.09.2026;Bashkia Himare;Shpenzime kancelarie;999535;609700;39%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;08.09.2026;Gjykata Administrative e Shkallës së Parë Lushnje;Blerje Kancelari për  Gjykatën Administrative të Shkallës së Parë Lushnjë;125;82700;;12;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;08.09.2026;Bashkia Himare;Shpenzime kancelarie;999535;609700;39%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.09.2026;Drejtoria e Pergjithshme Detare;Blerje Materiale Kancelarie;900000;717000;20%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.09.2026;Universiteti Politeknik Tirane;BLERJE  KANCELARI DHE LETËR PËR NEVOJA TË UPT;5602749;5437000;3%;6;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.09.2026;Reparti Ushtarak Nr.6002 Agjencia e Inteligjences dhe Sigurise se Mbrojtjes;Blerje materialesh kancelarie;285350;143485;50%;11;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1822,9 +1822,9 @@ INFOSOFT OFFICE;05.10.2026;Bashkia Vlore;Blerje leter A4;400000;200000;50%;21;�
 INFOSOFT OFFICE;06.10.2026;Spitali Obstetrik Gjinekologjik Koco Gliozheni;Blerje Tonera, për printer dhe fotokopje dhe Drum.;1;277463;;27;🖨️ TONER / BOJË
 INFOSOFT OFFICE;07.10.2026;Reparti Ushtarak Nr. 6690;blerje materiale kancelarie;652341;335500;49%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.10.2026;Agjencia Rajonale e Ekstensionit Bujqesor Lushnje;Blerje kancelari;199252;189000;5%;18;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;07.10.2026;Shoqëria Rajonale Ujësjellës Kanalizime Lezhë SH.A;Blerje Tonera dhe printer;944805;470000;50%;28;🖨️ TONER / BOJË
 INFOSOFT OFFICE;07.10.2026;Gjykata e Rrethit Gjyqesor Kukes;Blerje materiale kancelarie;458333;309700;32%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.10.2026;Bashkia Mallakaster;“Blerje materiale kancelarie”.;921515;460760;50%;14;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;07.10.2026;Shoqëria Rajonale Ujësjellës Kanalizime Lezhë SH.A;Blerje Tonera dhe printer;944805;470000;50%;28;🖨️ TONER / BOJË
 INFOSOFT OFFICE;08.10.2026;Reparti Ushtarak Nr.5005;Blerje materiale per kancelarine;134200;99700;26%;21;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;08.10.2026;Instituti Gjeografik Ushtarak;Blerje materiale Kancelarie;556658;278329;50%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;08.10.2026;Qendra e Formimit Profesional Publik Elbasan;BLERJE MATERIALE KANCELARI;300000;199700;33%;28;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1853,8 +1853,8 @@ INFOSOFT OFFICE;27.10.2026;Drejtoria Vendore e Policise Berat;Blerje tonera per 
 INFOSOFT OFFICE;28.10.2026;Drejtoria e Ndihmes Juridike Falas;Blerje materiale kancelarie dhe leter printimi;399885;289900;28%;24;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.11.2026;Bashkia Lushnje;“Blerje kancelari të ndryshme për nevojat e Bashkisë Lushnjë”;125200;72700;42%;22;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;02.11.2026;Gjykata e Rrethit Gjyqesor Berat;Blerje materiale kancelarie;100000;52700;47%;17;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;03.11.2026;Qendra e Kadastres Digjitale;Blerje Tonera;777240;388620;50%;27;🖨️ TONER / BOJË
 INFOSOFT OFFICE;03.11.2026;Inspektorati Shteteror Teknik dhe Industrial;Blerje materiale kancelarie;199820;99999;50%;21;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;03.11.2026;Qendra e Kadastres Digjitale;Blerje Tonera;777240;388620;50%;27;🖨️ TONER / BOJË
 INFOSOFT OFFICE;03.11.2026;Ministria e Mjedisit;Blerje tonera;980000;490000;50%;28;🖨️ TONER / BOJË
 INFOSOFT OFFICE;05.11.2026;Reparti Ushtarak Nr.4007;Materiale kancelarie;166375;83330;50%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;06.11.2026;Drejtoria Vendore e Policise Berat;Blerje materiale kancelarie per nevojat e Drejtorise Vendore te policise Berat;0;107000;;25;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1869,28 +1869,28 @@ INFOSOFT OFFICE;10.11.2026;Drejtoria Rajonale e Sherbimit te Transportit Rrugor 
 INFOSOFT OFFICE;11.11.2026;Drejtoria e Sherbimit Spitalor Korce;Blerje (bojra) tonera, Spitali Korçë;990922;495461;50%;29;🖨️ TONER / BOJË
 INFOSOFT OFFICE;11.11.2026;Qendra e Kadastres Digjitale;Blerje kancelari dhe leter A4;759628;379814;50%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.11.2026;Reparti Ushtarak Nr.3001 Komanda e Forcave Ajrore Tirane;Materiale Kancelarie;380416;219700;42%;15;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;11.11.2026;Drejtoria Vendore e Policise Berat;Blerje materiale kancelarie per DVP Berat;125000;102700;18%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;11.11.2026;Drejtoria Rajonale e ASHK-se Kukes;Blerje kancelari;800000;547000;32%;15;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;11.11.2026;Drejtoria Vendore e Policise Berat;Blerje materiale kancelarie per DVP Berat;125000;102700;18%;19;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;12.11.2026;Fondi i Sigurimit te Detyrueshem  te Kujdesit Shendetesor Tirane;Blerje Kancelari per vitin 2026;2281268;1657000;27%;6;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.11.2026;Qendra Ditore e te Moshuarve Durres;Kancelari dhe mjete didaktike per qendrat sociale 2;334002;209700;37%;24;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;13.11.2026;Ministria e Turizmit,Kulturës dhe Sportit;Blerje tonera për nevojat e MTKS;435723;245309;44%;26;🖨️ TONER / BOJË
 INFOSOFT OFFICE;16.11.2026;Gjykata e Rrethit Gjyqesor Lezhe;blerje materiale kancelarie;213099;189700;11%;18;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;17.11.2026;Drejtoria Vendore e ASHK-se Vlore;Blerje Kancelari;467000;234995;50%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.11.2026;Prefekti i Qarkut Berat;Blerje kancelarie;202337;102700;49%;21;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;17.11.2026;Drejtoria Vendore e ASHK-se Vlore;Blerje Kancelari;467000;234995;50%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.11.2026;Drejtoria Rajonale e Sherbimit Kombetar te Punesimit Korce;Blerje kancelari;201238;137700;32%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;17.11.2026;Prokuroria e Rrethit Gjyqesor Berat;Blerje materiale kancelarie;250000;159700;36%;16;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;18.11.2026;Prokuroria e Rrethit Gjyqesor Durres;Blerje kancelari;300000;232700;22%;16;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;18.11.2026;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Gjirokaster;Blerje materiale per funksionimin e paisjeve te zyres (toner);121000;61470;49%;18;🖨️ TONER / BOJË
+INFOSOFT OFFICE;18.11.2026;Drejtoria Vendore e ASHK-se Diber;Blerje kancelari,viti 2026;398000;208700;48%;18;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;18.11.2026;Qendra Shendetesore e Specialiteteve Nr.1;Blerje materiale kancelarie;375000;187500;50%;22;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;18.11.2026;Drejtoria e Policise Qarkut Elbasan;Blerje Materiale Kancelarie;347200;194700;44%;20;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;18.11.2026;Drejtoria Vendore e ASHK-se Diber;Blerje kancelari,viti 2026;398000;208700;48%;18;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;18.11.2026;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Gjirokaster;Blerje materiale per funksionimin e paisjeve te zyres (toner);121000;61470;49%;18;🖨️ TONER / BOJË
 INFOSOFT OFFICE;19.11.2026;Prokuroria e Rrethit Gjyqesor Elbasan;“Blerje Artikuj kancelarie për Institucionin e  Prokurorisë Elbasan“;303000;219000;28%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;19.11.2026;Qendra Ekonomike e Arsimit Bashkia Fier;Blerje Materiale Kancelarike  për zyrat dhe institucionet arsimore;592000;296154;50%;27;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;19.11.2026;Bashkia Gramsh;Boje printeri tonera;464403;377000;19%;25;🖨️ TONER / BOJË
 INFOSOFT OFFICE;20.11.2026;Drejtoria Rajonale e Sherbimit Kombetar te Punesimit Lezhe;Blerje kancelarie , toner dhe leter ne nevoje te DRAKPA Lezhe;313625;199700;36%;30;🖨️ TONER / BOJË
 INFOSOFT OFFICE;24.11.2026;Dega e Doganes Pogradec;Blerje Tonera;350000;175000;50%;28;🖨️ TONER / BOJË
-INFOSOFT OFFICE;24.11.2026;Drejtoria Rajonale e Sigurimeve Shoqerore Elbasan;Blerje Kancelari;475000;306700;35%;23;🖨️ TONER / BOJË
 INFOSOFT OFFICE;24.11.2026;Drejtoria Rajonale e ASHK-se Kukes;Blerje kancelari;250000;228700;9%;16;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;24.11.2026;Drejtoria Rajonale e Sigurimeve Shoqerore Elbasan;Blerje Kancelari;475000;306700;35%;23;🖨️ TONER / BOJË
 INFOSOFT OFFICE;24.11.2026;Drejtoria e Policise Qarkut Gjirokaster;Blerje Kancelari;75200;67304;10%;14;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.11.2026;Universiteti i Sporteve te Tiranes (ish A.E.F.S Vojo Kushi);Furnizime zyre - Kancelari;675732;337866;50%;20;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;25.11.2026;Gjykata e Rrethit Gjyqesor Kukes;Blerje Materiale Kancelarie;148633;143700;3%;16;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1904,11 +1904,11 @@ INFOSOFT OFFICE;04.12.2026;Komisioneri per te Drejten e Informimit dhe Mbrojtjen
 INFOSOFT OFFICE;04.12.2026;Gjykata e Shkallës së Parë e Juridiksionit të Përgjithshëm Dibër;Blerje tonëra;397310;287000;28%;22;🖨️ TONER / BOJË
 INFOSOFT OFFICE;07.12.2026;Universiteti i Arteve;Blerje materiale kancelarie;62000;39700;36%;22;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.12.2026;Reparti Ushtarak Nr.6630 Tirane;Kancelari;949420;477938;50%;20;📎 KANCELARI (shpesh ka edhe tonera)
-INFOSOFT OFFICE;07.12.2026;Shkolla Shqiptare e Administrates Publike Tirane;Blerje materiale kancelarie;277338;154700;44%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;07.12.2026;Agjencia e Menaxhimit te Garancive dhe Kredive te Pakthyera;Kancelari + Tonera;274042;137030;50%;19;🖨️ TONER / BOJË
+INFOSOFT OFFICE;07.12.2026;Shkolla Shqiptare e Administrates Publike Tirane;Blerje materiale kancelarie;277338;154700;44%;17;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.12.2026;Gjykata e Shkalles se Pare e Juridiksionit te Pergjithshem Gjirokster;Tonera;279176;139588;50%;19;🖨️ TONER / BOJË
-INFOSOFT OFFICE;09.12.2026;Agjencia e Prokurimit Publik;Blerje materiale kancelarie;98992;79700;19%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;09.12.2026;Dega e Doganes Tirane;Blerje materiale kancelarie;400000;307000;23%;14;📎 KANCELARI (shpesh ka edhe tonera)
+INFOSOFT OFFICE;09.12.2026;Agjencia e Prokurimit Publik;Blerje materiale kancelarie;98992;79700;19%;12;📎 KANCELARI (shpesh ka edhe tonera)
 INFOSOFT OFFICE;10.12.2026;Agjencia e Prokurimit Publik;Blerje tonera dhe drum;114483;67000;41%;16;🖨️ TONER / BOJË
 INFOSOFT OFFICE;10.12.2026;Operatori i Sherbimeve te Kujdesit Shendetesor;Materiale për funksionimin e pajisjeve të zyrave (tonera);122400;76700;37%;18;🖨️ TONER / BOJË
 INFOSOFT OFFICE;10.12.2026;Drejtoria Vendore e ASHK-se Tirane Rurale 1;Blerje Kancelari;194000;97000;50%;11;📎 KANCELARI (shpesh ka edhe tonera)
@@ -1965,8 +1965,8 @@ INFOSOFT SYSTEMS;20.12.2024;ALBCONTROL SH.A ( ish A.N.T.A);“Blerja P/N, mirëm
 INFOSOFT SYSTEMS;24.12.2024;Operatori i Shperndarjes se Energjise Elektrike Group sh.a;Mirëmbajtja e sistemit MAXIMO për një periudhë tre vjeçare;113992488;107963820;5%;1;🌐 RRJET / SERVER / UPS
 INFOSOFT SYSTEMS;03.02.2025;Agjencia e Inteligjencës Financiare;Rinovim licencash antivirus;600000;482000;20%;9;💿 SOFTUER / LICENSA
 INFOSOFT SYSTEMS;17.02.2025;Sh.A Korporata Elektroenergjitike Shqiptare Tirane;Rinovim  licenca software;999000;977300;2%;11;💿 SOFTUER / LICENSA
-INFOSOFT SYSTEMS;07.04.2025;Instituti i Statistikave;Lot 4: Blerje Licensë MDM (Mobile Device Management);600000;588800;2%;1;💿 SOFTUER / LICENSA
 INFOSOFT SYSTEMS;07.04.2025;Instituti i Statistikave;Lot 3: Blerje Licensë Verisign SSL Certificate WildCard;362987;285599;21%;1;💿 SOFTUER / LICENSA
+INFOSOFT SYSTEMS;07.04.2025;Instituti i Statistikave;Lot 4: Blerje Licensë MDM (Mobile Device Management);600000;588800;2%;1;💿 SOFTUER / LICENSA
 INFOSOFT SYSTEMS;07.04.2025;Instituti i Statistikave;Lot 2: Blerje Licensë ADOBE Creative Cloud;150000;118032;21%;2;💿 SOFTUER / LICENSA
 INFOSOFT SYSTEMS;07.04.2025;Instituti i Statistikave;Lot 1: Blerje Licensë SPSS;2400000;2339900;3%;1;💿 SOFTUER / LICENSA
 INFOSOFT SYSTEMS;22.05.2025;Drejtoria e Pergjithshme e Sherbimeve te Transportit Rrugor Tirane;Blerje pajisje TIK;450000;398000;12%;17;💻 PC / LAPTOP
@@ -2059,8 +2059,8 @@ IT GJERGJI KOMPJUTER;16.10.2024;Operatori i Blerjeve te Perqendruara;Loti 2 - Bl
 IT GJERGJI KOMPJUTER;16.10.2024;Gjykata e Rrethit Gjyqesor Elbasan;Blerje mallra Toner, Drum dhe Fuser etj për printera e fotokopje për nevojat e Gjykatës së Shkallës së Parë të Juridiksionit të Përgjithshëm Elbasan;450917;397000;12%;15;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;17.10.2024;Komisariati Rajonal i Policise Rrugore Tirane;Blerje Materiale Zyre te Pergjithshme;416618;266000;36%;17;💻 PC / LAPTOP
 IT GJERGJI KOMPJUTER;22.10.2024;Drejtoria Rajonale e Sigurimeve Shoqerore Vlore;Blerje UPS 2000 VA Rackmount per DRSSH Vlore;100000;82500;18%;10;💻 PC / LAPTOP
-IT GJERGJI KOMPJUTER;24.10.2024;Reparti Ushtarak Nr.3001 Komanda e Forcave Ajrore Tirane;Blerje Foni zeri;1000000;650000;35%;18;💻 PC / LAPTOP
 IT GJERGJI KOMPJUTER;24.10.2024;Qendra Shendetesore Nr.4  Tirane;Blerje Materiale Kancelarie;315010;157505;50%;23;🖨️ TONER / BOJË
+IT GJERGJI KOMPJUTER;24.10.2024;Reparti Ushtarak Nr.3001 Komanda e Forcave Ajrore Tirane;Blerje Foni zeri;1000000;650000;35%;18;💻 PC / LAPTOP
 IT GJERGJI KOMPJUTER;29.10.2024;Agjencia e Industrise Kreative Tirane;“Blerje kancelari.”;247628;125000;50%;17;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;29.10.2024;Instituti i Policisë Shkencore;Blerje materiale kancelarie;499923;300000;40%;15;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;30.10.2024;Prokuroria e Rrethit Gjyqesor Elbasan;“Blerje Artikuj kancelarie për Institucionin e  Prokurorisë Elbasan“;300000;250000;17%;11;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2069,8 +2069,8 @@ IT GJERGJI KOMPJUTER;08.11.2024;Agjencia Kombetare e Planifikimit te Territorit;
 IT GJERGJI KOMPJUTER;11.11.2024;Drejtoria e Pergjithshme e Akreditimit;Blerje pajisje elektronike dhe telekomunikacioni;781690;413333;47%;18;💻 PC / LAPTOP
 IT GJERGJI KOMPJUTER;12.11.2024;Reparti Ushtarak Nr.3001 Komanda e Forcave Ajrore Tirane;Materiale per funksionimi e paisjeve te zyrave;678100;345000;49%;16;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;19.11.2024;Universiteti i Mjekesise Tirane;Blerje tonera për njësitë shpenzuese të Universitetit të Mjekësisë, Tiranë;3662944;0;;5;🖨️ TONER / BOJË
-IT GJERGJI KOMPJUTER;20.11.2024;Drejtoria Rajonale e Sherbimit Veterinar dhe Mbrojtjes se Bimeve Vlore;Materiale per funksionimin e paisjeve te zyres (Blerje tonera);350000;190000;46%;23;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;20.11.2024;Reparti Ushtarak 4002;Materiale per funksionimin e pajisjeve te zyres;448333;226000;50%;17;🖨️ TONER / BOJË
+IT GJERGJI KOMPJUTER;20.11.2024;Drejtoria Rajonale e Sherbimit Veterinar dhe Mbrojtjes se Bimeve Vlore;Materiale per funksionimin e paisjeve te zyres (Blerje tonera);350000;190000;46%;23;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;03.12.2024;Komanda Mbeshtetese, Reparti Ushtarak Nr. 4001;BLERJE LETËR FOTOKOPJE;980000;889000;9%;19;📠 PRINTER / FOTOKOPJE
 IT GJERGJI KOMPJUTER;03.12.2024;Agjencia për Media dhe Informim;Blerje tonera;400000;250000;38%;23;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;04.12.2024;Instituti Gjeografik Ushtarak;Blerje Materialeve për  funksionim paisje zyrash (tonera);543000;350000;36%;26;🖨️ TONER / BOJË
@@ -2127,8 +2127,8 @@ IT GJERGJI KOMPJUTER;04.07.2025;Bashkia Malesi e Madhe;Blerje kancelari;604167;3
 IT GJERGJI KOMPJUTER;09.07.2025;Shoqëria Rajonale Ujësjellës Kanalizime Gjirokastër SH.A;Blerje bojra printeri;704000;387400;45%;20;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;15.07.2025;Shkolla Teknike Ekonomike Tirane;Blerje Kancelari per vitin 2025;450000;260000;42%;18;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;16.07.2025;Qendra Kombetare Teknike Bio-Mjekesore;Blerje Kancelari;345934;247000;29%;15;📎 KANCELARI (shpesh ka edhe tonera)
-IT GJERGJI KOMPJUTER;23.07.2025;Reparti Ushtarak Nr.1010;Blerje materiale kancelarie;500000;428000;14%;19;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;23.07.2025;Drejtoria Rajonale e Sigurimeve Shoqerore Vlore;Blerje bojrash dhe drum per printera dhe fotokopje.;178900;148800;17%;11;🖨️ TONER / BOJË
+IT GJERGJI KOMPJUTER;23.07.2025;Reparti Ushtarak Nr.1010;Blerje materiale kancelarie;500000;428000;14%;19;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;24.07.2025;Drejtoria Rajonale e Sherbimit Kombetar te Punesimit Lezhe;Blerje materiale kancelarie , leter dhe toner;203250;199800;2%;13;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;28.07.2025;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Durres;Blerje tonera dhe drum;581350;580600;0%;21;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;29.07.2025;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Durres;Blerje kancelari;624976;567000;9%;15;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2144,14 +2144,14 @@ IT GJERGJI KOMPJUTER;01.09.2025;Drejtoria Vendore e ASHK-se Elbasan;Blerje kance
 IT GJERGJI KOMPJUTER;10.09.2025;Gjykata e Rrethit Gjyqesor Lezhe;Blerje materiale Kancelarie;179250;109900;39%;11;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;12.09.2025;Dega e Doganes Kapshtice;Blerje tonera;243100;121550;50%;17;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;15.09.2025;Rezidenca Studentore Universitare Nr.1;Blerje bojra printerash, fotokopjesh, leter A4 dhe kancelari;291650;174100;40%;17;🖨️ TONER / BOJË
-IT GJERGJI KOMPJUTER;16.09.2025;Drejtoria Rajonale e Sigurimeve Shoqerore Berat;Kancelari zyre;213230;106667;50%;20;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;16.09.2025;Qendra e Formimit Profesional Publik Elbasan;Blerje Materiale kancelari;400000;200000;50%;21;📎 KANCELARI (shpesh ka edhe tonera)
+IT GJERGJI KOMPJUTER;16.09.2025;Drejtoria Rajonale e Sigurimeve Shoqerore Berat;Kancelari zyre;213230;106667;50%;20;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;17.09.2025;Agjencia e Administrimit te Pasurive te Sekuestruara dhe te Konfiskuara;Blerje tonera per printera dhe fotokopje 2;345531;176895;49%;22;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;18.09.2025;Drejtoria Rajonale e Sigurimeve Shoqerore Diber;Blerje materiale kancelarie;1000000;917000;8%;19;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;19.09.2025;Gjykata e Rrethit Gjyqesor Fier;Blerje Leter dhe Kancelari per nevojat e Gjykates se Shkalles se Pare Juridiksioni i Pergjithshem Fier;665835;492900;26%;16;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;22.09.2025;AGJENCIA E INDUSTRISE SE MBROJTJES;Blerje Material Kancelarie;273642;193400;29%;16;📎 KANCELARI (shpesh ka edhe tonera)
-IT GJERGJI KOMPJUTER;22.09.2025;Bashkia Mallakaster;Blerje tonera për fotokopje dhe printera;812344;409000;50%;21;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;22.09.2025;Kolegji i Posaçem i Apelimit;Blerje kancelari dhe leter;101116;76400;24%;18;📎 KANCELARI (shpesh ka edhe tonera)
+IT GJERGJI KOMPJUTER;22.09.2025;Bashkia Mallakaster;Blerje tonera për fotokopje dhe printera;812344;409000;50%;21;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;23.09.2025;Reparti Ushtarak Nr.6660 Qendra e Kultures, Medias dhe Botimeve te Mbrojtjes;Materiale per funksionimin e paisjeve te zyres;100000;58400;42%;31;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;23.09.2025;Drejtoria e Pergjithshme e Sherbimeve te Transportit Rrugor Tirane;Blerje materiale ndihmëse;86000;82000;5%;17;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;29.09.2025;Reparti Ushtarak Nr.1001 Komanda e Forces Tokesore Tirane;Blerje materiale  kancelarie;499099;250000;50%;16;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2166,8 +2166,8 @@ IT GJERGJI KOMPJUTER;09.10.2025;Autoriteti Kombëtar i Veterinarisë dhe Mbrojtj
 IT GJERGJI KOMPJUTER;13.10.2025;Agjencia Kombetare e Shoqerise se Informacionit;Blerje materiale kancelarie për Institucionin;800000;655000;18%;8;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;14.10.2025;ILLYRIAN GUARD SH.A;Bojera Printeri Fotokopje;564800;350000;38%;29;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;14.10.2025;Qendra Socio-Shendetesore Nr.1 Tirane;Blerle Tonera;95000;49600;48%;27;🖨️ TONER / BOJË
-IT GJERGJI KOMPJUTER;16.10.2025;Dega e Doganes Tirane;Blerje bojra per printera,fotokopje;40000;200000;;20;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;16.10.2025;Drejtoria Rajonale Formimit Profesional Publik Gjirokaster;Blerje kompjutera,printera;185832;96000;48%;26;📠 PRINTER / FOTOKOPJE
+IT GJERGJI KOMPJUTER;16.10.2025;Dega e Doganes Tirane;Blerje bojra per printera,fotokopje;40000;200000;;20;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;17.10.2025;Avokati i Popullit;Blerje Kompjuterash dhe UPS;2613610;2333333;11%;2;💻 PC / LAPTOP
 IT GJERGJI KOMPJUTER;24.10.2025;Njesia Vendore e Kujdesit Shendetesor Lezhe;BLERJA KANCELARIE;360000;200000;44%;18;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;27.10.2025;Bashkia Vlore;Blerje Kancelari;994600;547900;45%;13;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2276,8 +2276,8 @@ IT GJERGJI KOMPJUTER;28.10.2026;Gjykata e Rrethit Gjyqesor Korce;Kancelari;25082
 IT GJERGJI KOMPJUTER;28.10.2026;Drejtoria Vendore e ASHK-se Elbasan;BLERJE KANCELARI;1000000;697000;30%;26;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;28.10.2026;Gjykata e Rrethit Gjyqesor Korce;Tonera;334317;167205;50%;31;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;03.11.2026;Sherbimi i Proves;Blerje kancelari dhe materiale me baze letre;583000;475000;19%;9;📎 KANCELARI (shpesh ka edhe tonera)
-IT GJERGJI KOMPJUTER;04.11.2026;Tirana Parking;Blerje Kancelarie;569553;457000;20%;10;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;04.11.2026;Drejtoria Rajonale e Sigurimeve Shoqerore Berat;Blerje Kancelari zyre;124733;99000;21%;13;📎 KANCELARI (shpesh ka edhe tonera)
+IT GJERGJI KOMPJUTER;04.11.2026;Tirana Parking;Blerje Kancelarie;569553;457000;20%;10;📎 KANCELARI (shpesh ka edhe tonera)
 IT GJERGJI KOMPJUTER;05.11.2026;Universiteti i Tiranes;Blerje tonera për UT;5144797;3858598;25%;7;🖨️ TONER / BOJË
 IT GJERGJI KOMPJUTER;05.11.2026;Gjykata e Rrethit Gjyqesor Korce;Blerje letre per printera dhe fotokopje;301000;152600;49%;21;📠 PRINTER / FOTOKOPJE
 IT GJERGJI KOMPJUTER;09.11.2026;Bashkia Malesi e Madhe;Blerje Kancelari;1000000;500000;50%;17;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2300,8 +2300,8 @@ LIBRARI DYRRAHU;30.01.2024;Drejtoria e Policise Qarkut Shkoder;Blerje materiale 
 LIBRARI DYRRAHU;05.02.2024;Drejtoria e Spitalit Rajonal Lezhe;Blerje materiale kancelarie;500000;377000;25%;19;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;05.02.2024;Bashkia Tropoje;Blerje kancelari dhe leter format;500000;350000;30%;17;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;07.02.2024;Inspektorati Kombetar i Mbrojtjes se Territorit;Blerje materiale kancelarie dhe leter;956575;600000;37%;21;📎 KANCELARI (shpesh ka edhe tonera)
-LIBRARI DYRRAHU;07.02.2024;Drejtoria e Spitalit Rajonal Gjirokaster;Blerje Kancelari;499950;260000;48%;19;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;07.02.2024;Drejtoria e Policise Qarkut Elbasan;Blerje Kuti Kartoni;88480;50000;43%;29;📎 KANCELARI (shpesh ka edhe tonera)
+LIBRARI DYRRAHU;07.02.2024;Drejtoria e Spitalit Rajonal Gjirokaster;Blerje Kancelari;499950;260000;48%;19;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;12.02.2024;Drejtoria Rajonale e Sherbimit te Transportit Rrugor Korçe;Blerje Kancelaie;159590;115000;28%;18;🖨️ TONER / BOJË
 LIBRARI DYRRAHU;13.02.2024;Njesia Speciale e Mbrojtjes se Vecante;BLERJE KANCELARI;198562;120000;40%;19;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;14.02.2024;Instituti i Pergatitjes se Qenve te Policise;Blerje kancelarie;93502;50000;47%;24;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2321,8 +2321,8 @@ LIBRARI DYRRAHU;01.03.2024;Bashkia Mirdite;Blerje tonera dhe kancelari, Bashkia 
 LIBRARI DYRRAHU;06.03.2024;Institucioni i Ekzekutimit Te Vendimeve Penale Jordan Misja Tirane;Blerje Materiale Kancelarie;265884;135000;49%;21;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;07.03.2024;Komisariati I Policise Sarande;Blerje Kancelari;120000;70000;42%;13;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;07.03.2024;Bashkia Lushnje;“Blerje materiale kancelarie ”;660000;420000;36%;25;📎 KANCELARI (shpesh ka edhe tonera)
-LIBRARI DYRRAHU;19.03.2024;Komisariati I Policise Tropoje;KANCELARI;150000;85000;43%;13;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;19.03.2024;Drejtoria e Ujitjes dhe Kullimit Durres;Blerje kancelari;84121;60000;29%;17;📎 KANCELARI (shpesh ka edhe tonera)
+LIBRARI DYRRAHU;19.03.2024;Komisariati I Policise Tropoje;KANCELARI;150000;85000;43%;13;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;20.03.2024;Agjencia Kombetare e Mjedisit;Blerje materiale kancelarie për nevoja të Agjencisë Kombëtare të Mjedisit për vitin 2024;490241;310000;37%;20;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;20.03.2024;Agjencia per Dialog dhe Bashkeqeverisje;Blerje e materialeve te kancelarise;500000;320000;36%;15;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;24.03.2024;Prokuroria e Rrethit Gjyqesor Durres;BLERJE KANCELARI;281000;160000;43%;18;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2359,8 +2359,8 @@ LIBRARI DYRRAHU;03.05.2024;Drejtoria Rajonale Formimit Profesional Publik Durres
 LIBRARI DYRRAHU;07.05.2024;Agjencia e Auditimit te Programeve te Asistences Akredituar nga BE;Blerje materiale kancelarie;252827;180000;29%;15;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;14.05.2024;Reparti Ushtarak Nr.6660 Qendra e Kultures, Medias dhe Botimeve te Mbrojtjes;Kancelari;295551;177000;40%;17;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;15.05.2024;Qendra Kulturore Tirana;Kancelari;173;110000;;17;📎 KANCELARI (shpesh ka edhe tonera)
-LIBRARI DYRRAHU;16.05.2024;Bashkia Shkoder;Blerje materiale shkollore për nxënësit (çanta, materiale didaktike, libra, kancelari etj);409820;209000;49%;21;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;16.05.2024;Keshilli i Qarkut Gjirokaster;Blerje kancelari per nevojat e Keshillit te Qarkut Gjirokaster + DAMT;158670;100000;37%;13;📎 KANCELARI (shpesh ka edhe tonera)
+LIBRARI DYRRAHU;16.05.2024;Bashkia Shkoder;Blerje materiale shkollore për nxënësit (çanta, materiale didaktike, libra, kancelari etj);409820;209000;49%;21;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;16.05.2024;Bashkia Malesi e Madhe;Blerje kancelari;550000;323000;41%;16;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;20.05.2024;Shoqëria Rajonale Ujësjellës Kanalizime Gjirokastër SH.A;Blerje bojra printeri;399100;200000;50%;27;🖨️ TONER / BOJË
 LIBRARI DYRRAHU;23.05.2024;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Durres;Blerje Kancelari;602660;600000;0%;12;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2383,16 +2383,16 @@ LIBRARI DYRRAHU;09.07.2024;Drejtoria e Shendetit Publik Vlore;"Blerje  “ Toner
 LIBRARI DYRRAHU;12.07.2024;Ndërmarrja e Menaxhimit të Mbetjeve Vlorë;Blerje kancelari;331650;184000;45%;21;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;12.07.2024;SPITALI RAJONAL ELBASAN;Blerje Tonera;380000;190000;50%;21;🖨️ TONER / BOJË
 LIBRARI DYRRAHU;16.07.2024;Institucioni i Ekzekutimit Te Vendimeve Penale Rrogozhine;Blerje materiale kancelarie;124500;63000;49%;19;📎 KANCELARI (shpesh ka edhe tonera)
-LIBRARI DYRRAHU;16.07.2024;Institucioni i Ekzekutimit te Vendimeve Penale Fier;Blerje materiale kancelarike;150667;95000;37%;11;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;16.07.2024;Qendra e Parandalimit të Krimeve të të Miturve dhe të Rinjve;Materiale Kancelarike;95047;55000;42%;16;📎 KANCELARI (shpesh ka edhe tonera)
+LIBRARI DYRRAHU;16.07.2024;Institucioni i Ekzekutimit te Vendimeve Penale Fier;Blerje materiale kancelarike;150667;95000;37%;11;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;17.07.2024;Keshilli i Larte i Prokurorise;Blerje Kancelari;63264;50000;21%;12;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;22.07.2024;Gjykata e Rrethit Gjyqesor Elbasan;Blerje mallra Toner, Drum dhe Fuser etj për printera e fotokopje për nevojat e Gjykatës së Shkallës së Parë të Juridiksionit të Përgjithshëm Elbasan;56667;50000;12%;12;🖨️ TONER / BOJË
 LIBRARI DYRRAHU;22.07.2024;Qendra Ekonomike e Arsimit Bashkia Berat;Blerje Materiale Kancelarie dhe Mjete Didaktike;936330;500000;47%;28;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;24.07.2024;Fondi i Sigurimit te Detyrueshem  te Kujdesit Shendetesor Tirane;Blerje kancelarie per vitin 2024;4436652;3500000;21%;5;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;26.07.2024;Komisariati I Policise Tropoje;KANCELARI;160000;99000;38%;8;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;30.07.2024;Drejtoria Rajonale e Sherbimit te Transportit Rrugor Korçe;Blerje Kancelarie;131590;99000;25%;9;🖨️ TONER / BOJË
-LIBRARI DYRRAHU;07.08.2024;Drejtoria Rajonale e Kufirit dhe Migracionit Gjirokaster;Blerje Kancelari;102468;60000;41%;7;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;07.08.2024;Qendra Ekonomike e Arsimit Bashkia Berat;Blerje kancelarie dhe Mjete didaktike;486972;485000;0%;11;📎 KANCELARI (shpesh ka edhe tonera)
+LIBRARI DYRRAHU;07.08.2024;Drejtoria Rajonale e Kufirit dhe Migracionit Gjirokaster;Blerje Kancelari;102468;60000;41%;7;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;08.08.2024;Institucioni i Ekzekutimit Te Vendimeve Penale Paraburgimi Vlore;Blerje materiale kancelarie;20000;20000;0%;14;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;19.08.2024;Operatori i Blerjeve te Perqendruara;Loti 1 – Blerje materiale Kancelarie me bazë letre;1074553;0;;6;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;19.08.2024;Shkolla Luigj Gurakuqi Tirane;blerje kancelari;416666;250000;40%;21;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2434,8 +2434,8 @@ LIBRARI DYRRAHU;25.11.2024;Drejtoria e Policise Qarkut Gjirokaster;Blerje Kancel
 LIBRARI DYRRAHU;26.11.2024;Drejtoria Vendore e Policise Berat;Blerje materiale kancelarie per nevojat e Drejtorise Vendore te Policise Berat;113000;80000;29%;18;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;02.12.2024;Gjykata e Rrethit Gjyqesor Korce;Blerje tonera;199333;100000;50%;27;🖨️ TONER / BOJË
 LIBRARI DYRRAHU;02.12.2024;Agjencia e Sherbimeve Funerale;Blerje Kancelari;218284;120000;45%;18;📎 KANCELARI (shpesh ka edhe tonera)
-LIBRARI DYRRAHU;04.12.2024;Institucioni i Ekzekutimit Te Vendimeve Penale Peqin;Blerje materialesh kancelarike;437253;300000;31%;16;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;04.12.2024;Drejtoria Vendore e Policise Berat;Blerje materiale kancelarie per Drejtorine Vendore te Policise Berat;33000;33000;0%;15;📎 KANCELARI (shpesh ka edhe tonera)
+LIBRARI DYRRAHU;04.12.2024;Institucioni i Ekzekutimit Te Vendimeve Penale Peqin;Blerje materialesh kancelarike;437253;300000;31%;16;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;05.12.2024;Drejtoria Rajonale e Kufirit dhe Migracionit Korce;Materiale Kancelarie;299500;150000;50%;17;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;11.12.2024;Autoriteti Kombëtar për Sigurinë e Informacionit të Klasifikuar;Blerje materiale kancelarie;195557;145000;26%;18;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;11.12.2024;Njesia Speciale e Mbrojtjes se Vecante;BLERJE KANCELARI;35826;30000;16%;18;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2612,8 +2612,8 @@ LIBRARI DYRRAHU;15.05.2026;Shkolla e Magjistratures;Blerje tonera;340133;175000;
 LIBRARI DYRRAHU;18.05.2026;Drejtoria e Policise Qarkut Lezhe;Blerje bojra printeri RICOH P501(Materiale per funksionimin e pajisjeve te zyres);21000;20000;5%;9;🖨️ TONER / BOJË
 LIBRARI DYRRAHU;20.05.2026;Drejtoria e Ujitjes dhe Kullimit Durres;Blerje  Kancelari;36700;21500;41%;22;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;25.05.2026;Qendra Komunitare Multidisiplinare Tirane;Blerje Kancelari;375000;187500;50%;20;📎 KANCELARI (shpesh ka edhe tonera)
-LIBRARI DYRRAHU;01.06.2026;Agjencia e Mbrojtjes se Konsumatorit;Blerje Materiale Kancelarie;184407;93300;49%;20;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;01.06.2026;Inspektori i Larte i Drejtesise;Blerje materiale kancelarie;290249;203550;30%;17;📎 KANCELARI (shpesh ka edhe tonera)
+LIBRARI DYRRAHU;01.06.2026;Agjencia e Mbrojtjes se Konsumatorit;Blerje Materiale Kancelarie;184407;93300;49%;20;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;02.06.2026;Ndermarrja e Sherbimeve Mbeshtetese te Arsimit dhe Cerdhes, Korce;Blerje leter, kancelari;301667;150834;50%;30;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;02.06.2026;Spitali Psikiatrik Sadik Dinci Elbasan;Blerje Kancelari;249429;127500;49%;22;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;03.06.2026;Komisioneri per te Drejten e Informimit dhe Mbrojtjen e te dhenave personale;Blerje materiale kancelarie;238766;145000;39%;16;📎 KANCELARI (shpesh ka edhe tonera)
@@ -2668,15 +2668,15 @@ LIBRARI DYRRAHU;22.10.2026;Reparti Ushtarak Nr.4030;Blerje materiale kancelarie;
 LIBRARI DYRRAHU;22.10.2026;Ndermarrja e Parqeve dhe Rekreacionit;Kancelari;134036;77777;42%;12;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;23.10.2026;Drejtoria Vendore e Policise Fier;Materiale per funksionimin e paisjeve speciale;48500;33950;30%;18;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;28.10.2026;INSTITUCIONI I EKZEKUTIMIT TE VENDIMEVE PENALE POJSKE;Blerje materiale kancelarie;80265;50000;38%;12;📎 KANCELARI (shpesh ka edhe tonera)
-LIBRARI DYRRAHU;05.11.2026;Gjykata e Shkalles se Pare e Juridiksionit te Pergjithshem Gjirokster;Kancelari;41755;33333;20%;13;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;05.11.2026;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Gjirokaster;Kancelari;58877;50000;15%;13;📎 KANCELARI (shpesh ka edhe tonera)
+LIBRARI DYRRAHU;05.11.2026;Gjykata e Shkalles se Pare e Juridiksionit te Pergjithshem Gjirokster;Kancelari;41755;33333;20%;13;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;09.11.2026;Drejtoria Rajonale Formimit Profesional Publik Gjirokaster;Blerje Kancelari;78225;50000;36%;16;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;10.11.2026;Drejtoria Vendore e Policisë Kukës;Materiale kancelarie;6992;6800;3%;7;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;11.11.2026;Drejtoria e Sherbimit Spitalor Mirdite;Blerje Tonera dhe Drum per printer dhe fotokopje , per nevojat e Spitalit Mirdite;350000;220000;37%;17;🖨️ TONER / BOJË
 LIBRARI DYRRAHU;11.11.2026;Drejtoria Rajonale e Sigurimeve Shoqerore Vlore;Blerje materiale kancelarike per Drssh Vlore.;41420;33333;20%;8;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;25.11.2026;Muzeu i Forcave të Armatosura;Materiale Kancelari;124054;77000;38%;18;📎 KANCELARI (shpesh ka edhe tonera)
-LIBRARI DYRRAHU;26.11.2026;Agjencia Kombetare e Planifikimit te Territorit;FV bateri për laptop HP ZBook”.;9000;7000;22%;14;💻 PC / LAPTOP
 LIBRARI DYRRAHU;26.11.2026;Shkolla e Magjistratures;Blerje tonera;41333;30000;27%;27;🖨️ TONER / BOJË
+LIBRARI DYRRAHU;26.11.2026;Agjencia Kombetare e Planifikimit te Territorit;FV bateri për laptop HP ZBook”.;9000;7000;22%;14;💻 PC / LAPTOP
 LIBRARI DYRRAHU;02.12.2026;Drejtoria Vendore e Policise Fier;Blerje tonera;83333;55000;34%;19;🖨️ TONER / BOJË
 LIBRARI DYRRAHU;02.12.2026;Reparti Ushtarak Nr.1060;Kerkese per blerje  kancelarie ne zerin 602.01;162799;90000;45%;15;📎 KANCELARI (shpesh ka edhe tonera)
 LIBRARI DYRRAHU;03.12.2026;Njesia Vendore e Kujdesit Shendetesor Fier;Paisje te ndryshme zyre, artikuj kancelarie;333333;214000;36%;27;📎 KANCELARI (shpesh ka edhe tonera)
@@ -3016,8 +3016,8 @@ MARKETING & DISTRIBUTION;02.11.2026;Drejtoria Rajonale e Autoritetit Kombetar te
 MARKETING & DISTRIBUTION;04.11.2026;Drejtoria Rajonale e Autoritetit Kombetar te Ushqimit Lezhe;Blerje materiale kancelarie;125000;80000;36%;21;📎 KANCELARI (shpesh ka edhe tonera)
 MARKETING & DISTRIBUTION;05.11.2026;Keshilli i Larte Gjyqesor;“Blerje materiale kancelarie” për nevojat e Këshillit të Lartë Gjyqësor, viti 2026;75700;45000;41%;17;📎 KANCELARI (shpesh ka edhe tonera)
 MARKETING & DISTRIBUTION;09.11.2026;Drejtoria e Policise Qarkut Korce;Blerje Kancelari 2 Viti 2026;290000;230000;21%;18;📎 KANCELARI (shpesh ka edhe tonera)
-MARKETING & DISTRIBUTION;16.11.2026;Agjencia per Dialog dhe Bashkeqeverisje;Blerje e materialeve te kancelarise;493891;250000;49%;24;📎 KANCELARI (shpesh ka edhe tonera)
 MARKETING & DISTRIBUTION;16.11.2026;Enti Rregullator i Energjise;Blerje Letër A4;40000;38500;4%;20;📎 KANCELARI (shpesh ka edhe tonera)
+MARKETING & DISTRIBUTION;16.11.2026;Agjencia per Dialog dhe Bashkeqeverisje;Blerje e materialeve te kancelarise;493891;250000;49%;24;📎 KANCELARI (shpesh ka edhe tonera)
 MARKETING & DISTRIBUTION;17.11.2026;Akademia e Shkencave;Blerje materiale kancelerie;501000;270000;46%;17;📎 KANCELARI (shpesh ka edhe tonera)
 MARKETING & DISTRIBUTION;20.11.2026;Autoriteti Shteteror per Informacionin Gjeohapesinor;Materiale kancelarie;86760;43400;50%;25;📎 KANCELARI (shpesh ka edhe tonera)
 MARKETING & DISTRIBUTION;24.11.2026;Reparti Ushtarak Nr.6680;Blerje materiale kancelarie;498063;265000;47%;19;📎 KANCELARI (shpesh ka edhe tonera)
@@ -3111,8 +3111,8 @@ OFFICE PRO;21.09.2026;Reparti Ushtarak Nr.1001 Komanda e Forces Tokesore Tirane;
 OFFICE PRO;24.09.2026;Zyra Permbarimore Vendore Durrës;“Blerje tonera  për Zyrën Pëmbarimore Durrës”;295;147500;;30;🖨️ TONER / BOJË
 OFFICE PRO;28.09.2026;Spitali Psikiatrik Sadik Dinci Elbasan;Blerje Tonera;193725;99000;49%;31;🖨️ TONER / BOJË
 OFFICE PRO;28.09.2026;Komanda Mbeshtetese, Reparti Ushtarak Nr. 4001;Blerje materiale kancelarie;666;340000;;14;📎 KANCELARI (shpesh ka edhe tonera)
-OFFICE PRO;29.09.2026;Autoriteti i Mbikqyrjes Financiare;Blerje letër dhe kancelari;500104;328000;34%;13;📎 KANCELARI (shpesh ka edhe tonera)
 OFFICE PRO;29.09.2026;Instituti i Sigurimeve Shoqerore;"""Blerje Materiale Kancelarie për nevojat e ISSH-së""";600000;311000;48%;15;📎 KANCELARI (shpesh ka edhe tonera)
+OFFICE PRO;29.09.2026;Autoriteti i Mbikqyrjes Financiare;Blerje letër dhe kancelari;500104;328000;34%;13;📎 KANCELARI (shpesh ka edhe tonera)
 OFFICE PRO;30.09.2026;Bashkia Kelcyre;Blerje kancelari dhe tonera per printer e fotokopje;208997;109800;47%;22;🖨️ TONER / BOJË
 OFFICE PRO;02.10.2026;Drejtoria e Përgjithshme e Arsimit Parauniversitar Bashkia Elbasan;Blerje Kancelari;111522;58000;48%;20;📎 KANCELARI (shpesh ka edhe tonera)
 OFFICE PRO;05.10.2026;Agjencia e Rinise dhe Mirëqenies Sociale;boje printeri per kartat e studentit;800000;580000;28%;18;🖨️ TONER / BOJË
