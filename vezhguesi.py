@@ -834,6 +834,13 @@ def main():
         # Shopify
         ("B2B Kancelari", provo_radhazi(lambda: woo("B2B Kancelari", "https://b2bkancelari.com"),
                                         lambda: gjenerik("B2B Kancelari", "https://b2bkancelari.com", maksimumi=600))),
+        # Ozone: platforma s'u verifikua dot nga këtu — provohen WooCommerce, Shopify dhe universali
+        ("Ozone", provo_radhazi(lambda: woo("Ozone", "https://ozone.al"),
+                                lambda: shopify("Ozone", "https://ozone.al", filtro=True),
+                                lambda: gjenerik("Ozone", "https://ozone.al", maksimumi=700),
+                                lambda: gjenerik("Ozone", "https://www.ozone.al", maksimumi=700))),
+        ("XitoShop", provo_radhazi(lambda: gjenerik("XitoShop", "https://xitoshop.com", maksimumi=600),
+                                   lambda: woo("XitoShop", "https://xitoshop.com"))),
         ("Albi Computers", lambda: shopify("Albi Computers", "https://albicomputers.al", filtro=True)),
         # Lexuesi universal (sitemap + JSON-LD) — punon me çdo platformë
         ("Aladini", lambda: gjenerik("Aladini", "https://aladini.al", maksimumi=900)),
