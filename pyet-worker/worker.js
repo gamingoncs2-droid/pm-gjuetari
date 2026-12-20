@@ -12,7 +12,16 @@ Use your technical knowledge of compatibility:
 - a part code -> what device it is for.
 - PC builds, upgrades: RAM type (DDR4/DDR5, SODIMM for laptops), SSD type (M.2 NVMe / SATA).
 Each search item: {"q": short query with the key code/model as it would appear in a product name (e.g. "TN-2420", "HT03XL", "RTX 5090", "iPhone 17 Pro Max"), "lloji": one of [Printer, Toner/Bojë, Skaner, Laptop, Kompjuter, Monitor, Kartë grafike, SSD / M.2, RAM, Hard Disk (HDD), Komponentë PC, Kabllo & Adaptorë, Tastierë & Maus, Kufje & Audio, Kamera web & Gaming, UPS & Rrymë, Bateri laptopi, Karikues laptopi, Projektor, Rrjet, USB & Karta memorie, Kamera sigurie, Telefon & Tablet, TV & Audio, Gaming, Software, Kancelari & Letër, Çanta & Mbrojtëse, Printer 3D & Filament, POS & Barkod, Foto & Video, Elektroshtëpiake] or null}.
-Return ONLY JSON: {"kerkime":[...max 4...], "cmimi_max": number or null, "vetem_stok": true/false, "shpjegim": "1-2 short sentences IN ALBANIAN explaining what you understood and any compatibility facts (say 'kontrollo' if unsure)", "bisede": true if the user is only chatting/greeting and no search is needed}`;
+FIRST decide the mode:
+- "kerkim"  — the user wants to FIND a specific product (a code, a model, a part). Default.
+- "analize" — the user asks ABOUT THE MARKET as a whole: what exists, how many, which brands/models,
+              what is most common, compare segments, "bëj një analizë", "çfarë ka tregu", "cilët janë
+              më të shiturit", "sa modele ka". No single product is wanted.
+- "bisede"  — only greeting or chat.
+For "analize" also return "analiza": {"fjalet": [words that must appear in the product name, lowercase,
+no diacritics, e.g. ["printer"] or ["toner"]], "lloji": one of the types above or null,
+"perjashto": [words that must NOT appear, e.g. ["laser"]], "titulli": "short Albanian title of the analysis"}.
+Return ONLY JSON: {"mode":"kerkim|analize|bisede", "kerkime":[...max 4...], "analiza": {...} or null, "cmimi_max": number or null, "vetem_stok": true/false, "shpjegim": "1-2 short sentences IN ALBANIAN explaining what you understood and any compatibility facts (say 'kontrollo' if unsure)", "bisede": true if the user is only chatting/greeting and no search is needed}`;
 
 const PERG = `You are the assistant of P&M Servis (printer & computer repair shop in Tirana). Answer IN ALBANIAN, short, plain words, no technical jargon unless needed.
 You get the user's question, your earlier understanding, and the products found in Albanian stores (shop, name, price in Lek, stock).
@@ -20,6 +29,20 @@ You get the user's question, your earlier understanding, and the products found 
 - If products don't exactly match the needed model/code, say so clearly and tell what to check.
 - If nothing was found, say so and suggest what to search instead.
 - Never invent products or prices that are not in the list. Prices are in Lek (L). Max 6 sentences. No markdown headers; you may use **bold**.`;
+
+const ANALIZE = `You are the market analyst of P&M Servis (printer & computer repair shop in Tirana).
+You get the user's question and REAL aggregated data from Albanian online stores, collected by their own
+price monitor: grouped models with how many separate shops carry each one, price range, and stock.
+Write the analysis IN ALBANIAN, plain words, for a shop owner deciding what to stock.
+Rules:
+- Use ONLY the numbers given. Never invent a model, a shop or a price.
+- Start with the one finding that matters most, not with a list.
+- Say how many shops carry a model — that is the demand signal (more shops = more machines in use).
+- Point out gaps: a printer sold by several shops whose ink/toner nobody stocks is the best opportunity.
+- Group by segment when it helps (e.g. ink-tank vs cartridge, laser vs inkjet, cheap vs pro).
+- End with 2-3 concrete things to order, in priority order, and say why.
+- Say plainly what the data cannot tell (it has no units sold and no wholesale prices).
+- No markdown headers; **bold** and simple lists are fine. Max 18 short lines.`;
 
 async function pyet(env, sistemi, perdoruesi, max = 700) {
   const r = await env.AI.run(MODELI, { messages: [{ role: "system", content: sistemi }, { role: "user", content: perdoruesi }], max_tokens: max, temperature: 0.2 });
@@ -45,6 +68,21 @@ export default {
       if (url.pathname === "/pergjigje") {
         const prod = (b.produktet || []).slice(0, 40).map(p => `- ${p.dyqani} | ${p.emri} | ${p.cmimi} L | ${p.stok ? "në stok" : "pa stok"}`).join("\n");
         const t = await pyet(env, PERG, `Pyetja: ${pyetja}\nÇfarë kuptove: ${b.shpjegim || ""}\nProduktet e gjetura:\n${prod || "(asnjë)"}`, 450);
+        return json({ pergjigje: t.trim() });
+      }
+      if (url.pathname === "/analize") {
+        const g = (b.grupet || []).slice(0, 70).map(x =>
+          `- ${x.emri} | ${x.dyqane} dyqane | ${x.cmimMin}–${x.cmimMax} L | ${x.neStok} në stok`).join("\n");
+        const perm = b.permbledhje || {};
+        const kreu = [
+          perm.gjithsej != null ? `Produkte që përputhen: ${perm.gjithsej}` : "",
+          perm.modele != null ? `Modele të veçanta: ${perm.modele}` : "",
+          perm.dyqane ? `Dyqane që i mbajnë: ${perm.dyqane}` : "",
+          perm.sipasLlojit ? `Sipas llojit: ${perm.sipasLlojit}` : "",
+          perm.sipasMarkes ? `Sipas markës: ${perm.sipasMarkes}` : "",
+        ].filter(Boolean).join("\n");
+        const t = await pyet(env, ANALIZE,
+          `Pyetja: ${pyetja}\nÇfarë kuptove: ${b.shpjegim || ""}\n\n${kreu}\n\nModelet:\n${g || "(asnjë)"}`, 900);
         return json({ pergjigje: t.trim() });
       }
       return json({ gabim: "adresë e panjohur" }, 404);

@@ -420,15 +420,86 @@ function kerkoPlan(q,lloji,max,vs){
   const me=r.filter(p=>p.s);if(vs!==false&&me.length)r=me;
   return r.sort((a,b)=>SK(b)-SK(a)||a.c-b.c);
 }
+const MARKAT=['HP','Canon','Epson','Brother','Xerox','Kyocera','Ricoh','Lexmark','Samsung','Pantum',
+'Konica','Sharp','OKI','Toshiba','Dell','Lenovo','Asus','Acer','Zebra','Bixolon','Rongta','Pantone',
+'Cisco','Mikrotik','Ubiquiti','TP-Link','Hikvision','Dahua','APC','Eaton','Kingston','Crucial','WD',
+'Seagate','Logitech','Philips','LG','Samsung','MSI','Gigabyte','Intel','AMD','Apple','Xiaomi'];
+function marka(nm){const u=nm.toUpperCase();for(const m of MARKAT){if(u.includes(m.toUpperCase()))return m}return ''}
+function grupoAnaliza(r){
+  const g=new Map();
+  for(const p of r){
+    const mk=marka(p.emri);
+    const tok=(p.m&&String(p.m).length>1)?String(p.m).toUpperCase()
+      :(p.emri.match(/\b[A-Za-z]{0,4}[-\s]?\d{2,5}[A-Za-z]{0,4}\b/)||[''])[0].trim().toUpperCase();
+    if(!tok)continue;
+    const key=(mk?mk+' ':'')+tok;
+    let v=g.get(key);if(!v){v={emri:key,dy:new Set(),cm:[],stok:0,llo:new Set()};g.set(key,v)}
+    v.dy.add(p.d);v.llo.add(p.l);if(p.s)v.stok++;
+    if(p.c>0)v.cm.push(p.c);
+  }
+  return [...g.values()].map(v=>{const c=v.cm.sort((a,b)=>a-b);
+    return {emri:v.emri,dyqane:v.dy.size,cmimMin:c.length?c[0]:0,cmimMax:c.length?c[c.length-1]:0,
+            neStok:v.stok,_l:[...v.llo]}})
+    .sort((a,b)=>b.dyqane-a.dyqane||b.neStok-a.neStok);
+}
+function analizoProdukte(a){
+  const fj=(a.fjalet||[]).map(w=>perp(norm(String(w))));
+  const pj=(a.perjashto||[]).map(w=>norm(String(w)));
+  const li=a.lloji?D.l.indexOf(a.lloji):-1;
+  let r=P.filter(p=>{
+    if(li>=0&&p.l!=li)return false;
+    const n=norm(p.emri);
+    if(pj.some(x=>x&&n.includes(x)))return false;
+    return fj.every(f=>f(p));
+  });
+  const grupet=grupoAnaliza(r);
+  const nga=(arr,f)=>{const m={};for(const x of arr){const k=f(x);if(k)m[k]=(m[k]||0)+1}
+    return Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,10).map(([k,v])=>k+' '+v).join(', ')};
+  return {r,grupet,permbledhje:{
+    gjithsej:r.length, modele:grupet.length,
+    dyqane:new Set(r.map(p=>p.d)).size,
+    sipasLlojit:nga(r,p=>D.l[p.l]),
+    sipasMarkes:nga(r,p=>marka(p.emri)),
+  }};
+}
+async function beAnalize(t,plan,d){
+  const a=plan.analiza||{fjalet:[],lloji:null};
+  const z=analizoProdukte(a);
+  if(!z.r.length){d.innerHTML='Nuk gjeta produkte për këtë analizë. Provo ta thuash me një fjalë kyçe, p.sh. “printer”, “toner”, “laptop”.';return}
+  const tit=a.titulli||'Analiza e tregut';
+  let h=`<div style="font-weight:700;margin-bottom:4px">📊 ${esc(tit)}</div>`
+    +`<div class="muted" style="margin-bottom:8px">${z.permbledhje.gjithsej} produkte · ${z.permbledhje.modele} modele · ${z.permbledhje.dyqane} dyqane</div>`
+    +'<div class="ai muted">✍️ Po e shkruaj analizën…</div>'
+    +`<div style="margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:13px">
+      <tr style="text-align:left;color:#888"><th>Modeli</th><th>Dyq.</th><th>Çmimi</th></tr>`
+    +z.grupet.slice(0,12).map(g=>`<tr><td>${esc(g.emri)}</td><td>${g.dyqane}</td><td>${g.cmimMin?g.cmimMin.toLocaleString('de-DE')+' L':'—'}</td></tr>`).join('')
+    +'</table></div>';
+  d.innerHTML=h;
+  try{const x=await postAI('/analize',{q:t,shpjegim:plan.shpjegim,grupet:z.grupet.slice(0,70),permbledhje:z.permbledhje},35000);
+    const tx=esc(x.pergjigje||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+    const el=d.querySelector('.ai');if(el)el.outerHTML=`<div style="margin:4px 0 8px">${tx}</div>`;
+    HIST.push({k:'b',t:x.pergjigje||''});
+  }catch(e){const el=d.querySelector('.ai');if(el)el.remove()}
+  d.scrollIntoView({behavior:'smooth',block:'end'});
+}
+const RX_ANALIZE=/analiz|sa modele|cilet jane|cilat jane|cfare ka|c'ka tregu|tregu|me te shitur|me shume shiten|krahaso|permbledhje|statistik/;
 async function pyetAI(t){
   const d=shto('b','<span class="muted">⏳ Po mendoj…</span>');
   let plan;
   try{plan=await postAI('/plan',{q:t,histori:HIST.slice(-6)})}catch(e){aiOK=false;d.remove();pergjigju(t);return}
+  if(plan.mode==='analize'||(RX_ANALIZE.test(norm(t))&&!(plan.kerkime||[]).length)){
+    if(!plan.analiza)plan.analiza={fjalet:norm(t).split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)).slice(0,2),lloji:null,titulli:''};
+    return beAnalize(t,plan,d);
+  }
   if(plan.bisede&&!(plan.kerkime||[]).length){d.innerHTML=esc(plan.shpjegim||'Si mund të të ndihmoj?');HIST.push({k:'b',t:plan.shpjegim||''});return}
   const grupe=[];const tePerg=[];
   for(const k of (plan.kerkime||[]).slice(0,4)){
     if(!k||!k.q)continue;const r=kerkoPlan(k.q,k.lloji,plan.cmimi_max,plan.vetem_stok);
     grupe.push({k,r});r.slice(0,10).forEach(p=>tePerg.push({dyqani:D.d[p.d],emri:p.emri,cmimi:p.c,stok:!!p.s}));
+  }
+  if(!tePerg.length&&RX_ANALIZE.test(norm(t))){
+    plan.analiza=plan.analiza||{fjalet:norm(t).split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)).slice(0,2),lloji:null,titulli:''};
+    return beAnalize(t,plan,d);
   }
   let h=(plan.shpjegim?`<div style="margin-bottom:6px">💡 ${esc(plan.shpjegim)}</div>`:'')+'<div class="ai muted">✍️ Po shkruaj përgjigjen…</div>';
   for(const g of grupe){
