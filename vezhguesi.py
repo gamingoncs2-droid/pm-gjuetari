@@ -30,11 +30,20 @@ MARKAT = ["HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantu
           "Toshiba", "Sharp", "OKI", "Zebra", "Bixolon", "Rongta", "Xprinter", "Godex", "TSC", "Olivetti", "Develop", "Dymo"]
 
 
+class _Ridrejtim(urllib.request.HTTPRedirectHandler):
+    """urllib-i nuk i ndjek 307/308 vetë; disa faqe (p.sh. megatek.al) i përdorin."""
+    def http_error_308(self, req, fp, code, msg, headers):
+        return self.http_error_302(req, fp, 301, msg, headers)
+    http_error_307 = http_error_308
+
+_HAPES = urllib.request.build_opener(_Ridrejtim)
+
+
 def merr(url, timeout=60, json_=False):
     for prova in range(3):
         try:
             req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with _HAPES.open(req, timeout=timeout) as r:
                 b = r.read()
                 return json.loads(b) if json_ else b.decode("utf-8", errors="replace")
         except urllib.error.HTTPError as e:
@@ -807,6 +816,8 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True
     with cf.ThreadPoolExecutor(fije) as ex:
         for r in ex.map(nje, adresa):
             if r: dalja.append(r)
+    if not dalja:
+        raise RuntimeError(f"u hapën {len(adresa)} adresa, por asnjëra s'kishte produkt me çmim")
     return dalja
 
 
@@ -867,16 +878,17 @@ def merrjep(maksimumi_faqeve=3):
     return dalja
 
 def provo_radhazi(*lexuesit):
-    """Provon disa lexues; kthen të parin që jep produkte. Mban gabimin e fundit."""
+    """Provon disa lexues me radhë; kthen të parin që jep produkte."""
     def fn():
-        gab = None
-        for l in lexuesit:
+        arsyet = []
+        for i, l in enumerate(lexuesit, 1):
             try:
                 r = l()
                 if r: return r
+                arsyet.append(f"{i}: s'dha produkte")
             except Exception as e:
-                gab = e
-        raise gab or RuntimeError("asnjë lexues nuk dha produkte")
+                arsyet.append(f"{i}: {type(e).__name__} {str(e)[:70]}")
+        raise RuntimeError(" | ".join(arsyet) or "asnjë lexues")
     return fn
 
 
@@ -892,6 +904,27 @@ RX_NDERFAQE = re.compile(r"\s*(filtro|filtra|kategori|n[eë]nkategori|[cç]mim|s
 RX_NDERFAQE_BRENDA = re.compile(r"([cç]mim me ulje|shto n[eë] shport|add to cart|shiko t[eë] gjitha|"
                                 r"filtro produktet|rendit sipas)", re.I)
 
+
+# Gjërat e jashtme (reklama, analitika, harta, fonte) s'na duhen: na ngadalësojnë
+# dhe një i vetëm që dështon e rrëzon ngarkimin e faqes.
+RX_JASHTE = re.compile(r"googletagmanager|google-analytics|doubleclick|googlesyndication|facebook\.net|"
+                       r"connect\.facebook|cdninstagram|hotjar|clarity\.ms|tiktok|criteo|taboola|"
+                       r"fonts\.gstatic|fonts\.googleapis|openstreetmap|maps\.google|youtube\.com|"
+                       r"\.woff2?$|\.ttf$|\.mp4$|\.webm$", re.I)
+
+
+def _pastro_faqen(f):
+    """Ndal gjërat e jashtme dhe figurat — na duhen vetëm emrat dhe çmimet."""
+    def filtro(rruga):
+        k = rruga.request
+        if k.resource_type in ("image", "media", "font") or RX_JASHTE.search(k.url):
+            try: return rruga.abort()
+            except Exception: return
+        try: rruga.continue_()
+        except Exception: pass
+    try: f.route("**/*", filtro)
+    except Exception: pass
+
 JS_LIDHJET = """
 () => [...document.querySelectorAll('a[href]')].map(a => a.href)
 """
@@ -903,11 +936,16 @@ def kategorite_me_shfletues(baza, maksimumi=60):
     strehe = urllib.parse.urlparse(baza).netloc.lower().replace("www.", "")
     out = []
     with sync_playwright() as pw:
-        b = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+        b = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage",
+                                     "--disable-http2", "--disable-quic"])
         f = b.new_page(user_agent=UA["User-Agent"])
+        _pastro_faqen(f)
         try:
-            f.goto(baza.rstrip("/") + "/", wait_until="domcontentloaded", timeout=45000)
-            f.wait_for_timeout(2500)
+            try:
+                f.goto(baza.rstrip("/") + "/", wait_until="domcontentloaded", timeout=70000)
+            except Exception:
+                f.goto(baza.rstrip("/") + "/", wait_until="commit", timeout=70000)   # provë e dytë, më e butë
+            f.wait_for_timeout(3000)
             for u in f.evaluate(JS_LIDHJET) or []:
                 if strehe in urllib.parse.urlparse(u).netloc.lower() and not re.search(
                         r"\.(jpg|png|svg|css|js|pdf)$|/(cart|checkout|llogari|account|login|kontakt|blog)", u, re.I):
@@ -915,6 +953,10 @@ def kategorite_me_shfletues(baza, maksimumi=60):
         finally:
             b.close()
     out = list(dict.fromkeys(out))
+    if len(out) < 3:   # kryefaqja s'dha gjë — provo rrugët që ka çdo dyqan
+        rr = baza.rstrip("/")
+        out += [f"{rr}/{x}" for x in ("shop", "dyqani", "produkte", "products", "kategorite",
+                                      "categories", "store", "catalog", "e-shop")]
     # para: lidhjet qe duken si kategori ose produkte; pas: faqet e tjera
     RX_MIRE = re.compile(r"/(category|categories|kategori|product-category|produkte|products|shop|dyqan|koleksion|"
                          r"collections)/|printer|toner|boj|kompjuter|laptop|elektroshtepiak|lavatri|ushqim|pije", re.I)
@@ -1017,12 +1059,17 @@ def me_shfletues(emri_dyqanit, baza, adresat=None, maksimumi=400, pret=2500, fil
 
     dalja, pare = [], set()
     with sync_playwright() as pw:
-        b = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+        b = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage",
+                                     "--disable-http2", "--disable-quic"])
         faqja = b.new_page(user_agent=UA["User-Agent"], viewport={"width": 1400, "height": 1000})
-        faqja.set_default_timeout(45000)
+        _pastro_faqen(faqja)
+        faqja.set_default_timeout(60000)
         for u in adresat:
             try:
-                faqja.goto(u, wait_until="domcontentloaded", timeout=45000)
+                try:
+                    faqja.goto(u, wait_until="domcontentloaded", timeout=60000)
+                except Exception:
+                    faqja.goto(u, wait_until="commit", timeout=60000)
                 faqja.wait_for_timeout(pret)
                 faqja.mouse.wheel(0, 4000); faqja.wait_for_timeout(700)   # ngarkim gjatë rrëshqitjes
                 faqja.mouse.wheel(0, 6000); faqja.wait_for_timeout(700)
@@ -1143,7 +1190,8 @@ def main():
         ("Fredi Computers", provo_radhazi(lambda: woo("Fredi Computers", "https://fredicomputers.al"),
                                           lambda: gjenerik("Fredi Computers", "https://fredicomputers.al", maksimumi=300))),
         ("ShitBlej", provo_radhazi(lambda: woo("ShitBlej", "https://shitblej.al"),
-                                   lambda: gjenerik("ShitBlej", "https://shitblej.al", maksimumi=600))),
+                                   lambda: gjenerik("ShitBlej", "https://shitblej.al", maksimumi=600),
+                                  lambda: shfletues_i_plote("ShitBlej", "https://shitblej.al"))),
         ("Albi Computers", lambda: shopify("Albi Computers", "https://albicomputers.al", filtro=True)),
         # Lexuesi universal (sitemap + JSON-LD) — punon me çdo platformë
         ("Pazaro", provo_radhazi(lambda: woo("Pazaro", "https://pazaro.al"),
@@ -1167,11 +1215,11 @@ def main():
                                          lambda: shfletues_i_plote("Infosoft Office", "https://shop.infosoftoffice.al"))),
         ("Universal", provo_radhazi(lambda: gjenerik("Universal", "https://universal.al", maksimumi=500),
                                     lambda: shfletues_i_plote("Universal", "https://universal.al"))),
-        ("Megatek", provo_radhazi(lambda: gjenerik("Megatek", "https://www.megatek.al", maksimumi=500),
+        ("Megatek", provo_radhazi(lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500),
                                   lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500),
                                  lambda: shfletues_i_plote("Megatek", "https://megatek.al"))),
-        ("Printing Opportunity", provo_radhazi(lambda: gjenerik("Printing Opportunity", "https://printingopportunity.al", maksimumi=400),
-                                               lambda: shfletues_i_plote("Printing Opportunity", "https://printingopportunity.al"))),
+        ("Printing Opportunity", provo_radhazi(lambda: gjenerik("Printing Opportunity", "https://www.printingopportunity.al", maksimumi=400),
+                                               lambda: shfletues_i_plote("Printing Opportunity", "https://www.printingopportunity.al"))),
         ("Dyqan Taxi", provo_radhazi(lambda: gjenerik("Dyqan Taxi", "https://dyqan.taxi", maksimumi=700),
                                      lambda: shfletues_i_plote("Dyqan Taxi", "https://dyqan.taxi", filtro=True))),
         # ---------------- USHQIME: supermarketet (çdo produkt, pa filtër teknologjie)
@@ -1179,14 +1227,18 @@ def main():
                                lambda: gjenerik("Spar", "https://shop.spar.al", maksimumi=4000, fije=20, filtro=False))),
         ("Eco Market", provo_radhazi(lambda: woo("Eco Market", "https://ecomarket.al"),
                                      lambda: woo("Eco Market", "https://bli.ecomarket.al"),
-                                     lambda: gjenerik("Eco Market", "https://ecomarket.al", maksimumi=4000, fije=20, filtro=False))),
+                                     lambda: gjenerik("Eco Market", "https://ecomarket.al", maksimumi=4000, fije=20, filtro=False),
+                                    lambda: shfletues_i_plote("Eco Market", "https://ecomarket.al"))),
         ("Xhangolli", provo_radhazi(lambda: woo("Xhangolli", "https://xhangolli.al"),
-                                    lambda: gjenerik("Xhangolli", "https://xhangolli.al", maksimumi=3000, fije=20, filtro=False))),
+                                    lambda: gjenerik("Xhangolli", "https://xhangolli.al", maksimumi=3000, fije=20, filtro=False),
+                                   lambda: shfletues_i_plote("Xhangolli", "https://xhangolli.al"))),
         ("Extra Market", provo_radhazi(lambda: woo("Extra Market", "https://extramarket.al"),
-                                       lambda: gjenerik("Extra Market", "https://extramarket.al", maksimumi=3000, fije=20, filtro=False))),
+                                       lambda: gjenerik("Extra Market", "https://extramarket.al", maksimumi=3000, fije=20, filtro=False),
+                                      lambda: shfletues_i_plote("Extra Market", "https://extramarket.al"))),
         ("Marketiim", provo_radhazi(lambda: woo("Marketiim", "https://marketiim.net"),
                                     lambda: shopify("Marketiim", "https://marketiim.net"),
-                                    lambda: gjenerik("Marketiim", "https://marketiim.net", maksimumi=2000, fije=20, filtro=False))),
+                                    lambda: gjenerik("Marketiim", "https://marketiim.net", maksimumi=2000, fije=20, filtro=False),
+                                   lambda: shfletues_i_plote("Marketiim", "https://marketiim.net"))),
         # ---------------- Faqe që i vizatojnë çmimet me JavaScript (lexohen me shfletues)
         ("Gjergji Kompjuter", provo_radhazi(lambda: woo("Gjergji Kompjuter", "https://gjergji-kompjuter.com"),
                                             lambda: gjenerik("Gjergji Kompjuter", "https://gjergji-kompjuter.com", maksimumi=600),
@@ -1200,9 +1252,6 @@ def main():
                                     lambda: shopify("Andromeda", "https://andromeda.al", filtro=True),
                                     lambda: gjenerik("Andromeda", "https://andromeda.al", maksimumi=600),
                                     lambda: shfletues_i_plote("Andromeda", "https://andromeda.al", filtro=True))),
-        ("Euronics", provo_radhazi(lambda: woo("Euronics", "https://euronics.com.al"),
-                                   lambda: gjenerik("Euronics", "https://euronics.com.al", maksimumi=600),
-                                   lambda: shfletues_i_plote("Euronics", "https://euronics.com.al"))),
         ("Computer Shop Albania", lambda: shfletues_i_plote("Computer Shop Albania", "https://computershopalbania.com", filtro=True)),
         ("Europrinty", lambda: shfletues_i_plote("Europrinty", "https://europrinty.net")),
         ("Big Market", lambda: shfletues_i_plote("Big Market", "https://bigmarket.al")),
