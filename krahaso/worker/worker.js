@@ -415,7 +415,28 @@ const JS_FAQES = `
 
 // ---------------- rrugët ----------------
 export default {
-  async fetch(kerkesa, env) {
+  async fetch(kerkesa, env, ctx) {
+    // Ruajtje në cache: pa të, çdo rifreskim i faqes e prek sërish bazën, dhe
+    // kufiri falas i D1-së (5 milionë lexime në ditë) mbushet me pak dhjetëra
+    // hapje. Faqja ndryshon vetëm kur lexohen dyqanet, ndaj 10 minuta janë pa dëm.
+    const kesh = typeof caches !== "undefined" ? caches.default : null;
+    if (kesh && kerkesa.method === "GET") {
+      const gjetur = await kesh.match(kerkesa);
+      if (gjetur) return gjetur;
+    }
+    const pergjigja = await this.puno(kerkesa, env);
+    if (kesh && kerkesa.method === "GET" && pergjigja.status === 200
+        && !pergjigja.headers.get("cache-control")) {
+      const kopja = new Response(pergjigja.body, pergjigja);
+      kopja.headers.set("cache-control", "public, max-age=600");
+      if (ctx && ctx.waitUntil) ctx.waitUntil(kesh.put(kerkesa, kopja.clone()));
+      else await kesh.put(kerkesa, kopja.clone());
+      return kopja;
+    }
+    return pergjigja;
+  },
+
+  async puno(kerkesa, env) {
     const u = new URL(kerkesa.url);
     const rr = u.pathname.replace(/\/+$/, "") || "/";
     const baza = env.FAQJA || u.origin;
@@ -531,12 +552,21 @@ function hero(q = "") {
 </section>`;
 }
 
+// Çdo bllok i kryefaqes dikur bënte skanimin e vet të tabelës së ofertave.
+// Tani lexohen nga tabela e përmbledhjeve: një pyetje, shtatë rreshta.
+async function permbledhja(env) {
+  if (env.__pb) return env.__pb;
+  const r = await env.DB.prepare(`SELECT celesi, vlera FROM permbledhje`).all();
+  const o = {};
+  for (const x of r.results || []) {
+    try { o[x.celesi] = JSON.parse(x.vlera); } catch (e) { o[x.celesi] = null; }
+  }
+  env.__pb = o;
+  return o;
+}
+
 async function rripiKategorive(env) {
-  const k = await env.DB.prepare(
-    `SELECT kr.emri, kr.slug, kr.ikona, COUNT(DISTINCT p.id) n FROM kategoria kr
-     LEFT JOIN kategoria nen ON nen.prindi_id = kr.id
-     LEFT JOIN produkti p ON p.kategoria_id = nen.id
-     WHERE kr.niveli = 1 GROUP BY kr.id HAVING n > 0 ORDER BY kr.renditja`).all();
+  const k = { results: (await permbledhja(env)).kategorite_kryesore || [] };
   return `<div class="rripi">${k.results.map(x => `<a class="kat" href="/k/${encodeURIComponent(x.slug)}">
   <div class="ik">${x.ikona || ikona(x.emri)}</div><div class="em">${esc(x.emri)}</div>
   <div class="n">${nr(x.n)} produkte</div></a>`).join("")}
@@ -546,12 +576,9 @@ async function rripiKategorive(env) {
 
 async function anaMajte(env, pr = {}) {
   const [dyqanet, markat, kategorite, qytetet] = await Promise.all([
-    env.DB.prepare(`SELECT b.slug, b.emri, COUNT(o.id) n FROM biznesi b JOIN oferta o ON o.biznesi_id=b.id
-                    WHERE o.aktive=1 GROUP BY b.id ORDER BY n DESC LIMIT 40`).all(),
-    env.DB.prepare(`SELECT m.emri, COUNT(p.id) n FROM marka m JOIN produkti p ON p.marka_id=m.id
-                    GROUP BY m.id ORDER BY n DESC LIMIT 40`).all(),
-    env.DB.prepare(`SELECT k.slug, k.emri FROM kategoria k JOIN produkti p ON p.kategoria_id=k.id
-                    GROUP BY k.id ORDER BY COUNT(p.id) DESC LIMIT 40`).all(),
+    permbledhja(env).then(b => ({ results: (b.dyqanet || []).slice(0, 40) })),
+    permbledhja(env).then(b => ({ results: (b.markat || []).slice(0, 40).map(e => ({ emri: e })) })),
+    permbledhja(env).then(b => ({ results: (b.nenkategorite || []).slice(0, 40) })),
     env.DB.prepare(`SELECT DISTINCT qyteti FROM dega WHERE qyteti IS NOT NULL AND qyteti <> '' ORDER BY qyteti`).all()
   ]);
   const zgjedhur = (a, b) => String(a) === String(b) ? " selected" : "";
@@ -587,13 +614,7 @@ async function anaMajte(env, pr = {}) {
 }
 
 async function anaDjathte(env) {
-  const o = await env.DB.prepare(
-    `SELECT p.emri, p.slug, o.cmimi, o.cmimi_para, o.zbritja, b.emri dyqani FROM oferta o
-     JOIN produkti p ON p.id = o.produkti_id JOIN biznesi b ON b.id = o.biznesi_id
-     WHERE o.aktive = 1 AND o.cmimi_para > o.cmimi AND o.cmimi > 0
-       AND o.zbritja BETWEEN 15 AND 79
-     ORDER BY o.zbritja DESC, o.cmimi_para - o.cmimi DESC LIMIT 8`).all();
-  if (!o.results.length) return "";
+  const o = { results: ((await permbledhja(env)).ofertat || []).slice(0, 8) };
   return `<aside class="djathtas"><div class="kuti">
   <div class="tit">🔥 Ofertat më të mira<a href="/ofertat" style="margin-left:auto;font-size:12.5px;color:var(--blu)">Të gjitha →</a></div>
   <div class="trup">${o.results.map(x => `<a class="ofe" href="/p/${encodeURIComponent(x.slug)}">
@@ -710,17 +731,10 @@ async function kryefaqja(env, baza, p) {
   const f = filtra(p);
   const [rripi, majtas, djathtas, numrat] = await Promise.all([
     rripiKategorive(env), anaMajte(env, { ...f, veprimi: "/kerko" }), anaDjathte(env),
-    env.DB.prepare(`SELECT (SELECT COUNT(*) FROM produkti) p,(SELECT COUNT(*) FROM oferta) o,
-                           (SELECT COUNT(*) FROM biznesi) b`).first()
+    permbledhja(env).then(b => { const n = b.numrat || {};
+      return { p: n.produkte || 0, o: n.oferta || 0, b: n.dyqane || 0 }; })
   ]);
-  const kr = await env.DB.prepare(
-    `SELECT p.id, p.emri, p.slug, p.modeli, p.foto, m.emri marka, k.emri kategoria,
-            COUNT(DISTINCT o.biznesi_id) nd, MIN(o.cmimi) cm, MAX(o.cmimi) cx
-     FROM produkti p JOIN oferta o ON o.produkti_id = p.id AND o.aktive = 1 AND o.cmimi > 0
-     LEFT JOIN marka m ON m.id = p.marka_id LEFT JOIN kategoria k ON k.id = p.kategoria_id
-     GROUP BY p.id
-     HAVING nd >= 3 AND cx <= cm * 3   -- hendek më i madh do të thotë specifika të ndryshme, jo kursim
-     ORDER BY (cx - cm) DESC LIMIT 5`).all();
+  const kr = { results: (await permbledhja(env)).krahasimet || [] };
   const bllok = [];
   for (const x of kr.results) bllok.push(bllokuKrahasimit(x, await ofertatE(env, x.id)));
   return shtresa({
@@ -744,10 +758,7 @@ ${djathtas}</div>
 }
 
 async function kutiaHistorise(env) {
-  const r = await env.DB.prepare(
-    `SELECT p.emri, p.slug, p.id FROM historia_cmimit h JOIN oferta o ON o.id = h.oferta_id
-     JOIN produkti p ON p.id = o.produkti_id GROUP BY p.id
-     HAVING COUNT(DISTINCT h.cmimi) > 1 ORDER BY (MAX(h.cmimi) - MIN(h.cmimi)) DESC LIMIT 1`).first();
+  const r = ((await permbledhja(env)).krahasimet || [])[0] || null;
   if (!r) return `<div class="kuti"><div class="tit">📈 Historiku i Çmimeve</div>
     <div class="bosh" style="padding:28px 16px">Historia nis të mbushet nga leximi i parë e tutje.</div></div>`;
   const h = await env.DB.prepare(

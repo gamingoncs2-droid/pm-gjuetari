@@ -48,7 +48,9 @@ jobs:
 
       - name: Nga fillimi (vetëm me kërkesë)
         if: ${{ inputs.nga_fillimi }}
-        run: rm -f krahaso/gjendja.tsv.gz krahaso/kuota.json
+        run: |
+          rm -f krahaso/gjendja.tsv.gz krahaso/kuota.json
+          touch krahaso/.pastro
 
       - name: Ndërto bazën nga leximi i fundit i dyqaneve
         working-directory: krahaso

@@ -140,6 +140,22 @@ def main():
     print(f"   {EMRI_BAZES} = {ident}")
     vendos_iden(ident)
 
+    shenja = os.path.join(RRENJA, ".pastro")
+    if os.path.exists(shenja):
+        print("1b) pastrim i plotë (ID-të kanë ndërruar)")
+        rendi = ["historia_cmimit", "kodi_i_barabarte", "pershtatshmeria", "oferta",
+                 "produkti", "dega", "biznesi", "marka", "kategoria", "permbledhje", "kerkimi"]
+        urdhra = "; ".join(f"DELETE FROM {t}" for t in rendi) + ";"
+        f = os.path.join(D1, "00-pastro.sql")
+        os.makedirs(D1, exist_ok=True)
+        io.open(f, "w", encoding="utf-8").write(urdhra + "\n")
+        p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y", "--file", f)
+        if p.returncode != 0:
+            print((p.stdout + p.stderr)[-900:])
+            return 1
+        os.remove(shenja)
+        print("   tabelat u zbrazën")
+
     print("2) skema")
     p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y",
                  "--file", os.path.join(RRENJA, "db", "skema.sql"))

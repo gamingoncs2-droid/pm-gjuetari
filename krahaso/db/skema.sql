@@ -192,3 +192,13 @@ CREATE VIRTUAL TABLE IF NOT EXISTS kerkimi USING fts5(
   emri, marka, modeli, kodet, kategoria,
   content='', tokenize='unicode61 remove_diacritics 2'
 );
+
+-- Përmbledhje e parallogaritur: kryefaqja dhe filtrat lexonin 15 skanime të
+-- plota të tabelës së ofertave për çdo hapje — rreth një milion rreshta.
+-- Kufiri falas i D1-së është 5 milionë lexime në ditë, pra dhjetë hapje.
+-- Tani ato numra shkruhen një herë te ngarkimi dhe lexohen si pak rreshta.
+CREATE TABLE IF NOT EXISTS permbledhje (
+  id      INTEGER PRIMARY KEY,
+  celesi  TEXT NOT NULL UNIQUE,
+  vlera   TEXT NOT NULL
+);

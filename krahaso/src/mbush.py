@@ -9,8 +9,11 @@ BURIMI = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/pm-gjuetari/docs/pr
 def nr(*pjese):
     """ID e qëndrueshme nga çelësi natyror — që rindërtimi i nesërm të japë të njëjtat ID.
     Pa këtë, çdo rindërtim do të dukej si 53 mijë produkte të reja."""
+    # 6 bajt = deri 281 trilion. Me 7 bajt ID-ja kalon kufirin e sigurt të
+    # numrave në JavaScript (2^53) dhe Cloudflare do t'i rrumbullakoste pa e
+    # thënë — produkti do kërkohej me një ID që s'ekziston.
     k = "\x1f".join("" if x is None else str(x) for x in pjese).encode("utf-8")
-    return int.from_bytes(hashlib.blake2b(k, digest_size=7).digest(), "big")
+    return int.from_bytes(hashlib.blake2b(k, digest_size=6).digest(), "big")
 
 
 def slug(t, gjate=80):
@@ -208,6 +211,48 @@ def main():
                          COALESCE(k.emri,'')
                   FROM produkti p LEFT JOIN marka m ON m.id=p.marka_id
                                   LEFT JOIN kategoria k ON k.id=p.kategoria_id""")
+    # --- përmbledhjet për kryefaqen dhe filtrat ---
+    def ruaj(celesi, vlera):
+        db.execute("INSERT OR REPLACE INTO permbledhje(id,celesi,vlera) VALUES(?,?,?)",
+                   (nr("s", celesi), celesi, json.dumps(vlera, ensure_ascii=False)))
+
+    rr = lambda q, *a: [dict(z) for z in db.execute(q, a).fetchall()]
+    db.row_factory = sqlite3.Row
+
+    ruaj("kategorite_kryesore", rr("""
+        SELECT kr.emri, kr.slug, kr.ikona, COUNT(DISTINCT p.id) n
+        FROM kategoria kr LEFT JOIN kategoria nen ON nen.prindi_id = kr.id
+        LEFT JOIN produkti p ON p.kategoria_id IN (kr.id, nen.id)
+        WHERE kr.niveli = 1 GROUP BY kr.id HAVING n > 0 ORDER BY kr.renditja"""))
+    ruaj("nenkategorite", rr("""
+        SELECT k.emri, k.slug, k.ikona, k.prindi_id, COUNT(DISTINCT p.id) n
+        FROM kategoria k LEFT JOIN produkti p ON p.kategoria_id = k.id
+        WHERE k.niveli = 2 GROUP BY k.id HAVING n > 0 ORDER BY n DESC"""))
+    ruaj("dyqanet", rr("""
+        SELECT b.emri, b.slug, COUNT(DISTINCT o.produkti_id) n
+        FROM biznesi b JOIN oferta o ON o.biznesi_id = b.id AND o.aktive = 1 AND o.cmimi > 0
+        GROUP BY b.id ORDER BY n DESC"""))
+    ruaj("markat", [x["emri"] for x in rr("""
+        SELECT m.emri, COUNT(*) n FROM marka m JOIN produkti p ON p.marka_id = m.id
+        JOIN oferta o ON o.produkti_id = p.id AND o.aktive = 1 AND o.cmimi > 0
+        GROUP BY m.id ORDER BY n DESC LIMIT 60""")])
+    ruaj("krahasimet", rr("""
+        SELECT p.id, p.emri, p.slug, p.foto, MIN(o.cmimi) cm, MAX(o.cmimi) cx,
+               COUNT(DISTINCT o.biznesi_id) nd
+        FROM oferta o JOIN produkti p ON p.id = o.produkti_id
+        WHERE o.aktive = 1 AND o.cmimi > 0
+        GROUP BY p.id HAVING nd >= 3 AND cx <= cm * 3
+        ORDER BY (cx - cm) DESC LIMIT 5"""))
+    ruaj("ofertat", rr("""
+        SELECT p.emri, p.slug, p.foto, o.cmimi, o.cmimi_para, o.zbritja, b.emri dyqani
+        FROM oferta o JOIN produkti p ON p.id = o.produkti_id
+        JOIN biznesi b ON b.id = o.biznesi_id
+        WHERE o.aktive = 1 AND o.zbritja IS NOT NULL AND o.zbritja BETWEEN 15 AND 79
+        ORDER BY o.zbritja DESC LIMIT 12"""))
+    ruaj("numrat", rr("""
+        SELECT (SELECT COUNT(*) FROM produkti) produkte,
+               (SELECT COUNT(*) FROM oferta WHERE aktive = 1 AND cmimi > 0) oferta,
+               (SELECT COUNT(*) FROM biznesi) dyqane""")[0])
     db.commit()
     print(f"biznese:{len(nd)} kategori:{len(nk)} marka:{len(nm)} produkte:{npr} oferta:{nof} histori:{nhist}")
     db.close()
