@@ -1,0 +1,198 @@
+{
+ "Pazaro": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "RemoteDisconnected"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "200 (1746b)",
+   "i_shtirur": "RemoteDisconnected"
+  },
+  "/": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "RemoteDisconnected"
+  }
+ },
+ "Fredi Computers": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "404",
+   "i_shtirur": "404"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "200 (4000b)"
+  },
+  "/": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "200 (4000b)"
+  }
+ },
+ "Ozone": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "403",
+   "i_shtirur": "403"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "403",
+   "i_shtirur": "403"
+  },
+  "/": {
+   "i_ndershem": "403",
+   "i_shtirur": "403"
+  }
+ },
+ "SuperMart": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "403",
+   "i_shtirur": "403"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "403",
+   "i_shtirur": "403"
+  },
+  "/": {
+   "i_ndershem": "403",
+   "i_shtirur": "403"
+  }
+ },
+ "Office Solution": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "403",
+   "i_shtirur": "403"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "403",
+   "i_shtirur": "403"
+  },
+  "/": {
+   "i_ndershem": "403",
+   "i_shtirur": "403"
+  }
+ },
+ "Alba Toner": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "522",
+   "i_shtirur": "522"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "522",
+   "i_shtirur": "522"
+  },
+  "/": {
+   "i_ndershem": "522",
+   "i_shtirur": "522"
+  }
+ },
+ "Aladini": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "URLError",
+   "i_shtirur": "URLError"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "URLError",
+   "i_shtirur": "URLError"
+  },
+  "/": {
+   "i_ndershem": "URLError",
+   "i_shtirur": "URLError"
+  }
+ },
+ "Infosoft Office": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "URLError",
+   "i_shtirur": "URLError"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "URLError",
+   "i_shtirur": "URLError"
+  },
+  "/": {
+   "i_ndershem": "URLError",
+   "i_shtirur": "URLError"
+  }
+ },
+ "Computer Pro": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "200 (4000b)"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "200 (647b)",
+   "i_shtirur": "200 (647b)"
+  },
+  "/": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "200 (4000b)"
+  }
+ },
+ "PC Store": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "200 (4000b)"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "200 (1185b)",
+   "i_shtirur": "200 (1185b)"
+  },
+  "/": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "200 (4000b)"
+  }
+ },
+ "CCS Office": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "200 (4000b)"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "200 (901b)",
+   "i_shtirur": "200 (901b)"
+  },
+  "/": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "429"
+  }
+ },
+ "Andromeda": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "200 (3783b)",
+   "i_shtirur": "403"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "200 (1024b)",
+   "i_shtirur": "403"
+  },
+  "/": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "403"
+  }
+ },
+ "Gjergji Kompjuter": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "URLError",
+   "i_shtirur": "URLError"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "URLError",
+   "i_shtirur": "URLError"
+  },
+  "/": {
+   "i_ndershem": "URLError",
+   "i_shtirur": "URLError"
+  }
+ },
+ "Eco Market": {
+  "/wp-json/wc/store/v1/products?per_page=1": {
+   "i_ndershem": "404",
+   "i_shtirur": "404"
+  },
+  "/sitemap.xml": {
+   "i_ndershem": "200 (764b)",
+   "i_shtirur": "200 (764b)"
+  },
+  "/": {
+   "i_ndershem": "200 (4000b)",
+   "i_shtirur": "200 (4000b)"
+  }
+ }
+}
