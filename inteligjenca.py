@@ -24,15 +24,17 @@ from src.delta.tracker import Fotografi, krahaso, si_json
 from src.entity_graph.graph import Grafi
 from src.ingest import app_source
 from src.ingest.kategorite import RENDI, kategoria
+from src.no_limit.proxy import Vleresuesi, permbledhje as permbledhje_proxy
 from src.pricing_oav.pricing import Modeli, llogarit_oferten
 from src.report import executive as rap
 from src.sourcing_margin import margin, rfq as rfq_mod
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(DIR, "config", "config_costs.json")
+THR = os.path.join(DIR, "config", "thresholds.json")
 DATA = os.path.join(DIR, "data")
 FOTO = os.path.join(DATA, "delta_snapshot.json")
-LEDGER = os.path.join(DATA, "costs_ledger.csv")
+LEDGER = os.path.join(DIR, "config", "costs_ledger.csv")
 RFQ_DOSJA = os.path.join(DATA, "rfq")
 GJENDJA = os.path.join(DATA, "inteligjenca_state.json")
 
@@ -42,12 +44,15 @@ log = logging.getLogger("inteligjenca")
 
 
 def lexo_cfg() -> dict:
-    try:
-        with open(CFG, encoding="utf-8") as f:
-            return json.load(f)
-    except Exception as e:
-        log.error("config_costs.json s'u lexua (%s) — po përdor parazgjedhjet.", e)
-        return {}
+    """Bashkon config_costs.json me thresholds.json; pragjet e fundit fitojne."""
+    cfg: dict = {}
+    for rruga, emri in ((CFG, "config_costs.json"), (THR, "thresholds.json")):
+        try:
+            with open(rruga, encoding="utf-8") as f:
+                cfg.update(json.load(f))
+        except Exception as e:
+            log.error("%s s'u lexua (%s) — po vazhdoj me ç'kam.", emri, e)
+    return cfg
 
 
 def main() -> int:
@@ -98,6 +103,12 @@ def main() -> int:
     # ------------------------------------------------------------ cmimi/OAV
     modeli = Modeli(tonat, sot, cfg)
 
+    # -------------------------------------------- rikuperimi i fondeve bosh
+    vleresuesi = Vleresuesi(tonat)
+    vleresimet: dict[str, object] = {}
+    for p in te_hapura:
+        vleresimet[p.referenca] = vleresuesi.vlereso(p)
+
     # ---------------------------------------------------- BOM + sourcing/RFQ
     kuotat = margin.lexo_ledger(LEDGER)
     bomet: list = []
@@ -110,12 +121,14 @@ def main() -> int:
 
     for p in te_hapura:
         dite = (p.mbyllja - sot).days if p.mbyllja else None
-        oferta = llogarit_oferten(p, modeli, cfg)
+        vl = vleresimet[p.referenca]
+        oferta = llogarit_oferten(p, modeli, cfg, fondi_override=vl.fondi,
+                                  eshte_proxy=vl.eshte_proxy)
         b = bom_mod.nxirr(p)
         bomet.append(b)
 
         if dite is not None and 0 <= dite <= 7:
-            afat_rreshta.append(rap.rresht_tenderi(p, oferta, grafi=None, dite=dite))
+            afat_rreshta.append(rap.rresht_tenderi(p, oferta, grafi=None, dite=dite, vl=vl))
 
         if oferta is None:
             continue
@@ -131,7 +144,7 @@ def main() -> int:
                 or p.fondi >= float(cfg.get("pragjet_e_vendimit", {}).get("fond_minimal_lek", 0)) * 5)
         if vlen and rez.vendimi != "LËRE" and dite is not None and dite >= 0:
             rruga = rfq_mod.ruaj(rfq_mod.ndert(p, b, rez.kufiri, sot), RFQ_DOSJA)
-            sourcing_rreshta.append(rap.rresht_sourcing(p, rez, b, rruga))
+            sourcing_rreshta.append(rap.rresht_sourcing(p, rez, b, rruga, vl=vl))
 
     # te rinjte: vetem ato qe delta i shenoi si E_RE
     te_rinj_ref = {n.referenca for n in ndryshimet if n.lloji == "E_RE"}
@@ -140,8 +153,10 @@ def main() -> int:
         per_oferte = sorted(te_hapura, key=lambda p: (rendi.get(p.kategoria, 99), -p.fondi))[:10]
     for p in per_oferte[:12]:
         dite = (p.mbyllja - sot).days if p.mbyllja else None
-        tender_rreshta.append(rap.rresht_tenderi(p, llogarit_oferten(p, modeli, cfg),
-                                                 grafi=grafi, dite=dite))
+        vl = vleresimet[p.referenca]
+        tender_rreshta.append(rap.rresht_tenderi(
+            p, llogarit_oferten(p, modeli, cfg, fondi_override=vl.fondi, eshte_proxy=vl.eshte_proxy),
+            grafi=grafi, dite=dite, vl=vl))
 
     # ------------------------------------------------------------- telemetri
     pa_fond = sum(1 for p in te_hapura if p.fondi <= 0)
@@ -154,6 +169,9 @@ def main() -> int:
         "ne_pritje": sum(1 for p in tonat if p.ne_pritje(sot)),
         "bom": bom_mod.permbledhje(bomet),
         "kuota": sum(len(v) for v in kuotat.values()),
+        "proxy": permbledhje_proxy([vleresimet[p.referenca] for p in te_hapura]),
+        "spec": {k: sum(1 for b in bomet if b.klasa == k)
+                 for k in ("OPEN_SPEC", "RESTRICTED_SPEC", "AMBIGUOUS_SPEC")},
         "mungesa": [
             "çmimet e ofertuesve të tjerë — s'ekzistojnë në eksportin e APP-së (21 kolona)",
             "specifikimet / DST — vetëm brenda bid.app.gov.al, kërkon llogari",
@@ -184,22 +202,28 @@ def main() -> int:
         json.dump(si_json(ndryshimet), f, ensure_ascii=False, indent=1)
     with open(os.path.join(DATA, "tenderat_e_hapur.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f, delimiter=";")
-        w.writerow(["Kategoria", "Mbyllet", "Ditë", "Autoriteti", "Objekti", "Fondi limit",
+        w.writerow(["Kategoria", "Mbyllet", "Ditë", "Autoriteti", "Objekti",
+                    "Statusi i fondit", "Metoda", "Fondi (zyrtar ose proxy)",
                     "Futu me", "Konservator", "Agresiv", "Kufiri OAV", "Rrezik OAV",
-                    "Max landed cost", "Vendimi", "Besueshmëria", "Referenca"])
+                    "Max landed cost", "Vendimi", "Klasa e specifikimit",
+                    "Besueshmëria", "Referenca"])
         for p in te_hapura:
-            o = llogarit_oferten(p, modeli, cfg)
+            vl = vleresimet[p.referenca]
+            b = bom_mod.nxirr(p)
+            o = llogarit_oferten(p, modeli, cfg, fondi_override=vl.fondi, eshte_proxy=vl.eshte_proxy)
             if not o:
                 w.writerow([p.kategoria, p.mbyllja or "", "", p.autoriteti, p.objekti,
-                            "", "", "", "", "", "pa fond", "", "NEEDS_COST_INPUT", "Low", p.referenca])
+                            vl.statusi, vl.metoda, 0, "", "", "", "", "nuk vlerësohet",
+                            "", "NEEDS_COST_INPUT", b.klasa, vl.besueshmeria, p.referenca])
                 continue
             rez = margin.vendos(o.objektiv, cfg, kuotat=kuotat.get(p.referenca),
                                 rrezik_oav=o.rrezik_oav)
             w.writerow([p.kategoria, p.mbyllja or "",
                         (p.mbyllja - sot).days if p.mbyllja else "", p.autoriteti, p.objekti,
-                        round(p.fondi), round(o.objektiv), round(o.konservator), round(o.agresiv),
+                        vl.statusi, vl.metoda, round(vl.fondi),
+                        round(o.objektiv), round(o.konservator), round(o.agresiv),
                         round(o.kufiri_oav), o.rrezik_oav, round(rez.kufiri.max_landed_cost),
-                        rez.vendimi, o.besueshmeria, p.referenca])
+                        rez.vendimi, b.klasa, o.besueshmeria, p.referenca])
     gj["dita"] = sot.isoformat()
     with open(GJENDJA, "w", encoding="utf-8") as f:
         json.dump(gj, f, ensure_ascii=False)

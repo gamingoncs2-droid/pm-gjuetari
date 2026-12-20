@@ -1,0 +1,47 @@
+KËRKESË PËR OFERTË (RFQ)
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 20.12.2026
+
+Tender publik: Blerje leter per printera dhe fotokopje
+Autoriteti: Gjykata e Rrethit Gjyqesor Korce
+Referenca: REF-13299-12-18-2026
+Afati i ofertës: 21.12.2026  (1 ditë)
+Fondi limit: 0 L
+
+ARTIKUJT
+  • Specifikimet nuk janë publike në të dhënat e APP-së.
+    Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
+
+KUFIRI YNË I ÇMIMIT
+  Oferta që planifikojmë: 144.843 L
+  Marzhi i synuar: 25%
+  Kosto maksimale e mallit në Tiranë (landed): 95.944 L
+
+  Çmimi maksimal i blerjes, sipas rrugës:
+    • Shqipëri / shumicë lokale: deri në 95.944 L
+    • Import BE (Itali / Holandë): deri në 88.837 L
+    • Import Kinë (FOB): deri në 76.346 L
+
+ÇFARË NA DUHET NGA JU
+  - çmimi për njësi dhe totali
+  - kodi juaj dhe kodi origjinal që zëvendëson
+  - MOQ dhe sasia në stok tani
+  - koha: ditë deri në nisje + ditë rrugë deri në Tiranë
+  - garancia dhe kushtet e kthimit
+  - a lëshoni faturë me TVSH / EUR.1 për origjinë BE
+
+KANALE PËR T'U PYETUR (për verifikim, jo të konfirmuar)
+  Shqipëri / shumicë lokale:
+    - Alba Toner — albatoner.al, 067 207 0664 (shumicë e pakicë, që prej 2003)
+    - Toner & Toner — tonerandtoner.al, 069 738 8305
+    - Euro Office — eurooffice.al
+    - A&A Albcanon — store.albcanon.com
+  Import BE (Itali / Holandë):
+    - SUD RIGENERAZIONI (SR Distribuzioni) — srdistribuzioni.it, Barletta IT
+    - Ninestar / G&G — magazina në Holandë (pyet për ex-warehouse NL)
+    - Katun Europe, Static Control Europe — distributorë pjesësh servisi
+  Import Kinë (FOB):
+    - Ninestar / G&G — FOB Zhuhai (kuota ekzistuese: NT-PX3020C $5.00, NT-FXB7025C $17.70)
+    - Aster Graphics, Hanp, Colortek — alternativa për krahasim çmimi
+
+Pas përgjigjes, çmimet shkruhen te data/costs_ledger.csv dhe sistemi kalon
+vetë nga NEEDS_COST_INPUT te FUTU / KONTROLLO KOSTON / LËRE.

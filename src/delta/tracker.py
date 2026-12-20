@@ -139,12 +139,13 @@ def krahaso(procedurat: Sequence[Procedura], foto: Fotografi, sot: date,
         if vetem_kategorite and not p.kategoria:
             continue
 
-        hm, ha, hd, hr = (_hash(p.gjurma_meta()), _hash(p.gjurma_afat()),
-                          _hash(p.gjurma_dokumente()), _hash(p.gjurma_rezultat()))
+        hm, ha, hf, hd, hr = (_hash(p.gjurma_meta()), _hash(p.gjurma_afat()),
+                              _hash(p.gjurma_fond()), _hash(p.gjurma_dokumente()),
+                              _hash(p.gjurma_rezultat()))
         h = _hash(p.gjurma())
         e_vjetra = ruajtura.get(p.referenca)
         e_re = {
-            "h": h, "h_meta": hm, "h_afat": ha, "h_dok": hd, "h_rez": hr,
+            "h": h, "h_meta": hm, "h_afat": ha, "h_fond": hf, "h_dok": hd, "h_rez": hr,
             "aut": p.autoriteti, "kat": p.kategoria,
             "fondi": round(p.fondi), "mbyllja": p.mbyllja.isoformat() if p.mbyllja else None,
             "cpv": p.cpv[:300], "obj": p.objekti[:300],
@@ -168,13 +169,15 @@ def krahaso(procedurat: Sequence[Procedura], foto: Fotografi, sot: date,
                 shto("E_RE", "—", f"fond {e_re['fondi']:,} L".replace(",", "."))
         elif (e_vjetra.get("h") != h
               or e_vjetra.get("h_meta") != hm or e_vjetra.get("h_afat") != ha
+              or e_vjetra.get("h_fond") != hf
               or e_vjetra.get("h_dok") != hd or e_vjetra.get("h_rez") != hr):
             ndryshoi_meta = e_vjetra.get("h_meta") not in (None, hm)
             ndryshoi_afat = e_vjetra.get("h_afat") not in (None, ha)
+            ndryshoi_fond = e_vjetra.get("h_fond") not in (None, hf)
             ndryshoi_dok = e_vjetra.get("h_dok") not in (None, hd)
             ndryshoi_rez = e_vjetra.get("h_rez") not in (None, hr)
-            log.debug("%s: meta=%s afat=%s dok=%s rez=%s", p.referenca,
-                      ndryshoi_meta, ndryshoi_afat, ndryshoi_dok, ndryshoi_rez)
+            log.debug("%s: meta=%s afat=%s fond=%s dok=%s rez=%s", p.referenca,
+                      ndryshoi_meta, ndryshoi_afat, ndryshoi_fond, ndryshoi_dok, ndryshoi_rez)
             if e_vjetra.get("fondi") != e_re["fondi"]:
                 shto("FOND_NDRYSHOI", f"{e_vjetra.get('fondi', 0):,}".replace(",", "."),
                      f"{e_re['fondi']:,}".replace(",", "."))

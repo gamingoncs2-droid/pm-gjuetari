@@ -73,6 +73,7 @@ class BOM:
     ka_sla: bool = False
     sinjale_te_mbyllura: list[str] = field(default_factory=list)
     plotesia: str = "e paplotë"
+    klasa: str = "AMBIGUOUS_SPEC"   # OPEN_SPEC | RESTRICTED_SPEC | AMBIGUOUS_SPEC
 
     @property
     def e_perdorshme(self) -> bool:
@@ -140,6 +141,16 @@ def nxirr(p: Procedura, ditet_minimale: int = 7) -> BOM:
         b.plotesia = "vetëm markë, pa kode"
     else:
         b.plotesia = "pa asnjë specifikim në të dhënat publike"
+
+    # ---- klasifikimi i specifikimit ---------------------------------------
+    if b.sinjale_te_mbyllura and (kodet or (len(markat) == 1 and b.kerkon_origjinal)):
+        b.klasa = "RESTRICTED_SPEC"      # garë e ngushtuar: kod ose markë e vetme
+    elif b.lejon_kompatibel or (not kodet and not b.kerkon_origjinal and markat):
+        b.klasa = "OPEN_SPEC"            # garë reale
+    elif not b.zerat:
+        b.klasa = "AMBIGUOUS_SPEC"       # s'dihet asgjë — duhet sqarim zyrtar
+    else:
+        b.klasa = "AMBIGUOUS_SPEC"
     return b
 
 

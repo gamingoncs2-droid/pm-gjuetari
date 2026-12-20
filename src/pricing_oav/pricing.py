@@ -143,35 +143,44 @@ class Oferta:
                 f" · nën {lek(self.kufiri_oav)} rrezik OAV")
 
 
-def llogarit_oferten(p: Procedura, modeli: Modeli, cfg: dict) -> Oferta | None:
-    if p.fondi <= 0:
+def llogarit_oferten(p: Procedura, modeli: Modeli, cfg: dict,
+                     fondi_override: float | None = None,
+                     eshte_proxy: bool = False) -> Oferta | None:
+    """fondi_override lejon llogaritjen mbi nje fond proxy, kur ai zyrtar mungon."""
+    fondi = fondi_override if (fondi_override and fondi_override > 0) else p.fondi
+    if fondi <= 0:
         return None
     z, metoda, bes = modeli.zbritja_e_pritshme(p.autoriteti, p.kategoria)
+    if eshte_proxy:
+        bes = "Low"
+        metoda += " · mbi fond PROXY, jo zyrtar"
     sk = modeli.shperndarja_kategorise(p.kategoria)
     sa = modeli.shperndarja_institucionit(p.autoriteti, p.kategoria)
     baza = sa if (sa and sa.n >= 3) else sk
 
     shtese = 0.02  # sa poshte historikut ofrojme, qe te kalojme te parin
-    konservator = p.fondi * (1 - z)
-    objektiv = p.fondi * (1 - z - shtese)
-    agresiv = p.fondi * (1 - (baza.p75 if baza else z + 0.05))
+    konservator = fondi * (1 - z)
+    objektiv = fondi * (1 - z - shtese)
+    agresiv = fondi * (1 - (baza.p75 if baza else z + 0.05))
 
     # kufiri OAV: zbritja ne percentilin P90 te historikut (ose P10 i cmimit)
     zbritje_oav = baza.p90 if baza else z + 0.15
-    kufiri = p.fondi * (1 - zbritje_oav)
+    kufiri = fondi * (1 - zbritje_oav)
 
     # Renditja duhet te jete gjithmone: konservator >= objektiv >= agresiv >= kufiri
     kufiri = min(kufiri, konservator)
     agresiv = min(max(agresiv, kufiri), objektiv)
     objektiv = min(objektiv, konservator)
 
-    if agresiv <= kufiri * 1.001:
+    if eshte_proxy:
+        rrezik = "NUK VLERËSOHET — fondi zyrtar mungon"
+    elif agresiv <= kufiri * 1.001:
         rrezik = "I LARTË — oferta agresive prek kufirin P90 historik"
     elif objektiv < kufiri * 1.05:
         rrezik = "I MESËM — afër kufirit"
     else:
         rrezik = "I ULËT"
 
-    return Oferta(fondi=p.fondi, zbritja_e_pritshme=z, konservator=konservator,
+    return Oferta(fondi=fondi, zbritja_e_pritshme=z, konservator=konservator,
                   objektiv=objektiv, agresiv=agresiv, kufiri_oav=kufiri,
                   rrezik_oav=rrezik, metoda=metoda, besueshmeria=bes, shp_kat=sk, shp_aut=sa)

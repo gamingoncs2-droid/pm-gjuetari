@@ -14,6 +14,7 @@ import io
 import logging
 import os
 import re
+import time
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -129,11 +130,16 @@ class Procedura:
 
     # ---- gjurme te ndara, qe te dime SAKTESISHT c'ndryshoi ----------------
     def gjurma_meta(self) -> str:
-        """Fondi, lloji i procedures, statusi. Ndryshimi ketu = ndryshim thelbi."""
+        """Institucioni, lloji i procedures, statusi."""
         return "|".join(str(x) for x in (
-            round(self.fondi), self.lloji_procedures, self.tipi_kontrates,
+            self.autoriteti.strip(), self.lloji_procedures, self.tipi_kontrates,
+            self.lloji_marreveshjes if hasattr(self, "lloji_marreveshjes") else "",
             self.anulluar, self.pezulluar,
         ))
+
+    def gjurma_fond(self) -> str:
+        """Vetem fondi limit. I ndare, sepse korrigjimi i fondit eshte sinjal me vete."""
+        return str(round(self.fondi))
 
     def gjurma_afat(self) -> str:
         """Datat. Ndryshimi ketu = shtyrje ose paravendosje afati."""
@@ -156,7 +162,7 @@ class Procedura:
         ))
 
     def gjurma(self) -> str:
-        return "||".join((self.gjurma_meta(), self.gjurma_afat(),
+        return "||".join((self.gjurma_meta(), self.gjurma_afat(), self.gjurma_fond(),
                           self.gjurma_dokumente(), self.gjurma_rezultat()))
 
 
@@ -194,21 +200,29 @@ def shkarko(viti: int, cache_dir: str, rifresko: bool = True, timeout: int = 180
     if os.path.exists(rruga) and not rifresko:
         return rruga
     url = URL.format(viti=viti)
-    log.info("Po shkarkoj %s", url)
-    try:
-        req = urllib.request.Request(url, headers=UA)
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            te_dhenat = r.read()
-        if len(te_dhenat) < 50_000:
-            raise ValueError(f"pergjigje dyshimisht e vogel: {len(te_dhenat)} bajt")
-        me_perkohshem = rruga + ".tmp"
-        with open(me_perkohshem, "wb") as f:
-            f.write(te_dhenat)
-        os.replace(me_perkohshem, rruga)  # idempotente: ose i plote, ose i vjetri
-    except Exception as e:
-        log.warning("Shkarkimi i %s deshtoi (%s). Po perdor kopjen lokale nese ka.", viti, e)
-        if not os.path.exists(rruga):
-            raise
+    e_fundit: Exception | None = None
+    for prova in range(1, 4):   # retry me backoff
+        try:
+            log.info("Po shkarkoj %s (prova %s)", url, prova)
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                te_dhenat = r.read()
+            if len(te_dhenat) < 50_000:
+                raise ValueError(f"pergjigje dyshimisht e vogel: {len(te_dhenat)} bajt")
+            me_perkohshem = rruga + ".tmp"
+            with open(me_perkohshem, "wb") as f:
+                f.write(te_dhenat)
+            os.replace(me_perkohshem, rruga)  # idempotente: ose i plote, ose i vjetri
+            return rruga
+        except Exception as e:
+            e_fundit = e
+            log.warning("Shkarkimi i %s deshtoi (%s).", viti, e)
+            if prova < 3:
+                time.sleep(5 * prova)
+    log.error("Shkarkimi i %s deshtoi perfundimisht: %s", viti, e_fundit)
+    if not os.path.exists(rruga):
+        raise e_fundit if e_fundit else RuntimeError("shkarkim i deshtuar")
+    log.info("Po perdor kopjen lokale te %s", viti)
     return rruga
 
 

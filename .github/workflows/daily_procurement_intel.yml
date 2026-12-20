@@ -4,7 +4,7 @@ on:
     - cron: "17 6 * * *"      # 07:17 ora e Tiranës (dimër, CET)
   workflow_dispatch: {}
   push:
-    paths: ["inteligjenca.py", "src/**", "config/config_costs.json", ".github/workflows/inteligjenca.yml"]
+    paths: ["inteligjenca.py", "src/**", "config/*.json", ".github/workflows/daily_procurement_intel.yml"]
 permissions:
   contents: write
 concurrency:
@@ -29,7 +29,7 @@ jobs:
           git config user.name "pm-gjuetari"
           git config user.email "pm-gjuetari@users.noreply.github.com"
           git add data/delta_snapshot.json data/delta_i_sotem.json data/tenderat_e_hapur.csv \
-                  data/inteligjenca_state.json data/costs_ledger.csv data/rfq 2>/dev/null || true
+                  data/inteligjenca_state.json config/costs_ledger.csv data/rfq 2>/dev/null || true
           git commit -qm "Inteligjenca $(date +%d.%m.%Y-%H:%M)" || echo "Asgjë e re"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
       - name: Ngarko artefaktet

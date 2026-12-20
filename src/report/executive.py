@@ -99,11 +99,17 @@ def rresht_delte(n) -> str:
     return "\n".join(r)
 
 
-def rresht_tenderi(p, oferta, grafi=None, dite: int | None = None) -> str:
+def rresht_tenderi(p, oferta, grafi=None, dite: int | None = None, vl=None) -> str:
     r = [f"{p.kategoria}",
          f"📄 {p.objekti[:80]}",
-         f"🏛️ {p.autoriteti[:52]}",
-         f"💰 fondi {lek(p.fondi)}"]
+         f"🏛️ {p.autoriteti[:52]}"]
+    if vl is not None and vl.eshte_proxy:
+        r.append(f"💰 fondi ZYRTAR MUNGON → proxy {lek(vl.fondi)}  {vl.etiketa()}")
+        r.append(f"     🧮 {vl.baza}")
+        if vl.interval:
+            r.append(f"     intervali P25–P75: {lek(vl.interval[0])} – {lek(vl.interval[1])}")
+    else:
+        r.append(f"💰 fondi {lek(p.fondi)}  [FAKT]")
     if oferta:
         r.append(f"🎯 FUTU ME {lek(oferta.objektiv)}")
         r.append(f"     korridori {lek(oferta.konservator)} – {lek(oferta.agresiv)}")
@@ -133,10 +139,14 @@ def rresht_tenderi(p, oferta, grafi=None, dite: int | None = None) -> str:
     return "\n".join(r)
 
 
-def rresht_sourcing(p, rezultat, bom=None, rfq_rruga: str = "") -> str:
+def rresht_sourcing(p, rezultat, bom=None, rfq_rruga: str = "", vl=None) -> str:
     r = [f"{p.kategoria} {p.objekti[:60]}",
-         f"🏛️ {p.autoriteti[:48]}",
-         f"➡️ VENDIMI: {rezultat.vendimi}"]
+         f"🏛️ {p.autoriteti[:48]}"]
+    if vl is not None and vl.eshte_proxy:
+        r.append(f"⚠️ fondi: {vl.statusi} · {vl.metoda} · besueshmëria {vl.besueshmeria}")
+    if bom is not None:
+        r.append(f"🧾 specifikimi: {bom.klasa}")
+    r.append(f"➡️ VENDIMI: {rezultat.vendimi}")
     if rezultat.kosto is None:
         r.append(f"     kosto maksimale e mallit: {lek(rezultat.kufiri.max_landed_cost)}")
         r.append(f"     (për marzh {rezultat.kufiri.marzh_target*100:.0f}% mbi "
@@ -174,6 +184,14 @@ def rresht_telemetrie(t: dict) -> str:
         r.append(f"⚠️ pa Fondi_limit: {t['pa_fond']} nga {t.get('te_hapura', 0)} të hapura "
                  f"({t.get('pa_fond_perqind', 0):.0f}%) — mangësi e APP-së, jo e botit")
     r.append(f"⏳ të mbyllura pa fitues: {t.get('ne_pritje', 0)}")
+    pr = t.get("proxy", {})
+    if pr:
+        r.append("🧮 fondi, si u morr:")
+        for m, n in sorted(pr.items(), key=lambda x: -x[1]):
+            r.append(f"     • {m}: {n}")
+    sp = t.get("spec", {})
+    if sp:
+        r.append("🧾 specifikimi: " + " · ".join(f"{k.split('_')[0]} {v}" for k, v in sp.items()))
     b = t.get("bom", {})
     if b:
         r.append(f"🔩 BOM: {b.get('me_kode', 0)} me kode · {b.get('vetem_marke', 0)} vetëm markë · "

@@ -1,0 +1,24 @@
+{
+  "_shenim": "Pragjet e vendimit dhe parametrat statistikore. Kostot rrine te config_costs.json.",
+  "pragjet_e_vendimit": {
+    "marzh_neto_minimal": 0.15,
+    "marzh_neto_i_mire": 0.25,
+    "fond_minimal_lek": 150000,
+    "ofertues_maksimal": 25,
+    "_shenim": "Nen marzh_neto_minimal -> NO-GO. Mbi marzh_neto_i_mire -> GO."
+  },
+  "oav": {
+    "pragu_i_dyshimit": 0.1,
+    "_shenim": "Nese oferta bie nen percentilin P10 te zbritjeve historike te kategorise, shenohet rrezik OAV (oferte anomalisht e ulet)."
+  },
+  "recency": {
+    "gjysme_jeta_dite": 365,
+    "_shenim": "Te dhenat e vjetra peshojne me pak. 365 dite = pas nje viti nje tender peshon gjysmen."
+  },
+  "no_limit": {
+    "min_raste_inst_cpv": 3,
+    "min_raste_njesi": 5,
+    "min_raste_kategori": 5,
+    "_shenim": "Sa raste historike duhen qe nje proxy te pranohet."
+  }
+}
