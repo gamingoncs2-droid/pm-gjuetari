@@ -64,6 +64,9 @@ LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
  ("UPS & Rrymë", r"\bups\b|stabilizator|power ?bank|bateri|battery|karikues|charger|ushqyes|power adapter|psu\b|power supply|furnizues|zgjatues rrym"),
  ("POS & Barkod", r"barkod|barcode|\bpos\b|arkë fiskale|ark[eë] fiskale|fiskal|printer termik|thermal printer|receipt printer|etiketues|label printer|lexues kodi|cash drawer|sirtar parash"),
  ("Projektor", r"projektor|projector|ekran projeksioni|projection screen"),
+ ("Aksesorë laptopi", r"\b(cooling pad|ftoh[eë]s|cooler|stand laptopi|laptop stand|mbajt[eë]se laptop|"
+                      r"k[eë]mb[eë] laptopi|dock|docking|port replicator|caddy|sticker|ngjit[eë]se|skin laptopi|"
+                      r"pastrues ekrani|mbrojt[eë]s ekrani laptop|tastier[eë] silikoni|mbules[eë] tastiere)\b"),
  ("Laptop", r"laptop|notebook|macbook|thinkpad|elitebook|probook|zbook|ideapad|yoga\b|vivobook|zenbook|expertbook|latitude|inspiron|vostro|xps\b|pavilion|envy\b|spectre|omen\b|victus|chromebook|aspire|swift\b|nitro\b|predator|legion|\brog\b|\btuf\b|surface pro|galaxy book|thinkbook|matebook|modern 1[45]|katana|\bgf63\b"),
  ("Kompjuter", r"desktop|kompjuter|computer|\bpc\b|all[ -]?in[ -]?one|\baio\b|mini ?pc|workstation|optiplex|thinkcentre|prodesk|elitedesk|imac|mac mini|\bnuc\b|tower|server"),
  ("Kartë grafike", r"kart[eë] grafike|karte grafike|graphics card|geforce (rtx|gtx)|\brtx ?\d{4}\b|radeon rx|\bgtx ?\d{3,4}\b"),
@@ -182,6 +185,13 @@ EUR_LEK = 91
 RX_MARKA_E_DYQANIT = re.compile(r"^\s*(despar|spar|eco ?market|big ?market|conad|selex|"
                                 r"first ?price|clever|k[- ]?classic)\b[\s\-:]*", re.I)
 
+RX_AKSESOR_LAPTOPI = re.compile(
+    r"cooling pad|coolpad|ftoh[eë]s (per |p[eë]r )?(laptop|notebook)|cooler (per |p[eë]r )?laptop|"
+    r"(stand|mbajt[eë]se|k[eë]mb[eë]|tavolin[eë]) (per |p[eë]r )?(laptop|notebook|tablet)|laptop stand|"
+    r"dock(ing)? station|port replicator|hdd caddy|caddy \d|sticker (per |p[eë]r )?laptop|skin (per |p[eë]r )?laptop|"
+    r"ngjit[eë]se (per |p[eë]r )?laptop|pastrues ekrani|mbules[eë] tastier|mbrojt[eë]s ekrani (per |p[eë]r )?laptop", re.I)
+
+
 def lloji(emri, kat=""):
     emri = RX_MARKA_E_DYQANIT.sub("", emri or "") or (emri or "")
     t = f"{emri} {kat}"
@@ -189,6 +199,9 @@ def lloji(emri, kat=""):
         return "Komponentë PC"
     if CANTA.search(emri) and not re.match(r"\s*(laptop|notebook|kompjuter|telefon|tablet)\b", emri, re.I):
         return "Çanta & Mbrojtëse"
+    # aksesorët e laptopit kontrollohen mbi emrin e plotë: "HAVIT Laptop Cooling Pad" s'është laptop
+    if RX_AKSESOR_LAPTOPI.search(emri):
+        return "Aksesorë laptopi"
     if re.search(r"\b3d\b|filament|resin", emri, re.I):
         return "Printer 3D & Filament"
     if re.search(r"fytyr|l[eë]kur|kozmetik|\bface\b", emri, re.I):

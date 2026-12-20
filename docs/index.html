@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer}
 .sbox .ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:19px;height:19px;opacity:.5}
 .sbox .x{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;background:#f1f5f9;border-radius:50%;width:30px;height:30px;color:var(--mut);display:none}
 /* nav: poshtë në telefon, lart në kompjuter */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(15,23,42,.06)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(15,23,42,.06)}
 .nav button{background:none;border:0;padding:7px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--mut);font-size:11px;font-weight:600}
 .nav button i{font-style:normal;font-size:20px;line-height:1.2;filter:grayscale(1);opacity:.7}
 .nav button.on{color:var(--acc)}
@@ -136,6 +136,38 @@ select.sel{border:1px solid var(--line);background:#fff;border-radius:999px;padd
  .chip{padding:6px 11px;font-size:12.5px}.bar{gap:6px}.tog,select.sel{font-size:12.5px;padding:6px 10px}
  .ch{grid-template-columns:70px 1fr auto;padding:9px 10px}.box{padding:14px}.frm{grid-template-columns:1fr 1fr}
  .tbl th,.tbl td{padding:8px;font-size:13px}}
+
+/* ---------- pamje dyqani: shirit anesor + rrjet produktesh ---------- */
+.shop{display:block}
+#ksb{display:none}
+.sbx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.sbx h4{margin:0 0 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.kat{display:flex;flex-direction:column;gap:2px;max-height:340px;overflow:auto}
+.kat button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;
+  background:none;border:0;border-radius:9px;padding:7px 9px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.kat button:hover{background:#f1f5f9}
+.kat button.on{background:var(--brand);color:#fff;font-weight:600}
+.kat button span{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums}
+.cm{display:flex;gap:8px;align-items:center}
+.cm input{width:100%;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13.5px}
+.dq{display:flex;flex-direction:column;gap:1px;max-height:260px;overflow:auto}
+.dq label{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;font-size:13.5px;cursor:pointer}
+.dq label:hover{background:#f1f5f9}
+.dq input{accent-color:var(--brand);flex:none}
+.dq label span{margin-left:auto;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pastro{width:100%;margin-top:10px;padding:9px;border:1px solid var(--line);background:#fff;border-radius:10px;
+  font:inherit;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
+.pastro:hover{border-color:var(--brand);color:var(--brand)}
+.sfilt{display:none}
+@media(min-width:1000px){
+  .shop{display:grid;grid-template-columns:268px minmax(0,1fr);gap:18px;align-items:start}
+  #ksb{display:block;position:sticky;top:12px}
+  .list{grid-template-columns:repeat(auto-fill,minmax(258px,1fr))}
+  .it{flex-direction:column;align-items:stretch;gap:8px}
+  .it .r{text-align:left}
+  .it .pr{font-size:19px}
+  .sfilt{display:inline-flex}
+}
 </style>
 </head>
 <body>
@@ -267,10 +299,42 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
 
 // ---------- KËRKO
 let fTip=-1,fStok=true,fRend='c',sa=40,tmr,fAuto=true;
-const AKS=new Set(['Çanta & Mbrojtëse','Kabllo & Adaptorë','Karikues laptopi','UPS & Rrymë','Tjetër','Kancelari & Letër']);
+const AKS=new Set(['Çanta & Mbrojtëse','Kabllo & Adaptorë','Karikues laptopi','UPS & Rrymë','Tjetër',
+  'Kancelari & Letër','Aksesorë laptopi','Mbajtëse & Stenda']);
 function ndertoK(){
-  $('#v-k').innerHTML=`<div id="kf"></div><div id="kr"></div>`;
+  $('#v-k').innerHTML=`<div class="shop"><aside id="ksb"></aside><div><div id="kf"></div><div id="kr"></div></div></div>`;
+  ndertoShirit();
 }
+// filtra te rinj: dyqani dhe brezi i cmimit
+let fDyqan=new Set(), fMin=null, fMax=null;
+function ndertoShirit(){
+  const sb=$('#ksb'); if(!sb)return;
+  const nl={}, nd={};
+  P.forEach(p=>{ if(vetemUshqime&&!LLOJET_USHQIM.has(D.l[p.l]))return;
+                 if(!vetemUshqime&&LLOJET_USHQIM.has(D.l[p.l]))return;
+                 nl[p.l]=(nl[p.l]||0)+1; nd[p.d]=(nd[p.d]||0)+1; });
+  const llojet=Object.entries(nl).sort((a,b)=>b[1]-a[1]);
+  const dyqanet=Object.entries(nd).sort((a,b)=>b[1]-a[1]);
+  sb.innerHTML=`
+    <div class="sbx"><h4>Kategoritë</h4><div class="kat">
+      <button data-t="-1" class="${fTip<0?'on':''}">Të gjitha<span>${L2(llojet.reduce((a,[,n])=>a+n,0))}</span></button>
+      ${llojet.map(([t,n])=>`<button data-t="${t}" class="${fTip==t?'on':''}">${esc(D.l[t])}<span>${L2(n)}</span></button>`).join('')}
+    </div></div>
+    <div class="sbx"><h4>Çmimi (lekë)</h4><div class="cm">
+      <input id="cmin" type="number" inputmode="numeric" placeholder="nga" value="${fMin??''}">
+      <input id="cmax" type="number" inputmode="numeric" placeholder="deri" value="${fMax??''}">
+    </div></div>
+    <div class="sbx"><h4>Dyqani</h4><div class="dq">
+      ${dyqanet.map(([d,n])=>`<label><input type="checkbox" value="${d}" ${fDyqan.has(+d)?'checked':''}>${esc(D.d[d])}<span>${L2(n)}</span></label>`).join('')}
+    </div><button class="pastro">Pastro filtrat</button></div>`;
+  sb.querySelectorAll('.kat button').forEach(b=>b.onclick=()=>{fAuto=false;fTip=+b.dataset.t;sa=40;kerko();scrollTo(0,0)});
+  sb.querySelectorAll('.dq input').forEach(i=>i.onchange=()=>{
+    i.checked?fDyqan.add(+i.value):fDyqan.delete(+i.value); sa=40; kerko()});
+  const vn=()=>{fMin=+$('#cmin').value||null; fMax=+$('#cmax').value||null; sa=40; kerko()};
+  $('#cmin').onchange=vn; $('#cmax').onchange=vn;
+  sb.querySelector('.pastro').onclick=()=>{fDyqan.clear();fMin=fMax=null;fTip=-1;fAuto=true;sa=40;ndertoShirit();kerko()};
+}
+const L2=n=>Number(n).toLocaleString('de-DE');
 $('#q').addEventListener('input',()=>{$('#qx').style.display=$('#q').value?'block':'none';clearTimeout(tmr);tmr=setTimeout(()=>{sa=40;fTip=-1;fAuto=true;kerko()},180)});
 $('#qx').onclick=()=>{$('#q').value='';$('#qx').style.display='none';fTip=-1;fAuto=true;sa=40;kerko();$('#q').focus()};
 
@@ -339,6 +403,9 @@ function kerko(){
     if(kr.length&&ak>0&&kr[0][1]>=2)fTip=+kr[0][0];
   }
   if(vetemUshqime)r=r.filter(p=>LLOJET_USHQIM.has(D.l[p.l]));
+  if(fDyqan.size)r=r.filter(p=>fDyqan.has(p.d));
+  if(fMin!=null)r=r.filter(p=>p.c>=fMin);
+  if(fMax!=null)r=r.filter(p=>p.c<=fMax);
   if(fTip>=0)r=r.filter(p=>p.l==fTip);
   const rs=fStok?r.filter(p=>p.s):r;
   const bazë=rs.length?rs:r;
