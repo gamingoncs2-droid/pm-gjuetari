@@ -17,6 +17,11 @@ from src.ingest.app_source import Procedura
 from src.sourcing_margin.margin import Kufiri
 
 KANALE_PER_VERIFIKIM: dict[str, tuple[str, ...]] = {
+    "partner_oem_ose_ekip_brendshem": (
+        "Partner i autorizuar i prodhuesit të sistemit (kërko çmim partneri dhe letër autorizimi)",
+        "Distributori rajonal i prodhuesit për Ballkanin",
+        "Ekipi yt — orët e punës, udhëtimet dhe koha e reagimit sipas SLA-së",
+    ),
     "shqiperi_shumice": (
         "Alba Toner — albatoner.al, 067 207 0664 (shumicë e pakicë, që prej 2003)",
         "Toner & Toner — tonerandtoner.al, 069 738 8305",
@@ -35,6 +40,7 @@ KANALE_PER_VERIFIKIM: dict[str, tuple[str, ...]] = {
 }
 
 TEKSTI_KANALIT = {
+    "partner_oem_ose_ekip_brendshem": "Partner i prodhuesit / ekipi yt",
     "shqiperi_shumice": "Shqipëri / shumicë lokale",
     "import_be": "Import BE (Itali / Holandë)",
     "import_kine": "Import Kinë (FOB)",
@@ -54,7 +60,8 @@ def _lek(v: float) -> str:
     return f"{v:,.0f} L".replace(",", ".")
 
 
-def ndert(p: Procedura, bom: BOM, kufiri: Kufiri, sot: date | None = None) -> RFQ:
+def ndert(p: Procedura, bom: BOM, kufiri: Kufiri, sot: date | None = None,
+          kanale_lejuara: tuple[str, ...] | None = None) -> RFQ:
     sot = sot or date.today()
     rr: list[str] = []
     a = rr.append
@@ -103,7 +110,25 @@ def ndert(p: Procedura, bom: BOM, kufiri: Kufiri, sot: date | None = None) -> RF
         a(f"    • {TEKSTI_KANALIT.get(kid, kid)}: deri në {_lek(vlera)}")
     a("")
 
+    sherbim = kanale_lejuara == ("partner_oem_ose_ekip_brendshem",)
     a("ÇFARË NA DUHET NGA JU")
+    if sherbim:
+        for x in ("tarifa e partnerit për këtë sistem, për vit dhe për ndërhyrje",
+                  "letër autorizimi ose certifikim nga prodhuesi",
+                  "koha e reagimit që garantoni (SLA)",
+                  "çfarë mbulon dhe çfarë nuk mbulon kontrata",
+                  "a duhet trajnim ose certifikim i teknikut tonë"):
+            a(f"  - {x}")
+        a("")
+        a("KANALE PËR T'U PYETUR (për verifikim, jo të konfirmuar)")
+        for x in KANALE_PER_VERIFIKIM["partner_oem_ose_ekip_brendshem"]:
+            a(f"    - {x}")
+        a("")
+        a("Pas përgjigjes, çmimet shkruhen te config/costs_ledger.csv.")
+        a("")
+        a("Lirim Beqo — P&M Servis")
+        return RFQ(referenca=p.referenca, autoriteti=p.autoriteti, objekti=p.objekti,
+                   teksti="\n".join(rr))
     for x in ("çmimi për njësi dhe totali",
               "kodi juaj dhe kodi origjinal që zëvendëson",
               "MOQ dhe sasia në stok tani",
@@ -115,6 +140,8 @@ def ndert(p: Procedura, bom: BOM, kufiri: Kufiri, sot: date | None = None) -> RF
 
     a("KANALE PËR T'U PYETUR (për verifikim, jo të konfirmuar)")
     for kid, lista in KANALE_PER_VERIFIKIM.items():
+        if kanale_lejuara is not None and kid not in kanale_lejuara:
+            continue
         a(f"  {TEKSTI_KANALIT.get(kid, kid)}:")
         for x in lista:
             a(f"    - {x}")

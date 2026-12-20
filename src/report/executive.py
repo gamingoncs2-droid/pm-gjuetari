@@ -24,11 +24,19 @@ DITET = ("e hënë", "e martë", "e mërkurë", "e enjte", "e premte", "e shtun�
 MUAJT = ("janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik",
          "gusht", "shtator", "tetor", "nëntor", "dhjetor")
 
+KANALET_SHQIP = {
+    "shqiperi_shumice": "nga shumica në Shqipëri",
+    "import_be": "nga Europa",
+    "import_kine": "nga Kina",
+    "partner_oem_ose_ekip_brendshem": "nga partneri i prodhuesit ose me ekipin tënd",
+}
+
 VENDIMI_SHQIP = {
     "FUTU": "HYR — ia vlen",
     "KONTROLLO KOSTON": "SHIKO KOSTON para se të hysh",
     "LËRE": "LËRE — nuk del fitim",
     "NEEDS_COST_INPUT": "PRIT ÇMIMIN e furnitorit",
+    "AUTO_SKIP": "LËRE — s'ia vlen",
 }
 
 NDRYSHIMI_SHQIP = {
@@ -148,16 +156,23 @@ def bllok_tenderi(p, oferta, rezultat=None, vl=None, bom=None, dite: int | None 
         r.append("")
         r.append(f"➜  {VENDIMI_SHQIP.get(rezultat.vendimi, rezultat.vendimi)}")
         if rezultat.kosto is None:
-            r.append(f"   Malli s'duhet të të kushtojë mbi {lek(rezultat.kufiri.max_landed_cost)}, "
-                     "i sjellë deri në Tiranë.")
-            cm = rezultat.kufiri.max_buy_price
-            if cm:
-                r.append(f"   Nga Shqipëria blej deri në {lek(cm.get('shqiperi_shumice'))}; "
-                         f"nga Europa {lek(cm.get('import_be'))}; "
-                         f"nga Kina {lek(cm.get('import_kine'))}.")
+            vetem_partner = list(rezultat.kufiri.max_buy_price) == ["partner_oem_ose_ekip_brendshem"]
+            fjala = "Gjithë zbatimi" if vetem_partner else "Malli"
+            r.append(f"   {fjala} s'duhet të të kushtojë mbi "
+                     f"{lek(rezultat.kufiri.max_landed_cost)}"
+                     + ("." if vetem_partner else ", i sjellë deri në Tiranë."))
+            cm = {k: v for k, v in rezultat.kufiri.max_buy_price.items() if v}
+            if list(cm) == ["partner_oem_ose_ekip_brendshem"]:
+                r.append("   Ky është shërbim, jo mall: kostoja janë orët e punës dhe "
+                         "tarifa e partnerit të prodhuesit, jo blerje nga importi.")
+            elif cm:
+                r.append("   Blej " + "; ".join(
+                    f"{KANALET_SHQIP.get(k, k)} deri në {lek(v)}" for k, v in cm.items()) + ".")
         else:
-            r.append(f"   Me çmimet që ke futur: fitim {lek(rezultat.fitimi)} "
-                     f"({(rezultat.marzhi or 0)*100:.0f}%).")
+            mk = rezultat.markup
+            r.append(f"   Me çmimet që ke futur: fitim {lek(rezultat.fitimi)} — "
+                     f"{(rezultat.marzhi or 0)*100:.0f}% e ofertës"
+                     + (f", ose {mk*100:.0f}% mbi koston." if mk is not None else "."))
             if rezultat.kosto.burimi != "VERIFIED":
                 r.append("   Kujdes: një nga çmimet është vlerësim, jo kuotë e marrë.")
 
@@ -168,10 +183,21 @@ def bllok_tenderi(p, oferta, rezultat=None, vl=None, bom=None, dite: int | None 
             r.append("Këtu kanë fituar: "
                      + ", ".join(f"{e.strip()[:28]} ({n}×)" for e, n, _ in kund))
 
+    for f in getattr(rezultat, "flamuj", []) or []:
+        r.append(f)
     if bom is not None and bom.klasa == "RESTRICTED_SPEC":
         r.append("⚠ Kërkesat duken të qepura për një furnitor të caktuar.")
     if rfq:
         r.append(f"Kërkesa për furnitorin: {os.path.basename(rfq)}")
+    return "\n".join(r)
+
+
+def bllok_skip(p, rezultat, dite: int | None = None) -> str:
+    """Nje tender qe u hoq, me arsyen — qe te dish pse s'e sheh me."""
+    objekti = p.objekti.strip().strip(THONJEZA).strip(" .,;:")
+    r = [objekti[:70], f"{p.autoriteti.strip()[:46]}  ·  {afati(dite)}"]
+    for a in (rezultat.arsyet or [])[:2]:
+        r.append(f"Pse u hoq: {a}")
     return "\n".join(r)
 
 
@@ -193,6 +219,8 @@ def bllok_permbledhja(t: dict) -> str:
         r.append(f"{t['pa_fond']} prej tyre pa fond të publikuar — ua llogarita vetë fondin.")
     if t.get("proxy", {}).get("COST_FLOOR_ONLY"):
         r.append(f"{t['proxy']['COST_FLOOR_ONLY']} s'patën as bazë krahasimi.")
+    if t.get("skip"):
+        r.append(f"{t['skip']} i hoqa vetë sepse s'ia vlejnë.")
     if t.get("spec", {}).get("RESTRICTED_SPEC"):
         r.append(f"{t['spec']['RESTRICTED_SPEC']} me kërkesa që duken të qepura.")
     if t.get("kuota"):

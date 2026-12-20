@@ -30,7 +30,7 @@ from typing import Literal
 
 log = logging.getLogger(__name__)
 
-Vendim = Literal["FUTU", "KONTROLLO KOSTON", "LËRE", "NEEDS_COST_INPUT"]
+Vendim = Literal["FUTU", "KONTROLLO KOSTON", "LËRE", "NEEDS_COST_INPUT", "AUTO_SKIP"]
 
 LEDGER_KOKA = ("referenca", "artikulli", "kodi", "sasia", "kanali", "cmimi_njesi",
                "valuta", "furnitori", "data", "burimi", "shenim")
@@ -150,7 +150,8 @@ class Kufiri:
         return f"max landed {lek(self.max_landed_cost)} → {pjeset}"
 
 
-def kufiri_i_blerjes(oferta: float, cfg: dict, marzh_target: float | None = None) -> Kufiri:
+def kufiri_i_blerjes(oferta: float, cfg: dict, marzh_target: float | None = None,
+                     kanale_lejuara: tuple[str, ...] | None = None) -> Kufiri:
     """Punon mbrapsht nga oferta te cmimi maksimal i blerjes, per cdo kanal."""
     if marzh_target is None:
         marzh_target = float(cfg.get("pragjet_e_vendimit", {}).get("marzh_neto_i_mire", 0.25))
@@ -160,6 +161,8 @@ def kufiri_i_blerjes(oferta: float, cfg: dict, marzh_target: float | None = None
                max_landed_cost=max(max_landed, 0.0), kosto_fikse=fikse)
     tvsh = 0.0 if cfg.get("tvsh_rimbursohet", True) else float(cfg.get("tvsh", 0.20))
     for kan in kanalet(cfg):
+        if kanale_lejuara is not None and kan.id not in kanale_lejuara:
+            continue
         # landed = blerje * (1+transport) * (1+dogane) * (1+tvsh)
         shumezuesi = (1 + kan.transport) * (1 + kan.dogane) * (1 + tvsh)
         k.max_buy_price[kan.id] = max(k.max_landed_cost / shumezuesi, 0.0) if shumezuesi else 0.0
@@ -214,6 +217,14 @@ class Rezultat:
     marzhi: float | None
     arsyet: list[str]
     besueshmeria: str
+    flamuj: list[str] = field(default_factory=list)
+
+    @property
+    def markup(self) -> float | None:
+        """Sa shtohet mbi koston. Ndryshe nga marzhi, qe matet mbi oferten."""
+        if self.kosto is None or self.kosto.totali <= 0 or self.fitimi is None:
+            return None
+        return self.fitimi / self.kosto.totali
 
     def si_tekst(self) -> str:
         lek = lambda v: f"{v:,.0f} L".replace(",", ".")
@@ -225,16 +236,26 @@ class Rezultat:
 
 def vendos(oferta: float, cfg: dict, kuotat: list[Kuote] | None = None,
            ofertues: int | None = None, rrezik_oav: str = "",
-           sinjale_te_mbyllura: int = 0, dite_deri_mbyllja: int | None = None) -> Rezultat:
+           sinjale_te_mbyllura: int = 0, dite_deri_mbyllja: int | None = None,
+           kanale_lejuara: tuple[str, ...] | None = None,
+           arsyet_e_kanaleve: list[str] | None = None,
+           porta=None) -> Rezultat:
     p = cfg.get("pragjet_e_vendimit", {})
     minimal = float(p.get("marzh_neto_minimal", 0.15))
     i_mire = float(p.get("marzh_neto_i_mire", 0.25))
     fond_min = float(p.get("fond_minimal_lek", 0))
     ofertues_max = int(p.get("ofertues_maksimal", 99))
 
-    kufiri = kufiri_i_blerjes(oferta, cfg, marzh_target=i_mire)
+    kufiri = kufiri_i_blerjes(oferta, cfg, marzh_target=i_mire, kanale_lejuara=kanale_lejuara)
     kosto = kosto_nga_kuotat(kuotat or [], oferta, cfg)
-    arsyet: list[str] = []
+    arsyet: list[str] = list(arsyet_e_kanaleve or [])
+    flamuj: list[str] = list(getattr(porta, "flamuj", []) or [])
+
+    # Porta e hard-gate-eve vendos para cdo llogarie marzhi
+    if porta is not None and not porta.kalon:
+        return Rezultat(vendimi="AUTO_SKIP", oferta=oferta, kufiri=kufiri, kosto=None,
+                        fitimi=None, marzhi=None,
+                        arsyet=list(porta.arsyet) + arsyet, besueshmeria="High", flamuj=flamuj)
 
     if oferta < fond_min:
         arsyet.append(f"vlerë nën {fond_min:,.0f} L — kostoja e dosjes e ha fitimin".replace(",", "."))
@@ -248,13 +269,16 @@ def vendos(oferta: float, cfg: dict, kuotat: list[Kuote] | None = None,
     if kosto is None:
         arsyet.insert(0, "nuk ka ende çmim furnitori")
         if dite_deri_mbyllja is not None:
-            me_shpejt = [k for k in kanalet(cfg) if k.dite <= dite_deri_mbyllja]
+            me_shpejt = [k for k in kanalet(cfg)
+                         if k.dite <= dite_deri_mbyllja
+                         and (kanale_lejuara is None or k.id in kanale_lejuara)]
             if not me_shpejt:
                 arsyet.append(f"asnjë kanal s'e arrin afatin ({dite_deri_mbyllja} ditë)")
             else:
                 arsyet.append("kanale brenda afatit: " + ", ".join(k.emri for k in me_shpejt))
         return Rezultat(vendimi="NEEDS_COST_INPUT", oferta=oferta, kufiri=kufiri, kosto=None,
-                        fitimi=None, marzhi=None, arsyet=arsyet, besueshmeria="Low")
+                        fitimi=None, marzhi=None, arsyet=arsyet, besueshmeria="Low",
+                        flamuj=flamuj)
 
     fitimi = oferta - kosto.totali
     marzhi = fitimi / oferta if oferta > 0 else -1.0
@@ -275,4 +299,5 @@ def vendos(oferta: float, cfg: dict, kuotat: list[Kuote] | None = None,
 
     return Rezultat(vendimi=vendimi, oferta=oferta, kufiri=kufiri, kosto=kosto,
                     fitimi=fitimi, marzhi=marzhi, arsyet=arsyet,
-                    besueshmeria="High" if kosto.burimi == "VERIFIED" else "Low")
+                    besueshmeria="High" if kosto.burimi == "VERIFIED" else "Low",
+                    flamuj=flamuj)

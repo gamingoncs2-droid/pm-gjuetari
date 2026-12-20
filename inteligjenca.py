@@ -20,6 +20,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src.bom_parser import bom as bom_mod
+from src.classify import rules as rregullat
 from src.delta.tracker import Fotografi, krahaso, si_json
 from src.entity_graph.graph import Grafi
 from src.ingest import app_source
@@ -85,8 +86,14 @@ def main() -> int:
                            f"Raporti i sotëm mungon.")
         return 1
 
+    mbishkrime = 0
     for p in te_gjitha:
-        p.kategoria = kategoria(p.objekti, p.cpv) or ""
+        baze = kategoria(p.objekti, p.cpv) or ""
+        e_re_kat, arsyeja = rregullat.mbishkruaj(p.objekti, baze or None)
+        p.kategoria = e_re_kat or ""
+        if arsyeja and p.kategoria != baze:
+            mbishkrime += 1
+    log.info("Mbishkrime kategorie nga objekti: %s", mbishkrime)
     tonat = [p for p in te_gjitha if p.kategoria]
     te_hapura = [p for p in tonat if p.e_hapur(sot)]
     log.info("Procedura: %s gjithsej, %s në kategoritë tona, %s të hapura",
@@ -116,6 +123,7 @@ def main() -> int:
     ia_vlen: list[str] = []          # ka kosto dhe del fitim
     te_rinj: list[str] = []          # shfaqen per here te pare
     prit_cmimin: list[str] = []      # pa kosto ende
+    lene_menjane: list[str] = []     # AUTO_SKIP, me arsye
 
     te_hapura.sort(key=lambda p: (p.mbyllja or sot, -p.fondi))
     te_rinj_ref = {n.referenca for n in ndryshimet if n.lloji == "E_RE"}
@@ -131,24 +139,30 @@ def main() -> int:
         if oferta is None:
             continue
 
+        porta = rregullat.kontrollo(p, p.kategoria, vl.fondi, vl.eshte_proxy, dite, cfg, grafi)
+        kanale, arsyet_kanal = rregullat.kanalet_e_lejuara(
+            p.kategoria, dite, spec_e_mbyllur=(b.klasa == "RESTRICTED_SPEC"))
         rez = margin.vendos(
             oferta.objektiv, cfg, kuotat=kuotat.get(p.referenca),
             ofertues=p.oferta_dorezuar or grafi.perqendrimi(p.autoriteti).get("gara_mesatare"),
             rrezik_oav=oferta.rrezik_oav, sinjale_te_mbyllura=len(b.sinjale_te_mbyllura),
-            dite_deri_mbyllja=dite)
+            dite_deri_mbyllja=dite, kanale_lejuara=kanale,
+            arsyet_e_kanaleve=arsyet_kanal, porta=porta)
 
-        # RFQ vetem per ato qe kane kuptim per ne
+        # RFQ vetem per ato qe kalojne portat dhe kane kuptim per ne
         rruga = ""
         vlen = (p.kategoria in (RENDI[0], RENDI[1], RENDI[2])
                 or p.fondi >= float(cfg.get("pragjet_e_vendimit", {}).get("fond_minimal_lek", 0)) * 5)
-        if vlen and rez.vendimi != "LËRE" and dite is not None and dite >= 0:
-            rruga = rfq_mod.ruaj(rfq_mod.ndert(p, b, rez.kufiri, sot), RFQ_DOSJA)
+        if vlen and rez.vendimi not in ("LËRE", "AUTO_SKIP") and dite is not None and dite >= 0:
+            rruga = rfq_mod.ruaj(rfq_mod.ndert(p, b, rez.kufiri, sot, kanale_lejuara=kanale), RFQ_DOSJA)
 
         teksti_bllokut = rap.bllok_tenderi(p, oferta, rezultat=rez, vl=vl, bom=b,
                                            dite=dite, grafi=grafi, rfq=rruga)
 
         # nje tender shkon ne NJE grup te vetem, sipas asaj qe duhet bere
-        if dite is not None and 0 <= dite <= 3:
+        if rez.vendimi == "AUTO_SKIP":
+            lene_menjane.append(rap.bllok_skip(p, rez, dite))
+        elif dite is not None and 0 <= dite <= 3:
             sot_vepro.append(teksti_bllokut)
         elif rez.vendimi in ("FUTU", "KONTROLLO KOSTON"):
             ia_vlen.append(teksti_bllokut)
@@ -170,6 +184,7 @@ def main() -> int:
         "bom": bom_mod.permbledhje(bomet),
         "kuota": sum(len(v) for v in kuotat.values()),
         "proxy": permbledhje_proxy([vleresimet[p.referenca] for p in te_hapura]),
+        "skip": len(lene_menjane),
         "spec": {k: sum(1 for b in bomet if b.klasa == k)
                  for k in ("OPEN_SPEC", "RESTRICTED_SPEC", "AMBIGUOUS_SPEC")},
         "mungesa": [
@@ -187,6 +202,7 @@ def main() -> int:
     r.shto("TË RINJ", te_rinj[:5])
     r.shto("KUJDES — DIÇKA NDRYSHOI", [rap.bllok_ndryshimi(n) for n in te_renda[:6]])
     r.shto("PRIT ÇMIMIN E FURNITORIT", prit_cmimin[:5])
+    r.shto("LËNË MËNJANË", lene_menjane[:6])
     r.shto("PËRMBLEDHJE", [rap.bllok_permbledhja(telemetri)])
 
     teksti = r.tekst()

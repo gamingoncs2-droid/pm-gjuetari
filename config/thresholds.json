@@ -20,5 +20,12 @@
     "min_raste_njesi": 5,
     "min_raste_kategori": 5,
     "_shenim": "Sa raste historike duhen qe nje proxy te pranohet."
+  },
+  "portat": {
+    "fond_i_vogel_jashte_tirane": 500000,
+    "shume_ofertues": 6,
+    "pak_ofertues": 2,
+    "dite_minimale_per_import": 21,
+    "_shenim": "Tenderat qe s'i kalojne keto dalin si AUTO_SKIP, pa RFQ."
   }
 }
