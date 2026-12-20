@@ -1,0 +1,36 @@
+KËRKESË PËR OFERTË (RFQ)
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 20.12.2026
+
+Tender publik: Sherbim i mirembajtjes se sistemit informatik per raportim dhe kompensim ne Agjencine e Sigurimit te Depozitave - kohezgjatja 6 muaj
+Autoriteti: Agjencia e Sigurimit te Depozitave
+Referenca: REF-13312-12-18-2026
+Afati i ofertës: 21.12.2026  (1 ditë)
+Fondi limit: 0 L
+
+ARTIKUJT
+  • Specifikimet nuk janë publike në të dhënat e APP-së.
+    Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
+
+KUFIRI YNË I ÇMIMIT
+  Oferta që planifikojmë: 299.394 L
+  Marzhi i synuar: 25%
+  Kosto maksimale e mallit në Tiranë (landed): 206.855 L
+
+  Çmimi maksimal i blerjes, sipas rrugës:
+    • Partner i prodhuesit / ekipi yt: deri në 206.855 L
+
+ÇFARË NA DUHET NGA JU
+  - tarifa e partnerit për këtë sistem, për vit dhe për ndërhyrje
+  - letër autorizimi ose certifikim nga prodhuesi
+  - koha e reagimit që garantoni (SLA)
+  - çfarë mbulon dhe çfarë nuk mbulon kontrata
+  - a duhet trajnim ose certifikim i teknikut tonë
+
+KANALE PËR T'U PYETUR (për verifikim, jo të konfirmuar)
+    - Partner i autorizuar i prodhuesit të sistemit (kërko çmim partneri dhe letër autorizimi)
+    - Distributori rajonal i prodhuesit për Ballkanin
+    - Ekipi yt — orët e punës, udhëtimet dhe koha e reagimit sipas SLA-së
+
+Pas përgjigjes, çmimet shkruhen te config/costs_ledger.csv.
+
+Lirim Beqo — P&M Servis

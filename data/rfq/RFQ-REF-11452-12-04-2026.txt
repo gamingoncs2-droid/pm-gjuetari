@@ -12,14 +12,12 @@ ARTIKUJT
     Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 5.382.265 L
+  Oferta që planifikojmë: 6.837.206 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 3.854.490 L
+  Kosto maksimale e mallit në Tiranë (landed): 4.898.604 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 3.854.490 L
-    • Import BE (Itali / Holandë): deri në 3.568.972 L
-    • Import Kinë (FOB): deri në 3.067.152 L
+    • Shqipëri / shumicë lokale: deri në 4.898.604 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali
@@ -35,13 +33,6 @@ KANALE PËR T'U PYETUR (për verifikim, jo të konfirmuar)
     - Toner & Toner — tonerandtoner.al, 069 738 8305
     - Euro Office — eurooffice.al
     - A&A Albcanon — store.albcanon.com
-  Import BE (Itali / Holandë):
-    - SUD RIGENERAZIONI (SR Distribuzioni) — srdistribuzioni.it, Barletta IT
-    - Ninestar / G&G — magazina në Holandë (pyet për ex-warehouse NL)
-    - Katun Europe, Static Control Europe — distributorë pjesësh servisi
-  Import Kinë (FOB):
-    - Ninestar / G&G — FOB Zhuhai (kuota ekzistuese: NT-PX3020C $5.00, NT-FXB7025C $17.70)
-    - Aster Graphics, Hanp, Colortek — alternativa për krahasim çmimi
 
 Pas përgjigjes, çmimet shkruhen te data/costs_ledger.csv dhe sistemi kalon
 vetë nga NEEDS_COST_INPUT te FUTU / KONTROLLO KOSTON / LËRE.
