@@ -109,54 +109,55 @@ def main() -> int:
     for p in te_hapura:
         vleresimet[p.referenca] = vleresuesi.vlereso(p)
 
-    # ---------------------------------------------------- BOM + sourcing/RFQ
+    # ------------------------------------------- BOM, sourcing, RFQ, grupimi
     kuotat = margin.lexo_ledger(LEDGER)
     bomet: list = []
-    sourcing_rreshta: list[str] = []
-    afat_rreshta: list[str] = []
-    tender_rreshta: list[str] = []
+    sot_vepro: list[str] = []        # mbyllen brenda 3 ditesh
+    ia_vlen: list[str] = []          # ka kosto dhe del fitim
+    te_rinj: list[str] = []          # shfaqen per here te pare
+    prit_cmimin: list[str] = []      # pa kosto ende
 
     te_hapura.sort(key=lambda p: (p.mbyllja or sot, -p.fondi))
+    te_rinj_ref = {n.referenca for n in ndryshimet if n.lloji == "E_RE"}
     rendi = {k: i for i, k in enumerate(RENDI)}
 
     for p in te_hapura:
         dite = (p.mbyllja - sot).days if p.mbyllja else None
         vl = vleresimet[p.referenca]
-        oferta = llogarit_oferten(p, modeli, cfg, fondi_override=vl.fondi,
-                                  eshte_proxy=vl.eshte_proxy)
         b = bom_mod.nxirr(p)
         bomet.append(b)
-
-        if dite is not None and 0 <= dite <= 7:
-            afat_rreshta.append(rap.rresht_tenderi(p, oferta, grafi=None, dite=dite, vl=vl))
-
+        oferta = llogarit_oferten(p, modeli, cfg, fondi_override=vl.fondi,
+                                  eshte_proxy=vl.eshte_proxy)
         if oferta is None:
             continue
 
         rez = margin.vendos(
             oferta.objektiv, cfg, kuotat=kuotat.get(p.referenca),
-            ofertues=p.oferta_dorezuar or (grafi.perqendrimi(p.autoriteti).get("gara_mesatare")),
+            ofertues=p.oferta_dorezuar or grafi.perqendrimi(p.autoriteti).get("gara_mesatare"),
             rrezik_oav=oferta.rrezik_oav, sinjale_te_mbyllura=len(b.sinjale_te_mbyllura),
             dite_deri_mbyllja=dite)
 
+        # RFQ vetem per ato qe kane kuptim per ne
         rruga = ""
-        vlen = (p.kategoria in (RENDI[0], RENDI[1], RENDI[2])  # toner, printer, servis
+        vlen = (p.kategoria in (RENDI[0], RENDI[1], RENDI[2])
                 or p.fondi >= float(cfg.get("pragjet_e_vendimit", {}).get("fond_minimal_lek", 0)) * 5)
         if vlen and rez.vendimi != "LËRE" and dite is not None and dite >= 0:
             rruga = rfq_mod.ruaj(rfq_mod.ndert(p, b, rez.kufiri, sot), RFQ_DOSJA)
-            sourcing_rreshta.append(rap.rresht_sourcing(p, rez, b, rruga, vl=vl))
 
-    # te rinjte: vetem ato qe delta i shenoi si E_RE
-    te_rinj_ref = {n.referenca for n in ndryshimet if n.lloji == "E_RE"}
-    per_oferte = [p for p in te_hapura if p.referenca in te_rinj_ref]
-    if hera_pare:
-        per_oferte = sorted(te_hapura, key=lambda p: (rendi.get(p.kategoria, 99), -p.fondi))[:10]
-    for p in per_oferte[:12]:
-        dite = (p.mbyllja - sot).days if p.mbyllja else None
-        vl = vleresimet[p.referenca]
-        tender_rreshta.append(rap.rresht_tenderi(
-            p, llogarit_oferten(p, modeli, cfg, fondi_override=vl.fondi, eshte_proxy=vl.eshte_proxy),
-            grafi=grafi, dite=dite, vl=vl))
+        teksti_bllokut = rap.bllok_tenderi(p, oferta, rezultat=rez, vl=vl, bom=b,
+                                           dite=dite, grafi=grafi, rfq=rruga)
+
+        # nje tender shkon ne NJE grup te vetem, sipas asaj qe duhet bere
+        if dite is not None and 0 <= dite <= 3:
+            sot_vepro.append(teksti_bllokut)
+        elif rez.vendimi in ("FUTU", "KONTROLLO KOSTON"):
+            ia_vlen.append(teksti_bllokut)
+        elif p.referenca in te_rinj_ref:
+            te_rinj.append(teksti_bllokut)
+        elif rez.vendimi == "NEEDS_COST_INPUT":
+            prit_cmimin.append((p.fondi, teksti_bllokut))
+
+    prit_cmimin = [t for _, t in sorted(prit_cmimin, key=lambda x: -x[0])]
 
     # ------------------------------------------------------------- telemetri
     pa_fond = sum(1 for p in te_hapura if p.fondi <= 0)
@@ -165,7 +166,6 @@ def main() -> int:
         "te_fushave": len(tonat),
         "te_hapura": len(te_hapura),
         "pa_fond": pa_fond,
-        "pa_fond_perqind": (pa_fond / len(te_hapura) * 100) if te_hapura else 0,
         "ne_pritje": sum(1 for p in tonat if p.ne_pritje(sot)),
         "bom": bom_mod.permbledhje(bomet),
         "kuota": sum(len(v) for v in kuotat.values()),
@@ -173,22 +173,21 @@ def main() -> int:
         "spec": {k: sum(1 for b in bomet if b.klasa == k)
                  for k in ("OPEN_SPEC", "RESTRICTED_SPEC", "AMBIGUOUS_SPEC")},
         "mungesa": [
-            "çmimet e ofertuesve të tjerë — s'ekzistojnë në eksportin e APP-së (21 kolona)",
-            "specifikimet / DST — vetëm brenda bid.app.gov.al, kërkon llogari",
-            "vendimet e KPP-së — kpp.gov.al nuk arrihet nga ky mjedis",
+            "çmimet e ofertuesve të tjerë — APP-ja nuk i publikon fare",
+            "specifikimet e tenderit — vetëm brenda bid.app.gov.al, me llogari",
+            "vendimet e KPP-së — faqja e tyre nuk hapet nga serveri im",
         ],
     }
 
     # ---------------------------------------------------------------- raporti
     r = rap.Raporti(dita=sot)
     te_renda = [n for n in ndryshimet if n.e_rende]
-    te_tjera = [n for n in ndryshimet if not n.e_rende and n.lloji != "E_RE"]
-    r.shto("🚨 DELTA, VONESA & KPP", [rap.rresht_delte(n) for n in te_renda[:8]])
-    r.shto("🔁 NDRYSHIME TË TJERA", [rap.rresht_delte(n) for n in te_tjera[:6]])
-    r.shto("🎯 TENDERA & OFERTA E REKOMANDUAR", tender_rreshta)
-    r.shto("🛒 SOURCING & FITIMI", sourcing_rreshta[:8])
-    r.shto("⏳ MBYLLEN BRENDA 7 DITËSH", afat_rreshta[:10])
-    r.shto("📡 GJENDJA & MBULIMI I TË DHËNAVE", [rap.rresht_telemetrie(telemetri)])
+    r.shto("VEPRO SOT", sot_vepro[:6])
+    r.shto("IA VLEN", ia_vlen[:5])
+    r.shto("TË RINJ", te_rinj[:5])
+    r.shto("KUJDES — DIÇKA NDRYSHOI", [rap.bllok_ndryshimi(n) for n in te_renda[:6]])
+    r.shto("PRIT ÇMIMIN E FURNITORIT", prit_cmimin[:5])
+    r.shto("PËRMBLEDHJE", [rap.bllok_permbledhja(telemetri)])
 
     teksti = r.tekst()
     if thate:
@@ -228,7 +227,7 @@ def main() -> int:
     with open(GJENDJA, "w", encoding="utf-8") as f:
         json.dump(gj, f, ensure_ascii=False)
     log.info("Mbaroi. Ndryshime: %s · të hapura: %s · RFQ: %s",
-             len(ndryshimet), len(te_hapura), len(sourcing_rreshta))
+             len(ndryshimet), len(te_hapura), len(prit_cmimin) + len(ia_vlen))
     return 0
 
 

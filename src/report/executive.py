@@ -1,11 +1,10 @@
-"""Raporti ekzekutiv i mengjesit — Telegram / email.
+"""Raporti i mengjesit — i shkruar per t'u lexuar ne telefon, jo per inxhinier.
 
-Seksionet:
-  🚨 Delta, Vonesa & KPP
-  🎯 Tendera & Oferta e Rekomanduar ("Futu me X lekë")
-  🛒 Sourcing & Fitimi (max_landed_cost + RFQ kur s'ka kosto)
-  ⏳ Mbyllen brenda 7 ditësh
-  📡 Gjendja & Mbulimi i të dhënave
+Rregullat e ketij moduli:
+  • Pa kode teknike. "NEEDS_COST_INPUT" behet "Prit cmimin e furnitorit".
+  • Pa percentila ne tekst. "P50 46%" behet "ketu zakonisht fitohet 46% nen fondin".
+  • Renditja sipas asaj qe duhet BERE, jo sipas llojit te te dhenes.
+  • Nje tender = nje bllok i shkurter, me nje veprim te qarte.
 """
 from __future__ import annotations
 
@@ -19,30 +18,72 @@ from datetime import date
 
 log = logging.getLogger(__name__)
 
-NDARES = "━" * 12
+THONJEZA = "\u201c\u201d\"'\u00ab\u00bb"
+
+DITET = ("e hënë", "e martë", "e mërkurë", "e enjte", "e premte", "e shtunë", "e diel")
+MUAJT = ("janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik",
+         "gusht", "shtator", "tetor", "nëntor", "dhjetor")
+
+VENDIMI_SHQIP = {
+    "FUTU": "HYR — ia vlen",
+    "KONTROLLO KOSTON": "SHIKO KOSTON para se të hysh",
+    "LËRE": "LËRE — nuk del fitim",
+    "NEEDS_COST_INPUT": "PRIT ÇMIMIN e furnitorit",
+}
+
+NDRYSHIMI_SHQIP = {
+    "E_RE": "Tender i ri",
+    "AFAT_SHTYRE": "Afati u shty",
+    "AFAT_PERPARA": "Afati u afrua",
+    "FOND_NDRYSHOI": "Fondi u ndryshua",
+    "CPV_NDRYSHOI": "Kategoria u ndryshua",
+    "OBJEKT_NDRYSHOI": "Objekti u rishkrua",
+    "ANULLUAR": "U anulua",
+    "PEZULLUAR": "U pezullua",
+    "FITUES_U_SHPALL": "Doli fituesi",
+    "FITUES_NDRYSHOI": "Fituesi ndryshoi",
+    "VLERE_NDRYSHOI": "Vlera ndryshoi",
+    "VONESE_ANORMALE": "Po vonohet pa shpjegim",
+}
 
 
 def lek(v: float | None) -> str:
-    return "—" if v is None else f"{v:,.0f} L".replace(",", ".")
+    return "—" if v is None else f"{v:,.0f}".replace(",", ".") + " L"
+
+
+def afati(dite: int | None) -> str:
+    if dite is None:
+        return "pa afat të njohur"
+    if dite < 0:
+        return "ka mbaruar"
+    if dite == 0:
+        return "MBYLLET SOT"
+    if dite == 1:
+        return "mbyllet nesër"
+    if dite <= 3:
+        return f"mbyllet pas {dite} ditësh"
+    return f"{dite} ditë kohë"
 
 
 @dataclass
 class Raporti:
     dita: date
-    seksionet: dict[str, list[str]] = field(default_factory=dict)
+    bllok: list[tuple[str, list[str]]] = field(default_factory=list)
 
-    def shto(self, seksioni: str, rreshta: list[str]) -> None:
+    def shto(self, titulli: str, rreshta: list[str]) -> None:
         if rreshta:
-            self.seksionet.setdefault(seksioni, []).extend(rreshta)
+            self.bllok.append((titulli, rreshta))
 
     @property
     def bosh(self) -> bool:
-        return not self.seksionet
+        return not self.bllok
 
     def tekst(self) -> str:
-        pj = [f"📋 INTELIGJENCA E PROKURIMIT — {self.dita.strftime('%d.%m.%Y')}"]
-        for sek, rr in self.seksionet.items():
-            pj.append(f"\n{NDARES}\n{sek}\n\n" + "\n\n".join(rr))
+        pj = [f"TENDERAT — {DITET[self.dita.weekday()]}, "
+              f"{self.dita.day} {MUAJT[self.dita.month - 1]}"]
+        for titulli, rr in self.bllok:
+            pj.append(f"\n──  {titulli}  ──\n")
+            pj.append("\n\n".join(rr))
         return "\n".join(pj).strip()
 
 
@@ -55,13 +96,13 @@ def dergo_telegram(tekst: str, token: str | None = None, chat: str | None = None
         return False
     pjeset: list[str] = []
     cope = ""
-    for rresht in tekst.split("\n"):
-        if len(cope) + len(rresht) + 1 > copa:
-            pjeset.append(cope)
+    for bllok in tekst.split("\n\n"):
+        if cope and len(cope) + len(bllok) + 2 > copa:
+            pjeset.append(cope.rstrip())
             cope = ""
-        cope += rresht + "\n"
+        cope += bllok + "\n\n"
     if cope.strip():
-        pjeset.append(cope)
+        pjeset.append(cope.rstrip())
     ok = True
     for p in pjeset:
         body = urllib.parse.urlencode({"chat_id": chat, "text": p,
@@ -76,130 +117,91 @@ def dergo_telegram(tekst: str, token: str | None = None, chat: str | None = None
     return ok
 
 
-# ------------------------------------------------------------ ndertuesit
-IKONAT = {
-    "E_RE": "🆕", "AFAT_SHTYRE": "⏭️", "AFAT_PERPARA": "⏮️", "FOND_NDRYSHOI": "💰",
-    "CPV_NDRYSHOI": "🏷️", "OBJEKT_NDRYSHOI": "✏️", "ANULLUAR": "❌", "PEZULLUAR": "⏸️",
-    "FITUES_U_SHPALL": "🏆", "FITUES_NDRYSHOI": "🔄", "VLERE_NDRYSHOI": "💱",
-    "VONESE_ANORMALE": "🐌",
-}
+# ====================================================================== blloqet
+def bllok_tenderi(p, oferta, rezultat=None, vl=None, bom=None, dite: int | None = None,
+                  grafi=None, rfq: str = "") -> str:
+    """Nje tender i vetem, i shkruar si keshille, jo si tabele."""
+    objekti = p.objekti.strip().strip(THONJEZA).strip(" .,;:").strip(THONJEZA)
+    r = [objekti[:88], f"{p.autoriteti.strip()[:50]}  ·  {afati(dite)}"]
 
-
-def rresht_delte(n) -> str:
-    ikona = IKONAT.get(n.lloji, "•")
-    r = [f"{ikona} {n.lloji.replace('_', ' ').title()} — {n.kategoria}",
-         f"     🏛️ {n.autoriteti[:52]}",
-         f"     📄 {n.objekti[:70]}"]
-    if n.me_pare != "—" or n.tani != "—":
-        r.append(f"     {n.me_pare}  →  {n.tani}")
-    if n.shenim:
-        r.append(f"     ℹ️ {n.shenim}")
-    if n.besueshmeria != "High":
-        r.append(f"     🔎 besueshmëria: {n.besueshmeria}")
-    return "\n".join(r)
-
-
-def rresht_tenderi(p, oferta, grafi=None, dite: int | None = None, vl=None) -> str:
-    r = [f"{p.kategoria}",
-         f"📄 {p.objekti[:80]}",
-         f"🏛️ {p.autoriteti[:52]}"]
     if vl is not None and vl.eshte_proxy:
-        r.append(f"💰 fondi ZYRTAR MUNGON → proxy {lek(vl.fondi)}  {vl.etiketa()}")
-        r.append(f"     🧮 {vl.baza}")
-        if vl.interval:
-            r.append(f"     intervali P25–P75: {lek(vl.interval[0])} – {lek(vl.interval[1])}")
+        r.append(f"Fondi nuk është publikuar. E llogarita rreth {lek(vl.fondi)} — {vl.baza}.")
     else:
-        r.append(f"💰 fondi {lek(p.fondi)}  [FAKT]")
-    if oferta:
-        r.append(f"🎯 FUTU ME {lek(oferta.objektiv)}")
-        r.append(f"     korridori {lek(oferta.konservator)} – {lek(oferta.agresiv)}")
-        s = oferta.shp_aut if (oferta.shp_aut and oferta.shp_aut.n >= 3) else oferta.shp_kat
-        if s:
-            r.append(f"     P25 {s.p25*100:.0f}% · P50 {s.p50*100:.0f}% · P75 {s.p75*100:.0f}%"
-                     f" · P90 {s.p90*100:.0f}%  (n={s.n})")
-        r.append(f"     ⚠️ OAV: {oferta.rrezik_oav}")
-        r.append(f"     🔎 {oferta.metoda} · besueshmëria {oferta.besueshmeria}")
-    if p.mbyllja:
-        sa = f"{dite} ditë" if dite is not None else p.mbyllja.strftime("%d.%m.%Y")
-        r.append(f"⏰ mbyllet {p.mbyllja.strftime('%d.%m.%Y')} ({sa})")
-    if p.oferta_dorezuar:
-        r.append(f"👥 {p.oferta_dorezuar} oferta u dorëzuan (FAKT)")
-    if grafi:
-        kund = grafi.kunder_kujt(p.autoriteti, p.kategoria, n=3)
+        r.append(f"Fondi: {lek(p.fondi)}")
+
+    if oferta is None:
+        r.append("Pa fond dhe pa bazë krahasimi — kërko sqarim te autoriteti para se të ofertosh.")
+        return "\n".join(r)
+
+    r.append("")
+    r.append(f"➜  FUTU ME {lek(oferta.objektiv)}")
+    r.append(f"   Këtu zakonisht fitohet rreth {oferta.zbritja_e_pritshme*100:.0f}% nën fondin.")
+    if oferta.konservator > oferta.agresiv:
+        r.append(f"   Nëse do i sigurt: {lek(oferta.konservator)}. "
+                 f"Nëse do ta marrësh patjetër: {lek(oferta.agresiv)}.")
+    if oferta.rrezik_oav.startswith("I LARTË"):
+        r.append("   ⚠ Mos zbrit më poshtë — mund të të kërkojnë shpjegim çmimi.")
+    elif oferta.rrezik_oav.startswith("NUK"):
+        r.append("   Pa fond zyrtar, kjo shifër është orientuese.")
+
+    if rezultat is not None:
+        r.append("")
+        r.append(f"➜  {VENDIMI_SHQIP.get(rezultat.vendimi, rezultat.vendimi)}")
+        if rezultat.kosto is None:
+            r.append(f"   Malli s'duhet të të kushtojë mbi {lek(rezultat.kufiri.max_landed_cost)}, "
+                     "i sjellë deri në Tiranë.")
+            cm = rezultat.kufiri.max_buy_price
+            if cm:
+                r.append(f"   Nga Shqipëria blej deri në {lek(cm.get('shqiperi_shumice'))}; "
+                         f"nga Europa {lek(cm.get('import_be'))}; "
+                         f"nga Kina {lek(cm.get('import_kine'))}.")
+        else:
+            r.append(f"   Me çmimet që ke futur: fitim {lek(rezultat.fitimi)} "
+                     f"({(rezultat.marzhi or 0)*100:.0f}%).")
+            if rezultat.kosto.burimi != "VERIFIED":
+                r.append("   Kujdes: një nga çmimet është vlerësim, jo kuotë e marrë.")
+
+    if grafi is not None:
+        kund = grafi.kunder_kujt(p.autoriteti, p.kategoria, n=2)
         if kund:
-            r.append("🥊 te ky institucion kanë fituar:")
-            for emri, fitore, zbr in kund:
-                z = f" · zbritje tipike {zbr*100:.0f}%" if zbr is not None else ""
-                r.append(f"     • {emri[:34]} ({fitore}×){z}")
-        perq = grafi.perqendrimi(p.autoriteti)
-        if perq.get("hhi") is not None and perq.get("tendera", 0) >= 5:
-            r.append(f"📊 përqendrimi HHI {perq['hhi']:.2f} · "
-                     f"{str(perq.get('dominuesi'))[:26]} mban "
-                     f"{(perq.get('pjesa_e_dominuesit') or 0)*100:.0f}% të vlerës")
+            r.append("")
+            r.append("Këtu kanë fituar: "
+                     + ", ".join(f"{e.strip()[:28]} ({n}×)" for e, n, _ in kund))
+
+    if bom is not None and bom.klasa == "RESTRICTED_SPEC":
+        r.append("⚠ Kërkesat duken të qepura për një furnitor të caktuar.")
+    if rfq:
+        r.append(f"Kërkesa për furnitorin: {os.path.basename(rfq)}")
     return "\n".join(r)
 
 
-def rresht_sourcing(p, rezultat, bom=None, rfq_rruga: str = "", vl=None) -> str:
-    r = [f"{p.kategoria} {p.objekti[:60]}",
-         f"🏛️ {p.autoriteti[:48]}"]
-    if vl is not None and vl.eshte_proxy:
-        r.append(f"⚠️ fondi: {vl.statusi} · {vl.metoda} · besueshmëria {vl.besueshmeria}")
-    if bom is not None:
-        r.append(f"🧾 specifikimi: {bom.klasa}")
-    r.append(f"➡️ VENDIMI: {rezultat.vendimi}")
-    if rezultat.kosto is None:
-        r.append(f"     kosto maksimale e mallit: {lek(rezultat.kufiri.max_landed_cost)}")
-        r.append(f"     (për marzh {rezultat.kufiri.marzh_target*100:.0f}% mbi "
-                 f"{lek(rezultat.kufiri.oferta)})")
-        for kid, v in rezultat.kufiri.max_buy_price.items():
-            r.append(f"     • {kid}: blej deri në {lek(v)}")
+def bllok_ndryshimi(n) -> str:
+    r = [f"{NDRYSHIMI_SHQIP.get(n.lloji, n.lloji)} — {n.autoriteti.strip()[:46]}",
+         n.objekti.strip().strip(THONJEZA).strip(" .,;:")[:72]]
+    if n.me_pare != "—" and n.tani != "—":
+        r.append(f"{n.me_pare}  →  {n.tani}")
+    elif n.tani != "—":
+        r.append(n.tani)
+    if n.shenim:
+        r.append(n.shenim)
+    return "\n".join(r)
+
+
+def bllok_permbledhja(t: dict) -> str:
+    r = [f"{t.get('te_hapura', 0)} tendera të hapur tani."]
+    if t.get("pa_fond"):
+        r.append(f"{t['pa_fond']} prej tyre pa fond të publikuar — ua llogarita vetë fondin.")
+    if t.get("proxy", {}).get("COST_FLOOR_ONLY"):
+        r.append(f"{t['proxy']['COST_FLOOR_ONLY']} s'patën as bazë krahasimi.")
+    if t.get("spec", {}).get("RESTRICTED_SPEC"):
+        r.append(f"{t['spec']['RESTRICTED_SPEC']} me kërkesa që duken të qepura.")
+    if t.get("kuota"):
+        r.append(f"Çmime furnitori të futura prej teje: {t['kuota']}.")
     else:
-        r.append(f"     kosto {lek(rezultat.kosto.totali)} [{rezultat.kosto.burimi}]"
-                 f" · fitim {lek(rezultat.fitimi)}"
-                 f" ({(rezultat.marzhi or 0)*100:.0f}%)")
-    if bom and bom.zerat:
-        kode = sorted({z.kodi for z in bom.zerat if z.kodi})
-        marka = sorted({z.marka for z in bom.zerat if z.lloji == "markë e përmendur" and z.marka})
-        if kode:
-            r.append("     🔩 kode: " + ", ".join(kode[:8]))
-        elif marka:
-            r.append("     🔩 marka: " + ", ".join(marka[:6]) + " (pa modele publike)")
-    if bom and bom.sinjale_te_mbyllura:
-        for s in bom.sinjale_te_mbyllura[:3]:
-            r.append(f"     🚩 {s}")
-    if rezultat.arsyet:
-        r.append("     ℹ️ " + "; ".join(rezultat.arsyet[:3]))
-    if rfq_rruga:
-        r.append(f"     📎 RFQ: {os.path.basename(rfq_rruga)}")
-    return "\n".join(r)
-
-
-def rresht_telemetrie(t: dict) -> str:
-    r = ["📡 Burimet:"]
-    for v, n in sorted(t.get("vitet", {}).items()):
-        r.append(f"     • {v}: {n:,} procedura".replace(",", "."))
-    r.append(f"📂 në kategoritë tona: {t.get('te_fushave', 0)}")
-    r.append(f"🔓 të hapura tani: {t.get('te_hapura', 0)}")
-    if t.get("pa_fond") is not None:
-        r.append(f"⚠️ pa Fondi_limit: {t['pa_fond']} nga {t.get('te_hapura', 0)} të hapura "
-                 f"({t.get('pa_fond_perqind', 0):.0f}%) — mangësi e APP-së, jo e botit")
-    r.append(f"⏳ të mbyllura pa fitues: {t.get('ne_pritje', 0)}")
-    pr = t.get("proxy", {})
-    if pr:
-        r.append("🧮 fondi, si u morr:")
-        for m, n in sorted(pr.items(), key=lambda x: -x[1]):
-            r.append(f"     • {m}: {n}")
-    sp = t.get("spec", {})
-    if sp:
-        r.append("🧾 specifikimi: " + " · ".join(f"{k.split('_')[0]} {v}" for k, v in sp.items()))
-    b = t.get("bom", {})
-    if b:
-        r.append(f"🔩 BOM: {b.get('me_kode', 0)} me kode · {b.get('vetem_marke', 0)} vetëm markë · "
-                 f"{b.get('bosh', 0)} pa specifikim")
-    r.append(f"💶 kuota të futura nga ti: {t.get('kuota', 0)}")
-    mungesa = t.get("mungesa", [])
-    if mungesa:
-        r.append("🚫 s'arrihen nga sistemi:")
-        for m in mungesa:
-            r.append(f"     • {m}")
+        r.append("Nuk ke futur ende asnjë çmim furnitori — prandaj fitimi s'llogaritet dot.")
+    if t.get("mungesa"):
+        r.append("")
+        r.append("Çfarë s'e shoh dot:")
+        for m in t["mungesa"]:
+            r.append(f"· {m}")
     return "\n".join(r)
