@@ -78,6 +78,13 @@ LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
  ("Gaming", r"ps5|ps4|playstation|xbox|nintendo|switch oled|gaming chair|karrige gaming|steam deck"),
  ("Software", r"windows 1[01]|office (365|20\d\d|home|pro)|antivirus|licen[cs]|kaspersky|eset|bitdefender|norton"),
  ("Foto & Video", r"fotokamera|foto kamera|kamera aksioni|action cam|gopro|insta360|\bdji\b|gimbal|stabilizues|dash ?cam|kamera makine|mirrorless|\bdslr\b|objektiv|lens\b|tripod|selfie stick"),
+ ("Detergjentë & Pastrues", r"detergjent|zbut[eë]s rrobash|pastrues (lavatri|en[eë]lar)|heq[eë]s gur[eë]zash|"
+                            r"tableta (en[eë]lar|lavastovilj)|kripë en[eë]lar|shkelqyes en[eë]lar"),
+ ("Mbajtëse & Stenda", r"thar[eë]se rrobash (metalike|palosshme|druri|plastike)|mbajt[eë]se (lavatri|thar[eë]se|rrobash)|"
+                      r"stend[eë] rrobash|tharese rrobash metalike|rack rrobash|varëse rrobash|varese rrobash|"
+                      r"\d{2,3}x\d{2,3}x\d{2,3}\s*cm"),
+ ("Lavatriçe & Tharëse", r"lavatri[cç]|washing machine|lavastovilj|en[eë]lar[eë]s|enelar|dishwasher|"
+                        r"thar[eë]se rrobash|tharese rrobash|lavasciuga|lav(?:a)?sciuga|wash ?&? ?dry|lar[eë]se rrobash|tumble dry"),
  ("Elektroshtëpiake", r"lavatri|lavastovilj|frigorifer|ngrir[eë]s|furr[eë]|mikroval|fshes[eë]|aspirator|vacuum|hekur|thar[eë]se|kondicioner|klim[eë]|ngroh[eë]s|bojler|boiler|blender|tostier|frit[eë]z|ekspres kafe|kafe ?b[eë]r[eë]s|pianur|aspirim|dyson|airwrap|thek[eë]se|mikser|robot kuzhine|zierese|kazan|ventilator dhome|purifikues|lagështues|shtrydh[eë]se"),
  ("Kancelari & Letër", r"portofol shkolle|çant[eë] shkolle|postit|rapidograf|let[eë]r|paper\b|zarf|dosje|fletore|stilolaps|laps\b|gom[eë]|ngjit[eë]s|zymb|kapëse|kapese|marker|laminator|shredder|grir[eë]se letre|makin[eë] llogaritëse|calculator|etiket|rulon"),
 ]
@@ -88,7 +95,25 @@ CANTA = dict(LLOJET)["Çanta & Mbrojtëse"]
 IT_RX = re.compile(I_FUSHES.pattern + r"|laptop|notebook|kompjuter|computer|\bpc\b|monitor|\bssd\b|nvme|\bhdd\b|hard ?disk|\bram\b|ddr[345]|"
     r"\busb\b|hdmi|\bvga\b|displayport|kab[eë]ll|kabllo|cable|adapt|kufje|headset|headphone|\bmaus\b|mouse|tastier|keyboard|projektor|projector|"
     r"router|\bswitch\b|access point|\bups\b|webcam|mikrofon|altoparlant|speaker|tablet|procesor|karte grafike|\brtx\b|ryzen|intel|"
-    r"flash|memorie|power ?bank|karikues|\bhub\b|wi-?fi|modem|kamer|playstation|ps5|xbox|nintendo|televizor|\btv\b|soundbar|smartwatch|telefon|iphone|samsung galaxy", re.I)
+    r"flash|memorie|power ?bank|karikues|\bhub\b|wi-?fi|modem|kamer|playstation|ps5|xbox|nintendo|televizor|\btv\b|soundbar|smartwatch|telefon|iphone|samsung galaxy|"
+    r"lavatri[cç]|washing machine|lavastovilj|en[eë]lar[eë]s|dishwasher|thar[eë]se rrobash|tharese rrobash|lavasciuga|lar[eë]se rrobash", re.I)
+
+# Lavatriçe, tharëse rrobash dhe enëlarëse — grupi i "lavanterisë" te dyqanet.
+# Për të shtuar frigoriferë, furra etj., shto fjalët këtu (kategoria "Elektroshtëpiake" i njeh tashmë).
+RX_LAV_JO = re.compile(r"mbajt[eë]se|stend[eë]|rack|var[eë]se|metalike|palosshme|\d{2,3}x\d{2,3}x\d{2,3}\s*cm|"
+                       r"thar[eë]se flok|hair ?dry|filtr|tub[oë]?|zorr[eë]|detergjent|pastrues", re.I)
+RX_LAVATRICE_PO = re.compile(r"lavatri[cç]|washing machine|lav(ues|arose)|lavastovilj|en[eë]lar[eë]s|dishwasher|"
+                          r"thar[eë]se rrobash|tharese rrobash|tumble dry|dryer\b|lavasciuga|wash ?&? ?dry|"
+                          r"larëse rrobash|larese rrobash", re.I)
+
+
+class RX_LAVATRICE:
+    """Lavatriçe/tharëse/enëlarëse të vërteta — pa mbajtëse, stenda, filtra apo detergjent."""
+    @staticmethod
+    def search(emri):
+        e = emri or ""
+        return RX_LAVATRICE_PO.search(e) if not RX_LAV_JO.search(e) else None
+
 
 EUR_LEK = 91
 
@@ -211,14 +236,16 @@ def woo(emri_dyqanit, baza):
 # ------------------------------------------------------------------ Neptun
 def neptun():
     dalja = []
-    for faqja in ("Printer1.nspx", "printer-multifunksional.nspx", "printer.nspx"):
+    for faqja in ("Printer1.nspx", "printer-multifunksional.nspx", "printer.nspx",
+                  "Lavatrice.nspx", "Lavastovilje.nspx", "Tharese_Rrobash.nspx", "Larese_Tharese.nspx"):
         h = None
         for u in (f"https://www.neptun.al/{faqja}", f"https://neptun.al/{faqja}", f"https://www.neptun.al/{faqja.lower()}"):
             try:
                 h = merr(u).replace("&quot;", '"'); break
             except Exception as e:
                 print("  Neptun", u, e)
-        if h is None:
+        if not h:
+            if dalja: continue          # kjo kategori s'u hap, por të tjerat po
             raise RuntimeError("Neptun nuk u hap")
         pos = [m.start() for m in re.finditer(r'\{"Id":(\d+),"Title":"', h)]
         for n, p in enumerate(pos):
@@ -375,7 +402,8 @@ def _gjirafa(emri, baza, kategorite=()):
 
 def gjirafamall(): return _gjirafa("GjirafaMall", "https://gjirafamall.al")
 def gjirafa50(): return _gjirafa("Gjirafa50", "https://gjirafa50.al", ("/printer-ngjyra", "/multifunksional", "/laptop", "/kompjuter", "/monitor",
-                                    "/maus", "/tastiere", "/kufje-mikrofon", "/altoparlante", "/kabllo", "/disqe-te-jashtme", "/karta-memorie", "/ups-mbrojtes-per-rryme", "/aksesore"))
+                                    "/maus", "/tastiere", "/kufje-mikrofon", "/altoparlante", "/kabllo", "/disqe-te-jashtme", "/karta-memorie", "/ups-mbrojtes-per-rryme", "/aksesore",
+                                    "/lavatrice", "/tharese-rrobash", "/enelarese", "/lavatrice-tharese"))
 
 # ------------------------------------------------------------------ Shopify (products.json)
 def shopify(emri, baza, filtro=False):
@@ -603,7 +631,8 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True
     if filtro:
         rx = re.compile(r"printer|printeri|toner|boj|bojra|kartu|cartridge|drum|fotokop|kopjues|skaner|scanner|"
                         r"laptop|kompjuter|monitor|\bssd\b|\bram\b|\bhdd\b|etiket|label|termik|thermal|"
-                        r"laserjet|deskjet|officejet|ecotank|pixma|i-sensys|ngjyr", re.I)
+                        r"laserjet|deskjet|officejet|ecotank|pixma|i-sensys|ngjyr|"
+                        r"lavatri|lavastovilj|enelar|en[eë]lar|dishwash|washing|tharese|thar[eë]se", re.I)
         adresa = [u for u in adresa if rx.search(u)]
     adresa = list(dict.fromkeys(adresa))[:maksimumi]
 
@@ -631,7 +660,8 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True
     if filtro:
         rx2 = re.compile(r"printer|toner|boj|kartu|cartridge|drum|fotokop|kopjues|skaner|scanner|laptop|kompjuter|"
                          r"monitor|\bssd\b|\bram\b|\bhdd\b|etiket|label|termik|thermal|laserjet|deskjet|"
-                         r"officejet|ecotank|pixma|i-sensys|ngjyr|desktop|aksesor", re.I)
+                         r"officejet|ecotank|pixma|i-sensys|ngjyr|desktop|aksesor|"
+                         r"lavatri|lavastovilj|enelar|en[eë]lar|dishwash|washing|tharese|thar[eë]se|elektroshtepiake", re.I)
         adresa = [u for u in adresa if rx2.search(u)]
     adresa = list(dict.fromkeys(adresa))[:maksimumi]
     if not adresa: raise RuntimeError("as sitemap-i as kategoritë nuk dhanë adresa produktesh")
