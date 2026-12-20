@@ -86,6 +86,19 @@ LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
  ("Lavatriçe & Tharëse", r"lavatri[cç]|washing machine|lavastovilj|en[eë]lar[eë]s|enelar|dishwasher|"
                         r"thar[eë]se rrobash|tharese rrobash|lavasciuga|lav(?:a)?sciuga|wash ?&? ?dry|lar[eë]se rrobash|tumble dry"),
  ("Elektroshtëpiake", r"lavatri|lavastovilj|frigorifer|ngrir[eë]s|furr[eë]|mikroval|fshes[eë]|aspirator|vacuum|hekur|thar[eë]se|kondicioner|klim[eë]|ngroh[eë]s|bojler|boiler|blender|tostier|frit[eë]z|ekspres kafe|kafe ?b[eë]r[eë]s|pianur|aspirim|dyson|airwrap|thek[eë]se|mikser|robot kuzhine|zierese|kazan|ventilator dhome|purifikues|lagështues|shtrydh[eë]se"),
+ ("Fruta & Perime", r"\b(mollë|molle|dardh|banane|portokall|mandarin|limon|rrush|pjeshk|kajsi|kumbull|qershi|luleshtrydhe|shalqi|pjepër|peper|domate|kastravec|qepë|qepe|hudhër|hudher|patate|karrot|lakër|laker|spinaq|sallat|brokoli|kungull|patëllxhan|patellxhan|fasule e njomë|majdanoz|rrepë|panxhar|avokado|ananas|kivi|mango|shegë|shege|fiq|arrë|arra|lajthi|bajame|hurma|rrush i thatë)\b"),
+ ("Mish & Peshk", r"\b(mish|viçi|vici|derri|pule|pulë|gjeldeti|qengj|dele|kofsh|gjoks pule|fileto|biftek|qofte|suxhuk|sallam|proshut|pancet|berxoll|peshk|koran|levrek|koce|ton\b|salmon|sardel|merluc|karkalec|midhje|kallamar|oktapod|krap)\b"),
+ ("Bulmet & Vezë", r"\b(qumësht|qumesht|djath|kaçkavall|kackavall|gjalp|gjalpë|kos\b|jogurt|yogurt|salc[eë] kosi|ajk[eë]|krem qumësht|vez[eë]|vezë|mozzarella|parmixhan|parmigiano|ricotta|feta|mascarpone)\b"),
+ ("Bukë & Furrë", r"\b(buk[eë]|bukë|simite|kroasan|brum[eë]|petull|byrek|lakror|pite|tost|krisur|biskot[aë]|grisin|bagete|susam)\b"),
+ ("Ëmbëlsira & Snacks", r"\b(çokollat|cokollat|chocolate|karamel|akullore|wafer|vafer|napolitan|patatina|chips|krisp|popcorn|kikirik[eë]|snack|biskota|torte|tortë|pasta ëmbëlsire|xhel[aë]|xhelatin[eë]|marmelat|bonbon|lindt|milka|kinder|oreo|molto)\b"),
+ ("Pije joalkoolike", r"\b(uj[eë] (natyral|mineral|gazuar)|ujë \d|coca[- ]?cola|fanta|sprite|pepsi|schweppes|l[eë]ng (frutash|portokalli|molle)|lengje|nectar|ice tea|red bull|monster|energjike|limonat[eë]|gazoz)\b"),
+ ("Pije alkoolike", r"\b(birr[eë]|birra|ver[eë]a?\b|vere e kuqe|vere e bardhe|raki|konjak|uiski|whisky|vodk[aë]|xhin\b|\bgin\b|rum\b|liker|tekila|tequila|prosecco|shampanj|aperol|campari|korça birr|peja birr|tirana birr|stela artois|heineken)\b"),
+ ("Kafe & Çaj", r"\b(kafe|caffe|caff[eè]|espresso|nescafe|nes kafe|lavazza|illy\b|kapsul[aë] kafe|çaj|caj\b|tea\b|kamomil|bimor çaj)\b"),
+ ("Bakalli", r"\b(makarona|pasta barilla|spageti|penne|fusilli|oriz\b|risoto|miell|sheqer|krip[eë]|vaj (ulliri|luledielli|misri|ushqimor)|uthull|salc[eë] domatesh|koncentrat domatesh|fasule|thjerr[eë]z|qiqra|bulgur|niseshte|maja buke|sode buke|erëza|ereza|piper i zi|kanell|susam|mjalt[eë]|reçel|recel|margarin[eë]|majonez|ketchup|ke[cç]ap|mustard|salc[eë] soje|tahini|lëng pule kub)\b"),
+ ("Të ngrira", r"\b(t[eë] ngrira|ngrir[eë]|frozen|pica e ngrir|patate t[eë] ngrira|perime t[eë] ngrira|akullor|fileto e ngrir)\b"),
+ ("Higjenë & Pastrim", r"\b(shampo|sapun|xhel dushi|past[eë] dhëmbësh|paste dhembesh|furç[eë] dhëmbësh|deodorant|parfum|krem trupi|pecet|letra higjenike|letër higjenike|peshqir letre|pelena|absorbues|higjenik|detergjent|zbardhues|zhavel|dezinfektues|pastrues|ariel|persil|dash\b|fairy|ajax|domestos|colgate|nivea|dove|gillette)\b"),
+ ("Bebe", r"\b(pelena|bebe|baby|formul[eë] qumështi|biberon|qumësht pluhur|hipp|nestle bebe|pampers|chicco)\b"),
+ ("Kafshë shtëpiake", r"\b(ushqim (qeni|maceje|per qen|per mace)|whiskas|felix|pedigree|royal canin|purina|rrërë?z[eë] maceje|rërë maceje|zogj|akuarium)\b"),
  ("Kancelari & Letër", r"portofol shkolle|çant[eë] shkolle|postit|rapidograf|let[eë]r|paper\b|zarf|dosje|fletore|stilolaps|laps\b|gom[eë]|ngjit[eë]s|zymb|kapëse|kapese|marker|laminator|shredder|grir[eë]se letre|makin[eë] llogaritëse|calculator|etiket|rulon"),
 ]
 LLOJET = [(n, re.compile(r, re.I)) for n, r in LLOJET]
@@ -113,6 +126,15 @@ class RX_LAVATRICE:
     def search(emri):
         e = emri or ""
         return RX_LAVATRICE_PO.search(e) if not RX_LAV_JO.search(e) else None
+
+
+GRUPI_USHQIME = {"Fruta & Perime", "Mish & Peshk", "Bulmet & Vezë", "Bukë & Furrë", "Ëmbëlsira & Snacks",
+                 "Pije joalkoolike", "Pije alkoolike", "Kafe & Çaj", "Bakalli", "Të ngrira",
+                 "Higjenë & Pastrim", "Bebe", "Kafshë shtëpiake", "Detergjentë & Pastrues"}
+
+def grupi(lloji_i_produktit):
+    """Ushqimet shkojnë në skedar tjetër, që faqja e teknologjisë të mbetet e shpejtë."""
+    return "ushqime" if lloji_i_produktit in GRUPI_USHQIME else "teknologji"
 
 
 EUR_LEK = 91
@@ -818,7 +840,13 @@ def faqja_kompakte(te_reja, hist, tani, dyqane_ok, gabime):
         return lk[len(h):] if h and lk.startswith(h) else lk
     rr = [[di[p["dyqani"]], li[p["lloji"]], p["emri"], p["cmimi"], p.get("cmimi_rregullt") or 0, 2 if p.get("stok") is None else (1 if p.get("stok") else 0),
            p.get("sasia") if p.get("sasia") is not None else -1, lidhja(p), p.get("modeli") or ""] for p in ak]
-    shkruaj(os.path.join(DOCS, "p.json"), {"t": tani, "d": dy, "h": hh, "l": ll, "g": gabime, "p": rr})
+    # Ndahet në dy skedarë me të njëjtin fjalor (d/l/h), që faqja të ngarkojë vetëm atë që i duhet
+    teknologji = [r for r, p in zip(rr, ak) if grupi(p["lloji"]) == "teknologji"]
+    ushqime = [r for r, p in zip(rr, ak) if grupi(p["lloji"]) == "ushqime"]
+    baza_fjalorit = {"t": tani, "d": dy, "h": hh, "l": ll, "g": gabime}
+    shkruaj(os.path.join(DOCS, "p.json"), dict(baza_fjalorit, p=teknologji, nr_ushqime=len(ushqime)))
+    shkruaj(os.path.join(DOCS, "p-ushqime.json"), dict(baza_fjalorit, p=ushqime))
+    print(f"faqja: {len(teknologji)} teknologji + {len(ushqime)} ushqime")
     nn = [[n["koha"], n["lloji"], n["dyqani"], n["emri"], n.get("tipi", ""), n.get("link", ""), n.get("cmimi") or n.get("ne") or 0, n.get("nga") or 0]
           for n in hist[:2000]]
     shkruaj(os.path.join(DOCS, "n.json"), nn)
@@ -875,6 +903,24 @@ def main():
                                   lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500))),
         ("Printing Opportunity", lambda: gjenerik("Printing Opportunity", "https://printingopportunity.al", maksimumi=400)),
         ("Dyqan Taxi", lambda: gjenerik("Dyqan Taxi", "https://dyqan.taxi", maksimumi=700)),
+        # ---------------- USHQIME: supermarketet (çdo produkt, pa filtër teknologjie)
+        ("Spar", provo_radhazi(lambda: woo("Spar", "https://shop.spar.al"),
+                               lambda: gjenerik("Spar", "https://shop.spar.al", maksimumi=4000, fije=10, filtro=False))),
+        ("Big Market", provo_radhazi(lambda: woo("Big Market", "https://bigmarket.al"),
+                                     lambda: shopify("Big Market", "https://bigmarket.al"),
+                                     lambda: gjenerik("Big Market", "https://bigmarket.al", maksimumi=4000, fije=10, filtro=False))),
+        ("Eco Market", provo_radhazi(lambda: woo("Eco Market", "https://ecomarket.al"),
+                                     lambda: woo("Eco Market", "https://bli.ecomarket.al"),
+                                     lambda: gjenerik("Eco Market", "https://ecomarket.al", maksimumi=4000, fije=10, filtro=False))),
+        ("Conad", provo_radhazi(lambda: woo("Conad", "https://conad.al"),
+                                lambda: gjenerik("Conad", "https://conad.al", maksimumi=4000, fije=10, filtro=False))),
+        ("Xhangolli", provo_radhazi(lambda: woo("Xhangolli", "https://xhangolli.al"),
+                                    lambda: gjenerik("Xhangolli", "https://xhangolli.al", maksimumi=3000, fije=10, filtro=False))),
+        ("Extra Market", provo_radhazi(lambda: woo("Extra Market", "https://extramarket.al"),
+                                       lambda: gjenerik("Extra Market", "https://extramarket.al", maksimumi=3000, fije=10, filtro=False))),
+        ("Marketiim", provo_radhazi(lambda: woo("Marketiim", "https://marketiim.net"),
+                                    lambda: shopify("Marketiim", "https://marketiim.net"),
+                                    lambda: gjenerik("Marketiim", "https://marketiim.net", maksimumi=2000, fije=10, filtro=False))),
         # Njoftime (jo dyqan) — çmime nga përdoruesit
         ("MerrJep (njoftime)", merrjep)]
     # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).

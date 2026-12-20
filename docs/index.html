@@ -203,13 +203,35 @@ const SK=p=>p.s==1?2:p.s==2?1:0; // renditja: me stok, i panjohur, pa stok
 let D=null,P=[],HN=null;
 
 // ---------- të dhënat
+function njeProdukt(r){
+  const nm=String(r[2]).replace(/&amp;/g,'&').replace(/&#0?39;|&#8217;/g,"'").replace(/&quot;/g,'"').replace(/&#8211;/g,'–');
+  return {d:r[0],l:r[1],emri:nm,c:r[3],o:r[4],s:r[5],q:r[6],
+          lk:r[7]?(r[7].startsWith('http')?r[7]:D.h[r[0]]+r[7]):'',m:r[8],
+          n:norm(nm+' '+D.d[r[0]]),k:kod(nm)+kod(r[8])};
+}
+let USHQ=null, USHQ_PO=null;
+// Ushqimet rrinë në skedar tjetër dhe ngarkohen vetëm kur duhen, që faqja të hapet shpejt.
+function ngarkoUshqimet(){
+  if(USHQ)return Promise.resolve(USHQ);
+  if(USHQ_PO)return USHQ_PO;
+  USHQ_PO = fetch('p-ushqime.json?'+Date.now()).then(r=>r.json()).then(u=>{
+    if(u&&u.p&&u.p.length){
+      const nis=P.length;
+      u.p.forEach(r=>P.push(njeProdukt(r)));
+      USHQ={nr:u.p.length, nga:nis};
+    } else USHQ={nr:0, nga:P.length};
+    return USHQ;
+  }).catch(()=>{USHQ={nr:0,nga:P.length};return USHQ});
+  return USHQ_PO;
+}
+const RX_USHQIM=/\b(ushqim|buk[eë]|qumesht|qumësht|djath|gjalp|vaj|sheqer|miell|oriz|makarona|mish|peshk|fruta|perime|domate|patate|kafe|[cç]aj|birr[eë]|ver[eë]|uj[eë]|coca|pije|[cç]okollat|biskot|pelena|detergjent|shampo|sapun|higjen|pastrim|market|supermarket|bakall|snack|akullore|vez[eë])\b/i;
 fetch('p.json?'+Date.now()).then(r=>r.json()).then(d=>{
   D=d;
-  P=d.p.map(r=>{const nm=String(r[2]).replace(/&amp;/g,'&').replace(/&#0?39;|&#8217;/g,"'").replace(/&quot;/g,'"').replace(/&#8211;/g,'–');return {d:r[0],l:r[1],emri:nm,c:r[3],o:r[4],s:r[5],q:r[6],lk:r[7]?(r[7].startsWith('http')?r[7]:d.h[r[0]]+r[7]):'',m:r[8],
-    n:norm(nm+' '+d.d[r[0]]),k:kod(nm)+kod(r[8])}});
+  P=d.p.map(njeProdukt);
   const nd=d.d.length;
   $('#upd').textContent=`${P.length.toLocaleString('de-DE')} produkte · ${nd} dyqane · ${String(d.t).slice(11)}`;
   ndertoK();kerko();
+  if(d.nr_ushqime)$('#upd').textContent += ` (+${Number(d.nr_ushqime).toLocaleString('de-DE')} ushqime)`;
 }).catch(e=>{$('#v-k').innerHTML='<div class="empty"><div class="e">⚠️</div>Nuk u ngarkuan të dhënat. Rifresko faqen.</div>'});
 
 // ---------- navigimi
@@ -248,6 +270,12 @@ function gjej(q){
 function kerko(){
   if(!D)return;
   const q=$('#q').value.trim();
+  // pyetje per ushqime -> ngarko skedarin e ushqimeve dhe perserit kerkimin
+  if(!USHQ&&(RX_USHQIM.test(q)||(fTip>=0&&RX_USHQIM.test(D.l[fTip]||'')))){
+    ngarkoUshqimet().then(()=>{ndertoK();kerko()});
+    $('#v-k').innerHTML='<div class="load"><div class="spin"></div>Duke ngarkuar ushqimet…</div>';
+    return;
+  }
   if(!q&&fTip<0){pastart();return}
   let r=gjej(q);
   // numrat sipas llojit
