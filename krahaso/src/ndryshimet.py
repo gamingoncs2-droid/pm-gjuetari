@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Nxjerr VETËM atë që ka ndryshuar nga ngarkimi i fundit.
+
+Pse: Cloudflare D1 falas lejon 100.000 rreshta të shkruar në ditë, dhe që nga
+shtatori 2026 pyetjet dështojnë kur e kalon kufirin. Baza jonë ka rreth 113 mijë
+rreshta. Po ta ngarkonim të plotë 6 herë në ditë, do ta vrisnim bazën qysh në
+orën e parë. Kështu ngarkojmë vetëm çmimet që lëvizën — zakonisht pak mijëra.
+
+Çdo copë SQL shoqërohet me një skedar .gjendje: pasi një copë ngarkohet me
+sukses, ajo gjendje shkrihet te gjendja.tsv.gz. Nëse ngarkimi ndërpritet në mes
+(mbaroi kuota e ditës), xhirimi tjetër vazhdon nga aty ku mbeti.
+
+Përdorimi:  python3 src/ndryshimet.py krahaso.db gjendja.tsv.gz d1
+"""
+import sqlite3, hashlib, gzip, io, os, sys
+
+BAZA = sys.argv[1] if len(sys.argv) > 1 else "krahaso.db"
+GJENDJA = sys.argv[2] if len(sys.argv) > 2 else "gjendja.tsv.gz"
+DALJA = sys.argv[3] if len(sys.argv) > 3 else "d1"
+
+TABELAT = ["biznesi", "dega", "kategoria", "marka", "produkti", "kodi_i_barabarte", "oferta"]
+# Orët shkruhen rishtaz në çdo rindërtim. Po t'i numëronim si ndryshim,
+# çdo xhirim do të dukej sikur ndryshoi e gjithë baza.
+ORET = {"krijuar", "perditesuar", "pare_me"}
+PER_COPE = 2000
+
+
+def cit(v):
+    if v is None: return "NULL"
+    if isinstance(v, (int, float)): return str(v)
+    return "'" + str(v).replace("'", "''") + "'"
+
+
+def gjurma(vlerat):
+    k = "\x1f".join("" if v is None else str(v) for v in vlerat).encode("utf-8")
+    return hashlib.blake2b(k, digest_size=6).hexdigest()
+
+
+def lexo_gjendjen(shtegu):
+    e = {}
+    if not os.path.exists(shtegu): return e
+    with gzip.open(shtegu, "rt", encoding="utf-8") as f:
+        for rr in f:
+            p = rr.rstrip("\n").split("\t")
+            if len(p) == 3:
+                e.setdefault(p[0], {})[int(p[1])] = p[2]
+    return e
+
+
+def main():
+    db = sqlite3.connect(BAZA)
+    db.row_factory = sqlite3.Row
+    vjeter = lexo_gjendjen(GJENDJA)
+    punet = []                      # (sql, [rreshta gjendjeje])
+    prekur, cmimi_ri = set(), {}
+
+    for t in TABELAT:
+        kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
+        pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
+        v, tani = vjeter.get(t, {}), set()
+        for rr in db.execute(f"SELECT * FROM {t}"):
+            vlerat = [rr[k] for k in kolonat]
+            oid = rr["id"]
+            tani.add(oid)
+            g = gjurma([vlerat[i] for i in pa_ore])
+            if v.get(oid) == g:
+                continue
+            punet.append((f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
+                          f"VALUES({','.join(cit(x) for x in vlerat)});",
+                          [f"+\t{t}\t{oid}\t{g}"]))
+            if t == "produkti":
+                prekur.add(oid)
+            if t == "oferta" and rr["cmimi"]:
+                cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
+                prekur.add(rr["produkti_id"])
+        for oid in v.keys() - tani:
+            punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
+
+    for oid, (cm, stoku) in cmimi_ri.items():
+        punet.append((f"INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) "
+                      f"VALUES({oid},{cm},{cit(stoku)});", []))
+
+    # Treguesi i kërkimit (FTS). Mbahet me gjendje si çdo tabelë tjetër: po u ndërpre
+    # ngarkimi në mes, produktet pa tregues rikthehen vetvetiu në xhirimin tjetër.
+    # Pa këtë, kërkimi do të mbetej i verbër për ato produkte, pa na e thënë kush.
+    vf = vjeter.get("kerkimi", {})
+    rreshtat_fts, tani_fts = {}, set()
+    for rr in db.execute("""
+        SELECT p.id, p.emri, COALESCE(m.emri,'') mm, COALESCE(p.modeli,'') mo,
+               COALESCE((SELECT group_concat(kodi,' ') FROM kodi_i_barabarte
+                         WHERE produkti_id=p.id),'') kk, COALESCE(k.emri,'') ke
+        FROM produkti p LEFT JOIN marka m ON m.id=p.marka_id
+                        LEFT JOIN kategoria k ON k.id=p.kategoria_id"""):
+        g = gjurma([rr["emri"], rr["mm"], rr["mo"], rr["kk"], rr["ke"]])
+        tani_fts.add(rr["id"])
+        if vf.get(rr["id"]) != g:
+            rreshtat_fts[rr["id"]] = (rr, g)
+    if rreshtat_fts:
+        lista = sorted(rreshtat_fts)
+        for i in range(0, len(lista), 400):
+            grup = lista[i:i + 400]
+            punet.append((f"DELETE FROM kerkimi WHERE rowid IN ({','.join(str(x) for x in grup)});", []))
+            for pid in grup:
+                rr, g = rreshtat_fts[pid]
+                punet.append((
+                    "INSERT INTO kerkimi(rowid,emri,marka,modeli,kodet,kategoria) VALUES("
+                    f"{pid},{cit(rr['emri'])},{cit(rr['mm'])},{cit(rr['mo'])},"
+                    f"{cit(rr['kk'])},{cit(rr['ke'])});", [f"+\tkerkimi\t{pid}\t{g}"]))
+    for pid in vf.keys() - tani_fts:
+        punet.append((f"DELETE FROM kerkimi WHERE rowid={pid};", [f"-\tkerkimi\t{pid}\t"]))
+
+    os.makedirs(DALJA, exist_ok=True)
+    for f in os.listdir(DALJA):
+        if f.startswith("ndr-"):
+            os.remove(os.path.join(DALJA, f))
+    cope = 0
+    for i in range(0, len(punet), PER_COPE):
+        cope += 1
+        grup = punet[i:i + PER_COPE]
+        io.open(f"{DALJA}/ndr-{cope:04d}.sql", "w", encoding="utf-8").write(
+            "\n".join(s for s, _ in grup) + "\n")
+        io.open(f"{DALJA}/ndr-{cope:04d}.gjendje", "w", encoding="utf-8").write(
+            "".join(x + "\n" for _, gj in grup for x in gj))
+
+    print(f"urdhra:{len(punet)} copa:{cope} cmime-te-levizura:{len(cmimi_ri)}")
+    db.close()
+
+
+main()

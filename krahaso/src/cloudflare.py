@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Ngarkon KRAHASO.AL te Cloudflare: baza D1 + Worker-i. Xhiron në GitHub, jo në PC.
+
+Çfarë bën me radhë:
+  1. gjen bazën D1 me emrin 'krahaso'; po s'e pati, e krijon
+  2. ia vë ID-në te wrangler.toml
+  3. zbaton skemën (CREATE TABLE IF NOT EXISTS — e padëmshme po të jetë e zbatuar)
+  4. ngarkon copat e ndryshimeve, por vetëm sa lejon kuota e ditës
+  5. vendos Worker-in
+
+Kuota: D1 falas lejon 100.000 rreshta të shkruar në ditë për gjithë llogarinë.
+Mbajmë 85.000 si tavan, që të mbetet vend edhe për njoftimet e çmimeve.
+Çfarë s'hyn sot, vazhdon vetvetiu në xhirimin e radhës.
+"""
+import json, os, subprocess, sys, io, gzip, datetime, shutil
+
+RRENJA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EMRI_BAZES = os.environ.get("D1_EMRI", "krahaso")
+KUOTA = int(os.environ.get("D1_KUOTA", "85000"))
+D1 = os.path.join(RRENJA, "d1")
+GJENDJA = os.path.join(RRENJA, "gjendja.tsv.gz")
+SKEDARI_KUOTES = os.path.join(RRENJA, "kuota.json")
+WRANGLER = ["npx", "--yes", "wrangler@4"]
+
+
+def ekzekuto(args, ku=RRENJA, kap=True):
+    p = subprocess.run(args, cwd=ku, capture_output=kap, text=True)
+    return p
+
+
+def wrangler(*args, ku=RRENJA, kap=True):
+    return ekzekuto(WRANGLER + list(args), ku, kap)
+
+
+def gjej_ose_krijo():
+    p = wrangler("d1", "list", "--json")
+    lista = []
+    if p.returncode == 0:
+        try:
+            lista = json.loads(p.stdout[p.stdout.index("["):p.stdout.rindex("]") + 1])
+        except (ValueError, json.JSONDecodeError):
+            lista = []
+    for b in lista:
+        if b.get("name") == EMRI_BAZES:
+            return b.get("uuid") or b.get("database_id")
+    print(f"   baza '{EMRI_BAZES}' s'u gjet — po e krijoj")
+    k = wrangler("d1", "create", EMRI_BAZES)
+    if k.returncode != 0:
+        print(k.stdout, k.stderr); return None
+    p = wrangler("d1", "list", "--json")
+    try:
+        lista = json.loads(p.stdout[p.stdout.index("["):p.stdout.rindex("]") + 1])
+    except (ValueError, json.JSONDecodeError):
+        return None
+    for b in lista:
+        if b.get("name") == EMRI_BAZES:
+            return b.get("uuid") or b.get("database_id")
+    return None
+
+
+def vendos_iden(ident):
+    f = os.path.join(RRENJA, "worker", "wrangler.toml")
+    t = io.open(f, encoding="utf-8").read()
+    rresht = f'database_id = "{ident}"'
+    if rresht in t:
+        return
+    import re
+    t = re.sub(r'database_id\s*=\s*"[^"]*"', rresht, t, count=1)
+    io.open(f, "w", encoding="utf-8").write(t)
+
+
+def lexo_kuoten():
+    sot = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+    try:
+        d = json.load(io.open(SKEDARI_KUOTES, encoding="utf-8"))
+    except (OSError, ValueError):
+        d = {}
+    if d.get("dita") != sot:
+        d = {"dita": sot, "shkruar": 0}
+    return d
+
+
+def ruaj_kuoten(d):
+    json.dump(d, io.open(SKEDARI_KUOTES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def shkri_gjendjen(rreshtat):
+    """Shkrin gjendjen e copave të ngarkuara te gjendja.tsv.gz."""
+    e = {}
+    if os.path.exists(GJENDJA):
+        with gzip.open(GJENDJA, "rt", encoding="utf-8") as f:
+            for rr in f:
+                p = rr.rstrip("\n").split("\t")
+                if len(p) == 3:
+                    e[(p[0], p[1])] = p[2]
+    for rr in rreshtat:
+        p = rr.rstrip("\n").split("\t")
+        if len(p) != 4:
+            continue
+        shenja, t, oid, g = p
+        if shenja == "+":
+            e[(t, oid)] = g
+        else:
+            e.pop((t, oid), None)
+    perkoh = GJENDJA + ".tmp"
+    with gzip.open(perkoh, "wt", encoding="utf-8", compresslevel=9) as f:
+        for (t, oid), g in e.items():
+            f.write(f"{t}\t{oid}\t{g}\n")
+    os.replace(perkoh, GJENDJA)
+
+
+def main():
+    if not os.environ.get("CLOUDFLARE_API_TOKEN"):
+        print("CLOUDFLARE_API_TOKEN s'është vendosur — nuk ngarkohet asgjë.")
+        print("Vendose te Settings → Secrets and variables → Actions.")
+        return 0
+    if not shutil.which("npx"):
+        print("npx s'u gjet."); return 1
+
+    print("1) baza D1")
+    ident = gjej_ose_krijo()
+    if not ident:
+        print("   s'u gjet dot ID-ja e bazës."); return 1
+    print(f"   {EMRI_BAZES} = {ident}")
+    vendos_iden(ident)
+
+    print("2) skema")
+    p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y",
+                 "--file", os.path.join(RRENJA, "db", "skema.sql"))
+    if p.returncode != 0:
+        print(p.stdout[-1500:], p.stderr[-1500:]); return 1
+
+    print("3) të dhënat")
+    copat = sorted(f for f in os.listdir(D1) if f.startswith("ndr-") and f.endswith(".sql"))
+    kuota = lexo_kuoten()
+    ngarkuar, mbetur = 0, 0
+    for c in copat:
+        sql = os.path.join(D1, c)
+        n = sum(1 for _ in io.open(sql, encoding="utf-8"))
+        if kuota["shkruar"] + n > KUOTA:
+            mbetur = len(copat) - ngarkuar
+            print(f"   kuota e ditës u mbush ({kuota['shkruar']}) — mbeten {mbetur} copa për nesër")
+            break
+        p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y", "--file", sql)
+        if p.returncode != 0:
+            dalja = (p.stdout + p.stderr)[-800:]
+            print(f"   ndalova te {c}: {dalja}")
+            mbetur = len(copat) - ngarkuar
+            break
+        gj = sql[:-4] + ".gjendje"
+        if os.path.exists(gj):
+            shkri_gjendjen(io.open(gj, encoding="utf-8").readlines())
+        kuota["shkruar"] += n
+        ngarkuar += 1
+        if ngarkuar % 10 == 0:
+            print(f"   {ngarkuar}/{len(copat)} copa, {kuota['shkruar']} rreshta sot")
+    ruaj_kuoten(kuota)
+    print(f"   u ngarkuan {ngarkuar} nga {len(copat)} copa; sot {kuota['shkruar']} rreshta")
+
+    print("4) Worker-i")
+    p = wrangler("deploy", ku=os.path.join(RRENJA, "worker"))
+    print((p.stdout + p.stderr)[-900:])
+    if p.returncode != 0:
+        return 1
+    print("GATI" + (f" — mbeten {mbetur} copa për xhirimin tjetër" if mbetur else ""))
+    return 0
+
+
+sys.exit(main())
