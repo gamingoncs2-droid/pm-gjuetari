@@ -28,8 +28,14 @@ def mjedisi():
     brenda vlerës e bën wrangler-in ta refuzojë me 'invalid header value'."""
     e = dict(os.environ)
     for k in ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"):
-        if e.get(k):
-            e[k] = e[k].strip().strip('"').strip("'").strip()
+        v = e.get(k)
+        if not v:
+            continue
+        v = "".join(v.split())          # heq çdo zbrazëti, edhe në mes
+        v = v.strip('"').strip("'")
+        if "Bearer" in v:               # po u ngjit me gjithë "Authorization: Bearer"
+            v = v.split("Bearer")[-1]
+        e[k] = v.strip('"').strip("'")
     return e
 
 
