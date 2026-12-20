@@ -43,6 +43,6 @@ jobs:
         run: |
           git config user.name "pm-gjuetari"
           git config user.email "pm-gjuetari@users.noreply.github.com"
-          git add docs/produktet.json docs/ndryshimet.json docs/p.json docs/n.json docs/krahaso.html docs/krahasimi.json gjendja-mungesat.json
+          git add -A docs gjendja-mungesat.json gjendja-vezhgues.json 2>/dev/null || git add -A docs
           git commit -qm "Dyqanet $(date +%d.%m.%Y-%H:%M)" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
