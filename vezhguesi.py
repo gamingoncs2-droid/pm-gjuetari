@@ -844,6 +844,166 @@ def provo_radhazi(*lexuesit):
     return fn
 
 
+
+# ------------------------------------------------------------------ Lexues me shfletues (per faqet qe i vizatojne cmimet me JavaScript)
+# Disa dyqane (Neptun, Big Market, Computer Shop…) nuk i dergojne produktet brenda faqes:
+# serveri kthen faqe boshe dhe cmimet i vizaton shfletuesi. Keto lexohen vetem me shfletues te vertete.
+# etiketa të ndërfaqes, jo produkte
+RX_NDERFAQE = re.compile(r"\s*(filtro|filtra|kategori|n[eë]nkategori|[cç]mim|shiko|shih|t[eë] gjitha|produktet|"
+                         r"porosit|bli tani|krahaso|oferta|promocion|zbritje|ndihm|kontakt|menu|kryefaqja|"
+                         r"hyr|regjistro|shporta|teknologjia|elektroshtëpiake|elektroshtepiake|renditi|"
+                         r"rendit sipas|faqja|me shum|lexo m|detaje|specifikime|p[eë]rshkrim)\b", re.I)
+RX_NDERFAQE_BRENDA = re.compile(r"([cç]mim me ulje|shto n[eë] shport|add to cart|shiko t[eë] gjitha|"
+                                r"filtro produktet|rendit sipas)", re.I)
+
+JS_LIDHJET = """
+() => [...document.querySelectorAll('a[href]')].map(a => a.href)
+"""
+
+
+def kategorite_me_shfletues(baza, maksimumi=60):
+    """Hap kryefaqen me shfletues dhe mbledh lidhjet e brendshme (kur sitemap-i s'ka kategori)."""
+    from playwright.sync_api import sync_playwright
+    strehe = urllib.parse.urlparse(baza).netloc.lower().replace("www.", "")
+    out = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+        f = b.new_page(user_agent=UA["User-Agent"])
+        try:
+            f.goto(baza.rstrip("/") + "/", wait_until="domcontentloaded", timeout=45000)
+            f.wait_for_timeout(2500)
+            for u in f.evaluate(JS_LIDHJET) or []:
+                if strehe in urllib.parse.urlparse(u).netloc.lower() and not re.search(
+                        r"\.(jpg|png|svg|css|js|pdf)$|/(cart|checkout|llogari|account|login|kontakt|blog)", u, re.I):
+                    out.append(u.split("?")[0])
+        finally:
+            b.close()
+    return list(dict.fromkeys(out))[:maksimumi]
+
+
+JS_NXJERR = r"""
+() => {
+  const CM = /(\d[\d\s.,]{1,12})\s*(lek[eë]?|all|€|eur)|(?:lek[eë]?|all|€|eur)\s*(\d[\d\s.,]{1,12})/i;
+  const out = [];
+  // 1) te dhenat e strukturuara, nese i ka
+  document.querySelectorAll('script[type="application/ld+json"]').forEach(s => {
+    try {
+      const rradhe = [JSON.parse(s.textContent)];
+      while (rradhe.length) {
+        const x = rradhe.pop();
+        if (Array.isArray(x)) { rradhe.push(...x); continue; }
+        if (!x || typeof x !== 'object') continue;
+        if (Array.isArray(x['@graph'])) rradhe.push(...x['@graph']);
+        if (Array.isArray(x.itemListElement)) rradhe.push(...x.itemListElement);
+        if (x.item) rradhe.push(x.item);
+        const t = Array.isArray(x['@type']) ? x['@type'][0] : x['@type'];
+        if (String(t).toLowerCase() === 'product' && x.name) {
+          let of = x.offers; if (Array.isArray(of)) of = of[0];
+          out.push({emri: String(x.name), cmimi: of && (of.price || of.lowPrice) || null,
+                    monedha: (of && of.priceCurrency) || 'ALL', link: x.url || location.href, nga: 'ld'});
+        }
+      }
+    } catch (e) {}
+  });
+  if (out.length) return out;
+  // 2) ndryshe: gjej elementet qe mbajne cmim dhe merr emrin nga kartela rreth tyre
+  const pare = new Set();
+  document.querySelectorAll('a, div, li, article').forEach(el => {
+    if (el.children.length > 8) return;
+    const tx = (el.innerText || '').trim();
+    if (!tx || tx.length > 300) return;
+    const m = tx.match(CM); if (!m) return;
+    let kart = el, hapa = 0;
+    while (kart && hapa < 4 && (kart.innerText || '').trim().length < 25) { kart = kart.parentElement; hapa++; }
+    if (!kart) return;
+    const rreshta = (kart.innerText || '').split('\n').map(x => x.trim()).filter(Boolean);
+    const emri = rreshta.find(x => x.length > 8 && !CM.test(x) && !/^(shto|bli|porosit|shiko|detaje|add|buy)/i.test(x));
+    if (!emri || pare.has(emri)) return;
+    pare.add(emri);
+    const a = kart.querySelector('a[href]') || (kart.closest ? kart.closest('a[href]') : null);
+    out.push({emri: emri, cmimi: (m[1] || m[3] || '').trim(),
+              monedha: /€|eur/i.test(m[0]) ? 'EUR' : 'ALL',
+              link: a ? a.href : location.href, nga: 'dom'});
+  });
+  return out;
+}
+"""
+
+def shfletues_i_plote(emri_dyqanit, baza, maksimumi=60, filtro=False):
+    """Zbulon kategoritë nga kryefaqja me shfletues, pastaj i lexon."""
+    kat = kategorite_me_shfletues(baza, maksimumi=maksimumi)
+    return me_shfletues(emri_dyqanit, baza, adresat=kat, pret=3500, filtro=filtro)
+
+
+def me_shfletues(emri_dyqanit, baza, adresat=None, maksimumi=400, pret=2500, filtro=False):
+    """Hap faqet me shfletues, pret sa vizatohen çmimet, pastaj i lexon."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        raise RuntimeError("playwright s'është i instaluar (nevojitet vetëm për faqet me JavaScript)")
+
+    def pastro_cmimin(v):
+        if v in (None, ""): return None
+        v = str(v).replace("\u00a0", "").replace(" ", "").strip()
+        if "," in v and "." in v:
+            v = v.replace(".", "").replace(",", ".") if v.rfind(",") > v.rfind(".") else v.replace(",", "")
+        elif "," in v: v = v.replace(",", "." if len(v.split(",")[-1]) == 2 else "")
+        elif v.count(".") == 1 and len(v.split(".")[-1]) == 3: v = v.replace(".", "")
+        try: c = round(float(v))
+        except Exception: return None
+        return c if c >= 20 else None
+
+    # adresat: ato te dhena, ose kategorite nga sitemap-i
+    if not adresat:
+        adresat = []
+        for harta in (baza.rstrip("/") + "/sitemap.xml", baza.rstrip("/") + "/sitemap_index.xml"):
+            try: h = merr(harta, timeout=40)
+            except Exception: continue
+            for u in RX_URL.findall(h):
+                u = html.unescape(u)
+                if u.endswith(".xml"):
+                    try: h2 = merr(u, timeout=40)
+                    except Exception: continue
+                    adresat += [html.unescape(x) for x in RX_URL.findall(h2)]
+                else: adresat.append(u)
+            if adresat: break
+        adresat = [u for u in dict.fromkeys(adresat) if not re.search(
+            r"/(kusht|terms|privac|politik|kontakt|contact|rreth|about|faq|blog|lajm|news|cart|checkout|llogari|account)", u, re.I)]
+        adresat = adresat[:maksimumi]
+    if not adresat: raise RuntimeError("s'u gjetën adresa për të hapur me shfletues")
+
+    dalja, pare = [], set()
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+        faqja = b.new_page(user_agent=UA["User-Agent"], viewport={"width": 1400, "height": 1000})
+        faqja.set_default_timeout(45000)
+        for u in adresat:
+            try:
+                faqja.goto(u, wait_until="domcontentloaded", timeout=45000)
+                faqja.wait_for_timeout(pret)
+                faqja.mouse.wheel(0, 4000); faqja.wait_for_timeout(700)   # ngarkim gjatë rrëshqitjes
+                faqja.mouse.wheel(0, 6000); faqja.wait_for_timeout(700)
+                gjetur = faqja.evaluate(JS_NXJERR)
+            except Exception as e:
+                print("  ", emri_dyqanit, u[-50:], type(e).__name__); continue
+            for x in gjetur or []:
+                em = re.sub(r"\s+", " ", str(x.get("emri") or "")).strip()
+                if len(em) < 6 or len(em.split()) < 2: continue
+                if RX_NDERFAQE.match(em) or RX_NDERFAQE_BRENDA.search(em): continue
+                if filtro and not IT_RX.search(em): continue
+                if RX_KOZMETIKE.search(em): continue
+                cm = pastro_cmimin(x.get("cmimi"))
+                if cm is None: continue
+                kid = f"{emri_dyqanit}:{em[:70]}"
+                if kid in pare: continue
+                pare.add(kid)
+                dalja.append(dict(dyqani=emri_dyqanit, id=kid, emri=em, kategoria="", cmimi=cm,
+                                  cmimi_rregullt=None, monedha=("EUR" if str(x.get("monedha")).upper() == "EUR" else "ALL"),
+                                  stok=True, sasia=None, kodi="", link=str(x.get("link") or u)))
+        b.close()
+    if not dalja: raise RuntimeError("shfletuesi nuk gjeti asnjë produkt me çmim")
+    return dalja
+
 def lexo(path, default):
     try:
         with open(path, encoding="utf-8") as f: return json.load(f)
@@ -949,7 +1109,8 @@ def main():
         ("SuperMart", lambda: gjenerik("SuperMart", "https://supermart.al", maksimumi=600)),
         ("Alba Toner", lambda: gjenerik("Alba Toner", "https://albatoner.al", maksimumi=900)),
         ("Office Solution", provo_radhazi(officesolution, lambda: gjenerik("Office Solution", "https://officesolution.al", maksimumi=700))),
-        ("Neptun", provo_radhazi(neptun, lambda: gjenerik("Neptun", "https://www.neptun.al", maksimumi=600))),
+        ("Neptun", provo_radhazi(neptun, lambda: gjenerik("Neptun", "https://www.neptun.al", maksimumi=600),
+                                 lambda: shfletues_i_plote("Neptun", "https://neptun.al", maksimumi=50))),
         ("Infosoft Office", provo_radhazi(infosoft, lambda: gjenerik("Infosoft Office", "https://shop.infosoftoffice.al", maksimumi=600))),
         ("Universal", lambda: gjenerik("Universal", "https://universal.al", maksimumi=500)),
         ("Megatek", provo_radhazi(lambda: gjenerik("Megatek", "https://www.megatek.al", maksimumi=500),
@@ -959,14 +1120,9 @@ def main():
         # ---------------- USHQIME: supermarketet (çdo produkt, pa filtër teknologjie)
         ("Spar", provo_radhazi(lambda: woo("Spar", "https://shop.spar.al"),
                                lambda: gjenerik("Spar", "https://shop.spar.al", maksimumi=4000, fije=20, filtro=False))),
-        ("Big Market", provo_radhazi(lambda: woo("Big Market", "https://bigmarket.al"),
-                                     lambda: shopify("Big Market", "https://bigmarket.al"),
-                                     lambda: gjenerik("Big Market", "https://bigmarket.al", maksimumi=4000, fije=20, filtro=False))),
         ("Eco Market", provo_radhazi(lambda: woo("Eco Market", "https://ecomarket.al"),
                                      lambda: woo("Eco Market", "https://bli.ecomarket.al"),
                                      lambda: gjenerik("Eco Market", "https://ecomarket.al", maksimumi=4000, fije=20, filtro=False))),
-        ("Conad", provo_radhazi(lambda: woo("Conad", "https://conad.al"),
-                                lambda: gjenerik("Conad", "https://conad.al", maksimumi=4000, fije=20, filtro=False))),
         ("Xhangolli", provo_radhazi(lambda: woo("Xhangolli", "https://xhangolli.al"),
                                     lambda: gjenerik("Xhangolli", "https://xhangolli.al", maksimumi=3000, fije=20, filtro=False))),
         ("Extra Market", provo_radhazi(lambda: woo("Extra Market", "https://extramarket.al"),
@@ -974,6 +1130,27 @@ def main():
         ("Marketiim", provo_radhazi(lambda: woo("Marketiim", "https://marketiim.net"),
                                     lambda: shopify("Marketiim", "https://marketiim.net"),
                                     lambda: gjenerik("Marketiim", "https://marketiim.net", maksimumi=2000, fije=20, filtro=False))),
+        # ---------------- Faqe që i vizatojnë çmimet me JavaScript (lexohen me shfletues)
+        ("Gjergji Kompjuter", provo_radhazi(lambda: woo("Gjergji Kompjuter", "https://gjergji-kompjuter.com"),
+                                            lambda: gjenerik("Gjergji Kompjuter", "https://gjergji-kompjuter.com", maksimumi=600),
+                                            lambda: shfletues_i_plote("Gjergji Kompjuter", "https://gjergji-kompjuter.com", filtro=True))),
+        ("ITD", provo_radhazi(lambda: gjenerik("ITD", "https://itd-al.com", maksimumi=500),
+                              lambda: shfletues_i_plote("ITD", "https://itd-al.com", filtro=True))),
+        ("Atom Computers", provo_radhazi(lambda: woo("Atom Computers", "https://atom.al"),
+                                         lambda: gjenerik("Atom Computers", "https://atom.al", maksimumi=600),
+                                         lambda: shfletues_i_plote("Atom Computers", "https://atom.al", filtro=True))),
+        ("Andromeda", provo_radhazi(lambda: woo("Andromeda", "https://andromeda.al"),
+                                    lambda: shopify("Andromeda", "https://andromeda.al", filtro=True),
+                                    lambda: gjenerik("Andromeda", "https://andromeda.al", maksimumi=600),
+                                    lambda: shfletues_i_plote("Andromeda", "https://andromeda.al", filtro=True))),
+        ("Euronics", provo_radhazi(lambda: woo("Euronics", "https://euronics.com.al"),
+                                   lambda: gjenerik("Euronics", "https://euronics.com.al", maksimumi=600),
+                                   lambda: shfletues_i_plote("Euronics", "https://euronics.com.al"))),
+        ("Computer Shop Albania", lambda: shfletues_i_plote("Computer Shop Albania", "https://computershopalbania.com", filtro=True)),
+        ("Europrinty", lambda: shfletues_i_plote("Europrinty", "https://europrinty.net")),
+        ("Big Market", lambda: shfletues_i_plote("Big Market", "https://bigmarket.al")),
+        ("Conad", provo_radhazi(lambda: woo("Conad", "https://conadalbania.al"),
+                                lambda: shfletues_i_plote("Conad", "https://conadalbania.al"))),
         # Njoftime (jo dyqan) — çmime nga përdoruesit
         ("MerrJep (njoftime)", merrjep)]
     # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).
