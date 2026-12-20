@@ -500,6 +500,7 @@ def _ld_objektet(h):
             x = rradhe.pop()
             if isinstance(x, dict):
                 if isinstance(x.get("@graph"), list): rradhe += x["@graph"]
+                if isinstance(x.get("itemListElement"), list): rradhe += x["itemListElement"]
                 out.append(x)
             elif isinstance(x, list): rradhe += x
     return out
@@ -604,7 +605,11 @@ MERRJEP_SEKSIONE = [
     "/njoftime/elektronika/ne-shitje",
     "/njoftime/biznes-pune/makina-inventare",
 ]
-RX_MJ_CMIM = re.compile(r'"price"\s*:\s*([0-9.]+)\s*,\s*"priceCurrency"\s*:\s*"([A-Z]{3})"')
+RX_MJ_LEJO = re.compile(r"printer|printera|fotokop|kopjues|toner|tonera|boj[eëra]|kartu[cç]|cartridge|\bdrum\b|"
+                        r"skaner|scanner|plotter|ploter|laserjet|deskjet|officejet|ecotank|pixma|i-sensys|"
+                        r"workcentre|phaser|imagerunner|e-?studio|aficio|taskalfa|ecosys|\bmfp\b|zebra|bixolon|rongta", re.I)
+RX_MJ_JO = re.compile(r"iphone|samsung galaxy|\bps[45]\b|playstation|televizor|\btv\b|frigorifer|makin[aë] larëse|"
+                      r"airpods|smartwatch|dron|biciklet|celular|tablet\b|lazer co2|laser co2", re.I)
 
 def merrjep(maksimumi_faqeve=3):
     """Lexon njoftimet e MerrJep për printera/tonera. Çmimet janë të përdoruesve, jo dyqanesh."""
@@ -622,14 +627,18 @@ def merrjep(maksimumi_faqeve=3):
                     if str(t).lower() not in ("product", "offer", "listitem"): continue
                     it = x.get("item") if str(t).lower() == "listitem" else x
                     if not isinstance(it, dict): continue
+                    it_t = it.get("@type")
+                    it_t = it_t if isinstance(it_t, str) else (it_t[0] if isinstance(it_t, list) and it_t else "")
+                    if str(it_t).lower() != "product": continue
                     em = html.unescape(str(it.get("name") or "")).strip()
-                    if not em or not IT_RX.search(em): continue
+                    if not em or not RX_MJ_LEJO.search(em) or RX_MJ_JO.search(em): continue
                     of = it.get("offers") or {}
                     if isinstance(of, list): of = of[0] if of else {}
                     cm = (of or {}).get("price")
                     mon = str((of or {}).get("priceCurrency") or "ALL").upper()
                     try: cm = round(float(cm)) if cm not in (None, "", 0, "0") else None
                     except Exception: cm = None
+                    if cm is not None and cm <= 2: cm = None   # "1 lek/euro" = çmimi në inbox
                     lnk = str(it.get("url") or it.get("@id") or u)
                     kid = f"MerrJep:{(lnk.rsplit('/', 1)[-1] or em)[:70]}"
                     if kid in pare: continue
