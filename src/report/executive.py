@@ -77,6 +77,7 @@ def afati(dite: int | None) -> str:
 class Raporti:
     dita: date
     bllok: list[tuple[str, list[str]]] = field(default_factory=list)
+    i_shpejte: bool = False
 
     def shto(self, titulli: str, rreshta: list[str]) -> None:
         if rreshta:
@@ -87,8 +88,11 @@ class Raporti:
         return not self.bllok
 
     def tekst(self) -> str:
-        pj = [f"TENDERAT — {DITET[self.dita.weekday()]}, "
-              f"{self.dita.day} {MUAJT[self.dita.month - 1]}"]
+        if self.i_shpejte:
+            pj = [f"⚡ KONTROLL — {time.strftime('%H:%M')}"]
+        else:
+            pj = [f"TENDERAT — {DITET[self.dita.weekday()]}, "
+                  f"{self.dita.day} {MUAJT[self.dita.month - 1]}"]
         for titulli, rr in self.bllok:
             pj.append(f"\n──  {titulli}  ──\n")
             pj.append("\n\n".join(rr))

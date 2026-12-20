@@ -15,7 +15,7 @@ import json
 import logging
 import os
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -70,9 +70,12 @@ def main() -> int:
                 gj = json.load(f)
         except Exception:
             gj = {}
-    if gj.get("dita") == sot.isoformat() and not tani:
-        log.info("Sot ka punuar njëherë. Përdor --tani për ta detyruar.")
-        return 0
+    # Raporti i plote nje here ne dite; gjate dites vetem kontrolle te shpejta
+    # qe dergojne VETEM kur ka dicka te re ose urgjente.
+    i_plote = (gj.get("raporti_i_plote") != sot.isoformat()) or ("--plot" in sys.argv)
+    if "--shpejt" in sys.argv:
+        i_plote = False
+    log.info("Nisje %s", "e plotë" if i_plote else "e shpejtë (vetëm të rejat dhe urgjencat)")
 
     cfg = lexo_cfg()
     margin.nis_ledger(LEDGER)
@@ -111,7 +114,8 @@ def main() -> int:
     # ------------------------------------- operatoret e perjashtuar (APP/OCR)
     try:
         perjashtimet = perj_mod.mblidh(os.path.join(DATA, "vendime"),
-                                       nga_viti=sot.year - 2, maksimumi=5)
+                                       nga_viti=sot.year - 2,
+                                       maksimumi=5 if i_plote else 0)
         te_perjashtuar = perj_mod.lidh_me_fituesit(perjashtimet, te_gjitha)
     except Exception as e:
         log.warning("Përjashtimet nuk u lexuan: %s", e)
@@ -130,6 +134,7 @@ def main() -> int:
     kuotat = margin.lexo_ledger(LEDGER)
     bomet: list = []
     sot_vepro: list[str] = []        # mbyllen brenda 3 ditesh
+    sot_vepro_me_dite: list[tuple[str, int | None, str]] = []
     ia_vlen: list[str] = []          # ka kosto dhe del fitim
     te_rinj: list[str] = []          # shfaqen per here te pare
     prit_cmimin: list[str] = []      # pa kosto ende
@@ -174,6 +179,7 @@ def main() -> int:
             lene_menjane.append(rap.bllok_skip(p, rez, dite))
         elif dite is not None and 0 <= dite <= 3:
             sot_vepro.append(teksti_bllokut)
+            sot_vepro_me_dite.append((teksti_bllokut, dite, p.referenca))
         elif rez.vendimi in ("FUTU", "KONTROLLO KOSTON"):
             ia_vlen.append(teksti_bllokut)
         elif p.referenca in te_rinj_ref:
@@ -207,26 +213,50 @@ def main() -> int:
     }
 
     # ---------------------------------------------------------------- raporti
-    r = rap.Raporti(dita=sot)
+    r = rap.Raporti(dita=sot, i_shpejte=not i_plote)
     te_renda = [n for n in ndryshimet if n.e_rende]
-    r.shto("VEPRO SOT", sot_vepro[:6])
-    r.shto("IA VLEN", ia_vlen[:5])
-    r.shto("TË RINJ", te_rinj[:5])
-    r.shto("KUJDES — DIÇKA NDRYSHOI", [rap.bllok_ndryshimi(n) for n in te_renda[:6]])
-    r.shto("PRIT ÇMIMIN E FURNITORIT", prit_cmimin[:5])
-    r.shto("LËNË MËNJANË", lene_menjane[:6])
-    nga_viti = sot.year - 1
-    te_fundit = sorted((x for x in perjashtimet if x.viti >= nga_viti),
-                       key=lambda x: x.data.split(".")[::-1], reverse=True)
-    r.shto("OPERATORË TË PËRJASHTUAR NGA PROKURIMI",
-           [rap.bllok_perjashtimi(x, grafi) for x in te_fundit[:5]])
-    r.shto("PËRMBLEDHJE", [rap.bllok_permbledhja(telemetri)])
-
-    teksti = r.tekst()
-    if thate:
-        print(teksti)
+    if i_plote:
+        r.shto("VEPRO SOT", sot_vepro[:6])
+        r.shto("IA VLEN", ia_vlen[:5])
+        r.shto("TË RINJ", te_rinj[:5])
+        r.shto("KUJDES — DIÇKA NDRYSHOI", [rap.bllok_ndryshimi(n) for n in te_renda[:6]])
+        r.shto("PRIT ÇMIMIN E FURNITORIT", prit_cmimin[:5])
+        r.shto("LËNË MËNJANË", lene_menjane[:6])
+        nga_viti = sot.year - 1
+        te_fundit = sorted((x for x in perjashtimet if x.viti >= nga_viti),
+                           key=lambda x: x.data.split(".")[::-1], reverse=True)
+        r.shto("OPERATORË TË PËRJASHTUAR NGA PROKURIMI",
+               [rap.bllok_perjashtimi(x, grafi) for x in te_fundit[:5]])
+        r.shto("PËRMBLEDHJE", [rap.bllok_permbledhja(telemetri)])
     else:
-        rap.dergo_telegram(teksti)
+        # Kontroll i shpejte: vetem tenderat e rinj, ndryshimet e renda dhe
+        # ato qe mbyllen brenda nje dite. Asgje tjeter, qe te mos behet zhurme.
+        # Nje kujtese afati dergohet VETEM NJE HERE ne dite, qe kontrollet e
+        # cdo dy oresh te mos e perserisin te njejtin tender shtate here.
+        njoftuar = gj.get("afat_njoftuar") or {}
+        urgjent = []
+        for t, d, ref in sot_vepro_me_dite:
+            if d is None or d > 1:
+                continue
+            if njoftuar.get(ref) == sot.isoformat():
+                continue
+            urgjent.append(t)
+            njoftuar[ref] = sot.isoformat()
+        # pastro referencat e vjetra
+        gj["afat_njoftuar"] = {k: v for k, v in njoftuar.items()
+                               if v >= (sot - timedelta(days=3)).isoformat()}
+        r.shto("TENDER I RI", te_rinj[:6])
+        r.shto("KUJDES — DIÇKA NDRYSHOI", [rap.bllok_ndryshimi(n) for n in te_renda[:5]])
+        r.shto("MBYLLET BRENDA NJË DITE", urgjent[:4])
+
+    if r.bosh:
+        log.info("Asgjë e re për të dërguar në këtë kontroll.")
+    else:
+        teksti = r.tekst()
+        if thate:
+            print(teksti)
+        else:
+            rap.dergo_telegram(teksti)
 
     # ------------------------------------------------------------------ ruaj
     foto.ruaj(sot)
@@ -257,6 +287,8 @@ def main() -> int:
                         round(o.kufiri_oav), o.rrezik_oav, round(rez.kufiri.max_landed_cost),
                         rez.vendimi, b.klasa, o.besueshmeria, p.referenca])
     gj["dita"] = sot.isoformat()
+    if i_plote and not r.bosh:
+        gj["raporti_i_plote"] = sot.isoformat()
     with open(GJENDJA, "w", encoding="utf-8") as f:
         json.dump(gj, f, ensure_ascii=False)
     log.info("Mbaroi. Ndryshime: %s · të hapura: %s · RFQ: %s",

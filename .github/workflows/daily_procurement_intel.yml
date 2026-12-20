@@ -1,7 +1,11 @@
 name: Inteligjenca e prokurimit
 on:
   schedule:
-    - cron: "17 6 * * *"      # 07:17 ora e Tiranës (dimër, CET)
+    # Raporti i plotë: një herë në ditë, 07:17 ora e Tiranës (dimër, CET)
+    - cron: "17 6 * * *"
+    # Kontroll i shpejtë çdo 2 orë: dërgon VETËM tenderat e rinj, ndryshimet e
+    # rënda dhe ato që mbyllen brenda një dite. Heshtje kur s'ka gjë.
+    - cron: "19 8,10,12,14,16,18,20 * * *"
   workflow_dispatch: {}
   push:
     paths: ["inteligjenca.py", "src/**", "config/*.json", ".github/workflows/daily_procurement_intel.yml"]
@@ -23,7 +27,12 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
-        run: python inteligjenca.py --tani
+        run: |
+          if [ "${{ github.event.schedule }}" = "19 8,10,12,14,16,18,20 * * *" ]; then
+            python inteligjenca.py --shpejt
+          else
+            python inteligjenca.py --plot
+          fi
       - name: Ruaj gjendjen, RFQ-të dhe tabelat
         run: |
           git config user.name "pm-gjuetari"
