@@ -412,11 +412,57 @@ $('#cf').onsubmit=e=>{e.preventDefault();const t=$('#ci').value.trim();if(!t)ret
   if(aiOK&&D)pyetAI(t);else setTimeout(()=>pergjigju(t),150);HIST.push({k:'u',t})};
 async function postAI(path,body,ms=20000){const c=new AbortController();const tm=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(AI_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}}
-function kerkoPlan(q,lloji,max,vs){
-  const fs=norm(q).replace(/[^a-z0-9.\-\/ ]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)).map(perp);
+// Gjirafa eshte Kosove: cmimet dhe dergesa jane treg tjeter. I heqim nga
+// pergjigjet, vec kur perdoruesi i kerkon vete.
+const KOSOVE=['Gjirafa50','GjirafaMall'];
+const iKosoves=()=>KOSOVE.map(n=>D.d.indexOf(n)).filter(i=>i>=0);
+const kerkonKosove=t=>/kosov|gjirafa|prishtin/.test(norm(t));
+// "printer ink", "printer me rezervuar" etj. kerkojne PAJISJEN, jo bojen.
+const RX_PAJISJE=/\b(printer|printera|fotokopje|kopjues|multifunksional|skaner)\b/;
+const RX_KONSUM=/\b(toner|tonera|boj|bojra|kartuc|cartridge|drum|cilind|ngjyre|ink per|boje per)\b/;
+const RX_INK=/\b(ink|inkjet|rezervuar|ecotank|tank|bojra?)\b/;
+const RX_LAZER=/\b(laser|lazer)\b/;
+// Dyqanet i fusin te "Printer" edhe kabllot, rulat e mbajtëset. Kur kërkohet
+// një PAJISJE, këto hiqen, bashkë me çmimet qartësisht të gabuara.
+const RX_AKSESOR=/\b(kabell|kabel|kabllo|rulon|rul |rula|leter|letra|mbajtese|suport|stand|kuti|mbulese|canta|roller|fuser|pjese|koke|printhead|ngjyre|boje|bojra|toner|kartuc|cartridge|drum|cilind|etiket|ribbon|film|adapter|karikues|bateri|memorie|usb)\b/;
+const CMIM_MIN_PAJISJE=3000;
+// Termikët nuk kanë bojë fare — jashtë kur kërkohet inkjet.
+const RX_TERMIK=/\b(termik|thermal|etiket|label|barkod|barcode|\bpos\b|niimbot|rongta|zebra|bixolon|xprinter|godex|tsc |brother ql|ql-\d)\b/;
+// Familjet e vërteta inkjet
+const RX_REZERVUAR=/\b(ecotank|smart ?tank|ink ?tank|megatank|maxify g|\bet-\d{4}|dcp-t|\bl\d{3,4}\b|\bg[xm]?\d{4}\b|rezervuar)\b/;
+const RX_KERKON_REZERVUAR=/\b(rezervuar|ecotank|ink ?tank|smart ?tank|tank|mbushje|shishe)\b/;
+const RX_INKJET=/\b(ecotank|smart ?tank|ink ?tank|megatank|deskjet|officejet|envy|pixma|maxify|workforce|expression|mfc-j|dcp-j|dcp-t|\bet-\d{4}|\bl\d{3,4}\b|\bg[xm]?\d{4}\b|\bxp-\d{3,4}|inkjet|stylus)\b/;
+function kerkoPlan(q,lloji,max,vs,pyetja){
+  const nq=norm((pyetja||'')+' '+q);
+  // nese kerkohet nje PAJISJE, mos kthe konsumabel
+  if(!lloji&&RX_PAJISJE.test(nq)&&!RX_KONSUM.test(nq.replace(RX_PAJISJE,' ')))lloji='Printer';
+  const fs=norm(q).replace(/[^a-z0-9.\-\/ ]/g,' ').split(/\s+/)
+    .filter(w=>w&&!STOP.has(w)&&!(lloji==='Printer'&&/^(ink|inkjet|laser|lazer|rezervuar|tank)$/.test(w)))
+    .map(perp);
   let r=P.filter(p=>(!max||p.c<=max)&&fs.every(f=>f(p)));
   const li=lloji?D.l.indexOf(lloji):-1;
   if(li>=0){const rt=r.filter(p=>p.l==li);if(rt.length)r=rt}
+  if(lloji==='Printer'){
+    const rt=r.filter(p=>!RX_AKSESOR.test(norm(p.emri))&&p.c>=CMIM_MIN_PAJISJE);
+    if(rt.length)r=rt;
+  }
+  // ink vs laser: kur e thote qarte, filtro sipas tipit te makines
+  if(lloji==='Printer'&&RX_INK.test(nq)&&!RX_LAZER.test(nq)){
+    const vetemTank=RX_KERKON_REZERVUAR.test(nq);
+    const pozitiv=r.filter(p=>{const n=norm(p.emri);
+      return (vetemTank?RX_REZERVUAR.test(n):RX_INKJET.test(n))&&!RX_TERMIK.test(n)});
+    if(pozitiv.length)r=pozitiv;
+    else{
+      const rt=r.filter(p=>!RX_TERMIK.test(norm(p.emri))
+        &&!/laser|laserjet|ecosys|taskalfa|versalink|altalink|phaser|workcentre|dcp-l|mfc-l|i-sensys|\blbp|imagerunner|aficio|pantum/.test(norm(p.emri)));
+      if(rt.length)r=rt;
+    }
+  }
+  if(lloji==='Printer'&&RX_LAZER.test(nq)){
+    const rt=r.filter(p=>/laser|laserjet|ecosys|taskalfa|versalink|altalink|phaser|workcentre|dcp-l|mfc-l|i-sensys|\blbp|imagerunner|aficio|pantum/.test(norm(p.emri)));
+    if(rt.length)r=rt;
+  }
+  if(!kerkonKosove(nq)){const ks=iKosoves();const rt=r.filter(p=>!ks.includes(p.d));if(rt.length)r=rt}
   const me=r.filter(p=>p.s);if(vs!==false&&me.length)r=me;
   return r.sort((a,b)=>SK(b)-SK(a)||a.c-b.c);
 }
@@ -446,8 +492,10 @@ function analizoProdukte(a){
   const fj=(a.fjalet||[]).map(w=>perp(norm(String(w))));
   const pj=(a.perjashto||[]).map(w=>norm(String(w)));
   const li=a.lloji?D.l.indexOf(a.lloji):-1;
+  const ks=(a.perfshiKosoven?[]:iKosoves());
   let r=P.filter(p=>{
     if(li>=0&&p.l!=li)return false;
+    if(ks.includes(p.d))return false;
     const n=norm(p.emri);
     if(pj.some(x=>x&&n.includes(x)))return false;
     return fj.every(f=>f(p));
@@ -507,7 +555,7 @@ async function pyetAI(t){
   if(plan.bisede&&!(plan.kerkime||[]).length){d.innerHTML=esc(plan.shpjegim||'Si mund të të ndihmoj?');HIST.push({k:'b',t:plan.shpjegim||''});return}
   const grupe=[];const tePerg=[];
   for(const k of (plan.kerkime||[]).slice(0,4)){
-    if(!k||!k.q)continue;const r=kerkoPlan(k.q,k.lloji,plan.cmimi_max,plan.vetem_stok);
+    if(!k||!k.q)continue;const r=kerkoPlan(k.q,k.lloji,plan.cmimi_max,plan.vetem_stok,t);
     grupe.push({k,r});r.slice(0,10).forEach(p=>tePerg.push({dyqani:D.d[p.d],emri:p.emri,cmimi:p.c,stok:!!p.s}));
   }
   if(!tePerg.length&&RX_ANALIZE.test(norm(t))){
