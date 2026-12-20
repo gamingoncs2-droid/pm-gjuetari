@@ -152,7 +152,11 @@ def main():
     ngarkuar, mbetur = 0, 0
     for c in copat:
         sql = os.path.join(D1, c)
-        n = sum(1 for _ in io.open(sql, encoding="utf-8"))
+        numri = sql[:-4] + ".numri"
+        # numri i urdhrave shkruhet nga ndryshimet.py — vlerat mund të kenë
+        # rreshta të rinj brenda, ndaj numërimi i rreshtave do gënjente
+        n = int(io.open(numri).read()) if os.path.exists(numri) else \
+            sum(1 for _ in io.open(sql, encoding="utf-8"))
         if kuota["shkruar"] + n > KUOTA:
             mbetur = len(copat) - ngarkuar
             print(f"   kuota e ditës u mbush ({kuota['shkruar']}) — mbeten {mbetur} copa për nesër")

@@ -23,11 +23,17 @@ TABELAT = ["biznesi", "dega", "kategoria", "marka", "produkti", "kodi_i_barabart
 # çdo xhirim do të dukej sikur ndryshoi e gjithë baza.
 ORET = {"krijuar", "perditesuar", "pare_me"}
 PER_COPE = 2000
+# Renditja brenda tabelës ka rëndësi: një kategori e nivelit 2 nuk futet dot
+# para prindit të saj. Me ID-të e qëndrueshme radha s'është më sipas krijimit.
+RENDI = {"kategoria": "ORDER BY niveli, id"}
 
 
 def cit(v):
     if v is None: return "NULL"
     if isinstance(v, (int, float)): return str(v)
+    # Vlerat NUK preken. Një provë e hershme i hoqi zbrazëtirat e tepërta dhe
+    # dy oferta me emra që ndryshonin vetëm nga një hapësirë u bënë një e vetme,
+    # duke fshirë rreshta. Numërimi i urdhrave bëhet veçmas, te skedari .numri.
     return "'" + str(v).replace("'", "''") + "'"
 
 
@@ -58,7 +64,7 @@ def main():
         kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
         pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
         v, tani = vjeter.get(t, {}), set()
-        for rr in db.execute(f"SELECT * FROM {t}"):
+        for rr in db.execute(f"SELECT * FROM {t} {RENDI.get(t, '')}"):
             vlerat = [rr[k] for k in kolonat]
             oid = rr["id"]
             tani.add(oid)
@@ -121,6 +127,7 @@ def main():
             "\n".join(s for s, _ in grup) + "\n")
         io.open(f"{DALJA}/ndr-{cope:04d}.gjendje", "w", encoding="utf-8").write(
             "".join(x + "\n" for _, gj in grup for x in gj))
+        io.open(f"{DALJA}/ndr-{cope:04d}.numri", "w", encoding="utf-8").write(str(len(grup)))
 
     print(f"urdhra:{len(punet)} copa:{cope} cmime-te-levizura:{len(cmimi_ri)}")
     db.close()
