@@ -288,6 +288,22 @@ KAT_RX = re.compile(r"print|multif|skan|scan|fotokop|plotter|laser|inkjet|toner|
 KAT_JO = re.compile(r"letr|leter|paper|kancel|zarf|kabllo|cable|3d|filament|camera|kamera", re.I)
 
 
+def _foto(*kandidate):
+    """Adresa e parë e vlefshme e fotos. Dyqanet e japin fotonë bashkë me çmimin;
+    e ruajmë lidhjen, jo vetë figurën — faqja e ngarkon drejt nga dyqani."""
+    for k in kandidate:
+        if isinstance(k, dict):
+            k = k.get("src") or k.get("url") or k.get("thumbnail") or ""
+        if isinstance(k, list) and k:
+            return _foto(*k)
+        k = str(k or "").strip()
+        if k.startswith("//"):
+            k = "https:" + k
+        if k.startswith("http") and not k.lower().endswith((".svg", ".gif")):
+            return k[:400]
+    return ""
+
+
 def _rruga_woo(baza):
     """Disa dyqane kanë /wc/store/v1/products, të tjerët adresën e vjetër /wc/store/products."""
     for rr in ("/wp-json/wc/store/v1", "/wp-json/wc/store"):
@@ -342,7 +358,8 @@ def woo(emri_dyqanit, baza):
                 dalja.append(dict(dyqani=emri_dyqanit, id=f"{emri_dyqanit}:{x['id']}", emri=emri, kategoria=k,
                                   cmimi=round(cm), cmimi_rregullt=round(cr) if cr and cr != cm else None,
                                   monedha=pr.get("currency_code") or "ALL", stok=bool(x.get("is_in_stock")),
-                                  sasia=sa, kodi=x.get("sku") or "", link=x.get("permalink") or ""))
+                                  sasia=sa, kodi=x.get("sku") or "", link=x.get("permalink") or "",
+                                  foto=_foto(x.get("images"))))
             if len(prod) < 100: break
             time.sleep(0.4)
         # kategoria e parë ("") shpesh i jep të gjitha; po i dha, mos i përsërit
@@ -459,7 +476,8 @@ def globe():
             dalja.append(dict(dyqani="Globe", id=f"Globe:{x['id']}", emri=str(x.get("name", "")).strip(), kategoria=kat,
                               cmimi=round(akt), cmimi_rregullt=round(cm) if akt < cm else None, monedha="ALL",
                               stok=(st or 0) > 0 if isinstance(st, (int, float)) else bool(st), sasia=st if isinstance(st, (int, float)) else None,
-                              kodi=x.get("sku") or "", link=f"https://globe.al/products/{x['id']}"))
+                              kodi=x.get("sku") or "", link=f"https://globe.al/products/{x['id']}",
+                              foto=_foto(x.get("image"), x.get("images"), x.get("thumbnail"))))
         time.sleep(1)
     return dalja
 
@@ -562,7 +580,8 @@ def shopify(emri, baza, filtro=False, monedha=None):
             c = round(float(v.get("price") or 0)); o = round(float(v.get("compare_at_price") or 0))
             dalja.append(dict(dyqani=emri, id=f"{emri}:{x['id']}", emri=em, kategoria=str(x.get("product_type", "")),
                               cmimi=c, cmimi_rregullt=o if o > c else None, monedha=mon, stok=bool(v.get("available", True)),
-                              sasia=None, kodi=str(v.get("sku") or ""), link=f"{baza}/products/{x.get('handle','')}"))
+                              sasia=None, kodi=str(v.get("sku") or ""), link=f"{baza}/products/{x.get('handle','')}",
+                              foto=_foto(x.get("images"), (x.get("image") or {}))))
         time.sleep(1)
     return dalja
 
@@ -676,8 +695,15 @@ def _ld_objektet(h):
             elif isinstance(x, list): rradhe += x
     return out
 
+def _meta_foto(h):
+    m = re.search(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)', h or "", re.I)
+    if not m:
+        m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image["\']', h or "", re.I)
+    return html.unescape(m.group(1)) if m else ""
+
+
 def _produkt_nga_ld(h):
-    """Kthen (emri, cmimi, cmimi_rregullt, monedha, stok, kodi) ose None."""
+    """Kthen (emri, cmimi, cmimi_rregullt, monedha, stok, kodi, foto) ose None."""
     for x in _ld_objektet(h):
         t = x.get("@type")
         t = t if isinstance(t, str) else (t[0] if isinstance(t, list) and t else "")
@@ -696,7 +722,8 @@ def _produkt_nga_ld(h):
         stok = None if not dis else ("outofstock" not in dis.lower().replace("_", "").replace(" ", ""))
         kodi = str(x.get("sku") or x.get("mpn") or "")
         mon = str((of or {}).get("priceCurrency") or "ALL").upper()
-        return emri, cm, None, ("EUR" if mon == "EUR" else "ALL"), stok, kodi
+        fo = _foto(x.get("image"))
+        return emri, cm, None, ("EUR" if mon == "EUR" else "ALL"), stok, kodi, fo
     return None
 
 def _produkt_nga_meta(h):
@@ -718,7 +745,8 @@ def _produkt_nga_meta(h):
     mon = (meta("product:price:currency", "og:price:currency") or "ALL").upper()
     dis = meta("product:availability", "og:availability")
     stok = None if not dis else ("out" not in dis.lower())
-    return emri, cm, None, ("EUR" if mon == "EUR" else "ALL"), stok, ""
+    fo = _foto(meta("og:image", "og:image:secure_url", "twitter:image"))
+    return emri, cm, None, ("EUR" if mon == "EUR" else "ALL"), stok, "", fo
 
 # lejon edhe ndarjen me hapësirë: "29 800 Lek"
 RX_CMIM_HTML = [
@@ -843,7 +871,9 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=6000, fije=8, filtro=Tru
         except Exception: return None
         d = _produkt_nga_ld(h) or _produkt_nga_meta(h)
         if not d: return None
-        em, cm, cr, mon, stok, kodi = d
+        em, cm, cr, mon, stok, kodi, fo = d
+        if not fo:
+            fo = _foto(_meta_foto(h))
         if cm is None:
             cm, mon2 = _cmimi_nga_html(h)
             if cm is not None: mon = mon2
@@ -854,7 +884,7 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=6000, fije=8, filtro=Tru
                     r"kthim|garanci|blog|lajm)", em, re.I): return None
         return dict(dyqani=emri_dyqanit, id=f"{emri_dyqanit}:{u.rsplit('/', 1)[-1][:70] or u[-70:]}",
                     emri=em, kategoria="", cmimi=cm, cmimi_rregullt=cr, monedha=mon,
-                    stok=True if stok is None else stok, sasia=None, kodi=kodi, link=u)
+                    stok=True if stok is None else stok, sasia=None, kodi=kodi, link=u, foto=fo)
     dalja = []
     with cf.ThreadPoolExecutor(fije) as ex:
         for r in ex.map(nje, adresa):
@@ -909,12 +939,13 @@ def merrjep(maksimumi_faqeve=12):
                     except Exception: cm = None
                     if cm is not None and cm <= 2: cm = None   # "1 lek/euro" = çmimi në inbox
                     lnk = str(it.get("url") or it.get("@id") or u)
+                    fo = _foto(it.get("image"))
                     kid = f"MerrJep:{(lnk.rsplit('/', 1)[-1] or em)[:70]}"
                     if kid in pare: continue
                     pare.add(kid); gjetur += 1
                     dalja.append(dict(dyqani="MerrJep (njoftime)", id=kid, emri=em, kategoria=fjala.replace("-", " "),
                                       cmimi=cm, cmimi_rregullt=None, monedha=("EUR" if mon == "EUR" else "ALL"),
-                                      stok=True, sasia=None, kodi="", link=lnk))
+                                      stok=True, sasia=None, kodi="", link=lnk, foto=_foto(fo)))
                 if gjetur == 0: break
                 time.sleep(1)
     if not dalja: raise RuntimeError("MerrJep nuk ktheu asnjë njoftim")
@@ -1027,8 +1058,11 @@ JS_NXJERR = r"""
         const t = Array.isArray(x['@type']) ? x['@type'][0] : x['@type'];
         if (String(t).toLowerCase() === 'product' && x.name) {
           let of = x.offers; if (Array.isArray(of)) of = of[0];
+          var im = x.image; if (Array.isArray(im)) im = im[0];
+          if (im && typeof im === 'object') im = im.url || im.contentUrl || '';
           out.push({emri: String(x.name), cmimi: of && (of.price || of.lowPrice) || null,
-                    monedha: (of && of.priceCurrency) || 'ALL', link: x.url || location.href, nga: 'ld'});
+                    monedha: (of && of.priceCurrency) || 'ALL', link: x.url || location.href,
+                    foto: im || '', nga: 'ld'});
         }
       }
     } catch (e) {}
@@ -1049,9 +1083,12 @@ JS_NXJERR = r"""
     if (!emri || pare.has(emri)) return;
     pare.add(emri);
     const a = kart.querySelector('a[href]') || (kart.closest ? kart.closest('a[href]') : null);
+    const g = kart.querySelector('img');
+    let fo = g ? (g.currentSrc || g.src || g.getAttribute('data-src') || '') : '';
+    if (fo && fo.indexOf('data:') === 0) fo = '';
     out.push({emri: emri, cmimi: (m[1] || m[3] || '').trim(),
               monedha: /€|eur/i.test(m[0]) ? 'EUR' : 'ALL',
-              link: a ? a.href : location.href, nga: 'dom'});
+              link: a ? a.href : location.href, foto: fo, nga: 'dom'});
   });
   return out;
 }
@@ -1132,7 +1169,8 @@ def me_shfletues(emri_dyqanit, baza, adresat=None, maksimumi=1200, pret=2500, fi
                 pare.add(kid)
                 dalja.append(dict(dyqani=emri_dyqanit, id=kid, emri=em, kategoria="", cmimi=cm,
                                   cmimi_rregullt=None, monedha=("EUR" if str(x.get("monedha")).upper() == "EUR" else "ALL"),
-                                  stok=True, sasia=None, kodi="", link=str(x.get("link") or u)))
+                                  stok=True, sasia=None, kodi="", link=str(x.get("link") or u),
+                                  foto=_foto(x.get("foto"))))
         b.close()
     if not dalja: raise RuntimeError("shfletuesi nuk gjeti asnjë produkt me çmim")
     return dalja

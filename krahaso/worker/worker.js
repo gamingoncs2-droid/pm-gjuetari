@@ -283,11 +283,32 @@ footer.fund .flamuri{margin-left:auto;display:inline-flex;align-items:center;gap
   color:var(--tekst);border-bottom:1px solid var(--vije);font-size:14.5px;line-height:1.3}
 .sugj a:last-child{border-bottom:0}
 .sugj a:hover,.sugj a.zgjedhur{background:var(--rrezja)}
+.sugj .sfig{flex:0 0 auto;width:34px;height:34px;object-fit:contain;border-radius:7px;background:#fff}
 .sugj .em{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sugj .cm{flex:0 0 auto;font-weight:800;color:var(--jeshile);font-size:14px;
   font-family:'JetBrains Mono',ui-monospace,monospace}
 .sugj .nd{flex:0 0 auto;font-size:11.5px;color:var(--tekst2)}
 .sugj .asgje{padding:12px 13px;color:var(--tekst2);font-size:14px}
+
+.fig{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;
+  background:var(--rrezja);margin-bottom:9px}
+.fig::before{content:attr(data-sh);position:absolute;inset:0;display:grid;place-items:center;
+  font-size:30px;font-weight:800;color:var(--tekst2);opacity:.35}
+.fig img{position:relative;width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.fig.vogel{width:58px;height:58px;aspect-ratio:1;flex:0 0 auto;margin:0 11px 0 0;border-radius:10px}
+.fig.vogel::before{font-size:20px}
+.krah .info{display:flex;align-items:center}
+@media(max-width:860px){.fig.vogel{width:46px;height:46px}}
+
+.krye-prod{display:flex;align-items:center;gap:18px;margin-top:16px}
+.krye-prod h1.faqe{margin:0}
+.fig.madhe{width:150px;height:150px;aspect-ratio:1;flex:0 0 auto;margin:0;border-radius:14px}
+.fig.madhe::before{font-size:46px}
+@media(max-width:860px){
+  .krye-prod{gap:12px}
+  .fig.madhe{width:92px;height:92px}
+  .fig.madhe::before{font-size:30px}
+}
 `;
 
 const SHENJA = `<span class="shenja" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
@@ -357,7 +378,9 @@ const JS_FAQES = `
       kuti.innerHTML=lista.map(function(x){
         var cm = x.cmimi ? (''+x.cmimi).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' L' : '';
         var nd = x.dyqane>1 ? x.dyqane+' dyqane' : '';
+        var fo = (x.foto||'').replace(/["<>]/g,'');
         return '<a href="/p/'+encodeURIComponent(x.slug)+'" role="option">'+
+          (fo?'<img class="sfig" src="'+fo+'" alt="" loading="lazy" onerror="this.remove()">':'')+
           '<span class="em">'+x.emri.replace(/[<>&]/g,'')+'</span>'+
           (nd?'<span class="nd">'+nd+'</span>':'')+
           (cm?'<span class="cm">'+cm+'</span>':'')+'</a>'; }).join('');
@@ -641,7 +664,7 @@ async function gjej(env, f, kufi = 60) {
   if (f.marka)  { ku.push("m.emri = ?");   arg.push(f.marka); }
   if (f.kat)    { ku.push("(k.slug = ? OR k.prindi_id = (SELECT id FROM kategoria WHERE slug = ?))");
                   arg.push(f.kat, f.kat); }
-  const sql = `${me}SELECT p.id, p.emri, p.slug, p.modeli, MIN(o.cmimi) cm, MAX(o.cmimi) cmax,
+  const sql = `${me}SELECT p.id, p.emri, p.slug, p.modeli, p.foto, MIN(o.cmimi) cm, MAX(o.cmimi) cmax,
     COUNT(DISTINCT o.biznesi_id) nd, MAX(m.emri) marka, MAX(k.emri) kategoria
     ${nga} WHERE ${ku.join(" AND ")} GROUP BY p.id
     ORDER BY ${f.rendit === "shtrenjte" ? "cm DESC"
@@ -667,7 +690,7 @@ function bllokuKrahasimit(p, of) {
   if (!me.length) return "";
   const liri = me[0];
   return `<div class="krah">
-  <div class="info"><h3><a href="/p/${encodeURIComponent(p.slug)}">${esc(p.emri)}</a></h3>
+  <div class="info">${fotoja(p, "vogel")}<h3><a href="/p/${encodeURIComponent(p.slug)}">${esc(p.emri)}</a></h3>
     <div class="meta">${p.marka ? `<span class="shen">${esc(p.marka)}</span>` : ""}
       ${p.modeli ? `<span class="shen">${esc(p.modeli)}</span>` : ""}
       ${p.kategoria ? `<span class="shen">${esc(p.kategoria)}</span>` : ""}</div></div>
@@ -691,7 +714,7 @@ async function kryefaqja(env, baza, p) {
                            (SELECT COUNT(*) FROM biznesi) b`).first()
   ]);
   const kr = await env.DB.prepare(
-    `SELECT p.id, p.emri, p.slug, p.modeli, m.emri marka, k.emri kategoria,
+    `SELECT p.id, p.emri, p.slug, p.modeli, p.foto, m.emri marka, k.emri kategoria,
             COUNT(DISTINCT o.biznesi_id) nd, MIN(o.cmimi) cm, MAX(o.cmimi) cx
      FROM produkti p JOIN oferta o ON o.produkti_id = p.id AND o.aktive = 1 AND o.cmimi > 0
      LEFT JOIN marka m ON m.id = p.marka_id LEFT JOIN kategoria k ON k.id = p.kategoria_id
@@ -774,7 +797,18 @@ ${djathtas}</div>`
   });
 }
 
+// Fotot shërbehen drejt nga dyqani — ne ruajmë vetëm adresën, jo figurën.
+// Kur dyqani s'e jep ose e bllokon, mbetet shkronja e parë e emrit.
+const fotoja = (x, kl = "") => {
+  const f = (x.foto || "").trim();
+  const shkronja = esc((x.emri || "?").trim().charAt(0).toUpperCase());
+  return `<span class="fig ${kl}" data-sh="${shkronja}">${f
+    ? `<img src="${esc(f)}" alt="${esc(x.emri || "")}" loading="lazy" decoding="async"
+         onerror="this.remove()">` : ""}</span>`;
+};
+
 const kartelaProduktit = x => `<a class="prod" href="/p/${encodeURIComponent(x.slug)}">
+  ${fotoja(x)}
   <div class="em">${esc(x.emri)}</div>
   <div class="c cmim">${L(x.cm)}</div>
   <div class="dq">${x.nd > 1 ? `në ${x.nd} dyqane · deri ${L(x.cmax || x.cx)}` : "1 dyqan"}</div></a>`;
@@ -799,7 +833,7 @@ async function produkti(env, baza, slug) {
     kanonik: `${baza}/p/${p.slug}`,
     shtegu: `<a href="/">Kryefaqja</a> › ${p.kslug ? `<a href="/k/${encodeURIComponent(p.kslug)}">${esc(p.kategoria)}</a> › ` : ""}${esc(p.emri)}`,
     skema: skemaProdukt(p, me, baza),
-    trupi: `<h1 class="faqe">${esc(p.emri)}</h1>
+    trupi: `<div class="krye-prod">${fotoja(p, "madhe")}<h1 class="faqe">${esc(p.emri)}</h1></div>
 <p class="nen">${p.marka ? `<span class="shen">${esc(p.marka)}</span>` : ""}
   ${p.modeli ? `<span class="shen">${esc(p.modeli)}</span>` : ""}
   ${p.barkodi ? `<span class="shen">EAN ${esc(p.barkodi)}</span>` : ""}
@@ -1067,7 +1101,7 @@ async function api(env, rr, par) {
     const f = { q: (par.get("q") || "").trim(), cmin: "", cmax: "", dyqan: "", marka: "", kat: "", stok: "", qyteti: "" };
     if (!f.q) return json({ rezultate: [] });
     const r = await gjej(env, f, 20);
-    return json({ rezultate: r.map(x => ({ slug: x.slug, emri: x.emri, cmimi: x.cm, dyqane: x.nd })) });
+    return json({ rezultate: r.map(x => ({ slug: x.slug, emri: x.emri, cmimi: x.cm, dyqane: x.nd, foto: x.foto || '' })) });
   }
   if (rr === "/api/produkt") {
     const p = await env.DB.prepare(`SELECT id,emri,slug,modeli,barkodi FROM produkti WHERE slug=?`)

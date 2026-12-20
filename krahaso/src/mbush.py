@@ -157,13 +157,17 @@ def main():
             # përplasje emri: shtoji një bisht nga vetë ID-ja, që të mbetet i njëjti nesër
             if db.execute("SELECT 1 FROM produkti WHERE slug=? AND id<>?", (s, pid)).fetchone():
                 s = f"{s}-{pid % 100000:05d}"
-            db.execute("""INSERT OR IGNORE INTO produkti(id,emri,slug,marka_id,kategoria_id,modeli,barkodi)
-                          VALUES(?,?,?,?,?,?,?)""",
-                       (pid, emri, s, mid, kid, modeli, ean.group(1) if ean else None))
+            db.execute("""INSERT OR IGNORE INTO produkti(id,emri,slug,marka_id,kategoria_id,modeli,barkodi,foto)
+                          VALUES(?,?,?,?,?,?,?,?)""",
+                       (pid, emri, s, mid, kid, modeli, ean.group(1) if ean else None,
+                        (p.get("foto") or "").strip() or None))
             pare[celes] = pid; npr += 1
             for k in kodet_e_barabarta(modeli):
                 db.execute("INSERT INTO kodi_i_barabarte(produkti_id,kodi,lloji) VALUES(?,?,'alias')", (pid, k))
         pid = pare[celes]
+        if p.get("foto"):
+            db.execute("UPDATE produkti SET foto=? WHERE id=? AND (foto IS NULL OR foto='')",
+                       ((p.get("foto") or "").strip(), pid))
 
         bid, did = nd[p["dyqani"]]
         cm = p.get("cmimi")
