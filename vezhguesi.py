@@ -852,6 +852,13 @@ def main():
                                 lambda: gjenerik("Ozone", "https://www.ozone.al", maksimumi=700))),
         ("XitoShop", provo_radhazi(lambda: shopify("XitoShop", "https://xitoshop.com", filtro=True),
                                    lambda: gjenerik("XitoShop", "https://xitoshop.com", maksimumi=600))),
+        ("Aksesore.al", provo_radhazi(lambda: woo("Aksesore.al", "https://aksesore.al"),
+                                      lambda: shopify("Aksesore.al", "https://aksesore.al", filtro=True),
+                                      lambda: gjenerik("Aksesore.al", "https://aksesore.al", maksimumi=700))),
+        ("Fredi Computers", provo_radhazi(lambda: woo("Fredi Computers", "https://fredicomputers.al"),
+                                          lambda: gjenerik("Fredi Computers", "https://fredicomputers.al", maksimumi=300))),
+        ("ShitBlej", provo_radhazi(lambda: woo("ShitBlej", "https://shitblej.al"),
+                                   lambda: gjenerik("ShitBlej", "https://shitblej.al", maksimumi=600))),
         ("Albi Computers", lambda: shopify("Albi Computers", "https://albicomputers.al", filtro=True)),
         # Lexuesi universal (sitemap + JSON-LD) — punon me çdo platformë
         ("Aladini", lambda: gjenerik("Aladini", "https://aladini.al", maksimumi=900)),
