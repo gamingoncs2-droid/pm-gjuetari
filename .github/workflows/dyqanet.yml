@@ -43,6 +43,7 @@ jobs:
         run: |
           git config user.name "pm-gjuetari"
           git config user.email "pm-gjuetari@users.noreply.github.com"
-          git add -A docs gjendja-mungesat.json gjendja-vezhgues.json 2>/dev/null || git add -A docs
+          git add -A
           git commit -qm "Dyqanet $(date +%d.%m.%Y-%H:%M)" || exit 0
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break; sleep 5; done
+          git status --porcelain | head -5
