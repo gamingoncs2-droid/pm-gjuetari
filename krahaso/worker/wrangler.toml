@@ -5,7 +5,7 @@ compatibility_date = "2025-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "krahaso"
-database_id = "VENDOS_ID_E_BAZES"
+database_id = "9b7d279f-4567-4391-8136-837cee3a20be"
 
 [vars]
 FAQJA = "https://krahaso.al"
