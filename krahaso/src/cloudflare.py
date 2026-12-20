@@ -140,9 +140,25 @@ def main():
     print(f"   {EMRI_BAZES} = {ident}")
     vendos_iden(ident)
 
+    # Worker-i vendoset I PARI. Më parë vinte pas të dhënave, dhe kur kuota e
+    # D1-së bllokonte ngarkimin, bllokohej edhe një ndreqje kodi që s'ka asnjë
+    # lidhje me të dhënat — faqja mbetej me kodin e vjetër pa e ditur kush.
+    print("2) Worker-i")
+    p = wrangler("deploy", ku=os.path.join(RRENJA, "worker"))
+    print((p.stdout + p.stderr)[-900:])
+    if p.returncode != 0:
+        print("   Worker-i nuk u vendos.")
+        return 1
+
+    print("3) skema")
+    p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y",
+                 "--file", os.path.join(RRENJA, "db", "skema.sql"))
+    if p.returncode != 0:
+        print(p.stdout[-1500:], p.stderr[-1500:]); return 1
+
     shenja = os.path.join(RRENJA, ".pastro")
     if os.path.exists(shenja):
-        print("1b) pastrim i plotë (ID-të kanë ndërruar)")
+        print("3b) pastrim i plotë (ID-të kanë ndërruar)")
         rendi = ["historia_cmimit", "kodi_i_barabarte", "pershtatshmeria", "oferta",
                  "produkti", "dega", "biznesi", "marka", "kategoria", "permbledhje", "kerkimi"]
         urdhra = "; ".join(f"DELETE FROM {t}" for t in rendi) + ";"
@@ -156,13 +172,7 @@ def main():
         os.remove(shenja)
         print("   tabelat u zbrazën")
 
-    print("2) skema")
-    p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y",
-                 "--file", os.path.join(RRENJA, "db", "skema.sql"))
-    if p.returncode != 0:
-        print(p.stdout[-1500:], p.stderr[-1500:]); return 1
-
-    print("3) të dhënat")
+    print("4) të dhënat")
     copat = sorted(f for f in os.listdir(D1) if f.startswith("ndr-") and f.endswith(".sql"))
     kuota = lexo_kuoten()
     ngarkuar, mbetur = 0, 0
@@ -193,11 +203,6 @@ def main():
     ruaj_kuoten(kuota)
     print(f"   u ngarkuan {ngarkuar} nga {len(copat)} copa; sot {kuota['shkruar']} rreshta")
 
-    print("4) Worker-i")
-    p = wrangler("deploy", ku=os.path.join(RRENJA, "worker"))
-    print((p.stdout + p.stderr)[-900:])
-    if p.returncode != 0:
-        return 1
     print("GATI" + (f" — mbeten {mbetur} copa për xhirimin tjetër" if mbetur else ""))
     return 0
 
