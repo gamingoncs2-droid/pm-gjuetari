@@ -157,12 +157,9 @@ WOO = [
     ("iStore", "https://istore.al"),
     ("NetShop Maren", "https://netshopmaren.al"),
     ("CCS", "https://ccs.al"),
-    ("Karma", "https://karma.al"),
     ("Pazaro", "https://pazaro.al"),
     ("Hapesira Computers", "https://hapesira-computers.com"),
-    ("B2B Kancelari", "https://b2bkancelari.com"),
     ("CCS Office", "https://ccsoffice.al"),
-    ("Computer Shop Albania", "https://computershopalbania.com"),
 ]
 KAT_RX = re.compile(r"print|multif|skan|scan|fotokop|plotter|laser|inkjet|toner|boj|kartu|drum|receipt|label|thermal|termik", re.I)
 KAT_JO = re.compile(r"letr|leter|paper|kancel|zarf|kabllo|cable|3d|filament|camera|kamera", re.I)
@@ -486,6 +483,9 @@ def foleja():
 # ------------------------------------------------------------------ Lexues universal (sitemap + JSON-LD)
 # Punon me Magento, PrestaShop, OpenCart, CS-Cart dhe faqe te ndertuara me dore:
 # merr adresat e produkteve nga sitemap-i dhe lexon te dhenat nga JSON-LD / meta tags.
+RX_KOZMETIKE = re.compile(r"clinique|rilastil|ziaja|\bserum\b|krem\b|kremi|fytyr|lëkur|lekur|shampo|parfum|"
+                          r"flok[eëu]|makeup|make-?up|micellar|exfoliat|cleanser|lotion|gel pastrues|"
+                          r"\d+\s*ml\b.*(toner|lotion)|toner.*\d+\s*ml\b", re.I)
 RX_LD = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.S | re.I)
 RX_URL = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
 
@@ -549,6 +549,36 @@ def _produkt_nga_meta(h):
     stok = None if not dis else ("out" not in dis.lower())
     return emri, cm, None, ("EUR" if mon == "EUR" else "ALL"), stok, ""
 
+# lejon edhe ndarjen me hapësirë: "29 800 Lek"
+RX_CMIM_HTML = [
+    re.compile(r"ALL\s*([0-9][0-9.,\s\u00a0]{2,}[0-9])", re.I),
+    re.compile(r"Lek[eë]?\s*([0-9][0-9.,\s\u00a0]{2,}[0-9])", re.I),
+    re.compile(r"([0-9][0-9.,\s\u00a0]{2,}[0-9])\s*Lek[eë]?\b", re.I),
+    re.compile(r"&euro;\s*([0-9][0-9.,^]{1,}[0-9])|€\s*([0-9][0-9.,^]{1,}[0-9])"),
+]
+
+def _cmimi_nga_html(h):
+    """Rezervë e fundit: gjen çmimin te teksti i faqes. Kthen (cmimi, monedha)."""
+    for i, rx in enumerate(RX_CMIM_HTML):
+        m = rx.search(h or "")
+        if not m: continue
+        v = next((g for g in m.groups() if g), None)
+        if not v: continue
+        v = v.strip().rstrip(".,").replace("\u00a0", "").replace(" ", "").replace("^", ".")
+        # 1.234,56 -> 1234.56 ;  1,234.56 -> 1234.56
+        if "," in v and "." in v:
+            v = v.replace(".", "").replace(",", ".") if v.rfind(",") > v.rfind(".") else v.replace(",", "")
+        elif "," in v:
+            v = v.replace(",", "." if len(v.split(",")[-1]) == 2 else "")
+        else:
+            v = v.replace(".", "") if len(v.split(".")[-1]) == 3 else v
+        try: c = round(float(v))
+        except Exception: continue
+        if c < 50: continue
+        return c, ("EUR" if i == 3 else "ALL")
+    return None, "ALL"
+
+
 def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True):
     """Lexon çdo dyqan nga sitemap-i: gjen adresat e produkteve dhe lexon JSON-LD."""
     import concurrent.futures as cf
@@ -576,7 +606,35 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True
                         r"laserjet|deskjet|officejet|ecotank|pixma|i-sensys|ngjyr", re.I)
         adresa = [u for u in adresa if rx.search(u)]
     adresa = list(dict.fromkeys(adresa))[:maksimumi]
-    if not adresa: raise RuntimeError("sitemap-i nuk dha asnjë adresë produkti")
+
+    # Shumë faqe kanë vetëm kategoritë në sitemap. Atëherë hyj në kategori dhe nxirr produktet.
+    if len(adresa) < 20:
+        strehe = urllib.parse.urlparse(baza).netloc.lower().lstrip("www.")
+        kandidate = (adresa or [])[:25] + [baza.rstrip("/") + "/"]
+        gjetur = []
+        for kat_u in kandidate[:26]:
+            try: hk = merr(kat_u, timeout=40)
+            except Exception: continue
+            for lnk in re.findall(r'href=["\']([^"\'#]+)', hk):
+                lnk = html.unescape(lnk)
+                if lnk.startswith("/"): lnk = baza.rstrip("/") + lnk
+                if not lnk.startswith("http"): continue
+                if strehe not in urllib.parse.urlparse(lnk).netloc.lower(): continue
+                if re.search(r"\.(jpg|jpeg|png|gif|svg|webp|css|js|pdf|xml|zip)(\?|$)", lnk, re.I): continue
+                if re.search(r"/(cart|checkout|account|login|register|wishlist|compare|blog|news|tag)/", lnk, re.I): continue
+                gjetur.append(lnk.split("?")[0])
+            if len(gjetur) > maksimumi * 4: break
+        adresa = list(dict.fromkeys(adresa + gjetur))
+
+    if rx_url is not None:
+        adresa = [u for u in adresa if rx_url.search(u)]
+    if filtro:
+        rx2 = re.compile(r"printer|toner|boj|kartu|cartridge|drum|fotokop|kopjues|skaner|scanner|laptop|kompjuter|"
+                         r"monitor|\bssd\b|\bram\b|\bhdd\b|etiket|label|termik|thermal|laserjet|deskjet|"
+                         r"officejet|ecotank|pixma|i-sensys|ngjyr|desktop|aksesor", re.I)
+        adresa = [u for u in adresa if rx2.search(u)]
+    adresa = list(dict.fromkeys(adresa))[:maksimumi]
+    if not adresa: raise RuntimeError("as sitemap-i as kategoritë nuk dhanë adresa produktesh")
 
     def nje(u):
         try: h = merr(u, timeout=35)
@@ -584,7 +642,12 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True
         d = _produkt_nga_ld(h) or _produkt_nga_meta(h)
         if not d: return None
         em, cm, cr, mon, stok, kodi = d
+        if cm is None:
+            cm, mon2 = _cmimi_nga_html(h)
+            if cm is not None: mon = mon2
+        if cm is None: return None          # pa çmim s'është produkt (faqe kategorie, lajm, etj.)
         if filtro and not IT_RX.search(em): return None
+        if RX_KOZMETIKE.search(em): return None
         return dict(dyqani=emri_dyqanit, id=f"{emri_dyqanit}:{u.rsplit('/', 1)[-1][:70] or u[-70:]}",
                     emri=em, kategoria="", cmimi=cm, cmimi_rregullt=cr, monedha=mon,
                     stok=True if stok is None else stok, sasia=None, kodi=kodi, link=u)
@@ -739,19 +802,21 @@ def main():
         ("Blingu", lambda: shopify("Blingu", "https://blingu.al", filtro=True)),
         ("Foleja", foleja),
         # Shopify
+        ("B2B Kancelari", provo_radhazi(lambda: woo("B2B Kancelari", "https://b2bkancelari.com"),
+                                        lambda: gjenerik("B2B Kancelari", "https://b2bkancelari.com", maksimumi=600))),
         ("Albi Computers", lambda: shopify("Albi Computers", "https://albicomputers.al", filtro=True)),
         # Lexuesi universal (sitemap + JSON-LD) — punon me çdo platformë
         ("Aladini", lambda: gjenerik("Aladini", "https://aladini.al", maksimumi=900)),
+        # U hoqën: karma.al (faqe e parkuar "Account ready"), teknologji.al (faqe lajmesh),
+        # computershopalbania.com dhe europrinty.net (produktet ngarkohen me JavaScript)
         ("Tana", lambda: gjenerik("Tana", "https://www.tana.al", maksimumi=600)),
         ("SuperMart", lambda: gjenerik("SuperMart", "https://supermart.al", maksimumi=600)),
-        ("Europrinty", lambda: gjenerik("Europrinty", "https://europrinty.net", maksimumi=600)),
         ("Alba Toner", lambda: gjenerik("Alba Toner", "https://albatoner.al", maksimumi=900)),
         ("Office Solution", provo_radhazi(officesolution, lambda: gjenerik("Office Solution", "https://officesolution.al", maksimumi=700))),
         ("Neptun", provo_radhazi(neptun, lambda: gjenerik("Neptun", "https://www.neptun.al", maksimumi=600))),
         ("Infosoft Office", provo_radhazi(infosoft, lambda: gjenerik("Infosoft Office", "https://shop.infosoftoffice.al", maksimumi=600))),
         ("Universal", lambda: gjenerik("Universal", "https://universal.al", maksimumi=500)),
         ("Megatek", lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500)),
-        ("Teknologji.al", lambda: gjenerik("Teknologji.al", "https://teknologji.al", maksimumi=500)),
         ("Printing Opportunity", lambda: gjenerik("Printing Opportunity", "https://printingopportunity.al", maksimumi=400)),
         ("Dyqan Taxi", lambda: gjenerik("Dyqan Taxi", "https://dyqan.taxi", maksimumi=700)),
         # Njoftime (jo dyqan) — çmime nga përdoruesit
