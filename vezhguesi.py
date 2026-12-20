@@ -47,8 +47,10 @@ def merr(url, timeout=60, json_=False):
                 b = r.read()
                 return json.loads(b) if json_ else b.decode("utf-8", errors="replace")
         except urllib.error.HTTPError as e:
-            if e.code in (429, 502, 503, 504) and prova < 2:
-                time.sleep(10 * (prova + 1)); continue
+            # 403 këtu zakonisht do të thotë "po lexon shumë shpejt", jo "ndalohet".
+            # Presim gjatë dhe provojmë prapë — me të njëjtin identitet, pa u shtirur.
+            if e.code in (403, 429, 502, 503, 504) and prova < 2:
+                time.sleep((25 if e.code == 403 else 10) * (prova + 1)); continue
             raise
         except urllib.error.URLError:
             if prova < 2:
@@ -328,8 +330,10 @@ def woo(emri_dyqanit, baza):
     # ndalonte aty pa na e thënë. Prandaj kalohet kategori më kategori: çdo
     # kategori ka pak faqe, dhe bashkë mbulojnë gjithë katalogun.
     emrat_kat = {c["id"]: html.unescape(c["name"]) for c in kat}
-    me_shume = sorted((c for c in kat if (c.get("count") or 0) > 0),
-                      key=lambda c: -(c.get("count") or 0))
+    # Vetëm kategoritë e mëdha: me të gjitha, kërkesat shumëfishohen dhe dyqani
+    # fillon të përgjigjet me 403. Të mëdhatë e mbulojnë pothuaj gjithë katalogun.
+    me_shume = sorted((c for c in kat if (c.get("count") or 0) > 4),
+                      key=lambda c: -(c.get("count") or 0))[:35]
     ids = [""] + [c["id"] for c in me_shume]
     dalja, pare = [], set()
     for grup in ids:
@@ -361,7 +365,7 @@ def woo(emri_dyqanit, baza):
                                   sasia=sa, kodi=x.get("sku") or "", link=x.get("permalink") or "",
                                   foto=_foto(x.get("images"))))
             if len(prod) < 100: break
-            time.sleep(0.4)
+            time.sleep(1.2)
         # Kalimi i parë ("") shpesh i jep të gjitha. Ndalemi VETËM nëse dyqani e
         # thotë vetë totalin dhe e kemi arritur. Pa këtë kusht, dyqanet që s'e
         # thonë totalin ndaleshin aty dhe kategoritë s'lexoheshin kurrë.
