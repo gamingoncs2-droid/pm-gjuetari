@@ -669,10 +669,16 @@ function pergjigju(t){
       for(const k of kodet){const kn=norm(k).replace(/[^a-z0-9]/g,'');
         for(const p of P){if(max&&p.c>max)continue;
           if(norm(p.emri).replace(/[^a-z0-9]/g,'').includes(kn))gj.push(p)}}
-      const u=[...new Map(gj.map(p=>[p.id||p.emri+p.d,p])).values()];
-      if(u.length){
-        shto('b',`Ai model përdor <b>${esc(kodet[0])}</b>. Ja çfarë ka në treg:`);
-        tregoLista(u,max);return;
+      let u=[...new Map(gj.map(p=>[p.id||p.emri+p.d,p])).values()];
+      const ks=iKosoves(), shq=u.filter(p=>!ks.includes(p.d)), kos=u.filter(p=>ks.includes(p.d));
+      if(shq.length){
+        shto('b',`Ai model përdor <b>${esc(kodet[0])}</b>. Ja çfarë ka në Shqipëri:`+
+          (kos.length?`<br><span class="muted">Edhe ${kos.length} te Gjirafa (Kosovë).</span>`:''));
+        tregoLista(shq,max);return;
+      }
+      if(kos.length){
+        shto('b',`Ai model përdor <b>${esc(kodet[0])}</b>. <b>Asnjë dyqan në Shqipëri nuk e ka</b> — vetëm ${kos.length} te Gjirafa (Kosovë). Mungesë tregu, mund ta sjellësh ti:`);
+        tregoLista(kos,max);return;
       }
     }
     shto('b',`Nuk e gjeta <b>${esc(t)}</b> në asnjë dyqan nga ato që vëzhgojmë.<br>Provo vetëm me kodin (p.sh. <b>HT03XL</b>) ose me më pak fjalë.`);return}
