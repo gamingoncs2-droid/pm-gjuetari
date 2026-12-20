@@ -24,6 +24,28 @@ DITET = ("e hënë", "e martë", "e mërkurë", "e enjte", "e premte", "e shtun�
 MUAJT = ("janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik",
          "gusht", "shtator", "tetor", "nëntor", "dhjetor")
 
+PROCEDURA_SHQIP = {
+    "open int": "E hapur, ndërkombëtare",
+    "open simple": "E hapur, e thjeshtuar",
+    "open": "E hapur",
+    "restricted": "E kufizuar",
+    "request for proposal": "Kërkesë për propozim",
+    "rfp": "Kërkesë për propozim",
+    "negotiated without prior publication": "Negociim pa shpallje",
+    "negotiated with prior publication": "Negociim me shpallje",
+    "consultancy service": "Shërbim konsulence",
+    "design contest": "Konkurs projektimi",
+    "framework agreement": "Marrëveshje kuadër",
+    "minicontract": "Minikontratë",
+    "small value": "Vlerë e vogël",
+}
+
+
+def procedura(x: str) -> str:
+    t = (x or "").strip()
+    return PROCEDURA_SHQIP.get(t.lower(), t)
+
+
 KANALET_SHQIP = {
     "shqiperi_shumice": "nga shumica në Shqipëri",
     "import_be": "nga Europa",
@@ -94,8 +116,8 @@ class Raporti:
             pj = [f"TENDERAT — {DITET[self.dita.weekday()]}, "
                   f"{self.dita.day} {MUAJT[self.dita.month - 1]}"]
         for titulli, rr in self.bllok:
-            pj.append(f"\n──  {titulli}  ──\n")
-            pj.append("\n\n".join(rr))
+            pj.append(f"\n━━━  {titulli}  ━━━\n")
+            pj.append("\n\n– – – – –\n\n".join(rr))
         return "\n".join(pj).strip()
 
 
@@ -132,79 +154,119 @@ def dergo_telegram(tekst: str, token: str | None = None, chat: str | None = None
 # ====================================================================== blloqet
 def bllok_tenderi(p, oferta, rezultat=None, vl=None, bom=None, dite: int | None = None,
                   grafi=None, rfq: str = "", te_perjashtuar: dict | None = None) -> str:
-    """Nje tender i vetem, i shkruar si keshille, jo si tabele."""
+    """Nje tender si flete e rregullt: fusha te emertuara, radhe fikse."""
     objekti = p.objekti.strip().strip(THONJEZA).strip(" .,;:").strip(THONJEZA)
-    r = [objekti[:88], f"{p.autoriteti.strip()[:50]}  ·  {afati(dite)}"]
+    r: list[str] = [p.kategoria or "TENDER", objekti[:100], ""]
 
-    if vl is not None and vl.eshte_proxy:
-        r.append(f"Fondi nuk është publikuar. E llogarita rreth {lek(vl.fondi)} — {vl.baza}.")
+    # ---------------------------------------------------------- 1. kush e kujt
+    r.append(f"👤 Autoriteti: {p.autoriteti.strip()}")
+    if p.referenca:
+        r.append(f"🔖 Referenca: {p.referenca}")
+    if p.lloji_procedures:
+        r.append(f"📑 Procedura: {procedura(p.lloji_procedures)}")
+    sa = afati(dite)
+    sa = sa.replace("mbyllet ", "").replace("MBYLLET ", "")
+    if p.mbyllja:
+        r.append(f"📅 Mbyllet: {p.mbyllja.strftime('%d.%m.%Y')} — {sa}")
     else:
-        r.append(f"Fondi: {lek(p.fondi)}")
+        r.append(f"📅 Mbyllet: {sa}")
+    if p.oferta_dorezuar:
+        kual = (f", {p.oferta_kualifikuar} u kualifikuan"
+                if getattr(p, "oferta_kualifikuar", 0) else "")
+        r.append(f"👥 Oferta të dorëzuara: {p.oferta_dorezuar}{kual}")
+
+    # ---------------------------------------------------------------- 2. fondi
+    if vl is not None and vl.eshte_proxy:
+        r.append(f"💰 Fondi: {lek(vl.fondi)} — I LLOGARITUR, nuk është publikuar")
+        r.append(f"       si u llogarit: {vl.baza}")
+        if vl.interval:
+            r.append(f"       mund të jetë mes {lek(vl.interval[0])} dhe {lek(vl.interval[1])}")
+    else:
+        r.append(f"💰 Fondi: {lek(p.fondi)} — i publikuar nga autoriteti")
 
     if oferta is None:
-        r.append("Pa fond dhe pa bazë krahasimi — kërko sqarim te autoriteti para se të ofertosh.")
+        r.append("")
+        r.append("⚠ As fond, as bazë krahasimi. Kërko sqarim zyrtar te autoriteti "
+                 "para se të ofertosh.")
         return "\n".join(r)
 
+    # --------------------------------------------------------------- 3. oferta
     r.append("")
-    r.append(f"➜  FUTU ME {lek(oferta.objektiv)}")
-    r.append(f"   Këtu zakonisht fitohet rreth {oferta.zbritja_e_pritshme*100:.0f}% nën fondin.")
+    r.append("▸ OFERTA")
+    r.append(f"   Futu me: {lek(oferta.objektiv)}")
     if oferta.konservator > oferta.agresiv:
-        r.append(f"   Nëse do i sigurt: {lek(oferta.konservator)}. "
-                 f"Nëse do ta marrësh patjetër: {lek(oferta.agresiv)}.")
+        r.append(f"   E sigurt: {lek(oferta.konservator)}")
+        r.append(f"   Agresive: {lek(oferta.agresiv)}")
+    r.append(f"   Zbritja tipike këtu: {oferta.zbritja_e_pritshme*100:.0f}% nën fondin")
     if oferta.rrezik_oav.startswith("I LARTË"):
-        r.append("   ⚠ Mos zbrit më poshtë — mund të të kërkojnë shpjegim çmimi.")
+        r.append("   ⚠ Mos zbrit më poshtë — mund të të kërkojnë shpjegim çmimi")
     elif oferta.rrezik_oav.startswith("NUK"):
-        r.append("   Pa fond zyrtar, kjo shifër është orientuese.")
+        r.append("   Shifra është orientuese — fondi zyrtar mungon")
+    else:
+        r.append("   Rreziku i çmimit tepër të ulët: i ulët")
 
+    # -------------------------------------------------------------- 4. kostoja
     if rezultat is not None:
         r.append("")
-        r.append(f"➜  {VENDIMI_SHQIP.get(rezultat.vendimi, rezultat.vendimi)}")
+        r.append("▸ KOSTOJA")
+        r.append(f"   Vendimi: {VENDIMI_SHQIP.get(rezultat.vendimi, rezultat.vendimi)}")
         if rezultat.kosto is None:
-            vetem_partner = list(rezultat.kufiri.max_buy_price) == ["partner_oem_ose_ekip_brendshem"]
-            fjala = "Gjithë zbatimi" if vetem_partner else "Malli"
-            r.append(f"   {fjala} s'duhet të të kushtojë mbi "
-                     f"{lek(rezultat.kufiri.max_landed_cost)}"
-                     + ("." if vetem_partner else ", i sjellë deri në Tiranë."))
             cm = {k: v for k, v in rezultat.kufiri.max_buy_price.items() if v}
-            if list(cm) == ["partner_oem_ose_ekip_brendshem"]:
-                r.append("   Ky është shërbim, jo mall: kostoja janë orët e punës dhe "
-                         "tarifa e partnerit të prodhuesit, jo blerje nga importi.")
-            elif cm:
-                r.append("   Blej " + "; ".join(
-                    f"{KANALET_SHQIP.get(k, k)} deri në {lek(v)}" for k, v in cm.items()) + ".")
+            vetem_partner = list(cm) == ["partner_oem_ose_ekip_brendshem"]
+            if vetem_partner:
+                r.append(f"   Tavani i zbatimit: {lek(rezultat.kufiri.max_landed_cost)}")
+                r.append("   Shërbim, jo mall — kostoja janë orët e punës dhe tarifa")
+                r.append("   e partnerit të prodhuesit, jo blerje nga importi")
+            else:
+                r.append(f"   Tavani i mallit: {lek(rezultat.kufiri.max_landed_cost)}, "
+                         "i sjellë në Tiranë")
+                for k, v in cm.items():
+                    r.append(f"   {KANALET_SHQIP.get(k, k).capitalize()}: deri {lek(v)}")
         else:
             mk = rezultat.markup
-            r.append(f"   Me çmimet që ke futur: fitim {lek(rezultat.fitimi)} — "
-                     f"{(rezultat.marzhi or 0)*100:.0f}% e ofertës"
-                     + (f", ose {mk*100:.0f}% mbi koston." if mk is not None else "."))
+            r.append(f"   Fitimi: {lek(rezultat.fitimi)}")
+            r.append(f"   Marzhi: {(rezultat.marzhi or 0)*100:.0f}% e ofertës"
+                     + (f"  ·  shtesa mbi koston: {mk*100:.0f}%" if mk is not None else ""))
+            r.append(f"   Kostoja totale: {lek(rezultat.kosto.totali)}")
             if rezultat.kosto.burimi != "VERIFIED":
-                r.append("   Kujdes: një nga çmimet është vlerësim, jo kuotë e marrë.")
+                r.append("   ⚠ Një nga çmimet është vlerësim, jo kuotë e marrë")
 
+    # --------------------------------------------------------- 5. konkurrenca
     if grafi is not None:
-        kund = grafi.kunder_kujt(p.autoriteti, p.kategoria, n=2)
+        kund = grafi.kunder_kujt(p.autoriteti, p.kategoria, n=3)
         if kund:
             r.append("")
-            pjeset = []
-            bllokuar = []
-            for e, n, _ in kund:
-                emri = e.strip()[:28]
-                x = (te_perjashtuar or {}).get(e.strip())
+            r.append("▸ KONKURRENCA")
+            for emri, fitore, zbr in kund:
+                z = f"  ·  zbritje tipike {zbr*100:.0f}%" if zbr is not None else ""
+                x = (te_perjashtuar or {}).get(emri.strip())
+                r.append(f"   {emri.strip()[:40]} — {fitore} fitore{z}")
                 if x:
-                    pjeset.append(f"{emri} ({n}×) ⛔")
-                    bllokuar.append(x)
-                else:
-                    pjeset.append(f"{emri} ({n}×)")
-            r.append("Këtu kanë fituar: " + ", ".join(pjeset))
-            for x in bllokuar[:1]:
-                r.append(f"⛔ Ky konkurrent është PËRJASHTUAR nga prokurimi "
-                         f"(vendimi i APP-së Nr.{x.nr}, {x.data}). Gara u lehtësua.")
+                    r.append(f"      ⛔ I PËRJASHTUAR nga prokurimi "
+                             f"(vendimi i APP-së Nr.{x.nr}, {x.data})")
+            perq = grafi.perqendrimi(p.autoriteti)
+            if perq.get("hhi") is not None and perq.get("tendera", 0) >= 5:
+                dom = str(perq.get("dominuesi") or "")[:30]
+                r.append(f"   Përqendrimi: {dom} mban "
+                         f"{(perq.get('pjesa_e_dominuesit') or 0)*100:.0f}% të vlerës "
+                         f"te ky institucion")
 
+    # ------------------------------------------------------------- 6. shenime
+    shenime: list[str] = []
     for f in getattr(rezultat, "flamuj", []) or []:
-        r.append(f)
+        shenime.append(f"   {f}")
     if bom is not None and bom.klasa == "RESTRICTED_SPEC":
-        r.append("⚠ Kërkesat duken të qepura për një furnitor të caktuar.")
+        shenime.append("   🚩 Kërkesat duken të qepura për një furnitor të caktuar")
+    if bom is not None and bom.klasa == "AMBIGUOUS_SPEC":
+        shenime.append("   ℹ️ Specifikimet s'janë publike — shihi te bid.app.gov.al")
+    for a2 in (getattr(rezultat, "arsyet", []) or [])[:2]:
+        shenime.append(f"   · {a2}")
     if rfq:
-        r.append(f"Kërkesa për furnitorin: {os.path.basename(rfq)}")
+        shenime.append(f"   📎 Kërkesa për furnitorin: {os.path.basename(rfq)}")
+    if shenime:
+        r.append("")
+        r.append("▸ SHËNIME")
+        r.extend(shenime)
     return "\n".join(r)
 
 
