@@ -424,20 +424,21 @@ const RX_INK=/\b(ink|inkjet|rezervuar|ecotank|tank|bojra?)\b/;
 const RX_LAZER=/\b(laser|lazer)\b/;
 // Dyqanet i fusin te "Printer" edhe kabllot, rulat e mbajtëset. Kur kërkohet
 // një PAJISJE, këto hiqen, bashkë me çmimet qartësisht të gabuara.
-const RX_AKSESOR=/\b(kabell|kabel|kabllo|rulon|rul |rula|leter|letra|mbajtese|suport|stand|kuti|mbulese|canta|roller|fuser|pjese|koke|printhead|ngjyre|boje|bojra|toner|kartuc|cartridge|drum|cilind|etiket|ribbon|film|adapter|karikues|bateri|memorie|usb)\b/;
+const RX_AKSESOR=/\b(modul|kit |mbajtes\w*|kabell|kabel|kabllo|rulon|rul |rula|leter|letra|mbajtese|suport|stand|kuti|mbulese|canta|roller|fuser|pjese|koke|printhead|ngjyre|boje|bojra|toner|kartuc|cartridge|drum|cilind|etiket|ribbon|film|adapter|karikues|bateri|memorie|usb)\b/;
 const CMIM_MIN_PAJISJE=3000;
 // Termikët nuk kanë bojë fare — jashtë kur kërkohet inkjet.
 const RX_TERMIK=/\b(termik|thermal|etiket|label|barkod|barcode|\bpos\b|niimbot|rongta|zebra|bixolon|xprinter|godex|tsc |brother ql|ql-\d)\b/;
 // Familjet e vërteta inkjet
+const RX_KONSUM_QARTE=/\b(toner|tonera|kartuc|cartridge|kartrixh|drum|cilind|fuser|ribbon)\b|\b(boj\w*|ngjyr\w*|ink)\s+(per|pr)\b/;
 const RX_REZERVUAR=/\b(ecotank|smart ?tank|ink ?tank|megatank|maxify g|\bet-\d{4}|dcp-t|\bl\d{3,4}\b|\bg[xm]?\d{4}\b|rezervuar)\b/;
 const RX_KERKON_REZERVUAR=/\b(rezervuar|ecotank|ink ?tank|smart ?tank|tank|mbushje|shishe)\b/;
 const RX_INKJET=/\b(ecotank|smart ?tank|ink ?tank|megatank|deskjet|officejet|envy|pixma|maxify|workforce|expression|mfc-j|dcp-j|dcp-t|\bet-\d{4}|\bl\d{3,4}\b|\bg[xm]?\d{4}\b|\bxp-\d{3,4}|inkjet|stylus)\b/;
 function kerkoPlan(q,lloji,max,vs,pyetja){
   const nq=norm((pyetja||'')+' '+q);
   // nese kerkohet nje PAJISJE, mos kthe konsumabel
-  if(!lloji&&RX_PAJISJE.test(nq)&&!RX_KONSUM.test(nq.replace(RX_PAJISJE,' ')))lloji='Printer';
+  if(!lloji&&RX_PAJISJE.test(nq)&&!RX_KONSUM_QARTE.test(nq))lloji='Printer';
   const fs=norm(q).replace(/[^a-z0-9.\-\/ ]/g,' ').split(/\s+/)
-    .filter(w=>w&&!STOP.has(w)&&!(lloji==='Printer'&&/^(ink|inkjet|laser|lazer|rezervuar|tank)$/.test(w)))
+    .filter(w=>w&&!STOP.has(w)&&!(lloji==='Printer'&&/^(ink|inkjet|laser|lazer|rezervuar|tank|boj|boje|boja|bojra|bojera|ngjyre|ngjyra|mbushje|shishe|termik|thermal)$/.test(w)))
     .map(perp);
   let r=P.filter(p=>(!max||p.c<=max)&&fs.every(f=>f(p)));
   const li=lloji?D.l.indexOf(lloji):-1;
@@ -445,6 +446,11 @@ function kerkoPlan(q,lloji,max,vs,pyetja){
   if(lloji==='Printer'){
     const rt=r.filter(p=>!RX_AKSESOR.test(norm(p.emri))&&p.c>=CMIM_MIN_PAJISJE);
     if(rt.length)r=rt;
+    // printerat e etiketave/POS dalin vetem kur kerkohen vertet
+    if(!/\b(termik|thermal|etiket|label|barkod|barcode|pos\b|niimbot|rongta|zebra|bixolon)\b/.test(nq)){
+      const rp=r.filter(p=>!RX_TERMIK.test(norm(p.emri)));
+      if(rp.length)r=rp;
+    }
   }
   // ink vs laser: kur e thote qarte, filtro sipas tipit te makines
   if(lloji==='Printer'&&RX_INK.test(nq)&&!RX_LAZER.test(nq)){
@@ -466,6 +472,28 @@ function kerkoPlan(q,lloji,max,vs,pyetja){
   const me=r.filter(p=>p.s);if(vs!==false&&me.length)r=me;
   return r.sort((a,b)=>SK(b)-SK(a)||a.c-b.c);
 }
+
+// Modeli i printerit -> kodi i bojes/tonerit qe perdor (per "boje per X")
+const MODELI_NE_KOD=[
+ [/\bl(1110|1210|1250|1256|3100|3101|3110|3111|3150|3151|3156|3210|3211|3250|3251|3256|5190|5290)\b/,['Epson 103','Epson 003']],
+ [/\bl(3260|3266|3270|3276|4150|4160|4260|4266|5590|6160|6170|6190)\b/,['Epson 104','Epson 106']],
+ [/\bl(100|110|120|200|210|220|300|310|350|355|365|380|385|395|455|555|565)\b/,['Epson 664']],
+ [/\bl(800|805|810|850|1800)\b/,['Epson 673']],
+ [/\bl(6460|11160|15150|8050|18050)\b/,['Epson 113','Epson 112']],
+ [/smart ?tank|\bgt ?5[23]\b/,['HP GT53','HP GT52']],
+ [/\bg(1010|2010|3010|1410|2410|3410|2411|2416|3416|4410)\b/,['GI-490','GI 490']],
+ [/\bg(1020|2020|3020|1420|2420|3420|2470|3470|4470)\b/,['GI-41','GI 41']],
+ [/\b(dcp|mfc)-?t(300|310|500|510|700|710|910)\w*/,['BT6000','BT5000','BTD60']],
+ [/\b(dcp|mfc)-?t(220|420|425|426|520|525|720|725|820|920)\w*/,['BTD60','BT5000']],
+ [/\bl2(310|350|357|370|375|510|512|530|550|710|713|730|750)\b/,['TN-2420','TN-2410','TN2420']],
+ [/\bl2(300|310d|320|340|360|365|500|520|540|700|740)\b/,['TN-2320','TN-2310']],
+ [/\bl3(210|230|250|270|510|550|570|730|750|770)\b/,['TN-247','TN-243']],
+ [/\b(m15|m28|m29|m30|m31)\w*\b/,['HP 44A','CF244A']],
+ [/\b(m404|m428|m405|m429)\w*\b/,['HP 59A','CF259A']],
+ [/\b(m203|m227|m206|m230)\w*\b/,['HP 30A','CF230A']],
+ [/\b(m402|m426|m403|m427)\w*\b/,['HP 26A','CF226A']],
+ [/\blbp6030|lbp6020|mf3010\b/,['CRG-725','725']],
+];
 const MARKAT=['HP','Canon','Epson','Brother','Xerox','Kyocera','Ricoh','Lexmark','Samsung','Pantum',
 'Konica','Sharp','OKI','Toshiba','Dell','Lenovo','Asus','Acer','Zebra','Bixolon','Rongta','Pantone',
 'Cisco','Mikrotik','Ubiquiti','TP-Link','Hikvision','Dahua','APC','Eaton','Kingston','Crucial','WD',
@@ -574,12 +602,31 @@ async function pyetAI(t){
   }catch(e){const x=d.querySelector('.ai');if(x)x.remove()}
   d.scrollIntoView({behavior:'smooth',block:'end'});
 }
+function tregoLista(sakt,max){
+  const r=(a,b)=>a.c-b.c;
+  const me=sakt.filter(p=>p.s==1).sort(r), pa=sakt.filter(p=>p.s!=1).sort(r);
+  const dyq=new Set(sakt.map(p=>p.d)).size;
+  let h=`Gjeta <b>${sakt.length}</b> produkte në <b>${dyq}</b> dyqane${max?` (deri në ${L(max)})`:''}.`;
+  if(me.length)h+=`<br>✅ Më i liri me stok: <b>${esc(D.d[me[0].d])} — ${L(me[0].c)}</b>`+(me.length>1&&me[me.length-1].c>me[0].c?`<br>Nga ${L(me[0].c)} deri ${L(me[me.length-1].c)}.`:'');
+  else h+=`<br>⚠️ Asnjë dyqan nuk e ka në stok tani. Ja ku e kanë pa stok:`;
+  const lst=(me.length?me:pa).slice(0,8);
+  shto('b',h+`<div class="list">${lst.map(kartela).join('')}</div>`);
+}
 function pergjigju(t){
   if(!D){shto('b','Prit pak, po ngarkohen çmimet…');return}
   let n=norm(t);
   // çmimi maksimal: "nën 8000", "deri 5000", "max 10000", "< 3000"
   let max=null;const mm=n.match(/(nen|deri|max|maksimum|<|me pak se|jo me shume se)\s*(\d[\d.,]*)\s*(k|mije|lek|l)?/);
   if(mm){max=+mm[2].replace(/[.,]/g,'');if(mm[3]=='k'||mm[3]=='mije')max*=1000;n=n.replace(mm[0],' ')}
+  // Kerkese per PAJISJE (p.sh. "printer ink me te lire") -> i njejti filter si te asistenti
+  {const nq0=norm(t);
+   if(RX_PAJISJE.test(nq0)&&!RX_KONSUM_QARTE.test(nq0)){
+     // hiq fjalet e krahasimit, mbaj vetem ato qe pershkruajne pajisjen
+     const FILLER=/\b(me|te|i|e|te?[eë]|nje|lir|lire|lir[eë]|lirin|lirit|lirshem|shtrenjt\w*|mir\w*|keq\w*|gjej|gjeni|gjeje|gjejme|duhet|dua|kerkoj|trego|tregoj|shih|shiko|cili|cila|cilat|cfare|sa|per|nga|ne|qe|eshte|jane|paq|zgjedh\w*)\b/g;
+     const qPastruar=norm(n).replace(FILLER,' ').replace(/\s+/g,' ').trim();
+     const rp=kerkoPlan(qPastruar||nq0,'Printer',max,true,t);
+     if(rp.length){tregoLista(rp,max);return}
+   }}
   const tk=n.replace(/[?!,;:()"]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)&&!(w.length<2&&!/\d/.test(w)));
   if(!tk.length){shto('b','Më shkruaj çfarë të duhet, p.sh. <b>bateri HP 250 G7</b>, <b>toner TN-2420</b> ose <b>karikues Dell 65W</b>.');return}
   const gr=tk.map(w=>{const g=SIN.find(g=>g.some(x=>w.startsWith(x)||x.startsWith(w)&&w.length>=4));return g?g:[w]});
@@ -609,7 +656,26 @@ function pergjigju(t){
     const af=P.filter(p=>(!lejo||!lejo.size||lejo.has(p.l))&&(!max||p.c<=max)&&kf.some(f=>f(p))&&kaTip(p)).map(p=>[pikë(p),p]).filter(x=>x[0]>=4).sort((a,b)=>b[0]-a[0]||b[1].s-a[1].s||a[1].c-b[1].c).slice(0,6).map(x=>x[1]);
     if(af.length){shto('b',`Nuk e gjeta saktësisht <b>${esc(t)}</b>. ⚠️ Këto janë më të afërtat — <b>kontrollo kodin/përputhshmërinë</b> para se ta blesh:<div class="list">${af.map(kartela).join('')}</div>`);return}
   }
-  if(!sakt.length){shto('b',`Nuk e gjeta <b>${esc(t)}</b> në asnjë dyqan nga ato që vëzhgojmë.<br>Provo vetëm me kodin (p.sh. <b>HT03XL</b>) ose me më pak fjalë.`);return}
+  if(RX_KONSUM_QARTE.test(n)){ // "boje per X" -> vetem konsumabel, jo printera
+    const jo=/\b(printer|printeri|fotokopje|kopjues|multifunksional|multifunksion|skaner|scanner|all-?in-?one|\baio\b)\b/;
+    const k=sakt.filter(p=>!jo.test(norm(p.emri))||/\b(toner|tonera|boj\w*|ngjyr\w*|kartu\w*|cartridge|drum|cilind\w*)\b/.test(norm(p.emri).replace(jo,' ')));
+    sakt=k;
+  }
+  if(!sakt.length){
+    // s'u gjet me emrin e printerit -> provo me kodin e bojes/tonerit qe perdor ai model
+    const hit=MODELI_NE_KOD.find(([rx])=>rx.test(n));
+    if(hit){
+      const kodet=hit[1], gj=[];
+      for(const k of kodet){const kn=norm(k).replace(/[^a-z0-9]/g,'');
+        for(const p of P){if(max&&p.c>max)continue;
+          if(norm(p.emri).replace(/[^a-z0-9]/g,'').includes(kn))gj.push(p)}}
+      const u=[...new Map(gj.map(p=>[p.id||p.emri+p.d,p])).values()];
+      if(u.length){
+        shto('b',`Ai model përdor <b>${esc(kodet[0])}</b>. Ja çfarë ka në treg:`);
+        tregoLista(u,max);return;
+      }
+    }
+    shto('b',`Nuk e gjeta <b>${esc(t)}</b> në asnjë dyqan nga ato që vëzhgojmë.<br>Provo vetëm me kodin (p.sh. <b>HT03XL</b>) ose me më pak fjalë.`);return}
   const rend=(a,b)=>aks(a)-aks(b)||a.c-b.c;
   const me=sakt.filter(p=>p.s==1).sort(rend), pa=sakt.filter(p=>p.s!=1).sort(rend);
   const kryes=me.filter(p=>!aks(p));
