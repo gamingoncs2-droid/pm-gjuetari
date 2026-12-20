@@ -362,9 +362,13 @@ def woo(emri_dyqanit, baza):
                                   foto=_foto(x.get("images"))))
             if len(prod) < 100: break
             time.sleep(0.4)
-        # kategoria e parë ("") shpesh i jep të gjitha; po i dha, mos i përsërit
-        if grup == "" and len(pare) >= gjithsej_woo(baza, RR):
-            break
+        # Kalimi i parë ("") shpesh i jep të gjitha. Ndalemi VETËM nëse dyqani e
+        # thotë vetë totalin dhe e kemi arritur. Pa këtë kusht, dyqanet që s'e
+        # thonë totalin ndaleshin aty dhe kategoritë s'lexoheshin kurrë.
+        if grup == "":
+            gjithsej = gjithsej_woo(baza, RR)
+            if gjithsej and len(pare) >= gjithsej:
+                break
         if grup != "" and len(pare) == para:
             continue
     return dalja
