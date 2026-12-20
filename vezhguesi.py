@@ -22,7 +22,9 @@ PRINTER_RX = re.compile(r"printer|printera|multifunksion(al)? (laser|inkjet|ngjy
                         r"\b(dcp|mfc|hl)-?[a-z]?\d", re.I)
 JO_PRINTER = re.compile(r"^\s*(etiket|rulon|let[eë]r|kab[eë]ll|kabllo|cable|router|switch|ups\b|mbajt[eë]se|stand|"
                         r"ngjit[eë]s|zarf)|(barcode|barkod)(?!.*printer)|lexues|rulon per|rulon p[eë]r|etiketa (termike|rulon)", re.I)
-TONER_RX = re.compile(r"toner|shirit|ngjyr[eë] printeri|boj[eë]|bojra|\bink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|shishe|bottle|"
+# "shishe", "bottle" dhe "shirit" vetëm me kontekst boje — ndryshe kapin birrat dhe shtupat
+TONER_RX = re.compile(r"toner|shirit (printeri|ngjyre|boje)|ngjyr[eë] printeri|boj[eë]|bojra|\bink\b|cartridge|kartu[cç]|drum|daulle|ribbon|ribon|"
+                      r"shishe (boje|ngjyre|ink)|(boje|ink) bottle|"
                       r"\b(tn|dr|bt|btd|gi|pgi|cli|pg|cl|cf|ce|w\d{4}|106r|006r|101r|113r)-?\w*\d|kartrixh|karikator boj|ngjyr[eë] (hp|canon|epson|brother|p[eë]r inkjet)|\b\d{2,3}xl\b", re.I)
 MARKAT = ["HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantum", "Samsung", "Lexmark", "Konica",
           "Toshiba", "Sharp", "OKI", "Zebra", "Bixolon", "Rongta", "Xprinter", "Godex", "TSC", "Olivetti", "Develop", "Dymo"]
@@ -85,20 +87,44 @@ LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
                       r"\d{2,3}x\d{2,3}x\d{2,3}\s*cm"),
  ("Lavatriçe & Tharëse", r"lavatri[cç]|washing machine|lavastovilj|en[eë]lar[eë]s|enelar|dishwasher|"
                         r"thar[eë]se rrobash|tharese rrobash|lavasciuga|lav(?:a)?sciuga|wash ?&? ?dry|lar[eë]se rrobash|tumble dry"),
- ("Elektroshtëpiake", r"lavatri|lavastovilj|frigorifer|ngrir[eë]s|furr[eë]|mikroval|fshes[eë]|aspirator|vacuum|hekur|thar[eë]se|kondicioner|klim[eë]|ngroh[eë]s|bojler|boiler|blender|tostier|frit[eë]z|ekspres kafe|kafe ?b[eë]r[eë]s|pianur|aspirim|dyson|airwrap|thek[eë]se|mikser|robot kuzhine|zierese|kazan|ventilator dhome|purifikues|lagështues|shtrydh[eë]se"),
- ("Fruta & Perime", r"\b(mollë|molle|dardh|banane|portokall|mandarin|limon|rrush|pjeshk|kajsi|kumbull|qershi|luleshtrydhe|shalqi|pjepër|peper|domate|kastravec|qepë|qepe|hudhër|hudher|patate|karrot|lakër|laker|spinaq|sallat|brokoli|kungull|patëllxhan|patellxhan|fasule e njomë|majdanoz|rrepë|panxhar|avokado|ananas|kivi|mango|shegë|shege|fiq|arrë|arra|lajthi|bajame|hurma|rrush i thatë)\b"),
- ("Mish & Peshk", r"\b(mish|viçi|vici|derri|pule|pulë|gjeldeti|qengj|dele|kofsh|gjoks pule|fileto|biftek|qofte|suxhuk|sallam|proshut|pancet|berxoll|peshk|koran|levrek|koce|ton\b|salmon|sardel|merluc|karkalec|midhje|kallamar|oktapod|krap)\b"),
- ("Bulmet & Vezë", r"\b(qumësht|qumesht|djath|kaçkavall|kackavall|gjalp|gjalpë|kos\b|jogurt|yogurt|salc[eë] kosi|ajk[eë]|krem qumësht|vez[eë]|vezë|mozzarella|parmixhan|parmigiano|ricotta|feta|mascarpone)\b"),
- ("Bukë & Furrë", r"\b(buk[eë]|bukë|simite|kroasan|brum[eë]|petull|byrek|lakror|pite|tost|krisur|biskot[aë]|grisin|bagete|susam)\b"),
- ("Ëmbëlsira & Snacks", r"\b(çokollat|cokollat|chocolate|karamel|akullore|wafer|vafer|napolitan|patatina|chips|krisp|popcorn|kikirik[eë]|snack|biskota|torte|tortë|pasta ëmbëlsire|xhel[aë]|xhelatin[eë]|marmelat|bonbon|lindt|milka|kinder|oreo|molto)\b"),
- ("Pije joalkoolike", r"\b(uj[eë] (natyral|mineral|gazuar)|ujë \d|coca[- ]?cola|fanta|sprite|pepsi|schweppes|l[eë]ng (frutash|portokalli|molle)|lengje|nectar|ice tea|red bull|monster|energjike|limonat[eë]|gazoz)\b"),
- ("Pije alkoolike", r"\b(birr[eë]|birra|ver[eë]a?\b|vere e kuqe|vere e bardhe|raki|konjak|uiski|whisky|vodk[aë]|xhin\b|\bgin\b|rum\b|liker|tekila|tequila|prosecco|shampanj|aperol|campari|korça birr|peja birr|tirana birr|stela artois|heineken)\b"),
- ("Kafe & Çaj", r"\b(kafe|caffe|caff[eè]|espresso|nescafe|nes kafe|lavazza|illy\b|kapsul[aë] kafe|çaj|caj\b|tea\b|kamomil|bimor çaj)\b"),
- ("Bakalli", r"\b(makarona|pasta barilla|spageti|penne|fusilli|oriz\b|risoto|miell|sheqer|krip[eë]|vaj (ulliri|luledielli|misri|ushqimor)|uthull|salc[eë] domatesh|koncentrat domatesh|fasule|thjerr[eë]z|qiqra|bulgur|niseshte|maja buke|sode buke|erëza|ereza|piper i zi|kanell|susam|mjalt[eë]|reçel|recel|margarin[eë]|majonez|ketchup|ke[cç]ap|mustard|salc[eë] soje|tahini|lëng pule kub)\b"),
- ("Të ngrira", r"\b(t[eë] ngrira|ngrir[eë]|frozen|pica e ngrir|patate t[eë] ngrira|perime t[eë] ngrira|akullor|fileto e ngrir)\b"),
- ("Higjenë & Pastrim", r"\b(shampo|sapun|xhel dushi|past[eë] dhëmbësh|paste dhembesh|furç[eë] dhëmbësh|deodorant|parfum|krem trupi|pecet|letra higjenike|letër higjenike|peshqir letre|pelena|absorbues|higjenik|detergjent|zbardhues|zhavel|dezinfektues|pastrues|ariel|persil|dash\b|fairy|ajax|domestos|colgate|nivea|dove|gillette)\b"),
- ("Bebe", r"\b(pelena|bebe|baby|formul[eë] qumështi|biberon|qumësht pluhur|hipp|nestle bebe|pampers|chicco)\b"),
- ("Kafshë shtëpiake", r"\b(ushqim (qeni|maceje|per qen|per mace)|whiskas|felix|pedigree|royal canin|purina|rrërë?z[eë] maceje|rërë maceje|zogj|akuarium)\b"),
+ ("Pije joalkoolike", r"\b(uj[eë] (natyral|mineral|gazuar|pa gaz)|coca[- ]?cola|fanta|sprite|pepsi|schweppes|"
+                      r"l[eë]ng|lengje|nectar|ice tea|red bull|monster|energjik|limonat|gazoz|shurup|sok\b)"),
+ ("Pije alkoolike", r"\b(birr[eë]|\bvere\b|ver[eë] (e kuqe|e bardh|roze)|raki|konjak|uiski|whisky|vodk|xhin\b|"
+                    r"\bgin\b|\brum\b|liker|tekila|tequila|prosecco|shampanj|aperol|campari|heineken|"
+                    r"korça|peroni|tuborg|stella artois|jack daniel|absolut)"),
+ ("Kafe & Çaj", r"\b(kafe|caff[eèé]|espresso|nescafe|lavazza|\billy\b|kapsul|[cç]aj\b|[cç]aji|\btea\b|"
+                r"kamomil|bimor)"),
+ ("Bakalli", r"\b(makarona|spageti|penne|fusilli|barilla|\boriz\b|risoto|miell|sheqer|\bkrip[eë]|vaj (ulliri|"
+             r"luledielli|misri|ushqimor|soje)|uthull|sal[cç][eë]|koncentrat domate|fasule|thjerr[eë]z|qiqra|"
+             r"bulgur|niseshte|maja buke|sod[eë] buke|er[eë]za|piper i zi|kanell|mjalt|re[cç]el|majonez|ketchup|"
+             r"ke[cç]ap|mustard|tahini|kub|supe\b|kripa\b|bukë misri)"),
+ ("Bulmet & Vezë", r"\b(qum[eë]sht|djath|ka[cç]kavall|gjalp|\bkos\b|jogurt|yogurt|sal[cç][eë] kosi|ajk[eë]|"
+                   r"vez[eë]|mozzarella|parmixhan|parmigiano|ricotta|\bfeta\b|mascarpone|gouda|cheddar|"
+                   r"gorgonzola|margarin)"),
+ ("Mish & Peshk", r"\b(mish|vi[cç]i|derri|pule|pul[eë]|gjeldeti|gjel deti|qengj|kofsh|gjoks pule|fileto|biftek|"
+                  r"qofte|suxhuk|sallam|prosh[uy]t|pancet|berxoll|peshk|koran|levrek|ko[cç]e|\bton\b|salmon|"
+                  r"sardel|merluc|karkalec|midhje|kallamar|oktapod|krap|parizer|hamburger|kotolet)"),
+ ("Bukë & Furrë", r"\b(buk[eë]|simite|kroasan|kruasan|brum[eë]|petull|byrek|lakror|\bpite|tost|krisur|grisin|"
+                  r"bagete|susam|bombolon|donut|krem[eë]s furre)"),
+ ("Ëmbëlsira & Snacks", r"\b([cç]okollat|chocolate|karamel|akullore|wafer|vafer|napolitan|patatin|chips|krisp|"
+                        r"popcorn|kokoshk|kikirik|snack|biskot|tort[eë]|xhel|marmelat|bonbon|lindt|milka|kinder|oreo|"
+                        r"molto|nutella|fondente|loliop|lollipop|sheqerk)"),
+ ("Të ngrira", r"\b(t[eë] ngrira|ngrir[eë]|frozen|pica e ngrir|patate t[eë] ngrira)"),
+ ("Fruta & Perime", r"\b(moll[eë]|dardh|banane|portokall|mandarin|limon|rrush|pjesh[kq]|kajsi|kumbull|qershi|"
+                    r"luleshtrydhe|shalqi|pjep[eë]r|spec|domate|kastrave|qep[eë]|hudh[eë]r|patate|karrot|lak[eë]r|"
+                    r"spinaq|sallat|brokoli|kungull|pat[eë]llxhan|majdanoz|rrep[eë]|panxhar|avokado|ananas|kivi|"
+                    r"mango|sheg[eë]|\bfiq|arra\b|lajthi|bajame|hurma|fruta t[eë] thata|fruta thata|perime)"),
+ ("Higjenë & Pastrim", r"\b(shampo|sapun|xhel dushi|past[eë] dh[eë]mb|furç[eë] dh[eë]mb|deodorant|borotalco|"
+                       r"krem (trupi|duarsh|fytyre)|balsam|pecet|facolet|let[eë]r (higjenike|kuzhine)|"
+                       r"higjenike|peshqir letre|pelen|absorbues|tampon|detergjent|zbardhues|zhavel|"
+                       r"dezinfektues|pastrim|pastrues|sfungjer|qese (plehrash|frigoriferi)|ariel|persil|"
+                       r"\bdash\b|fairy|ajax|domestos|colgate|nivea|dove|gillette|libresse|zewa|garnier|"
+                       r"brilant|aromatizues|freskues ajri)"),
+ ("Bebe", r"\b(pelen|bebe|baby|formul[eë] qum[eë]shti|biberon|qum[eë]sht pluhur|\bhipp\b|mellin|pampers|chicco|"
+          r"ushqim bebesh|qull)"),
+ ("Kafshë shtëpiake", r"\b(ushqim (qeni|maceje|per qen|per mace)|whiskas|felix|pedigree|royal canin|purina|"
+                      r"r[eë]r[eë] maceje|akuarium)"),
+ ("Elektroshtëpiake", r"lavatri|lavastovilj|frigorifer|ngrir[eë]s|furr[eë]|furr[eë] mikroval|mikrovale \d|fshes[eë]|aspirator|vacuum|hekur|thar[eë]se|kondicioner|klim[eë]|ngroh[eë]s|bojler|boiler|blender|tostier|frit[eë]z|ekspres kafe|kafe ?b[eë]r[eë]s|pianur|aspirim|dyson|airwrap|thek[eë]se buke|toaster|mikser|robot kuzhine|zierese|kazan|ventilator dhome|purifikues|lagështues|shtrydh[eë]se"),
  ("Kancelari & Letër", r"portofol shkolle|çant[eë] shkolle|postit|rapidograf|let[eë]r|paper\b|zarf|dosje|fletore|stilolaps|laps\b|gom[eë]|ngjit[eë]s|zymb|kapëse|kapese|marker|laminator|shredder|grir[eë]se letre|makin[eë] llogaritëse|calculator|etiket|rulon"),
 ]
 LLOJET = [(n, re.compile(r, re.I)) for n, r in LLOJET]
@@ -149,7 +175,14 @@ def lloji(emri, kat=""):
         return "Printer 3D & Filament"
     if re.search(r"fytyr|l[eë]kur|kozmetik|\bface\b", emri, re.I):
         return "Tjetër"
-    jo = JO_PRINTER.search(emri) and not re.search(r"printer", emri, re.I)
+    # jashtë tonerave: pijet, boja e flokëve, boja e murit — ndonëse kanë fjalët "shishe" ose "bojë"
+    if re.search(r"\b(birr|\bvere\b|shampanj|qum[eë]sht|uj[eë]|l[eë]ng|coca|pepsi|fanta|heineken|poretti|moretti|"
+                 r"becks|stela|tuborg|peroni|corona)\b", emri, re.I) \
+       or re.search(r"boj[eë]?\s*(flok|palette|per flok|muri|fasade|akrilik|vaj)", emri, re.I) \
+       or re.search(r"\b(palette|garnier|l'?oreal|schwarzkopf|wella)\b", emri, re.I):
+        jo = True
+    else:
+        jo = JO_PRINTER.search(emri) and not re.search(r"printer", emri, re.I)
     if not jo:
         if re.search(r"boj|toner|\bink\b|kartu|ribbon|ribon|drum|konsumab", kat, re.I) and not re.match(r"\s*(printer|multifunks)", emri, re.I) \
            and not re.search(r"laptop|monitor|kompjuter|kabll|cable", emri, re.I):
@@ -160,6 +193,9 @@ def lloji(emri, kat=""):
             return "Skaner"
         if PRINTER_RX.search(emri) and not re.search(r"laptop|notebook|kabll|cable", emri, re.I):
             return "Printer"
+    if re.match(r"\s*(thek[eë]se|furr[eë]|mikroval|lavatri|lavastovilj|en[eë]lar|frigorifer|ngrir[eë]s|fshes[eë]|"
+                r"aspirator|mikser|blender|frit[eë]z|tostier|ekspres|kondicioner|bojler|hekur hekuros)\b", emri, re.I):
+        return "Lavatriçe & Tharëse" if RX_LAVATRICE.search(emri) else "Elektroshtëpiake"
     koka = " ".join(re.sub(r"^\W+", "", emri).split()[:3])  # fjalët e para tregojnë zakonisht çfarë është
     for teksti in (koka, emri, kat):
         for n, rx in LLOJET:
@@ -212,14 +248,24 @@ KAT_RX = re.compile(r"print|multif|skan|scan|fotokop|plotter|laser|inkjet|toner|
 KAT_JO = re.compile(r"letr|leter|paper|kancel|zarf|kabllo|cable|3d|filament|camera|kamera", re.I)
 
 
+def _rruga_woo(baza):
+    """Disa dyqane kanë /wc/store/v1/products, të tjerët adresën e vjetër /wc/store/products."""
+    for rr in ("/wp-json/wc/store/v1", "/wp-json/wc/store"):
+        try:
+            d = merr(f"{baza}{rr}/products?per_page=1", json_=True)
+            if isinstance(d, list): return rr
+        except Exception: continue
+    raise RuntimeError("s'u gjet API e WooCommerce (as /wc/store/v1 as /wc/store)")
+
+
 def woo(emri_dyqanit, baza):
+    RR = _rruga_woo(baza)
     kat = []
     for p in range(1, 8):
         try:
-            c = merr(f"{baza}/wp-json/wc/store/v1/products/categories?per_page=100&page={p}", json_=True)
-        except urllib.error.HTTPError as e:
-            if e.code == 400: break
-            raise
+            c = merr(f"{baza}{RR}/products/categories?per_page=100&page={p}", json_=True)
+        except Exception:
+            break   # kategoritë janë vetëm për emrat; pa to vazhdojmë
         if not c: break
         kat += c
     ids = [""]  # të gjitha produktet e dyqanit
@@ -228,11 +274,11 @@ def woo(emri_dyqanit, baza):
     for grup in ids:
         for p in range(1, 120):
             try:
-                prod = merr(f"{baza}/wp-json/wc/store/v1/products?per_page=100&page={p}", json_=True)
+                prod = merr(f"{baza}{RR}/products?per_page=100&page={p}", json_=True)
             except urllib.error.HTTPError as e:
                 if e.code == 400 or (e.code >= 500 and dalja): break
                 if e.code >= 500:  # provo me faqe më të vogla
-                    try: prod = merr(f"{baza}/wp-json/wc/store/v1/products?per_page=50&page={2*p-1}", json_=True)
+                    try: prod = merr(f"{baza}{RR}/products?per_page=50&page={2*p-1}", json_=True)
                     except Exception: raise e
                 else: raise
             if not prod: break
@@ -696,6 +742,11 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True
                          r"officejet|ecotank|pixma|i-sensys|ngjyr|desktop|aksesor|"
                          r"lavatri|lavastovilj|enelar|en[eë]lar|dishwash|washing|tharese|thar[eë]se|elektroshtepiake", re.I)
         adresa = [u for u in adresa if rx2.search(u)]
+    # jashtë: faqet informative (kushtet, politika, kontakti, blogu…)
+    RX_FAQE_JO = re.compile(r"/(kusht|terms|privacy|politik|privat|kontakt|contact|rreth|about|faq|ndihm|help|"
+                            r"dergesa|shipping|kthim|return|garanci|blog|lajm|news|karrier|career|punesim|"
+                            r"cart|checkout|llogari|account|login|regjistro|register|wishlist|krahaso|compare)", re.I)
+    adresa = [u for u in adresa if not RX_FAQE_JO.search(u)]
     adresa = list(dict.fromkeys(adresa))[:maksimumi]
     if not adresa: raise RuntimeError("as sitemap-i as kategoritë nuk dhanë adresa produktesh")
 
@@ -711,6 +762,8 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True
         if cm is None: return None          # pa çmim s'është produkt (faqe kategorie, lajm, etj.)
         if filtro and not IT_RX.search(em): return None
         if RX_KOZMETIKE.search(em): return None
+        if re.match(r"\s*(kusht|terms|politik|privac|kontakt|rreth nesh|about|faq\b|ndihm|dërgesa|dergesa|"
+                    r"kthim|garanci|blog|lajm)", em, re.I): return None
         return dict(dyqani=emri_dyqanit, id=f"{emri_dyqanit}:{u.rsplit('/', 1)[-1][:70] or u[-70:]}",
                     emri=em, kategoria="", cmimi=cm, cmimi_rregullt=cr, monedha=mon,
                     stok=True if stok is None else stok, sasia=None, kodi=kodi, link=u)
@@ -905,22 +958,22 @@ def main():
         ("Dyqan Taxi", lambda: gjenerik("Dyqan Taxi", "https://dyqan.taxi", maksimumi=700)),
         # ---------------- USHQIME: supermarketet (çdo produkt, pa filtër teknologjie)
         ("Spar", provo_radhazi(lambda: woo("Spar", "https://shop.spar.al"),
-                               lambda: gjenerik("Spar", "https://shop.spar.al", maksimumi=4000, fije=10, filtro=False))),
+                               lambda: gjenerik("Spar", "https://shop.spar.al", maksimumi=4000, fije=20, filtro=False))),
         ("Big Market", provo_radhazi(lambda: woo("Big Market", "https://bigmarket.al"),
                                      lambda: shopify("Big Market", "https://bigmarket.al"),
-                                     lambda: gjenerik("Big Market", "https://bigmarket.al", maksimumi=4000, fije=10, filtro=False))),
+                                     lambda: gjenerik("Big Market", "https://bigmarket.al", maksimumi=4000, fije=20, filtro=False))),
         ("Eco Market", provo_radhazi(lambda: woo("Eco Market", "https://ecomarket.al"),
                                      lambda: woo("Eco Market", "https://bli.ecomarket.al"),
-                                     lambda: gjenerik("Eco Market", "https://ecomarket.al", maksimumi=4000, fije=10, filtro=False))),
+                                     lambda: gjenerik("Eco Market", "https://ecomarket.al", maksimumi=4000, fije=20, filtro=False))),
         ("Conad", provo_radhazi(lambda: woo("Conad", "https://conad.al"),
-                                lambda: gjenerik("Conad", "https://conad.al", maksimumi=4000, fije=10, filtro=False))),
+                                lambda: gjenerik("Conad", "https://conad.al", maksimumi=4000, fije=20, filtro=False))),
         ("Xhangolli", provo_radhazi(lambda: woo("Xhangolli", "https://xhangolli.al"),
-                                    lambda: gjenerik("Xhangolli", "https://xhangolli.al", maksimumi=3000, fije=10, filtro=False))),
+                                    lambda: gjenerik("Xhangolli", "https://xhangolli.al", maksimumi=3000, fije=20, filtro=False))),
         ("Extra Market", provo_radhazi(lambda: woo("Extra Market", "https://extramarket.al"),
-                                       lambda: gjenerik("Extra Market", "https://extramarket.al", maksimumi=3000, fije=10, filtro=False))),
+                                       lambda: gjenerik("Extra Market", "https://extramarket.al", maksimumi=3000, fije=20, filtro=False))),
         ("Marketiim", provo_radhazi(lambda: woo("Marketiim", "https://marketiim.net"),
                                     lambda: shopify("Marketiim", "https://marketiim.net"),
-                                    lambda: gjenerik("Marketiim", "https://marketiim.net", maksimumi=2000, fije=10, filtro=False))),
+                                    lambda: gjenerik("Marketiim", "https://marketiim.net", maksimumi=2000, fije=20, filtro=False))),
         # Njoftime (jo dyqan) — çmime nga përdoruesit
         ("MerrJep (njoftime)", merrjep)]
     # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).
