@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 app_20*.csv
 data/vendime/*.pdf
+krahaso/*.db
