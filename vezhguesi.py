@@ -87,28 +87,40 @@ LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
                       r"\d{2,3}x\d{2,3}x\d{2,3}\s*cm"),
  ("Lavatriçe & Tharëse", r"lavatri[cç]|washing machine|lavastovilj|en[eë]lar[eë]s|enelar|dishwasher|"
                         r"thar[eë]se rrobash|tharese rrobash|lavasciuga|lav(?:a)?sciuga|wash ?&? ?dry|lar[eë]se rrobash|tumble dry"),
+ ("Duhan & Cigare", r"\b(marlboro|winston|\bl&m\b|camel|rothmans|chesterfield|davidoff|karelia|"
+                     r"cigare|duhan|puro\b|çakmak|cakmak|letra duhani|filtra duhani)\b"),
+ ("Enë & Kuzhinë", r"\b(tenxhere|tigan|pjat[aë]|\btas\b|tasa|xhezve|kup[aë]|gota|got[eë]|lug[eë]|pirun|thik[eë] kuzhine|"
+                   r"grir[eë]se|dërrasë prerje|derrase prerje|kullese|tav[eë]|sheshore|çajnik|cajnik|kapak tenxhere|"
+                   r"set pjatash|set gotash|qese (ushqimi|frigoriferi|mbeturinash|plehrash)|film ushqimor|"
+                   r"letër furre|leter furre|kallep|form[eë] torte|qiri|qirinj|shkrepse)\b"),
+ ("Kujdes personal", r"\b(boj[eë] flok|palette|\bh&s\b|head ?& ?shoulders|elmex|sensodyne|oral-?b|listerine|"
+                     r"aquafresh|nivea men|gillette|wilkinson|brisk|makiazh|maskara|buzëkuq|buzekuq|manikyr|"
+                     r"lim[eë] thonjsh|krem dielli|vaj trupi|losion|aftershave|balsam flok|maske floku)\b"),
  ("Pije joalkoolike", r"\b(uj[eë] (natyral|mineral|gazuar|pa gaz)|coca[- ]?cola|fanta|sprite|pepsi|schweppes|"
                       r"l[eë]ng|lengje|nectar|ice tea|red bull|monster|energjik|limonat|gazoz|shurup|sok\b)"),
- ("Pije alkoolike", r"\b(birr[eë]|\bvere\b|ver[eë] (e kuqe|e bardh|roze)|raki|konjak|uiski|whisky|vodk|xhin\b|"
+ ("Pije alkoolike", r"\b(birr\w*|\bvere\b|ver[eë] (e kuqe|e bardh|roze)|raki|konjak|uiski|whisky|vodk|xhin\b|"
                     r"\bgin\b|\brum\b|liker|tekila|tequila|prosecco|shampanj|aperol|campari|heineken|"
                     r"korça|peroni|tuborg|stella artois|jack daniel|absolut)"),
  ("Kafe & Çaj", r"\b(kafe|caff[eèé]|espresso|nescafe|lavazza|\billy\b|kapsul|[cç]aj\b|[cç]aji|\btea\b|"
-                r"kamomil|bimor)"),
+                r"kamomil|bimor|jacobs|tchibo|segafredo|julius meinl|dilmah|ahmad tea|lipton|twinings)"),
  ("Bakalli", r"\b(makarona|spageti|penne|fusilli|barilla|\boriz\b|risoto|miell|sheqer|\bkrip[eë]|vaj (ulliri|"
              r"luledielli|misri|ushqimor|soje)|uthull|sal[cç][eë]|koncentrat domate|fasule|thjerr[eë]z|qiqra|"
              r"bulgur|niseshte|maja buke|sod[eë] buke|er[eë]za|piper i zi|kanell|mjalt|re[cç]el|majonez|ketchup|"
+             r"bizele|ullinj|ullinj t[eë] zinj|musli|drith[eë]ra|cornflakes|corn flakes|nudolini|"
              r"ke[cç]ap|mustard|tahini|kub|supe\b|kripa\b|bukë misri)"),
  ("Bulmet & Vezë", r"\b(qum[eë]sht|djath|ka[cç]kavall|gjalp|\bkos\b|jogurt|yogurt|sal[cç][eë] kosi|ajk[eë]|"
                    r"vez[eë]|mozzarella|parmixhan|parmigiano|ricotta|\bfeta\b|mascarpone|gouda|cheddar|"
                    r"gorgonzola|margarin)"),
  ("Mish & Peshk", r"\b(mish|vi[cç]i|derri|pule|pul[eë]|gjeldeti|gjel deti|qengj|kofsh|gjoks pule|fileto|biftek|"
                   r"qofte|suxhuk|sallam|prosh[uy]t|pancet|berxoll|peshk|koran|levrek|ko[cç]e|\bton\b|salmon|"
-                  r"sardel|merluc|karkalec|midhje|kallamar|oktapod|krap|parizer|hamburger|kotolet)"),
+                  r"sardel|merluc|karkalec|midhje|kallamar|oktapod|krap|parizer|hamburger|kotolet|wurstel|"
+                  r"virshle|speck|bacon|mortadel)"),
  ("Bukë & Furrë", r"\b(buk[eë]|simite|kroasan|kruasan|brum[eë]|petull|byrek|lakror|\bpite|tost|krisur|grisin|"
                   r"bagete|susam|bombolon|donut|krem[eë]s furre)"),
  ("Ëmbëlsira & Snacks", r"\b([cç]okollat|chocolate|karamel|akullore|wafer|vafer|napolitan|patatin|chips|krisp|"
                         r"popcorn|kokoshk|kikirik|snack|biskot|tort[eë]|xhel|marmelat|bonbon|lindt|milka|kinder|oreo|"
-                        r"molto|nutella|fondente|loliop|lollipop|sheqerk)"),
+                        r"molto|nutella|fondente|loliop|lollipop|sheqerk|pringles|lays|chio|tadim|bake rolls|"
+                        r"grisini|tuc\b|bueno|duplo|ferrero|raffaello|toblerone|haribo|mentos|tic tac)"),
  ("Të ngrira", r"\b(t[eë] ngrira|ngrir[eë]|frozen|pica e ngrir|patate t[eë] ngrira)"),
  ("Fruta & Perime", r"\b(moll[eë]|dardh|banane|portokall|mandarin|limon|rrush|pjesh[kq]|kajsi|kumbull|qershi|"
                     r"luleshtrydhe|shalqi|pjep[eë]r|spec|domate|kastrave|qep[eë]|hudh[eë]r|patate|karrot|lak[eë]r|"
@@ -119,7 +131,8 @@ LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
                        r"higjenike|peshqir letre|pelen|absorbues|tampon|detergjent|zbardhues|zhavel|"
                        r"dezinfektues|pastrim|pastrues|sfungjer|qese (plehrash|frigoriferi)|ariel|persil|"
                        r"\bdash\b|fairy|ajax|domestos|colgate|nivea|dove|gillette|libresse|zewa|garnier|"
-                       r"brilant|aromatizues|freskues ajri)"),
+                       r"brilant|aromatizues|freskues ajri|dixan|perwoll|swirl|vanish|calgon|finish|somat|"
+                       r"\bomo\b|bonux|duru|palmolive|protex|sanytol|chante clair|general)"),
  ("Bebe", r"\b(pelen|bebe|baby|formul[eë] qum[eë]shti|biberon|qum[eë]sht pluhur|\bhipp\b|mellin|pampers|chicco|"
           r"ushqim bebesh|qull)"),
  ("Kafshë shtëpiake", r"\b(ushqim (qeni|maceje|per qen|per mace)|whiskas|felix|pedigree|royal canin|purina|"
@@ -165,7 +178,12 @@ def grupi(lloji_i_produktit):
 
 EUR_LEK = 91
 
+# marka e vetë dyqanit në fillim të emrit s'tregon asgjë për llojin — hiqet para klasifikimit
+RX_MARKA_E_DYQANIT = re.compile(r"^\s*(despar|spar|eco ?market|big ?market|conad|selex|"
+                                r"first ?price|clever|k[- ]?classic)\b[\s\-:]*", re.I)
+
 def lloji(emri, kat=""):
+    emri = RX_MARKA_E_DYQANIT.sub("", emri or "") or (emri or "")
     t = f"{emri} {kat}"
     if re.search(r"\b(case|kas[eë])\b", emri, re.I) and re.search(r"tower|\batx\b|\bitx\b|midi|mid-tower|gaming case|pc case", emri, re.I):
         return "Komponentë PC"
@@ -176,7 +194,7 @@ def lloji(emri, kat=""):
     if re.search(r"fytyr|l[eë]kur|kozmetik|\bface\b", emri, re.I):
         return "Tjetër"
     # jashtë tonerave: pijet, boja e flokëve, boja e murit — ndonëse kanë fjalët "shishe" ose "bojë"
-    if re.search(r"\b(birr|\bvere\b|shampanj|qum[eë]sht|uj[eë]|l[eë]ng|coca|pepsi|fanta|heineken|poretti|moretti|"
+    if re.search(r"\b(birr\w*|\bvere\b|shampanj|qum[eë]sht|uj[eë]|l[eë]ng|coca|pepsi|fanta|heineken|poretti|moretti|"
                  r"becks|stela|tuborg|peroni|corona)\b", emri, re.I) \
        or re.search(r"boj[eë]?\s*(flok|palette|per flok|muri|fasade|akrilik|vaj)", emri, re.I) \
        or re.search(r"\b(palette|garnier|l'?oreal|schwarzkopf|wella)\b", emri, re.I):

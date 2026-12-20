@@ -151,6 +151,7 @@ select.sel{border:1px solid var(--line);background:#fff;border-radius:999px;padd
   <button data-v="k" class="on"><i>🔎</i><span>Kërko</span></button>
   <button data-v="c"><i>💬</i><span>Pyet</span></button>
   <button data-v="a"><i>🤖</i><span>Sa ta shes?</span></button>
+  <button data-v="u"><i>🛒</i><span>Ushqime</span></button>
   <button data-v="n"><i>🔔</i><span>Ndryshimet</span></button>
   <button data-v="d"><i>🏪</i><span>Dyqanet</span></button>
 </nav>
@@ -209,6 +210,11 @@ function njeProdukt(r){
           lk:r[7]?(r[7].startsWith('http')?r[7]:D.h[r[0]]+r[7]):'',m:r[8],
           n:norm(nm+' '+D.d[r[0]]),k:kod(nm)+kod(r[8])};
 }
+const LLOJET_USHQIM=new Set(['Fruta & Perime','Mish & Peshk','Bulmet & Vezë','Bukë & Furrë',
+  'Ëmbëlsira & Snacks','Pije joalkoolike','Pije alkoolike','Kafe & Çaj','Bakalli','Të ngrira',
+  'Higjenë & Pastrim','Bebe','Kafshë shtëpiake','Detergjentë & Pastrues','Duhan & Cigare',
+  'Enë & Kuzhinë','Kujdes personal']);
+let vetemUshqime=false;
 let USHQ=null, USHQ_PO=null;
 // Ushqimet rrinë në skedar tjetër dhe ngarkohen vetëm kur duhen, që faqja të hapet shpejt.
 function ngarkoUshqimet(){
@@ -236,10 +242,26 @@ fetch('p.json?'+Date.now()).then(r=>r.json()).then(d=>{
 
 // ---------- navigimi
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v;
+  // "Ushqime" nuk ka pamje te vetën: ngarkon ushqimet dhe i shfaq te Kërko
+  if(v=='u'){
+    document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v=='u'));
+    document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!='v-k');
+    $('.top').style.display='';
+    vetemUshqime=true; fTip=-1; fAuto=false; sa=40; $('#q').value=''; $('#qx').style.display='none';
+    $('#v-k').innerHTML='<div class="load"><div class="spin"></div>Duke ngarkuar ushqimet…</div>';
+    ngarkoUshqimet().then(u=>{
+      ndertoK();
+      if(!u||!u.nr){$('#v-k').innerHTML='<div class="empty"><div class="e">🛒</div>Ushqimet ende s’janë mbledhur. Dalin pas xhirimit të parë të vëzhguesit.</div>';return}
+      kerko();
+    });
+    scrollTo(0,0); return;
+  }
+  vetemUshqime=false; if(v=='k')fAuto=true;
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x==b));
-  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!='v-'+b.dataset.v);
-  $('.top').style.display=b.dataset.v=='k'?'':'none';
-  if(b.dataset.v=='n')ndryshimet(); if(b.dataset.v=='c')chatFillo(); if(b.dataset.v=='d')dyqanet(); if(b.dataset.v=='a')asis();
+  document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!='v-'+v);
+  $('.top').style.display=v=='k'?'':'none';
+  if(v=='n')ndryshimet(); if(v=='c')chatFillo(); if(v=='d')dyqanet(); if(v=='a')asis();
   scrollTo(0,0);
 });
 
@@ -276,8 +298,9 @@ function kerko(){
     $('#v-k').innerHTML='<div class="load"><div class="spin"></div>Duke ngarkuar ushqimet…</div>';
     return;
   }
-  if(!q&&fTip<0){pastart();return}
+  if(!q&&fTip<0&&!vetemUshqime){pastart();return}
   let r=gjej(q);
+  if(vetemUshqime)r=r.filter(p=>LLOJET_USHQIM.has(D.l[p.l]));
   // numrat sipas llojit
   const nl={};r.forEach(p=>nl[p.l]=(nl[p.l]||0)+1);
   if(fAuto&&fTip<0&&q){ // zgjidh vetë llojin kryesor (p.sh. telefonat, jo këllëfët)
@@ -285,6 +308,7 @@ function kerko(){
     const ak=Object.entries(nl).filter(([t])=>AKS.has(D.l[t])).reduce((a,[,n])=>a+n,0);
     if(kr.length&&ak>0&&kr[0][1]>=2)fTip=+kr[0][0];
   }
+  if(vetemUshqime)r=r.filter(p=>LLOJET_USHQIM.has(D.l[p.l]));
   if(fTip>=0)r=r.filter(p=>p.l==fTip);
   const rs=fStok?r.filter(p=>p.s):r;
   const bazë=rs.length?rs:r;
