@@ -23,8 +23,18 @@ SKEDARI_KUOTES = os.path.join(RRENJA, "kuota.json")
 WRANGLER = ["npx", "--yes", "wrangler@4"]
 
 
+def mjedisi():
+    """Heq hapësirat e mbetura nga ngjitja e çelësit. Një rresht i ri i mbetur
+    brenda vlerës e bën wrangler-in ta refuzojë me 'invalid header value'."""
+    e = dict(os.environ)
+    for k in ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"):
+        if e.get(k):
+            e[k] = e[k].strip().strip('"').strip("'").strip()
+    return e
+
+
 def ekzekuto(args, ku=RRENJA, kap=True):
-    p = subprocess.run(args, cwd=ku, capture_output=kap, text=True)
+    p = subprocess.run(args, cwd=ku, capture_output=kap, text=True, env=mjedisi())
     return p
 
 
