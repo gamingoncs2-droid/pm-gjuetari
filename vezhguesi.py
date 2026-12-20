@@ -406,7 +406,18 @@ def gjirafa50(): return _gjirafa("Gjirafa50", "https://gjirafa50.al", ("/printer
                                     "/lavatrice", "/tharese-rrobash", "/enelarese", "/lavatrice-tharese"))
 
 # ------------------------------------------------------------------ Shopify (products.json)
-def shopify(emri, baza, filtro=False):
+def _monedha_shopify(baza):
+    """Lexon monedhën e dyqanit nga kryefaqja (p.sh. XitoShop punon me euro)."""
+    try: h = merr(baza.rstrip("/") + "/", timeout=30)
+    except Exception: return "ALL"
+    m = re.search(r'Shopify\.currency\s*=\s*\{[^}]*?"active"\s*:\s*"([A-Z]{3})"', h) or \
+        re.search(r'"currency(?:Code)?"\s*:\s*"([A-Z]{3})"', h)
+    return (m.group(1) if m else "ALL").upper()
+
+
+def shopify(emri, baza, filtro=False, monedha=None):
+    mon = (monedha or _monedha_shopify(baza)).upper()
+    if mon not in ("ALL", "EUR", "USD"): mon = "ALL"
     dalja = []
     for p in range(1, 60):
         d = merr(f"{baza}/products.json?limit=250&page={p}", json_=True)
@@ -418,7 +429,7 @@ def shopify(emri, baza, filtro=False):
             v = (x.get("variants") or [{}])[0]
             c = round(float(v.get("price") or 0)); o = round(float(v.get("compare_at_price") or 0))
             dalja.append(dict(dyqani=emri, id=f"{emri}:{x['id']}", emri=em, kategoria=str(x.get("product_type", "")),
-                              cmimi=c, cmimi_rregullt=o if o > c else None, monedha="ALL", stok=bool(v.get("available", True)),
+                              cmimi=c, cmimi_rregullt=o if o > c else None, monedha=mon, stok=bool(v.get("available", True)),
                               sasia=None, kodi=str(v.get("sku") or ""), link=f"{baza}/products/{x.get('handle','')}"))
         time.sleep(1)
     return dalja
@@ -839,8 +850,8 @@ def main():
                                 lambda: shopify("Ozone", "https://ozone.al", filtro=True),
                                 lambda: gjenerik("Ozone", "https://ozone.al", maksimumi=700),
                                 lambda: gjenerik("Ozone", "https://www.ozone.al", maksimumi=700))),
-        ("XitoShop", provo_radhazi(lambda: gjenerik("XitoShop", "https://xitoshop.com", maksimumi=600),
-                                   lambda: woo("XitoShop", "https://xitoshop.com"))),
+        ("XitoShop", provo_radhazi(lambda: shopify("XitoShop", "https://xitoshop.com", filtro=True),
+                                   lambda: gjenerik("XitoShop", "https://xitoshop.com", maksimumi=600))),
         ("Albi Computers", lambda: shopify("Albi Computers", "https://albicomputers.al", filtro=True)),
         # Lexuesi universal (sitemap + JSON-LD) — punon me çdo platformë
         ("Aladini", lambda: gjenerik("Aladini", "https://aladini.al", maksimumi=900)),
@@ -853,7 +864,8 @@ def main():
         ("Neptun", provo_radhazi(neptun, lambda: gjenerik("Neptun", "https://www.neptun.al", maksimumi=600))),
         ("Infosoft Office", provo_radhazi(infosoft, lambda: gjenerik("Infosoft Office", "https://shop.infosoftoffice.al", maksimumi=600))),
         ("Universal", lambda: gjenerik("Universal", "https://universal.al", maksimumi=500)),
-        ("Megatek", lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500)),
+        ("Megatek", provo_radhazi(lambda: gjenerik("Megatek", "https://www.megatek.al", maksimumi=500),
+                                  lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500))),
         ("Printing Opportunity", lambda: gjenerik("Printing Opportunity", "https://printingopportunity.al", maksimumi=400)),
         ("Dyqan Taxi", lambda: gjenerik("Dyqan Taxi", "https://dyqan.taxi", maksimumi=700)),
         # Njoftime (jo dyqan) — çmime nga përdoruesit
