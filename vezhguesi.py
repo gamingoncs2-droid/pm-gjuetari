@@ -73,13 +73,13 @@ LLOJET = [  # radha ka rëndësi: e para që përputhet fiton
  ("USB & Karta memorie", r"\busb\b.*\d+ ?gb|flash ?drive|pendrive|karte? memorie|memory card|micro ?sd|\bsd card|\bsdxc\b|\bsdhc\b"),
  ("Rrjet", r"router|\bswitch\b|access point|range extender|repeater|\bmesh\b|modem|wi-?fi|\blan\b|ubiquiti|mikrotik|tp-link|tenda|d-link|netgear|cisco|fortinet|\bonu\b|\bsfp\b|antena"),
  ("Kamera sigurie", r"smart camera|sistem[e]? sigurie|access control|kontroll aksesi|bravë smart|brav[eë] (smart|magnetike)|citofon|kamer[eë] sigurie|security camera|\bcctv\b|\bnvr\b|\bdvr\b|ip camera|hikvision|dahua|ezviz|imou|tapo c|videocitofon|alarm"),
+ ("Detergjentë & Pastrues", r"detergjent|zbut[eë]s rrobash|pastrues (lavatri|en[eë]lar)|heq[eë]s gur[eë]zash|"
+                            r"tableta (en[eë]lar|lavastovilj)|kripë en[eë]lar|shkelqyes en[eë]lar"),
  ("Telefon & Tablet", r"telefon|smartphone|iphone|galaxy [asmz]\d|redmi|poco\b|xiaomi \d|pixel \d|tablet|\bipad\b|smartwatch|or[eë] inteligjente|\bwatch\b"),
  ("TV & Audio", r"televizor|\btv\b|soundbar|home cinema|smart tv|radio"),
  ("Gaming", r"ps5|ps4|playstation|xbox|nintendo|switch oled|gaming chair|karrige gaming|steam deck"),
  ("Software", r"windows 1[01]|office (365|20\d\d|home|pro)|antivirus|licen[cs]|kaspersky|eset|bitdefender|norton"),
  ("Foto & Video", r"fotokamera|foto kamera|kamera aksioni|action cam|gopro|insta360|\bdji\b|gimbal|stabilizues|dash ?cam|kamera makine|mirrorless|\bdslr\b|objektiv|lens\b|tripod|selfie stick"),
- ("Detergjentë & Pastrues", r"detergjent|zbut[eë]s rrobash|pastrues (lavatri|en[eë]lar)|heq[eë]s gur[eë]zash|"
-                            r"tableta (en[eë]lar|lavastovilj)|kripë en[eë]lar|shkelqyes en[eë]lar"),
  ("Mbajtëse & Stenda", r"thar[eë]se rrobash (metalike|palosshme|druri|plastike)|mbajt[eë]se (lavatri|thar[eë]se|rrobash)|"
                       r"stend[eë] rrobash|tharese rrobash metalike|rack rrobash|varëse rrobash|varese rrobash|"
                       r"\d{2,3}x\d{2,3}x\d{2,3}\s*cm"),
