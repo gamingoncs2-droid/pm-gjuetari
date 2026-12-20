@@ -18,7 +18,10 @@ BAZA = sys.argv[1] if len(sys.argv) > 1 else "krahaso.db"
 GJENDJA = sys.argv[2] if len(sys.argv) > 2 else "gjendja.tsv.gz"
 DALJA = sys.argv[3] if len(sys.argv) > 3 else "d1"
 
-TABELAT = ["biznesi", "dega", "kategoria", "marka", "produkti", "kodi_i_barabarte", "oferta"]
+# Radha ka rëndësi kur ngarkimi ndahet në ditë: pa treguesin e kërkimit faqja
+# duket bosh sado produkte të ketë. Prandaj kërkimi hyn para ofertave.
+TABELAT = ["biznesi", "dega", "kategoria", "marka", "produkti", "kodi_i_barabarte"]
+TABELAT_PAS = ["oferta"]
 # Orët shkruhen rishtaz në çdo rindërtim. Po t'i numëronim si ndryshim,
 # çdo xhirim do të dukej sikur ndryshoi e gjithë baza.
 ORET = {"krijuar", "perditesuar", "pare_me"}
@@ -78,13 +81,8 @@ def main():
                 prekur.add(oid)
             if t == "oferta" and rr["cmimi"]:
                 cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
-                prekur.add(rr["produkti_id"])
         for oid in v.keys() - tani:
             punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
-
-    for oid, (cm, stoku) in cmimi_ri.items():
-        punet.append((f"INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) "
-                      f"VALUES({oid},{cm},{cit(stoku)});", []))
 
     # Treguesi i kërkimit (FTS). Mbahet me gjendje si çdo tabelë tjetër: po u ndërpre
     # ngarkimi në mes, produktet pa tregues rikthehen vetvetiu në xhirimin tjetër.
@@ -114,6 +112,31 @@ def main():
                     f"{cit(rr['kk'])},{cit(rr['ke'])});", [f"+\tkerkimi\t{pid}\t{g}"]))
     for pid in vf.keys() - tani_fts:
         punet.append((f"DELETE FROM kerkimi WHERE rowid={pid};", [f"-\tkerkimi\t{pid}\t"]))
+
+    for t in TABELAT_PAS:
+        kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
+        pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
+        v, tani = vjeter.get(t, {}), set()
+        for rr in db.execute(f"SELECT * FROM {t} {RENDI.get(t, '')}"):
+            vlerat = [rr[k] for k in kolonat]
+            oid = rr["id"]
+            tani.add(oid)
+            g = gjurma([vlerat[i] for i in pa_ore])
+            if v.get(oid) == g:
+                continue
+            punet.append((f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
+                          f"VALUES({','.join(cit(x) for x in vlerat)});",
+                          [f"+\t{t}\t{oid}\t{g}"]))
+            if t == "produkti":
+                prekur.add(oid)
+            if t == "oferta" and rr["cmimi"]:
+                cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
+        for oid in v.keys() - tani:
+            punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
+
+    for oid, (cm, stoku) in cmimi_ri.items():
+        punet.append((f"INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) "
+                      f"VALUES({oid},{cm},{cit(stoku)});", []))
 
     os.makedirs(DALJA, exist_ok=True)
     for f in os.listdir(DALJA):
