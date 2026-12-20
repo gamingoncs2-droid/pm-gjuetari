@@ -1,0 +1,26 @@
+name: Auditimi i katalogëve
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: auditimi
+  cancel-in-progress: false
+jobs:
+  mat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mat sa ka secili dyqan
+        run: python3 auditimi.py
+      - name: Ruaj raportin
+        run: |
+          git config user.name "pm-gjuetari"
+          git config user.email "pm-gjuetari@users.noreply.github.com"
+          git add -A docs/auditimi.json
+          git commit -qm "Auditimi i katalogeve $(date +%d.%m.%Y-%H:%M)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break; sleep 5; done
