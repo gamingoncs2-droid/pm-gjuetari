@@ -707,7 +707,7 @@ def _cmimi_nga_html(h):
 def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True):
     """Lexon çdo dyqan nga sitemap-i: gjen adresat e produkteve dhe lexon JSON-LD."""
     import concurrent.futures as cf
-    hartat, pare_harta, adresa = [baza.rstrip("/") + "/sitemap.xml"], set(), []
+    hartat, pare_harta, adresa, gabimet_e_hartes = [baza.rstrip("/") + "/sitemap.xml"], set(), [], []
     for prova in (baza.rstrip("/") + "/sitemap_index.xml", baza.rstrip("/") + "/sitemap-index.xml"):
         hartat.append(prova)
     while hartat and len(adresa) < maksimumi * 3:
@@ -715,7 +715,9 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True
         if u in pare_harta: continue
         pare_harta.add(u)
         try: h = merr(u, timeout=45)
-        except Exception: continue
+        except Exception as e:
+            gabimet_e_hartes.append(f"{u.rsplit('/',1)[-1]}: {type(e).__name__} {str(e)[:60]}")
+            continue
         for lnk in RX_URL.findall(h):
             lnk = html.unescape(lnk)
             if lnk.endswith(".xml") or "sitemap" in lnk.lower().rsplit("/", 1)[-1]:
@@ -766,7 +768,10 @@ def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True
                             r"cart|checkout|llogari|account|login|regjistro|register|wishlist|krahaso|compare)", re.I)
     adresa = [u for u in adresa if not RX_FAQE_JO.search(u)]
     adresa = list(dict.fromkeys(adresa))[:maksimumi]
-    if not adresa: raise RuntimeError("as sitemap-i as kategoritë nuk dhanë adresa produktesh")
+    if not adresa:
+        shkaku = ("; ".join(gabimet_e_hartes[:2]) if gabimet_e_hartes
+                  else "sitemap-i u hap por s'kishte adresa produktesh")
+        raise RuntimeError(f"s'u morën dot adresat — {shkaku}")
 
     def nje(u):
         try: h = merr(u, timeout=35)
@@ -896,12 +901,19 @@ def kategorite_me_shfletues(baza, maksimumi=60):
                     out.append(u.split("?")[0])
         finally:
             b.close()
-    return list(dict.fromkeys(out))[:maksimumi]
+    out = list(dict.fromkeys(out))
+    # para: lidhjet qe duken si kategori ose produkte; pas: faqet e tjera
+    RX_MIRE = re.compile(r"/(category|categories|kategori|product-category|produkte|products|shop|dyqan|koleksion|"
+                         r"collections)/|printer|toner|boj|kompjuter|laptop|elektroshtepiak|lavatri|ushqim|pije", re.I)
+    mire = [u for u in out if RX_MIRE.search(u)]
+    tjera = [u for u in out if u not in set(mire)]
+    return (mire + tjera)[:maksimumi]
 
 
 JS_NXJERR = r"""
 () => {
-  const CM = /(\d[\d\s.,]{1,12})\s*(lek[eë]?|all|€|eur)|(?:lek[eë]?|all|€|eur)\s*(\d[\d\s.,]{1,12})/i;
+  // shumë faqe shqiptare e shkruajnë monedhën vetëm "L" (p.sh. 2,790 L)
+  const CM = /(\d[\d\s.,]{2,12})\s*(lek[eë]?|all|eur|€|l)\b|(?:lek[eë]?|all|eur|€)\s*(\d[\d\s.,]{1,12})/i;
   const out = [];
   // 1) te dhenat e strukturuara, nese i ka
   document.querySelectorAll('script[type="application/ld+json"]').forEach(s => {
@@ -1103,7 +1115,8 @@ def main():
         ("Foleja", foleja),
         # Shopify
         ("B2B Kancelari", provo_radhazi(lambda: woo("B2B Kancelari", "https://b2bkancelari.com"),
-                                        lambda: gjenerik("B2B Kancelari", "https://b2bkancelari.com", maksimumi=600))),
+                                        lambda: gjenerik("B2B Kancelari", "https://b2bkancelari.com", maksimumi=600),
+                                       lambda: shfletues_i_plote("B2B Kancelari", "https://b2bkancelari.com", filtro=True))),
         # Ozone: platforma s'u verifikua dot nga këtu — provohen WooCommerce, Shopify dhe universali
         ("Ozone", provo_radhazi(lambda: woo("Ozone", "https://ozone.al"),
                                 lambda: shopify("Ozone", "https://ozone.al", filtro=True),
@@ -1120,21 +1133,34 @@ def main():
                                    lambda: gjenerik("ShitBlej", "https://shitblej.al", maksimumi=600))),
         ("Albi Computers", lambda: shopify("Albi Computers", "https://albicomputers.al", filtro=True)),
         # Lexuesi universal (sitemap + JSON-LD) — punon me çdo platformë
-        ("Aladini", lambda: gjenerik("Aladini", "https://aladini.al", maksimumi=900)),
+        ("Pazaro", provo_radhazi(lambda: woo("Pazaro", "https://pazaro.al"),
+                                 lambda: gjenerik("Pazaro", "https://pazaro.al", maksimumi=600),
+                                 lambda: shfletues_i_plote("Pazaro", "https://pazaro.al"))),
+        ("Aladini", provo_radhazi(lambda: gjenerik("Aladini", "https://aladini.al", maksimumi=900),
+                                  lambda: shfletues_i_plote("Aladini", "https://aladini.al"))),
         # U hoqën: karma.al (faqe e parkuar "Account ready"), teknologji.al (faqe lajmesh),
         # computershopalbania.com dhe europrinty.net (produktet ngarkohen me JavaScript)
-        ("Tana", lambda: gjenerik("Tana", "https://www.tana.al", maksimumi=600)),
-        ("SuperMart", lambda: gjenerik("SuperMart", "https://supermart.al", maksimumi=600)),
-        ("Alba Toner", lambda: gjenerik("Alba Toner", "https://albatoner.al", maksimumi=900)),
-        ("Office Solution", provo_radhazi(officesolution, lambda: gjenerik("Office Solution", "https://officesolution.al", maksimumi=700))),
+        ("Tana", provo_radhazi(lambda: gjenerik("Tana", "https://www.tana.al", maksimumi=600),
+                               lambda: shfletues_i_plote("Tana", "https://www.tana.al"))),
+        ("SuperMart", provo_radhazi(lambda: gjenerik("SuperMart", "https://supermart.al", maksimumi=600),
+                                    lambda: shfletues_i_plote("SuperMart", "https://supermart.al"))),
+        ("Alba Toner", provo_radhazi(lambda: gjenerik("Alba Toner", "https://albatoner.al", maksimumi=900),
+                                     lambda: shfletues_i_plote("Alba Toner", "https://albatoner.al"))),
+        ("Office Solution", provo_radhazi(officesolution, lambda: gjenerik("Office Solution", "https://officesolution.al", maksimumi=700),
+                                         lambda: shfletues_i_plote("Office Solution", "https://officesolution.al"))),
         ("Neptun", provo_radhazi(neptun, lambda: gjenerik("Neptun", "https://www.neptun.al", maksimumi=600),
                                  lambda: shfletues_i_plote("Neptun", "https://neptun.al", maksimumi=50))),
-        ("Infosoft Office", provo_radhazi(infosoft, lambda: gjenerik("Infosoft Office", "https://shop.infosoftoffice.al", maksimumi=600))),
-        ("Universal", lambda: gjenerik("Universal", "https://universal.al", maksimumi=500)),
+        ("Infosoft Office", provo_radhazi(infosoft, lambda: gjenerik("Infosoft Office", "https://shop.infosoftoffice.al", maksimumi=600),
+                                         lambda: shfletues_i_plote("Infosoft Office", "https://shop.infosoftoffice.al"))),
+        ("Universal", provo_radhazi(lambda: gjenerik("Universal", "https://universal.al", maksimumi=500),
+                                    lambda: shfletues_i_plote("Universal", "https://universal.al"))),
         ("Megatek", provo_radhazi(lambda: gjenerik("Megatek", "https://www.megatek.al", maksimumi=500),
-                                  lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500))),
-        ("Printing Opportunity", lambda: gjenerik("Printing Opportunity", "https://printingopportunity.al", maksimumi=400)),
-        ("Dyqan Taxi", lambda: gjenerik("Dyqan Taxi", "https://dyqan.taxi", maksimumi=700)),
+                                  lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500),
+                                 lambda: shfletues_i_plote("Megatek", "https://megatek.al"))),
+        ("Printing Opportunity", provo_radhazi(lambda: gjenerik("Printing Opportunity", "https://printingopportunity.al", maksimumi=400),
+                                               lambda: shfletues_i_plote("Printing Opportunity", "https://printingopportunity.al"))),
+        ("Dyqan Taxi", provo_radhazi(lambda: gjenerik("Dyqan Taxi", "https://dyqan.taxi", maksimumi=700),
+                                     lambda: shfletues_i_plote("Dyqan Taxi", "https://dyqan.taxi", filtro=True))),
         # ---------------- USHQIME: supermarketet (çdo produkt, pa filtër teknologjie)
         ("Spar", provo_radhazi(lambda: woo("Spar", "https://shop.spar.al"),
                                lambda: gjenerik("Spar", "https://shop.spar.al", maksimumi=4000, fije=20, filtro=False))),
