@@ -157,6 +157,12 @@ WOO = [
     ("iStore", "https://istore.al"),
     ("NetShop Maren", "https://netshopmaren.al"),
     ("CCS", "https://ccs.al"),
+    ("Karma", "https://karma.al"),
+    ("Pazaro", "https://pazaro.al"),
+    ("Hapesira Computers", "https://hapesira-computers.com"),
+    ("B2B Kancelari", "https://b2bkancelari.com"),
+    ("CCS Office", "https://ccsoffice.al"),
+    ("Computer Shop Albania", "https://computershopalbania.com"),
 ]
 KAT_RX = re.compile(r"print|multif|skan|scan|fotokop|plotter|laser|inkjet|toner|boj|kartu|drum|receipt|label|thermal|termik", re.I)
 KAT_JO = re.compile(r"letr|leter|paper|kancel|zarf|kabllo|cable|3d|filament|camera|kamera", re.I)
@@ -476,6 +482,180 @@ def foleja():
     return dalja
 
 # ------------------------------------------------------------------ krahasimi dhe njoftimet
+
+# ------------------------------------------------------------------ Lexues universal (sitemap + JSON-LD)
+# Punon me Magento, PrestaShop, OpenCart, CS-Cart dhe faqe te ndertuara me dore:
+# merr adresat e produkteve nga sitemap-i dhe lexon te dhenat nga JSON-LD / meta tags.
+RX_LD = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.S | re.I)
+RX_URL = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
+
+def _ld_objektet(h):
+    """Nxjerr çdo objekt JSON-LD nga faqja, edhe kur janë në @graph ose në listë."""
+    out = []
+    for bllok in RX_LD.findall(h or ""):
+        try: d = json.loads(bllok.strip())
+        except Exception: continue
+        rradhe = d if isinstance(d, list) else [d]
+        while rradhe:
+            x = rradhe.pop()
+            if isinstance(x, dict):
+                if isinstance(x.get("@graph"), list): rradhe += x["@graph"]
+                out.append(x)
+            elif isinstance(x, list): rradhe += x
+    return out
+
+def _produkt_nga_ld(h):
+    """Kthen (emri, cmimi, cmimi_rregullt, monedha, stok, kodi) ose None."""
+    for x in _ld_objektet(h):
+        t = x.get("@type")
+        t = t if isinstance(t, str) else (t[0] if isinstance(t, list) and t else "")
+        if str(t).lower() != "product": continue
+        emri = html.unescape(str(x.get("name") or "")).strip()
+        if not emri: continue
+        of = x.get("offers") or {}
+        if isinstance(of, list): of = of[0] if of else {}
+        if isinstance(of, dict) and of.get("@type") == "AggregateOffer":
+            cm = of.get("lowPrice") or of.get("price")
+        else:
+            cm = (of or {}).get("price")
+        try: cm = round(float(str(cm).replace(",", "").strip())) if cm not in (None, "") else None
+        except Exception: cm = None
+        dis = str((of or {}).get("availability") or "")
+        stok = None if not dis else ("outofstock" not in dis.lower().replace("_", "").replace(" ", ""))
+        kodi = str(x.get("sku") or x.get("mpn") or "")
+        mon = str((of or {}).get("priceCurrency") or "ALL").upper()
+        return emri, cm, None, ("EUR" if mon == "EUR" else "ALL"), stok, kodi
+    return None
+
+def _produkt_nga_meta(h):
+    """Rezervë: lexon og:title dhe product:price kur s'ka JSON-LD."""
+    def meta(*emrat):
+        for e in emrat:
+            m = re.search(r'<meta[^>]+(?:property|name)=["\']' + e + r'["\'][^>]+content=["\']([^"\']+)', h, re.I)
+            if not m: m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']' + e + r'["\']', h, re.I)
+            if m: return html.unescape(m.group(1)).strip()
+        return ""
+    emri = meta("og:title", "twitter:title")
+    if not emri:
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", h or "", re.S | re.I)
+        emri = html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).strip() if m else ""
+    if not emri: return None
+    cm = meta("product:price:amount", "og:price:amount")
+    try: cm = round(float(cm.replace(",", ""))) if cm else None
+    except Exception: cm = None
+    mon = (meta("product:price:currency", "og:price:currency") or "ALL").upper()
+    dis = meta("product:availability", "og:availability")
+    stok = None if not dis else ("out" not in dis.lower())
+    return emri, cm, None, ("EUR" if mon == "EUR" else "ALL"), stok, ""
+
+def gjenerik(emri_dyqanit, baza, rx_url=None, maksimumi=900, fije=8, filtro=True):
+    """Lexon çdo dyqan nga sitemap-i: gjen adresat e produkteve dhe lexon JSON-LD."""
+    import concurrent.futures as cf
+    hartat, pare_harta, adresa = [baza.rstrip("/") + "/sitemap.xml"], set(), []
+    for prova in (baza.rstrip("/") + "/sitemap_index.xml", baza.rstrip("/") + "/sitemap-index.xml"):
+        hartat.append(prova)
+    while hartat and len(adresa) < maksimumi * 3:
+        u = hartat.pop(0)
+        if u in pare_harta: continue
+        pare_harta.add(u)
+        try: h = merr(u, timeout=45)
+        except Exception: continue
+        for lnk in RX_URL.findall(h):
+            lnk = html.unescape(lnk)
+            if lnk.endswith(".xml") or "sitemap" in lnk.lower().rsplit("/", 1)[-1]:
+                if len(pare_harta) < 40: hartat.append(lnk)
+            elif lnk.startswith("http"):
+                adresa.append(lnk)
+    # mbaj vetëm adresat që duken si produkte IT
+    if rx_url is not None:
+        adresa = [u for u in adresa if rx_url.search(u)]
+    if filtro:
+        rx = re.compile(r"printer|printeri|toner|boj|bojra|kartu|cartridge|drum|fotokop|kopjues|skaner|scanner|"
+                        r"laptop|kompjuter|monitor|\bssd\b|\bram\b|\bhdd\b|etiket|label|termik|thermal|"
+                        r"laserjet|deskjet|officejet|ecotank|pixma|i-sensys|ngjyr", re.I)
+        adresa = [u for u in adresa if rx.search(u)]
+    adresa = list(dict.fromkeys(adresa))[:maksimumi]
+    if not adresa: raise RuntimeError("sitemap-i nuk dha asnjë adresë produkti")
+
+    def nje(u):
+        try: h = merr(u, timeout=35)
+        except Exception: return None
+        d = _produkt_nga_ld(h) or _produkt_nga_meta(h)
+        if not d: return None
+        em, cm, cr, mon, stok, kodi = d
+        if filtro and not IT_RX.search(em): return None
+        return dict(dyqani=emri_dyqanit, id=f"{emri_dyqanit}:{u.rsplit('/', 1)[-1][:70] or u[-70:]}",
+                    emri=em, kategoria="", cmimi=cm, cmimi_rregullt=cr, monedha=mon,
+                    stok=True if stok is None else stok, sasia=None, kodi=kodi, link=u)
+    dalja = []
+    with cf.ThreadPoolExecutor(fije) as ex:
+        for r in ex.map(nje, adresa):
+            if r: dalja.append(r)
+    return dalja
+
+
+# ------------------------------------------------------------------ MerrJep (njoftime, jo dyqan)
+MERRJEP_KERKIME = [
+    "Printer", "Printera", "Toner", "Tonera", "Bojra-printeri", "Boje-printeri", "Kartuce",
+    "Fotokopje", "Drum-printeri", "Printer-termik", "Printer-etiketash", "Skaner", "Plotter",
+]
+MERRJEP_SEKSIONE = [
+    "/njoftime/elektronika/pjese-pajisje-per-kompjutere",
+    "/njoftime/elektronika/ne-shitje",
+    "/njoftime/biznes-pune/makina-inventare",
+]
+RX_MJ_CMIM = re.compile(r'"price"\s*:\s*([0-9.]+)\s*,\s*"priceCurrency"\s*:\s*"([A-Z]{3})"')
+
+def merrjep(maksimumi_faqeve=3):
+    """Lexon njoftimet e MerrJep për printera/tonera. Çmimet janë të përdoruesve, jo dyqanesh."""
+    baza, dalja, pare = "https://www.merrjep.al", [], set()
+    for seksioni in MERRJEP_SEKSIONE:
+        for fjala in MERRJEP_KERKIME:
+            for faqja in range(1, maksimumi_faqeve + 1):
+                u = f"{baza}{seksioni}/q-{fjala}" + (f"?page={faqja}" if faqja > 1 else "")
+                try: h = merr(u, timeout=45)
+                except Exception: break
+                gjetur = 0
+                for x in _ld_objektet(h):
+                    t = x.get("@type")
+                    t = t if isinstance(t, str) else (t[0] if isinstance(t, list) and t else "")
+                    if str(t).lower() not in ("product", "offer", "listitem"): continue
+                    it = x.get("item") if str(t).lower() == "listitem" else x
+                    if not isinstance(it, dict): continue
+                    em = html.unescape(str(it.get("name") or "")).strip()
+                    if not em or not IT_RX.search(em): continue
+                    of = it.get("offers") or {}
+                    if isinstance(of, list): of = of[0] if of else {}
+                    cm = (of or {}).get("price")
+                    mon = str((of or {}).get("priceCurrency") or "ALL").upper()
+                    try: cm = round(float(cm)) if cm not in (None, "", 0, "0") else None
+                    except Exception: cm = None
+                    lnk = str(it.get("url") or it.get("@id") or u)
+                    kid = f"MerrJep:{(lnk.rsplit('/', 1)[-1] or em)[:70]}"
+                    if kid in pare: continue
+                    pare.add(kid); gjetur += 1
+                    dalja.append(dict(dyqani="MerrJep (njoftime)", id=kid, emri=em, kategoria=fjala.replace("-", " "),
+                                      cmimi=cm, cmimi_rregullt=None, monedha=("EUR" if mon == "EUR" else "ALL"),
+                                      stok=True, sasia=None, kodi="", link=lnk))
+                if gjetur == 0: break
+                time.sleep(1)
+    if not dalja: raise RuntimeError("MerrJep nuk ktheu asnjë njoftim")
+    return dalja
+
+def provo_radhazi(*lexuesit):
+    """Provon disa lexues; kthen të parin që jep produkte. Mban gabimin e fundit."""
+    def fn():
+        gab = None
+        for l in lexuesit:
+            try:
+                r = l()
+                if r: return r
+            except Exception as e:
+                gab = e
+        raise gab or RuntimeError("asnjë lexues nuk dha produkte")
+    return fn
+
+
 def lexo(path, default):
     try:
         with open(path, encoding="utf-8") as f: return json.load(f)
@@ -548,7 +728,25 @@ def main():
         ("Gjirafa50", gjirafa50), ("Planet Computers", planet),
         ("Digital Albania", lambda: shopify("Digital Albania", "https://digialbania.com")),
         ("Blingu", lambda: shopify("Blingu", "https://blingu.al", filtro=True)),
-        ("Foleja", foleja)]
+        ("Foleja", foleja),
+        # Shopify
+        ("Albi Computers", lambda: shopify("Albi Computers", "https://albicomputers.al", filtro=True)),
+        # Lexuesi universal (sitemap + JSON-LD) — punon me çdo platformë
+        ("Aladini", lambda: gjenerik("Aladini", "https://aladini.al", maksimumi=900)),
+        ("Tana", lambda: gjenerik("Tana", "https://www.tana.al", maksimumi=600)),
+        ("SuperMart", lambda: gjenerik("SuperMart", "https://supermart.al", maksimumi=600)),
+        ("Europrinty", lambda: gjenerik("Europrinty", "https://europrinty.net", maksimumi=600)),
+        ("Alba Toner", lambda: gjenerik("Alba Toner", "https://albatoner.al", maksimumi=900)),
+        ("Office Solution", provo_radhazi(officesolution, lambda: gjenerik("Office Solution", "https://officesolution.al", maksimumi=700))),
+        ("Neptun", provo_radhazi(neptun, lambda: gjenerik("Neptun", "https://www.neptun.al", maksimumi=600))),
+        ("Infosoft Office", provo_radhazi(infosoft, lambda: gjenerik("Infosoft Office", "https://shop.infosoftoffice.al", maksimumi=600))),
+        ("Universal", lambda: gjenerik("Universal", "https://universal.al", maksimumi=500)),
+        ("Megatek", lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500)),
+        ("Teknologji.al", lambda: gjenerik("Teknologji.al", "https://teknologji.al", maksimumi=500)),
+        ("Printing Opportunity", lambda: gjenerik("Printing Opportunity", "https://printingopportunity.al", maksimumi=400)),
+        ("Dyqan Taxi", lambda: gjenerik("Dyqan Taxi", "https://dyqan.taxi", maksimumi=700)),
+        # Njoftime (jo dyqan) — çmime nga përdoruesit
+        ("MerrJep (njoftime)", merrjep)]
     # Universal dhe Infosoft Office nuk lejojnë lidhje nga serverat e GitHub-it (403 / s'përgjigjen).
     te_reja, dyqane_ok, gabime = {}, set(), []
     import concurrent.futures as cf
