@@ -283,10 +283,40 @@ function perp(t){ // kthen funksion që kontrollon nëse produkti përmban fjal�
   }
   const rx=new RegExp('(^|[^a-z0-9])'+rxE(t));return p=>rx.test(p.n); // fjalë: duhet të fillojë me këtë
 }
+// Një toner HP ka dy emra: CF259A = 59A, CE285A = 85A, Q2612A = 12A.
+// Rregulli: shkronjat në fillim + shifrat; emri i shkurtër janë dy shifrat e fundit + shkronja.
+function emriShkurterHP(t){
+  const m=t.match(/^(cf|ce|cb|q)(\d{3,4})([axy])$/i);
+  if(!m)return null;
+  return m[2].slice(-2)+m[3];
+}
+const NGJYRAT={
+  'ngjyra':['cyan','magenta','yellow','color','colour','kolor','ciano','tricolor','me ngjyra'],
+  'ngjyre':['ngjyr','cyan','magenta','yellow','color','colour','kolor'],
+  'zeze':['zez','black','\u0062k','mono'], 'zi':['zez','black','\u0062k','mono'],
+  'bardhezi':['zez','black','mono','monochrome']
+};
+// Varianet e një fjale kërkimi: emri tjetër i tonerit, kodi i bojës për atë printer, sinonimet e ngjyrës.
+function variantet(t){
+  const v=[t];
+  const hp=emriShkurterHP(t);   // trajtohet veçmas më poshtë: kërkon edhe fjalën "hp"
+  if(NGJYRAT[t])v.push(...NGJYRAT[t]);
+  if(typeof MODELI_NE_KOD!=='undefined')
+    for(const [rx,kodet] of MODELI_NE_KOD)
+      if(rx.test(t))for(const k of kodet)v.push(norm(k));
+  return [...new Set(v)];
+}
 function gjej(q){
   const tk=norm(q).split(/\s+/).filter(Boolean);
   if(!tk.length)return P;
-  const fs=tk.map(perp);
+  const fHP=perp('hp');
+  const fs=tk.map(t=>{
+    const vs=variantet(t).map(perp);
+    const hp=emriShkurterHP(t);
+    // "59A" vlen vetëm te një produkt HP — ndryshe kap "12A" të ndërprerësave
+    if(hp){const fh=perp(hp); vs.push(p=>fh(p)&&fHP(p));}
+    return vs.length===1?vs[0]:(p=>vs.some(f=>f(p)));
+  });
   return P.filter(p=>fs.every(f=>f(p)));
 }
 function kerko(){
