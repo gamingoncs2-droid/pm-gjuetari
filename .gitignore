@@ -1,5 +1,2 @@
-app_*.csv
-duke_punuar.lock
-ditari.txt
 __pycache__/
-config.json
+*.pyc
