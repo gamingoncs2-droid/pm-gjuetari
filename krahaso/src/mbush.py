@@ -72,12 +72,43 @@ def main():
         did = db.execute("SELECT id FROM dega WHERE biznesi_id=? ORDER BY id DESC LIMIT 1", (bid,)).fetchone()[0]
         nd[emri] = (bid, did)
 
+    # --- kategoritë kryesore (prindërit) dhe ku bie secila nënkategori ---
+    KRYESORET = [
+        ("Supermarkete", "🛒"), ("Elektronikë", "💻"), ("Veshje & Këpucë", "👕"),
+        ("Mobilie & Shtëpi", "🛋️"), ("Ndërtim & Vegla", "🔨"), ("Automjete", "🚗"),
+        ("Sport & Hobi", "⚽"), ("Produkte për Fëmijë", "🧸"), ("Farmaci & Kujdes Personal", "💊"),
+        ("Tjetër", "📦"),
+    ]
+    NEN_TE = {
+        "Supermarkete": ["Bakalli","Fruta & Perime","Mish & Peshk","Bulmet & Vezë","Bukë & Furrë",
+                         "Ëmbëlsira & Snacks","Pije joalkoolike","Pije alkoolike","Kafe & Çaj","Të ngrira",
+                         "Higjenë & Pastrim","Detergjentë & Pastrues","Duhan & Cigare"],
+        "Elektronikë": ["Toner/Bojë","Printer","Printer 3D & Filament","Skaner","POS & Barkod","Laptop",
+                        "Aksesorë laptopi","Kompjuter","Monitor","Komponentë PC","Kartë grafike","SSD","RAM",
+                        "HDD","Rrjet","Kabllo & Adaptorë","Tastierë & Maus","Kufje & Audio","Kamera web",
+                        "Kamera sigurie","Telefon & Tablet","TV & Audio","Gaming","Software","Foto & Video",
+                        "UPS & Rrymë","Karikues laptopi","Bateri laptopi","Projektor","USB & Memorie"],
+        "Mobilie & Shtëpi": ["Elektroshtëpiake","Lavatriçe & Tharëse","Enë & Kuzhinë","Mbajtëse & Stenda"],
+        "Produkte për Fëmijë": ["Bebe"],
+        "Farmaci & Kujdes Personal": ["Kujdes personal"],
+        "Sport & Hobi": ["Kafshë shtëpiake"],
+    }
+    PRINDI = {nen: kry for kry, lista in NEN_TE.items() for nen in lista}
+
+    nkry = {}
+    for i, (emri, ik) in enumerate(KRYESORET):
+        db.execute("""INSERT OR IGNORE INTO kategoria(emri,slug,shtegu,niveli,ikona,renditja)
+                      VALUES(?,?,?,1,?,?)""", (emri, slug(emri), slug(emri), ik, i))
+        nkry[emri] = db.execute("SELECT id FROM kategoria WHERE slug=?", (slug(emri),)).fetchone()[0]
+
     # --- kategoritë ---
     nk = {}
     for p in rreshta:
         k = p.get("lloji") or "Tjetër"
         if k in nk: continue
-        db.execute("INSERT OR IGNORE INTO kategoria(emri,slug,shtegu,niveli) VALUES(?,?,?,1)", (k, slug(k), slug(k)))
+        kry = PRINDI.get(k, "Tjetër")
+        db.execute("""INSERT OR IGNORE INTO kategoria(emri,slug,shtegu,niveli,prindi_id)
+                      VALUES(?,?,?,2,?)""", (k, slug(k), f"{slug(kry)}/{slug(k)}", nkry[kry]))
         nk[k] = db.execute("SELECT id FROM kategoria WHERE slug=?", (slug(k),)).fetchone()[0]
 
     # --- markat, produktet, ofertat ---
@@ -127,7 +158,17 @@ def main():
         if isinstance(cm, (int, float)) and p.get("monedha") == "EUR": cm = round(cm * 91)
         cp = p.get("cmimi_rregullt")
         if isinstance(cp, (int, float)) and p.get("monedha") == "EUR": cp = round(cp * 91)
-        zb = round((cp - cm) / cp * 100) if (cm and cp and cp > cm) else None
+        # Ulja pranohet vetëm kur është e besueshme. Një "nga 3.911.000 në 39.100"
+        # s'është ofertë — është gabim presjeje te dyqani.
+        zb = None
+        if cm and cp and cp > cm:
+            z = round((cp - cm) / cp * 100)
+            raporti = cp / cm
+            dyshim = z >= 80 or raporti >= 5 or abs(raporti - 10) < 0.5 or abs(raporti - 100) < 5
+            if dyshim:
+                cp = None            # s'e ruajmë si çmim të mëparshëm, se s'i besojmë
+            else:
+                zb = z
         stoku = "ne_stok" if p.get("stok") is True else ("pa_stok" if p.get("stok") is False else "i_panjohur")
         try:
             db.execute("""INSERT INTO oferta(produkti_id,biznesi_id,dega_id,emri_te_dyqani,kodi_te_dyqani,
