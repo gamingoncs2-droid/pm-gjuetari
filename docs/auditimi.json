@@ -1,0 +1,444 @@
+{
+ "dyqanet": [
+  {
+   "dyqani": "Computer Pro",
+   "faqja": "https://computerpro.al",
+   "woo": 1544,
+   "sitemap": 5759,
+   "ka_vertet": 5759,
+   "kemi": 1544,
+   "mungon": 4215
+  },
+  {
+   "dyqani": "Globe",
+   "faqja": "https://globe.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": 5007,
+   "ka_vertet": 5007,
+   "kemi": 1479,
+   "mungon": 3528
+  },
+  {
+   "dyqani": "B2B Kancelari",
+   "faqja": "https://b2bkancelari.com",
+   "woo": null,
+   "shopify": 3130,
+   "sitemap": null,
+   "ka_vertet": 3130,
+   "kemi": 330,
+   "mungon": 2800
+  },
+  {
+   "dyqani": "Pazaro",
+   "faqja": "https://pazaro.al",
+   "woo": 1791,
+   "sitemap": null,
+   "ka_vertet": 1791,
+   "kemi": 0,
+   "mungon": 1791
+  },
+  {
+   "dyqani": "German Computers",
+   "faqja": "https://www.germancomputers.al",
+   "woo": 956,
+   "sitemap": 1689,
+   "ka_vertet": 1689,
+   "kemi": 959,
+   "mungon": 730
+  },
+  {
+   "dyqani": "Albi Computers",
+   "faqja": "https://albicomputers.al",
+   "woo": null,
+   "shopify": 1080,
+   "sitemap": null,
+   "ka_vertet": 1080,
+   "kemi": 503,
+   "mungon": 577
+  },
+  {
+   "dyqani": "CCC Copier Computer Center",
+   "faqja": "https://www.ccc.al",
+   "woo": 556,
+   "sitemap": 1114,
+   "ka_vertet": 1114,
+   "kemi": 556,
+   "mungon": 558
+  },
+  {
+   "dyqani": "Kapidani",
+   "faqja": "https://kapidani.com",
+   "woo": 519,
+   "sitemap": 1041,
+   "ka_vertet": 1041,
+   "kemi": 519,
+   "mungon": 522
+  },
+  {
+   "dyqani": "GoTech",
+   "faqja": "https://gotech.al",
+   "woo": 1894,
+   "sitemap": 2397,
+   "ka_vertet": 2397,
+   "kemi": 1894,
+   "mungon": 503
+  },
+  {
+   "dyqani": "CCS",
+   "faqja": "https://ccs.al",
+   "woo": 108,
+   "sitemap": 436,
+   "ka_vertet": 436,
+   "kemi": 108,
+   "mungon": 328
+  },
+  {
+   "dyqani": "Blingu",
+   "faqja": "https://blingu.al",
+   "woo": null,
+   "shopify": 589,
+   "sitemap": null,
+   "ka_vertet": 589,
+   "kemi": 334,
+   "mungon": 255
+  },
+  {
+   "dyqani": "R&R Tech (CRS)",
+   "faqja": "https://crs.al",
+   "woo": 3027,
+   "sitemap": 3232,
+   "ka_vertet": 3232,
+   "kemi": 3027,
+   "mungon": 205
+  },
+  {
+   "dyqani": "XitoShop",
+   "faqja": "https://xitoshop.com",
+   "woo": null,
+   "shopify": 1114,
+   "sitemap": null,
+   "ka_vertet": 1114,
+   "kemi": 989,
+   "mungon": 125
+  },
+  {
+   "dyqani": "Fredi Computers",
+   "faqja": "https://fredicomputers.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": 64,
+   "ka_vertet": 64,
+   "kemi": 2,
+   "mungon": 62
+  },
+  {
+   "dyqani": "A&A Albcanon",
+   "faqja": "https://store.albcanon.com",
+   "woo": 2086,
+   "sitemap": 2088,
+   "ka_vertet": 2088,
+   "kemi": 2086,
+   "mungon": 2
+  },
+  {
+   "dyqani": "Futura Tech",
+   "faqja": "https://futuratech.al",
+   "woo": 409,
+   "sitemap": 411,
+   "ka_vertet": 411,
+   "kemi": 409,
+   "mungon": 2
+  },
+  {
+   "dyqani": "PC Store",
+   "faqja": "https://shop.pcstore.al",
+   "woo": 1305,
+   "sitemap": 1307,
+   "ka_vertet": 1307,
+   "kemi": 1305,
+   "mungon": 2
+  },
+  {
+   "dyqani": "American Computers",
+   "faqja": "https://american-pc.com",
+   "woo": 1121,
+   "sitemap": null,
+   "ka_vertet": 1121,
+   "kemi": 1120,
+   "mungon": 1
+  },
+  {
+   "dyqani": "Euro Office",
+   "faqja": "https://eurooffice.al",
+   "woo": 1541,
+   "sitemap": 1542,
+   "ka_vertet": 1542,
+   "kemi": 1541,
+   "mungon": 1
+  },
+  {
+   "dyqani": "Shpresa",
+   "faqja": "https://shpresa.al",
+   "woo": 3945,
+   "sitemap": 3946,
+   "ka_vertet": 3946,
+   "kemi": 3945,
+   "mungon": 1
+  },
+  {
+   "dyqani": "Aksesore.al",
+   "faqja": "https://aksesore.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 3,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Aladini",
+   "faqja": "https://aladini.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 0,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Alba Toner",
+   "faqja": "https://albatoner.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 0,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Big Market",
+   "faqja": null,
+   "ka_vertet": null,
+   "kemi": 23,
+   "mungon": 0
+  },
+  {
+   "dyqani": "CCS Office",
+   "faqja": "https://ccsoffice.al",
+   "woo": 1018,
+   "sitemap": 1001,
+   "ka_vertet": 1018,
+   "kemi": 1018,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Computer Shop Albania",
+   "faqja": null,
+   "ka_vertet": null,
+   "kemi": 56,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Conad",
+   "faqja": null,
+   "ka_vertet": null,
+   "kemi": 217,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Digital Albania",
+   "faqja": "https://digialbania.com",
+   "woo": null,
+   "shopify": 1188,
+   "sitemap": null,
+   "ka_vertet": 1188,
+   "kemi": 1188,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Europrinty",
+   "faqja": null,
+   "ka_vertet": null,
+   "kemi": 8,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Foleja",
+   "faqja": "https://foleja.com",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 4525,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Genis Computers",
+   "faqja": "https://genispc.al",
+   "woo": 182,
+   "sitemap": 182,
+   "ka_vertet": 182,
+   "kemi": 182,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Gjirafa50",
+   "faqja": "https://gjirafa50.com",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 10016,
+   "mungon": 0
+  },
+  {
+   "dyqani": "GjirafaMall",
+   "faqja": "https://gjirafamall.com",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 7334,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Hapesira Computers",
+   "faqja": "https://hapesira-computers.com",
+   "woo": 84,
+   "sitemap": null,
+   "ka_vertet": 84,
+   "kemi": 84,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Infosoft Office",
+   "faqja": "https://shop.infosoftoffice.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 0,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Marketiim",
+   "faqja": null,
+   "ka_vertet": null,
+   "kemi": 18,
+   "mungon": 0
+  },
+  {
+   "dyqani": "MerrJep (njoftime)",
+   "faqja": null,
+   "ka_vertet": null,
+   "kemi": 837,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Neptun",
+   "faqja": "https://www.neptun.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 0,
+   "mungon": 0
+  },
+  {
+   "dyqani": "NetShop Maren",
+   "faqja": "https://netshopmaren.al",
+   "woo": 112,
+   "sitemap": 112,
+   "ka_vertet": 112,
+   "kemi": 112,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Office Solution",
+   "faqja": "https://officesolution.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 0,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Ozone",
+   "faqja": "https://ozone.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 0,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Planet Computers",
+   "faqja": "https://www.planetcomputers.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 1161,
+   "mungon": 0
+  },
+  {
+   "dyqani": "ShitBlej",
+   "faqja": "https://shitblej.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 28,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Spar",
+   "faqja": null,
+   "ka_vertet": null,
+   "kemi": 3510,
+   "mungon": 0
+  },
+  {
+   "dyqani": "SuperMart",
+   "faqja": "https://supermart.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 0,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Tana",
+   "faqja": "https://www.tana.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 317,
+   "mungon": 0
+  },
+  {
+   "dyqani": "Toner & Toner",
+   "faqja": "https://tonerandtoner.al",
+   "woo": null,
+   "shopify": null,
+   "sitemap": null,
+   "ka_vertet": null,
+   "kemi": 5891,
+   "mungon": 0
+  },
+  {
+   "dyqani": "iStore",
+   "faqja": "https://istore.al",
+   "woo": 132,
+   "sitemap": null,
+   "ka_vertet": 132,
+   "kemi": 132,
+   "mungon": 0
+  }
+ ]
+}
