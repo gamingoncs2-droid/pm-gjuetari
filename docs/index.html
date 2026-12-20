@@ -141,23 +141,23 @@ select.sel{border:1px solid var(--line);background:#fff;border-radius:999px;padd
 .shop{display:block}
 #ksb{display:none}
 .sbx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.sbx h4{margin:0 0 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.sbx h4{margin:0 0 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
 .kat{display:flex;flex-direction:column;gap:2px;max-height:340px;overflow:auto}
 .kat button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;
   background:none;border:0;border-radius:9px;padding:7px 9px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
 .kat button:hover{background:#f1f5f9}
-.kat button.on{background:var(--brand);color:#fff;font-weight:600}
+.kat button.on{background:var(--acc);color:#fff;font-weight:600}
 .kat button span{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums}
 .cm{display:flex;gap:8px;align-items:center}
 .cm input{width:100%;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13.5px}
 .dq{display:flex;flex-direction:column;gap:1px;max-height:260px;overflow:auto}
 .dq label{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;font-size:13.5px;cursor:pointer}
 .dq label:hover{background:#f1f5f9}
-.dq input{accent-color:var(--brand);flex:none}
-.dq label span{margin-left:auto;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.dq input{accent-color:var(--acc);flex:none}
+.dq label span{margin-left:auto;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
 .pastro{width:100%;margin-top:10px;padding:9px;border:1px solid var(--line);background:#fff;border-radius:10px;
-  font:inherit;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
-.pastro:hover{border-color:var(--brand);color:var(--brand)}
+  font:inherit;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+.pastro:hover{border-color:var(--acc);color:var(--acc)}
 .sfilt{display:none}
 @media(min-width:1000px){
   .shop{display:grid;grid-template-columns:268px minmax(0,1fr);gap:18px;align-items:start}
@@ -168,6 +168,75 @@ select.sel{border:1px solid var(--line);background:#fff;border-radius:999px;padd
   .it .pr{font-size:19px}
   .sfilt{display:inline-flex}
 }
+
+/* ================= PAMJE E RE: dyqan, telefoni i pari ================= */
+:root{--rad:16px}
+.top{padding:10px 12px 8px}
+/* ne telefon: titulli siper, numrat ne rreshtin e vet — jo te mbivendosur */
+@media(max-width:620px){
+  .hdr .row1{flex-wrap:wrap;row-gap:2px}
+  .hdr .brand{font-size:15.5px}
+  .upd{margin-left:0;width:100%;text-align:left;font-size:11px;white-space:normal}
+}
+
+/* ---- shiriti i veglave: filtra + renditje ---- */
+.tools{position:sticky;top:0;z-index:20;display:flex;gap:7px;align-items:center;flex-wrap:nowrap;
+  padding:8px 0;background:var(--bg);margin-bottom:4px}
+.tools select{flex:1 1 auto;min-width:0;padding:9px 8px;border:1px solid var(--line);border-radius:11px;
+  background:#fff;font:inherit;font-size:12.5px;font-weight:600}
+.tools .fbtn{flex:0 0 auto;padding:9px 11px;font-size:12.5px}
+.fbtn{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid var(--line);
+  background:#fff;border-radius:11px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+.fbtn.aktiv{background:var(--acc);border-color:var(--acc);color:#fff}
+.fbtn b{min-width:18px;height:18px;display:inline-grid;place-items:center;border-radius:9px;
+  background:var(--acc);color:#fff;font-size:10.5px;margin-left:2px}
+.fbtn.aktiv b{background:#fff;color:var(--acc)}
+.nres{font-size:12px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---- rrjeti i produkteve: 2 kolona ne telefon ---- */
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.it{display:flex;flex-direction:column;align-items:stretch;gap:0;background:#fff;border:1px solid var(--line);
+  border-radius:var(--rad);padding:12px;box-shadow:var(--sh);text-decoration:none;color:inherit;
+  transition:transform .12s ease,box-shadow .12s ease}
+.it:active{transform:scale(.985)}
+.it .nm{font-size:13px;line-height:1.35;font-weight:600;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.4em}
+.it .meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.it .r{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:7px}
+.it .pr{font-size:18px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.it .old{font-size:12px;color:var(--mut);text-decoration:line-through}
+.it .pill{font-size:10.5px;padding:3px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---- fleta e filtrave (telefon) ---- */
+.mbulesa{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .18s}
+.mbulesa.hap{opacity:1;pointer-events:auto}
+.fleta{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--bg);border-radius:22px 22px 0 0;
+  max-height:86vh;display:flex;flex-direction:column;transform:translateY(102%);transition:transform .22s cubic-bezier(.3,.8,.4,1);
+  padding-bottom:env(safe-area-inset-bottom)}
+.fleta.hap{transform:none}
+.fleta .kap{padding:12px 16px 8px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);background:#fff;
+  border-radius:22px 22px 0 0}
+.fleta .kap b{font-size:16px}
+.fleta .kap button{margin-left:auto;border:0;background:#f1f5f9;border-radius:50%;width:32px;height:32px;font-size:17px;cursor:pointer;color:var(--mut)}
+.fleta .trup{overflow:auto;padding:14px 16px 10px}
+.fleta .fund{padding:12px 16px;border-top:1px solid var(--line);background:#fff;display:flex;gap:10px}
+.fleta .fund button{flex:1;padding:13px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.fleta .fund .ap{border:1px solid var(--line);background:#fff;color:var(--mut)}
+.fleta .fund .ok{border:0;background:var(--acc);color:#fff}
+
+/* ---- navi poshte ---- */
+.nav button{padding:7px 2px 6px}
+.nav button i{font-size:19px}
+.nav button span{font-size:9.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
+
+@media(min-width:560px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){
+  .list{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .fbtn.vetem-telefon{display:none}
+  .top{padding:14px 16px 12px}
+  .nav button span{font-size:11px}
+}
+@media(min-width:1280px){.list{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}}
 </style>
 </head>
 <body>
@@ -307,31 +376,65 @@ function ndertoK(){
 }
 // filtra te rinj: dyqani dhe brezi i cmimit
 let fDyqan=new Set(), fMin=null, fMax=null;
-function ndertoShirit(){
-  const sb=$('#ksb'); if(!sb)return;
+const saFiltra=()=>fDyqan.size+(fMin!=null?1:0)+(fMax!=null?1:0)+(fTip>=0?1:0);
+
+// fleta e filtrave per telefon — e njejta permbajtje si shiriti anesor
+function hapFiltrat(){
+  let m=$('#mbul'), f=$('#fleta');
+  if(!m){
+    document.body.insertAdjacentHTML('beforeend',
+      `<div class="mbulesa" id="mbul"></div>
+       <div class="fleta" id="fleta">
+         <div class="kap"><b>Filtrat</b><button id="fmbyll" aria-label="Mbyll">×</button></div>
+         <div class="trup" id="ftrup"></div>
+         <div class="fund"><button class="ap" id="fpastro">Pastro</button><button class="ok" id="fshfaq">Shfaq</button></div>
+       </div>`);
+    m=$('#mbul'); f=$('#fleta');
+    const mbyll=()=>{m.classList.remove('hap');f.classList.remove('hap')};
+    m.onclick=mbyll; $('#fmbyll').onclick=mbyll; $('#fshfaq').onclick=mbyll;
+    $('#fpastro').onclick=()=>{fDyqan.clear();fMin=fMax=null;fTip=-1;fAuto=true;sa=40;kerko();hapFiltrat()};
+  }
+  $('#ftrup').innerHTML=permbajtjaFiltrave();
+  lidhFiltrat($('#ftrup'));
+  m.classList.add('hap'); f.classList.add('hap');
+}
+
+function numratFiltrave(){
   const nl={}, nd={};
-  P.forEach(p=>{ if(vetemUshqime&&!LLOJET_USHQIM.has(D.l[p.l]))return;
-                 if(!vetemUshqime&&LLOJET_USHQIM.has(D.l[p.l]))return;
+  P.forEach(p=>{ const eshteUshqim=LLOJET_USHQIM.has(D.l[p.l]);
+                 if(vetemUshqime!==eshteUshqim)return;
                  nl[p.l]=(nl[p.l]||0)+1; nd[p.d]=(nd[p.d]||0)+1; });
-  const llojet=Object.entries(nl).sort((a,b)=>b[1]-a[1]);
-  const dyqanet=Object.entries(nd).sort((a,b)=>b[1]-a[1]);
-  sb.innerHTML=`
+  return [Object.entries(nl).sort((a,b)=>b[1]-a[1]), Object.entries(nd).sort((a,b)=>b[1]-a[1])];
+}
+
+function permbajtjaFiltrave(){
+  const [llojet,dyqanet]=numratFiltrave();
+  return `
     <div class="sbx"><h4>Kategoritë</h4><div class="kat">
       <button data-t="-1" class="${fTip<0?'on':''}">Të gjitha<span>${L2(llojet.reduce((a,[,n])=>a+n,0))}</span></button>
       ${llojet.map(([t,n])=>`<button data-t="${t}" class="${fTip==t?'on':''}">${esc(D.l[t])}<span>${L2(n)}</span></button>`).join('')}
     </div></div>
     <div class="sbx"><h4>Çmimi (lekë)</h4><div class="cm">
-      <input id="cmin" type="number" inputmode="numeric" placeholder="nga" value="${fMin??''}">
-      <input id="cmax" type="number" inputmode="numeric" placeholder="deri" value="${fMax??''}">
+      <input class="cmin" type="number" inputmode="numeric" placeholder="nga" value="${fMin??''}">
+      <input class="cmax" type="number" inputmode="numeric" placeholder="deri" value="${fMax??''}">
     </div></div>
     <div class="sbx"><h4>Dyqani</h4><div class="dq">
       ${dyqanet.map(([d,n])=>`<label><input type="checkbox" value="${d}" ${fDyqan.has(+d)?'checked':''}>${esc(D.d[d])}<span>${L2(n)}</span></label>`).join('')}
-    </div><button class="pastro">Pastro filtrat</button></div>`;
-  sb.querySelectorAll('.kat button').forEach(b=>b.onclick=()=>{fAuto=false;fTip=+b.dataset.t;sa=40;kerko();scrollTo(0,0)});
-  sb.querySelectorAll('.dq input').forEach(i=>i.onchange=()=>{
+    </div></div>`;
+}
+
+function lidhFiltrat(rr){
+  rr.querySelectorAll('.kat button').forEach(b=>b.onclick=()=>{fAuto=false;fTip=+b.dataset.t;sa=40;kerko();scrollTo(0,0)});
+  rr.querySelectorAll('.dq input').forEach(i=>i.onchange=()=>{
     i.checked?fDyqan.add(+i.value):fDyqan.delete(+i.value); sa=40; kerko()});
-  const vn=()=>{fMin=+$('#cmin').value||null; fMax=+$('#cmax').value||null; sa=40; kerko()};
-  $('#cmin').onchange=vn; $('#cmax').onchange=vn;
+  const vn=()=>{fMin=+rr.querySelector('.cmin').value||null; fMax=+rr.querySelector('.cmax').value||null; sa=40; kerko()};
+  rr.querySelector('.cmin').onchange=vn; rr.querySelector('.cmax').onchange=vn;
+}
+
+function ndertoShirit(){
+  const sb=$('#ksb'); if(!sb)return;
+  sb.innerHTML=permbajtjaFiltrave()+`<button class="pastro">Pastro filtrat</button>`;
+  lidhFiltrat(sb);
   sb.querySelector('.pastro').onclick=()=>{fDyqan.clear();fMin=fMax=null;fTip=-1;fAuto=true;sa=40;ndertoShirit();kerko()};
 }
 const L2=n=>Number(n).toLocaleString('de-DE');
@@ -412,10 +515,14 @@ function kerko(){
   bazë.sort(fRend=='c'?(a,b)=>a.c-b.c:fRend=='C'?(a,b)=>b.c-a.c:(a,b)=>a.d-b.d||a.c-b.c);
   const tipat=Object.entries(nl).sort((a,b)=>b[1]-a[1]);
   $('#kf').innerHTML=`<div class="chips">${q?`<button class="chip ${fTip<0?'on':''}" data-t="-1">Të gjitha<b>${(Object.values(nl).reduce((a,b)=>a+b,0)).toLocaleString('de-DE')}</b></button>`:''}${tipat.map(([t,n])=>`<button class="chip ${fTip==t?'on':''}" data-t="${t}">${IK[D.l[t]]||''} ${esc(D.l[t])}<b>${n.toLocaleString('de-DE')}</b></button>`).join('')}</div>
-   <div class="bar"><label class="tog"><input type="checkbox" id="fs" ${fStok?'checked':''}> Vetëm me stok</label>
-   <select class="sel" id="fr"><option value="c">Më i liri së pari</option><option value="C">Më i shtrenjti së pari</option><option value="d">Sipas dyqanit</option></select>
-   <span class="cnt">${bazë.length.toLocaleString('de-DE')} produkte${fStok&&!rs.length&&r.length?' (asnjë me stok — po shfaq të gjitha)':''}</span></div>`;
+   <div class="tools">
+     <button class="fbtn vetem-telefon ${saFiltra()?'aktiv':''}" id="fhap">⚙ Filtra${saFiltra()?`<b>${saFiltra()}</b>`:''}</button>
+     <select id="fr"><option value="c">Më i liri</option><option value="C">Më i shtrenjti</option><option value="d">Sipas dyqanit</option></select>
+     <label class="fbtn" style="gap:7px"><input type="checkbox" id="fs" ${fStok?'checked':''} style="accent-color:var(--acc)"> Stok</label>
+   </div>
+   <div style="display:flex;justify-content:flex-end;margin:-2px 0 8px"><span class="nres">${bazë.length.toLocaleString('de-DE')} produkte${fStok&&!rs.length&&r.length?' · asnjë me stok':''}</span></div>`;
   $('#fr').value=fRend;
+  if($('#fhap'))$('#fhap').onclick=hapFiltrat;
   $('#kf').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{fTip=+b.dataset.t;fAuto=false;sa=40;kerko()});
   $('#fs').onchange=e=>{fStok=e.target.checked;sa=40;kerko()};
   $('#fr').onchange=e=>{fRend=e.target.value;kerko()};
@@ -441,8 +548,9 @@ function kerko(){
   if($('#more'))$('#more').onclick=()=>{sa+=60;kerko()};
 }
 function kartela(p){
-  return `<a class="it" href="${esc(p.lk)}" target="_blank" rel="noopener"><div class="l"><div class="nm">${esc(p.emri)}</div>
-  <div class="meta"><span class="pill">${esc(D.d[p.d])}</span>${stk(p)}${p.o>p.c?`<span class="st sale">-${Math.round((p.o-p.c)/p.o*100)}%</span>`:''}</div></div>
+  return `<a class="it" href="${esc(p.lk)}" target="_blank" rel="noopener">
+  <div class="nm">${esc(p.emri)}</div>
+  <div class="meta"><span class="pill">${esc(D.d[p.d])}</span>${stk(p)}${p.o>p.c?`<span class="st sale">-${Math.round((p.o-p.c)/p.o*100)}%</span>`:''}</div>
   <div class="r"><div class="pr">${L(p.c)}</div>${p.o>p.c?`<div class="old">${L(p.o)}</div>`:''}</div></a>`;
 }
 function pastart(){
