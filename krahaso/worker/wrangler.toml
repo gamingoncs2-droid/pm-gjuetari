@@ -1,0 +1,11 @@
+name = "krahaso"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "krahaso"
+database_id = "VENDOS_ID_E_BAZES"
+
+[vars]
+FAQJA = "https://krahaso.al"
