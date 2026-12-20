@@ -127,7 +127,7 @@ def dergo_telegram(tekst: str, token: str | None = None, chat: str | None = None
 
 # ====================================================================== blloqet
 def bllok_tenderi(p, oferta, rezultat=None, vl=None, bom=None, dite: int | None = None,
-                  grafi=None, rfq: str = "") -> str:
+                  grafi=None, rfq: str = "", te_perjashtuar: dict | None = None) -> str:
     """Nje tender i vetem, i shkruar si keshille, jo si tabele."""
     objekti = p.objekti.strip().strip(THONJEZA).strip(" .,;:").strip(THONJEZA)
     r = [objekti[:88], f"{p.autoriteti.strip()[:50]}  ·  {afati(dite)}"]
@@ -180,8 +180,20 @@ def bllok_tenderi(p, oferta, rezultat=None, vl=None, bom=None, dite: int | None 
         kund = grafi.kunder_kujt(p.autoriteti, p.kategoria, n=2)
         if kund:
             r.append("")
-            r.append("Këtu kanë fituar: "
-                     + ", ".join(f"{e.strip()[:28]} ({n}×)" for e, n, _ in kund))
+            pjeset = []
+            bllokuar = []
+            for e, n, _ in kund:
+                emri = e.strip()[:28]
+                x = (te_perjashtuar or {}).get(e.strip())
+                if x:
+                    pjeset.append(f"{emri} ({n}×) ⛔")
+                    bllokuar.append(x)
+                else:
+                    pjeset.append(f"{emri} ({n}×)")
+            r.append("Këtu kanë fituar: " + ", ".join(pjeset))
+            for x in bllokuar[:1]:
+                r.append(f"⛔ Ky konkurrent është PËRJASHTUAR nga prokurimi "
+                         f"(vendimi i APP-së Nr.{x.nr}, {x.data}). Gara u lehtësua.")
 
     for f in getattr(rezultat, "flamuj", []) or []:
         r.append(f)
@@ -198,6 +210,24 @@ def bllok_skip(p, rezultat, dite: int | None = None) -> str:
     r = [objekti[:70], f"{p.autoriteti.strip()[:46]}  ·  {afati(dite)}"]
     for a in (rezultat.arsyet or [])[:2]:
         r.append(f"Pse u hoq: {a}")
+    return "\n".join(r)
+
+
+def bllok_perjashtimi(x, grafi=None) -> str:
+    """Nje operator i perjashtuar nga prokurimi publik."""
+    r = [f"{x.operatori or 'operator i panjohur'}" + (f"  ·  NIPT {x.nipt}" if x.nipt else "")]
+    r.append(f"Vendimi i APP-së Nr.{x.nr}, {x.data}"
+             + (f"  ·  përjashtim {x.periudha}" if x.periudha else ""))
+    if x.arsyeja:
+        r.append(f"Arsyeja: {x.arsyeja}")
+    if x.gjykata:
+        r.append(f"Në gjykatë: {x.gjykata}")
+    if grafi is not None and x.operatori:
+        from src.entity_graph.graph import normalizo
+        op = grafi.operatoret.get(normalizo(x.operatori))
+        if op:
+            r.append(f"Ka fituar {op.fitore} tendera në fushat tona.")
+    r.append("Lexuar me OCR nga dokumenti i skanuar — kontrollo vendimin para se ta përdorësh.")
     return "\n".join(r)
 
 
@@ -219,6 +249,9 @@ def bllok_permbledhja(t: dict) -> str:
         r.append(f"{t['pa_fond']} prej tyre pa fond të publikuar — ua llogarita vetë fondin.")
     if t.get("proxy", {}).get("COST_FLOOR_ONLY"):
         r.append(f"{t['proxy']['COST_FLOOR_ONLY']} s'patën as bazë krahasimi.")
+    if t.get("fitues_te_perjashtuar"):
+        r.append(f"{t['fitues_te_perjashtuar']} firma që kanë fituar tendera janë "
+                 "të përjashtuara nga prokurimi.")
     if t.get("skip"):
         r.append(f"{t['skip']} i hoqa vetë sepse s'ia vlejnë.")
     if t.get("spec", {}).get("RESTRICTED_SPEC"):

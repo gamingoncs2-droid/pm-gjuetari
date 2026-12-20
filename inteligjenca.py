@@ -23,6 +23,7 @@ from src.bom_parser import bom as bom_mod
 from src.classify import rules as rregullat
 from src.delta.tracker import Fotografi, krahaso, si_json
 from src.entity_graph.graph import Grafi
+from src.forensics import perjashtimet as perj_mod
 from src.ingest import app_source
 from src.ingest.kategorite import RENDI, kategoria
 from src.no_limit.proxy import Vleresuesi, permbledhje as permbledhje_proxy
@@ -107,6 +108,15 @@ def main() -> int:
     # ------------------------------------------------------------------ graf
     grafi = Grafi().ndert(tonat)
 
+    # ------------------------------------- operatoret e perjashtuar (APP/OCR)
+    try:
+        perjashtimet = perj_mod.mblidh(os.path.join(DATA, "vendime"),
+                                       nga_viti=sot.year - 2, maksimumi=5)
+        te_perjashtuar = perj_mod.lidh_me_fituesit(perjashtimet, te_gjitha)
+    except Exception as e:
+        log.warning("Përjashtimet nuk u lexuan: %s", e)
+        perjashtimet, te_perjashtuar = [], {}
+
     # ------------------------------------------------------------ cmimi/OAV
     modeli = Modeli(tonat, sot, cfg)
 
@@ -157,7 +167,7 @@ def main() -> int:
             rruga = rfq_mod.ruaj(rfq_mod.ndert(p, b, rez.kufiri, sot, kanale_lejuara=kanale), RFQ_DOSJA)
 
         teksti_bllokut = rap.bllok_tenderi(p, oferta, rezultat=rez, vl=vl, bom=b,
-                                           dite=dite, grafi=grafi, rfq=rruga)
+                                           dite=dite, grafi=grafi, rfq=rruga, te_perjashtuar=te_perjashtuar)
 
         # nje tender shkon ne NJE grup te vetem, sipas asaj qe duhet bere
         if rez.vendimi == "AUTO_SKIP":
@@ -185,6 +195,8 @@ def main() -> int:
         "kuota": sum(len(v) for v in kuotat.values()),
         "proxy": permbledhje_proxy([vleresimet[p.referenca] for p in te_hapura]),
         "skip": len(lene_menjane),
+        "perjashtime": len(perjashtimet),
+        "fitues_te_perjashtuar": len(te_perjashtuar),
         "spec": {k: sum(1 for b in bomet if b.klasa == k)
                  for k in ("OPEN_SPEC", "RESTRICTED_SPEC", "AMBIGUOUS_SPEC")},
         "mungesa": [
@@ -203,6 +215,11 @@ def main() -> int:
     r.shto("KUJDES — DIÇKA NDRYSHOI", [rap.bllok_ndryshimi(n) for n in te_renda[:6]])
     r.shto("PRIT ÇMIMIN E FURNITORIT", prit_cmimin[:5])
     r.shto("LËNË MËNJANË", lene_menjane[:6])
+    nga_viti = sot.year - 1
+    te_fundit = sorted((x for x in perjashtimet if x.viti >= nga_viti),
+                       key=lambda x: x.data.split(".")[::-1], reverse=True)
+    r.shto("OPERATORË TË PËRJASHTUAR NGA PROKURIMI",
+           [rap.bllok_perjashtimi(x, grafi) for x in te_fundit[:5]])
     r.shto("PËRMBLEDHJE", [rap.bllok_permbledhja(telemetri)])
 
     teksti = r.tekst()
