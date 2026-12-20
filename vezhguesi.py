@@ -14,8 +14,13 @@ DOCS = os.path.join(DIR, "docs")
 F_PROD = os.path.join(DOCS, "produktet.json")
 F_HIST = os.path.join(DOCS, "ndryshimet.json")
 TIRANE = timezone(timedelta(hours=1))
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-      "Accept": "text/html,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "sq-AL,sq;q=0.9,en;q=0.8"}
+# Identifikohemi si ç'jemi. Shtirja si Chrome pa asnjë shenjë tjetër shfletuesi
+# është pikërisht ajo që mbrojtjet e njohin si robot: prova e 20 dhjetorit nxori
+# 7 adresa ku emri i ndershëm kalon dhe i shtiruri jo (Pazaro, Andromeda, CCS
+# Office), dhe asnjë ku ndodh e kundërta. Pazaro na e mbyllte lidhjen fare.
+UA = {"User-Agent": "KRAHASO.AL/1.0 (krahasues çmimesh; +https://krahaso.al)",
+      "Accept": "text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.8",
+      "Accept-Language": "sq-AL,sq;q=0.9,en;q=0.8"}
 
 PRINTER_RX = re.compile(r"printer|printera|multifunksion(al)? (laser|inkjet|ngjyra|bardh|a4|a3)|mfp|ecotank|laserjet|deskjet|officejet|smart tank|i-sensys|pixma|"
                         r"workcentre|phaser|versalink|fotokopjuese|makin[eë] fotokop|plotter\b|skaner|scanner|"
@@ -1020,7 +1025,7 @@ def kategorite_me_shfletues(baza, maksimumi=60):
     with sync_playwright() as pw:
         b = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage",
                                      "--disable-http2", "--disable-quic"])
-        f = b.new_page(user_agent=UA["User-Agent"])
+        f = b.new_page()
         _pastro_faqen(f)
         try:
             try:
@@ -1149,7 +1154,7 @@ def me_shfletues(emri_dyqanit, baza, adresat=None, maksimumi=1200, pret=2500, fi
     with sync_playwright() as pw:
         b = pw.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage",
                                      "--disable-http2", "--disable-quic"])
-        faqja = b.new_page(user_agent=UA["User-Agent"], viewport={"width": 1400, "height": 1000})
+        faqja = b.new_page(viewport={"width": 1400, "height": 1000})
         _pastro_faqen(faqja)
         faqja.set_default_timeout(60000)
         for u in adresat:
