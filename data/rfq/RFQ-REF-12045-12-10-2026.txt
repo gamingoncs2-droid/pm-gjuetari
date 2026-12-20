@@ -12,12 +12,12 @@ ARTIKUJT
     Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 1.501.755 L
+  Oferta që planifikojmë: 1.500.426 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 1.069.709 L
+  Kosto maksimale e mallit në Tiranë (landed): 1.068.755 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 1.069.709 L
+    • Shqipëri / shumicë lokale: deri në 1.068.755 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali
