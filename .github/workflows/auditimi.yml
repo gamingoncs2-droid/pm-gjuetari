@@ -1,6 +1,8 @@
 name: Auditimi i katalogëve
 on:
   workflow_dispatch: {}
+  push:
+    paths: ["auditimi.py", ".github/workflows/auditimi.yml"]
 permissions:
   contents: write
 concurrency:
