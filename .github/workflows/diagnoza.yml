@@ -1,0 +1,24 @@
+name: Diagnozë — pse na refuzojnë
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ["diagnoza.py", ".github/workflows/diagnoza.yml"]
+permissions:
+  contents: write
+jobs:
+  provo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 diagnoza.py
+      - name: Ruaj
+        run: |
+          git config user.name "pm-gjuetari"
+          git config user.email "pm-gjuetari@users.noreply.github.com"
+          git add -A docs/diagnoza.json
+          git commit -qm "Diagnoza $(date +%d.%m.%Y-%H:%M)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q && break; sleep 5; done
