@@ -475,11 +475,24 @@ async function beAnalize(t,plan,d){
     +z.grupet.slice(0,12).map(g=>`<tr><td>${esc(g.emri)}</td><td>${g.dyqane}</td><td>${g.cmimMin?g.cmimMin.toLocaleString('de-DE')+' L':'—'}</td></tr>`).join('')
     +'</table></div>';
   d.innerHTML=h;
-  try{const x=await postAI('/analize',{q:t,shpjegim:plan.shpjegim,grupet:z.grupet.slice(0,70),permbledhje:z.permbledhje},35000);
-    const tx=esc(x.pergjigje||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+  let x=null;
+  try{x=await postAI('/analize',{q:t,shpjegim:plan.shpjegim,grupet:z.grupet.slice(0,70),permbledhje:z.permbledhje},35000)}
+  catch(e){x=null}
+  if(!x||!x.pergjigje){
+    // Worker-i i vjeter s'e njeh /analize — perdorim /pergjigje, qe eshte gjithmone aty.
+    const si=`Kjo është një ANALIZË TREGU, jo kërkim produkti. ${z.permbledhje.gjithsej} produkte, `
+      +`${z.permbledhje.modele} modele, ${z.permbledhje.dyqane} dyqane. Sipas markës: ${z.permbledhje.sipasMarkes}. `
+      +`Numri para emrit tregon sa dyqane të ndryshme e mbajnë atë model — sa më shumë dyqane, aq më shumë makina `
+      +`në qarkullim. Shkruaj analizë për pronarin e një servisi: cilat modele dominojnë, cilat segmente ndahen, `
+      +`ku ka boshllëk, dhe 2-3 gjëra konkrete për të porositur. Mos shpik asgjë jashtë listës.`;
+    const si2=z.grupet.slice(0,40).map(g=>({dyqani:g.dyqane+' dyqane',emri:g.emri,cmimi:g.cmimMin,stok:g.neStok>0}));
+    try{x=await postAI('/pergjigje',{q:t,shpjegim:si,produktet:si2},35000)}catch(e){x=null}
+  }
+  if(x&&x.pergjigje){
+    const tx=esc(x.pergjigje).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
     const el=d.querySelector('.ai');if(el)el.outerHTML=`<div style="margin:4px 0 8px">${tx}</div>`;
-    HIST.push({k:'b',t:x.pergjigje||''});
-  }catch(e){const el=d.querySelector('.ai');if(el)el.remove()}
+    HIST.push({k:'b',t:x.pergjigje});
+  }else{const el=d.querySelector('.ai');if(el)el.remove()}
   d.scrollIntoView({behavior:'smooth',block:'end'});
 }
 const RX_ANALIZE=/analiz|sa modele|cilet jane|cilat jane|cfare ka|c'ka tregu|tregu|me te shitur|me shume shiten|krahaso|permbledhje|statistik/;

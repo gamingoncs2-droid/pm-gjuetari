@@ -1,6 +1,7 @@
 name = "pm-pyet"
 main = "worker.js"
 compatibility_date = "2025-01-01"
+account_id = "71ba42d979a1d42c2d0b2818312f5cf3"
 
 [ai]
 binding = "AI"
