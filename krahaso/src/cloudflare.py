@@ -150,12 +150,7 @@ def main():
         print("   Worker-i nuk u vendos.")
         return 1
 
-    print("3) skema")
-    p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y",
-                 "--file", os.path.join(RRENJA, "db", "skema.sql"))
-    if p.returncode != 0:
-        print(p.stdout[-1500:], p.stderr[-1500:]); return 1
-
+    # Shtesat e kolonave duhen PARA skemës: skema krijon indekse mbi to.
     mig = os.path.join(RRENJA, "db", "migrime.sql")
     if os.path.exists(mig):
         for rresht in io.open(mig, encoding="utf-8"):
@@ -164,6 +159,12 @@ def main():
                 continue
             # dështimi këtu do të thotë "është bërë më parë" — vazhdo
             wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y", "--command", rresht)
+
+    print("3) skema")
+    p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y",
+                 "--file", os.path.join(RRENJA, "db", "skema.sql"))
+    if p.returncode != 0:
+        print(p.stdout[-1500:], p.stderr[-1500:]); return 1
 
     # Vetë-ndreqje: nëse tabela e kërkimit është e vjetra "contentless", fshirja
     # e rreshtave është e pamundur dhe ngarkimi ndalet. S'mbështetemi te një
