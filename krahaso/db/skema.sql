@@ -216,3 +216,53 @@ CREATE TABLE IF NOT EXISTS permbledhje (
 CREATE INDEX IF NOT EXISTS idx_prod_cmim ON produkti(cmimi_min);
 CREATE INDEX IF NOT EXISTS idx_prod_kat_cmim ON produkti(kategoria_id, cmimi_min);
 CREATE INDEX IF NOT EXISTS idx_prod_marka_cmim ON produkti(marka_id, cmimi_min);
+
+-- ===== Rrjetet sociale =====
+-- Postimet e dyqaneve në FB/Instagram/TikTok rrinë në KËTË bazë, si tabela të
+-- lidhura me biznesin — jo në një bazë të dytë. Një bazë e dytë do të thoshte
+-- dy vende për të njëjtin dyqan, dhe çdo pyetje e bashkuar me dorë.
+
+CREATE TABLE IF NOT EXISTS profili (
+  id          INTEGER PRIMARY KEY,
+  biznesi_id  INTEGER REFERENCES biznesi(id) ON DELETE CASCADE,
+  rrjeti      TEXT NOT NULL,        -- facebook | instagram | tiktok | youtube
+  emri        TEXT NOT NULL,        -- @emri ose ID-ja e faqes
+  adresa      TEXT,
+  ndjekes     INTEGER,
+  i_verifikuar INTEGER DEFAULT 0,   -- dyqani e ka lidhur vetë profilin
+  pare_me     TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE(rrjeti, emri)
+);
+
+CREATE TABLE IF NOT EXISTS postimi (
+  id          INTEGER PRIMARY KEY,
+  profili_id  INTEGER NOT NULL REFERENCES profili(id) ON DELETE CASCADE,
+  kodi        TEXT NOT NULL,        -- ID-ja e postimit te rrjeti
+  lloji       TEXT,                 -- postim | story | reel | video
+  teksti      TEXT,
+  foto        TEXT,
+  adresa      TEXT,
+  botuar_me   TEXT,
+  pelqime     INTEGER,
+  komente     INTEGER,
+  -- çmimi mund të vijë nga teksti, nga fotoja, ose nga komentet
+  cmimi       INTEGER,
+  nga_ku      TEXT,                 -- tekst | foto | koment
+  siguria     REAL,                 -- sa i besueshëm është leximi, 0–1
+  produkti_id INTEGER REFERENCES produkti(id) ON DELETE SET NULL,
+  pare_me     TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE(profili_id, kodi)
+);
+
+-- Kur e njëjta foto del te disa profile: kush e sjell dhe kush e rishet
+CREATE TABLE IF NOT EXISTS gjurma_fotos (
+  id          INTEGER PRIMARY KEY,
+  gjurma      TEXT NOT NULL,        -- shenja e figurës
+  postimi_id  INTEGER NOT NULL REFERENCES postimi(id) ON DELETE CASCADE,
+  UNIQUE(gjurma, postimi_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_post_profil ON postimi(profili_id, botuar_me);
+CREATE INDEX IF NOT EXISTS idx_post_produkt ON postimi(produkti_id);
+CREATE INDEX IF NOT EXISTS idx_gjurma ON gjurma_fotos(gjurma);
+CREATE INDEX IF NOT EXISTS idx_profil_biznes ON profili(biznesi_id);

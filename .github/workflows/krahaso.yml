@@ -69,11 +69,20 @@ jobs:
         working-directory: krahaso
         run: python3 -I src/ndryshimet.py krahaso.db gjendja.tsv.gz d1
 
-      - name: Ngarko te Cloudflare
+      - name: Ngarko të dhënat te Turso
+        working-directory: krahaso
+        env:
+          TURSO_URL: ${{ secrets.TURSO_URL }}
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+        run: python3 -I src/turso.py
+
+      - name: Vendos faqen te Cloudflare
         working-directory: krahaso
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TURSO_URL: ${{ secrets.TURSO_URL }}
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
         run: python3 -I src/cloudflare.py
 
       - name: Ruaj gjendjen

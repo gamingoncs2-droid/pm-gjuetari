@@ -143,6 +143,15 @@ def main():
     # Worker-i vendoset I PARI. Më parë vinte pas të dhënave, dhe kur kuota e
     # D1-së bllokonte ngarkimin, bllokohej edhe një ndreqje kodi që s'ka asnjë
     # lidhje me të dhënat — faqja mbetej me kodin e vjetër pa e ditur kush.
+    # Worker-i lexon nga Turso; sekretet i vendosim këtu, pa i shkruar askund
+    for emri_s in ("TURSO_URL", "TURSO_TOKEN"):
+        vlera = (os.environ.get(emri_s) or "").strip()
+        if vlera:
+            q = subprocess.run(WRANGLER + ["secret", "put", emri_s],
+                               cwd=os.path.join(RRENJA, "worker"),
+                               input=vlera, text=True, capture_output=True, env=mjedisi())
+            print(f"   sekreti {emri_s}: {'u vendos' if q.returncode == 0 else 'dështoi'}")
+
     print("2) Worker-i")
     p = wrangler("deploy", ku=os.path.join(RRENJA, "worker"))
     print((p.stdout + p.stderr)[-900:])
@@ -237,6 +246,11 @@ def main():
         print("   s'u bë dot:", (q.stdout + q.stderr)[-300:])
     else:
         print("   u shkruan")
+
+    if os.environ.get("TURSO_URL"):
+        print("4) të dhënat — i ngarkon Turso, jo D1")
+        print("GATI")
+        return 0
 
     print("4) të dhënat")
     copat = sorted(f for f in os.listdir(D1) if f.startswith("ndr-") and f.endswith(".sql"))

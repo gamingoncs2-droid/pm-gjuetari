@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Ngarkon bazën te Turso përmes API-t të tij HTTP.
+
+Pse Turso: kufijtë e Cloudflare D1-së falas janë DITORË — 100 mijë rreshta të
+shkruar dhe 5 milionë të lexuar në ditë. Mbushja jonë e parë do rreth 186 mijë
+rreshta përnjëherë, ndaj te D1 falas ajo nuk mbaron dot kurrë brenda një dite.
+Turso i ka kufijtë MUJORË: 10 milionë shkrime dhe 500 milionë lexime në muaj,
+dhe mund të shpenzohen të gjitha brenda një ore.
+
+Nuk përdor wrangler as bibliotekë të jashtme — vetëm urllib mbi API-n e Turso-s.
+Kërkon dy sekrete: TURSO_URL dhe TURSO_TOKEN.
+"""
+import json, os, sys, io, glob, gzip, urllib.request, urllib.error, time
+
+RRENJA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D1 = os.path.join(RRENJA, "d1")
+GJENDJA = os.path.join(RRENJA, "gjendja.tsv.gz")
+URL = (os.environ.get("TURSO_URL") or "").strip().rstrip("/")
+TOKEN = (os.environ.get("TURSO_TOKEN") or "").strip()
+PER_KERKESE = 40          # sa urdhra në një kërkesë
+
+
+def pipeline(urdhrat):
+    """Dërgon një varg urdhrash dhe kthen (ok, mesazhi i gabimit)."""
+    trupi = {"requests": [{"type": "execute", "stmt": {"sql": u}} for u in urdhrat]}
+    trupi["requests"].append({"type": "close"})
+    k = urllib.request.Request(
+        f"{URL}/v2/pipeline",
+        data=json.dumps(trupi).encode("utf-8"),
+        headers={"Authorization": f"Bearer {TOKEN}",
+                 "Content-Type": "application/json"},
+        method="POST")
+    try:
+        with urllib.request.urlopen(k, timeout=180) as p:
+            d = json.loads(p.read())
+        for r in d.get("results", []):
+            if r.get("type") == "error":
+                return False, str(r.get("error", {}).get("message"))[:300]
+        return True, ""
+    except urllib.error.HTTPError as e:
+        return False, f"HTTP {e.code}: {e.read()[:260].decode('utf-8', 'replace')}"
+    except Exception as e:
+        return False, f"{type(e).__name__}: {str(e)[:200]}"
+
+
+def ndaj(teksti):
+    """Ndan një skedar SQL në urdhra. Vlerat mund të përmbajnë ';', ndaj
+    numërohen thonjëzat përpara se rreshti të pranohet si i mbyllur."""
+    urdhra, tani, brenda = [], [], False
+    for rresht in teksti.splitlines():
+        if not rresht.strip():
+            continue
+        tani.append(rresht)
+        brenda ^= (rresht.count("'") - rresht.count("''") * 2) % 2 == 1
+        if not brenda and rresht.rstrip().endswith(";"):
+            urdhra.append("\n".join(tani)); tani = []
+    if tani:
+        urdhra.append("\n".join(tani))
+    return urdhra
+
+
+def shkri_gjendjen(rreshtat):
+    e = {}
+    if os.path.exists(GJENDJA):
+        with gzip.open(GJENDJA, "rt", encoding="utf-8") as f:
+            for rr in f:
+                p = rr.rstrip("\n").split("\t")
+                if len(p) == 3:
+                    e[(p[0], p[1])] = p[2]
+    for rr in rreshtat:
+        p = rr.rstrip("\n").split("\t")
+        if len(p) != 4:
+            continue
+        shenja, t, oid, g = p
+        if shenja == "+":
+            e[(t, oid)] = g
+        else:
+            e.pop((t, oid), None)
+    perkoh = GJENDJA + ".tmp"
+    with gzip.open(perkoh, "wt", encoding="utf-8", compresslevel=9) as f:
+        for (t, oid), g in e.items():
+            f.write(f"{t}\t{oid}\t{g}\n")
+    os.replace(perkoh, GJENDJA)
+
+
+def main():
+    if not URL or not TOKEN:
+        print("TURSO_URL ose TURSO_TOKEN s'janë vendosur — nuk ngarkohet asgjë.")
+        print("Vendosi te Settings → Secrets and variables → Actions.")
+        return 0
+
+    print("1) skema")
+    ok, gab = pipeline(ndaj(io.open(os.path.join(RRENJA, "db", "skema.sql"),
+                                   encoding="utf-8").read()))
+    if not ok:
+        print("   ", gab); return 1
+
+    copat = sorted(f for f in os.listdir(D1) if f.startswith("ndr-") and f.endswith(".sql"))
+    print(f"2) të dhënat — {len(copat)} copa")
+    ngarkuar = 0
+    for c in copat:
+        sql = os.path.join(D1, c)
+        urdhrat = ndaj(io.open(sql, encoding="utf-8").read())
+        mire = True
+        for i in range(0, len(urdhrat), PER_KERKESE):
+            ok, gab = pipeline(urdhrat[i:i + PER_KERKESE])
+            if not ok:
+                print(f"   ndalova te {c}: {gab}")
+                mire = False
+                break
+        if not mire:
+            break
+        gj = sql[:-4] + ".gjendje"
+        if os.path.exists(gj):
+            shkri_gjendjen(io.open(gj, encoding="utf-8").readlines())
+        ngarkuar += 1
+        if ngarkuar % 5 == 0 or ngarkuar == len(copat):
+            print(f"   {ngarkuar}/{len(copat)} copa")
+    print(f"   u ngarkuan {ngarkuar} nga {len(copat)}")
+    return 0 if ngarkuar == len(copat) else 1
+
+
+sys.exit(main())

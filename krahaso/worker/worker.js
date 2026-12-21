@@ -414,8 +414,61 @@ const JS_FAQES = `
 `;
 
 // ---------------- rrugët ----------------
+// ===== Turso =====
+// Kufijtë e D1-së falas janë ditorë (100 mijë shkrime, 5 milionë lexime).
+// Turso i ka mujorë, ndaj mbushja e parë hyn brenda. Ky përshtatës i jep
+// pjesës tjetër të kodit të njëjtën ndërfaqe si D1, që asgjë tjetër s'ndryshon.
+function tursoDB(url, token) {
+  const baza = String(url).replace(/\/+$/, "").replace(/^libsql:/, "https:");
+  async function kryej(sql, args) {
+    const arg = (args || []).map(v =>
+      v === null || v === undefined ? { type: "null", value: null }
+      : typeof v === "number"
+        ? (Number.isInteger(v) ? { type: "integer", value: String(v) }
+                               : { type: "float", value: v })
+        : { type: "text", value: String(v) });
+    const p = await fetch(`${baza}/v2/pipeline`, {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ requests: [
+        { type: "execute", stmt: { sql, args: arg } }, { type: "close" }] }),
+    });
+    if (!p.ok) throw new Error(`Turso HTTP ${p.status}`);
+    const d = await p.json();
+    const r = (d.results || [])[0];
+    if (!r || r.type === "error") throw new Error((r && r.error && r.error.message) || "Turso: gabim");
+    const res = r.response.result;
+    const emrat = (res.cols || []).map(c => c.name);
+    return (res.rows || []).map(rresht => {
+      const o = {};
+      rresht.forEach((qeliza, i) => {
+        o[emrat[i]] = qeliza.type === "null" ? null
+          : qeliza.type === "integer" ? Number(qeliza.value)
+          : qeliza.type === "float" ? Number(qeliza.value)
+          : qeliza.value;
+      });
+      return o;
+    });
+  }
+  return {
+    prepare(sql) {
+      let args = [];
+      const o = {
+        bind(...a) { args = a; return o; },
+        async all() { return { results: await kryej(sql, args) }; },
+        async first() { const r = await kryej(sql, args); return r[0] ?? null; },
+        async run() { await kryej(sql, args); return {}; },
+      };
+      return o;
+    },
+  };
+}
+
 export default {
   async fetch(kerkesa, env, ctx) {
+    if (env.TURSO_URL && env.TURSO_TOKEN && !env.__turso) {
+      env = { ...env, DB: tursoDB(env.TURSO_URL, env.TURSO_TOKEN), __turso: true };
+    }
     // Ruajtje në cache: pa të, çdo rifreskim i faqes e prek sërish bazën, dhe
     // kufiri falas i D1-së (5 milionë lexime në ditë) mbushet me pak dhjetëra
     // hapje. Faqja ndryshon vetëm kur lexohen dyqanet, ndaj 10 minuta janë pa dëm.
