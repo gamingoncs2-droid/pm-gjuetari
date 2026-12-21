@@ -1369,6 +1369,22 @@ def main():
 
     # Neptun dhe Office Solution nuk lejojnë lidhje nga serverat e GitHub-it (404/403), ndaj nuk janë aktive.
     burimet = [(e, (lambda e=e, b=b: woo(e, b))) for e, b in WOO] + [
+        # --- dyqane të reja (dhjetor 2026) ---
+        ("iBuy", lambda: woo("iBuy", "https://ibuy.al")),
+        ("Conad", lambda: woo("Conad", "https://conad.al")),
+        ("Bestseller", lambda: shopify("Bestseller", "https://bestseller.al")),
+        ("Aza Electronics", lambda: gjenerik("Aza Electronics", "https://www.azaelectronics.com",
+                                             maksimumi=8000, filtro=False)),
+        ("Shop Mania", lambda: gjenerik("Shop Mania", "https://shopmania.al",
+                                        maksimumi=8000, filtro=False)),
+        ("Maxi", lambda: gjenerik("Maxi", "https://maxi.al", maksimumi=6000, filtro=False)),
+        ("Dyqan Mix", provo_radhazi(lambda: woo("Dyqan Mix", "https://dyqanmix.com"),
+                                    lambda: gjenerik("Dyqan Mix", "https://dyqanmix.com",
+                                                     maksimumi=6000, filtro=False))),
+        ("Eco Market", lambda: gjenerik("Eco Market", "https://ecomarket.al",
+                                        maksimumi=6000, filtro=False)),
+        ("Big Market Online", lambda: gjenerik("Big Market Online", "https://bigmarket.al",
+                                               maksimumi=6000, filtro=False)),
         ("Globe", bashko(globe, lambda: gjenerik("Globe", "https://globe.al", maksimumi=15000, filtro=False))), ("GjirafaMall", gjirafamall), ("Toner & Toner", tonerandtoner),
         ("Gjirafa50", gjirafa50), ("Planet Computers", planet),
         ("Digital Albania", lambda: shopify("Digital Albania", "https://digialbania.com")),
