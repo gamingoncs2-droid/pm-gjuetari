@@ -1,0 +1,280 @@
+[
+ {
+  "domeni": "https://azaelectronics.com",
+  "hosti": "azaelectronics.com",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": "https://www.azaelectronics.com/sitemap.xml",
+  "gjendja": "vetëm faqja",
+  "shenim": "",
+  "kontakt": {
+   "email": [
+    "emri@shembull.com",
+    "info@azaelectronics.com"
+   ],
+   "instagram": [
+    "azaelectronics"
+   ],
+   "facebook": [
+    "azaelectronics"
+   ]
+  }
+ },
+ {
+  "domeni": "https://shopmania.al",
+  "hosti": "shopmania.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": "https://shopmania.al/sitemap.xml",
+  "gjendja": "vetëm faqja",
+  "shenim": "",
+  "kontakt": {
+   "telefon": [
+    "+355696000777"
+   ],
+   "instagram": [
+    "shopmania.al"
+   ],
+   "facebook": [
+    "shopmania.al"
+   ],
+   "tiktok": [
+    "shopmania.al"
+   ]
+  }
+ },
+ {
+  "domeni": "https://dyqanmix.com",
+  "hosti": "dyqanmix.com",
+  "platforma": "opencart",
+  "hyrja": "/index.php",
+  "produkte": null,
+  "sitemap": "/sitemap.xml",
+  "gjendja": "e hapur",
+  "shenim": "",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://ibuy.al",
+  "hosti": "ibuy.al",
+  "platforma": "woocommerce",
+  "hyrja": "/wp-json/wc/store/products",
+  "produkte": 3561,
+  "sitemap": "https://ibuy.al/sitemap.xml",
+  "gjendja": "e hapur",
+  "shenim": "",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://shikocmimin.al",
+  "hosti": "shikocmimin.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": null,
+  "gjendja": "e mbyllur",
+  "shenim": "HTTP 403 te /index.php?route=product/search&search=a",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://bestseller.al",
+  "hosti": "bestseller.al",
+  "platforma": "shopify",
+  "hyrja": "/products.json",
+  "produkte": 0,
+  "sitemap": "https://bestseller.al/sitemap.xml",
+  "gjendja": "e hapur",
+  "shenim": "HTTP 403 te /wp-json/wc/store/products?per_page=1",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://megateksa.com",
+  "hosti": "megateksa.com",
+  "platforma": "opencart",
+  "hyrja": "/index.php",
+  "produkte": null,
+  "sitemap": "https://www.megateksa.com/media/sitemap/megateksa_al.xml",
+  "gjendja": "e hapur",
+  "shenim": "",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://intersport.al",
+  "hosti": "intersport.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": null,
+  "gjendja": "s'u arrit",
+  "shenim": "URLError",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://sportvision.al",
+  "hosti": "sportvision.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": "https://www.sportvision.al/files/sitemap/ALB_al/sitemap.xml",
+  "gjendja": "vetëm faqja",
+  "shenim": "",
+  "kontakt": {
+   "email": [
+    "durres@sportvision.al",
+    "elbasan@sportvision.al",
+    "fier@sportvision.al"
+   ],
+   "telefon": [
+    "+355672066326",
+    "0697082544"
+   ],
+   "instagram": [
+    "sportvisionalbania"
+   ],
+   "facebook": [
+    "sportvisionalbania"
+   ]
+  }
+ },
+ {
+  "domeni": "https://ecomarket.al",
+  "hosti": "ecomarket.al",
+  "platforma": "opencart",
+  "hyrja": "/index.php",
+  "produkte": null,
+  "sitemap": "https://ecomarket.al/sitemap_index.xml",
+  "gjendja": "e hapur",
+  "shenim": "",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://conad.al",
+  "hosti": "conad.al",
+  "platforma": "woocommerce",
+  "hyrja": "/wp-json/wc/store/products",
+  "produkte": 217,
+  "sitemap": "https://www.conadalbania.al/wp-sitemap.xml",
+  "gjendja": "e hapur",
+  "shenim": "",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://bigmarket.al",
+  "hosti": "bigmarket.al",
+  "platforma": "opencart",
+  "hyrja": "/index.php",
+  "produkte": null,
+  "sitemap": "https://bigmarket.al/sitemap.xml",
+  "gjendja": "e hapur",
+  "shenim": "",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://teuta.al",
+  "hosti": "teuta.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": null,
+  "gjendja": "s'u arrit",
+  "shenim": "URLError",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://kristal.al",
+  "hosti": "kristal.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": null,
+  "gjendja": "s'u arrit",
+  "shenim": "URLError",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://maxi.al",
+  "hosti": "maxi.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": "https://maxi.al/sitemap.xml",
+  "gjendja": "vetëm faqja",
+  "shenim": "robots.txt e ndalon /api/products?output_format=JSON",
+  "kontakt": {
+   "email": [
+    "emri@shembull.com",
+    "info@maxi.al",
+    "info@maxtravel.al"
+   ],
+   "telefon": [
+    "066827764"
+   ],
+   "instagram": [
+    "maxtraveldream"
+   ],
+   "facebook": [
+    "maxtraveldream"
+   ],
+   "tiktok": [
+    "maxtravel"
+   ]
+  }
+ },
+ {
+  "domeni": "https://emarket.al",
+  "hosti": "emarket.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": null,
+  "gjendja": "s'u arrit",
+  "shenim": "URLError",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://vodafone.al",
+  "hosti": "vodafone.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": null,
+  "gjendja": "e mbyllur",
+  "shenim": "HTTP 403 te /index.php?route=product/search&search=a",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://onetelecom.al",
+  "hosti": "onetelecom.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": null,
+  "gjendja": "s'u arrit",
+  "shenim": "URLError",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://mobileri-elite.al",
+  "hosti": "mobileri-elite.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": null,
+  "gjendja": "s'u arrit",
+  "shenim": "URLError",
+  "kontakt": {}
+ },
+ {
+  "domeni": "https://neptun.al",
+  "hosti": "neptun.al",
+  "platforma": null,
+  "hyrja": null,
+  "produkte": null,
+  "sitemap": null,
+  "gjendja": "e mbyllur",
+  "shenim": "HTTP 404",
+  "kontakt": {}
+ }
+]
