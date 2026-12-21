@@ -127,6 +127,10 @@ CREATE TABLE IF NOT EXISTS oferta (
   burimi          TEXT NOT NULL,              -- vezhgues | api | csv | xml | biznesi
   pare_me         TEXT NOT NULL DEFAULT (datetime('now')),
   aktive          INTEGER NOT NULL DEFAULT 1,
+  -- Koha e LEXIMIT të fundit nga vëzhguesi. E ndarë nga 'pare_me' (hera e parë
+  -- që e pamë ofertën): faqja shkruante "lexuar" por tregonte 'pare_me', dhe
+  -- një çmim i parë para dy javësh dukej sikur ishte lexuar para dy javësh.
+  lexuar_me       TEXT,
   UNIQUE(biznesi_id, dega_id, kodi_te_dyqani, emri_te_dyqani)
 );
 CREATE INDEX IF NOT EXISTS idx_of_prod   ON oferta(produkti_id);

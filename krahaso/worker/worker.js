@@ -327,7 +327,7 @@ function koka(q = "") {
     ["/ofertat", "🏷️", "Oferta"], ["/historiku", "📈", "Histori Çmimesh"], ["/rreth-nesh", "ℹ️", "Rreth Nesh"]];
   return `<header class="krye"><div class="vija">
   <a class="logo" href="/">${SHENJA}
-    <span><b>KRAHASO<span>.AL</span></b><small>Një kërkim. Të gjitha dyqanet.</small></span></a>
+    <span><b>KRAHASO<span>.AL</span></b><small>Një kërkim. Dyqanet shqiptare bashkë.</small></span></a>
   <nav class="menu">${lidhje.map(([u, i, e]) => `<a href="${u}" data-rr="${u}">${i} ${e}</a>`).join("")}</nav>
   <div class="vegla"><button id="tema" title="Ndrysho pamjen" aria-label="Ndrysho pamjen">🌙</button></div>
 </div></header>`;
@@ -335,7 +335,7 @@ function koka(q = "") {
 
 const fundi = () => `<footer class="fund"><div class="vija">
   <a class="logo" href="/">${SHENJA}<span><b>KRAHASO<span>.AL</span></b>
-    <small>Një kërkim. Të gjitha dyqanet.</small></span></a>
+    <small>Një kërkim. Dyqanet shqiptare bashkë.</small></span></a>
   <div class="lidhje"><a href="/rreth-nesh">Rreth Nesh</a><a href="/rreth-nesh#privatesia">Politika e Privatësisë</a>
     <a href="/rreth-nesh#kushtet">Kushtet e Përdorimit</a><a href="/rreth-nesh#kontakt">Kontakt</a>
     <a href="/rreth-nesh#biznes">Për bizneset</a></div>
@@ -758,7 +758,7 @@ const kutiaLajmerimit = (slug = "") => `<div class="kuti"><div class="tit">🔔 
 const vlerat = () => `<div class="kuti"><div class="tit">⭐ Pse të zgjedhësh KRAHASO.AL?</div>
 <div class="trup"><div class="vlerat">
   <div class="vlera"><div class="ik">🚀</div><div class="em">Krahasim në një vend</div>
-    <div class="pe">Të gjitha dyqanet bashkë, pa i hapur një nga një.</div></div>
+    <div class="pe">Dyqanet që lexohen, bashkë në një faqe — pa i hapur një nga një.</div></div>
   <div class="vlera"><div class="ik">✅</div><div class="em">Çmime nga faqet e dyqaneve</div>
     <div class="pe">Lexohen disa herë në ditë nga faqet e tyre publike.</div></div>
   <div class="vlera"><div class="ik">🔔</div><div class="em">Njoftime për ulje</div>
@@ -849,7 +849,11 @@ function njeRreshtPerDyqan(of) {
 function bllokuKrahasimit(p, of) {
   const me = njeRreshtPerDyqan(of).slice(0, 4);
   if (!me.length) return "";
-  const liri = me[0];
+  // Më i liri duhet të jetë i blerë: një çmim nga një dyqan që vetë e thotë
+  // "pa stok" nuk është ofertë. Po s'pati asnjë në stok, tregohet dhe shënohet.
+  const neStok = me.filter(x => x.stoku !== "pa_stok");
+  const liri = neStok[0] || me[0];
+  const lirieShitur = !neStok.length;
   return `<div class="krah">
   <div class="info">${fotoja(p, "vogel")}<h3><a href="/p/${encodeURIComponent(p.slug)}">${esc(p.emri)}</a></h3>
     <div class="meta">${p.marka ? `<span class="shen">${esc(p.marka)}</span>` : ""}
@@ -862,9 +866,10 @@ function bllokuKrahasimit(p, of) {
     ${o.linku ? `<a class="shko" href="${esc(o.linku)}" rel="nofollow noopener" target="_blank">Shiko →</a>` : ""}
   </div>`).join("")}
 </div>
-<div class="shirit"><span class="ok">✔ Më i liri: ${L(liri.cmimi)} te ${esc(liri.dyqani)}</span>
+<div class="shirit"><span class="ok">✔ Më i liri: ${L(liri.cmimi)} te ${esc(liri.dyqani)}${
+    lirieShitur ? ' <span class="shen">pa stok</span>' : ""}</span>
   ${me.length > 1 ? `<span>· kursen ${L(me[me.length - 1].cmimi - liri.cmimi)}</span>` : ""}
-  <span style="margin-left:auto">🕒 lexuar ${esc(String(liri.pare_me || "").slice(0, 16))}</span></div>`;
+  <span style="margin-left:auto">🕒 lexuar ${esc(String(liri.lexuar_me || liri.pare_me || "").slice(0, 16))}</span></div>`;
 }
 
 // ---------------- faqet ----------------
@@ -983,7 +988,8 @@ async function produkti(env, baza, slug) {
     kanonik: `${baza}/p/${slug}`, trupi: `<div class="bosh"><span class="ik">🔍</span>Produkti nuk u gjet.</div>` });
   const of = await ofertatE(env, p.id);
   const me = of.filter(x => x.cmimi > 0);
-  const liri = me[0], shtrenjte = me[me.length - 1];
+  const neStokP = me.filter(x => x.stoku !== "pa_stok");
+  const liri = neStokP[0] || me[0], shtrenjte = me[me.length - 1];
   const hist = await env.DB.prepare(
     `SELECT h.cmimi, h.data FROM historia_cmimit h JOIN oferta o ON o.id = h.oferta_id
      WHERE o.produkti_id = ? ORDER BY h.data ASC`).bind(p.id).all();

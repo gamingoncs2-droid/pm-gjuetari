@@ -62,6 +62,9 @@ def cmimi_larg(db, pid, p):
     return c > mes * 4 or c * 4 < mes
 
 
+KOHA_E_LEXIMIT = None
+
+
 def main():
     nd = {}
     db = sqlite3.connect(BAZA)
@@ -69,6 +72,10 @@ def main():
                              encoding="utf-8").read())
     d = json.load(io.open(BURIMI, encoding="utf-8"))
     rreshta = d["produktet"]
+    # Ora kur vëzhguesi i lexoi vërtet dyqanet. Kjo shkon te 'lexuar_me' e çdo
+    # oferte, që faqja të mos e quajë "lexuar" datën kur e pa herën e parë.
+    global KOHA_E_LEXIMIT
+    KOHA_E_LEXIMIT = str(d.get("rifreskuar") or "")[:19] or None
 
     # --- bizneset dhe degët ---
     for p in rreshta:
@@ -192,9 +199,10 @@ def main():
         try:
             oid = nr("o", bid, did, p.get("kodi") or "", emri)
             db.execute("""INSERT INTO oferta(id,produkti_id,biznesi_id,dega_id,emri_te_dyqani,kodi_te_dyqani,
-                          cmimi,cmimi_para,zbritja,stoku,linku,burimi)
-                          VALUES(?,?,?,?,?,?,?,?,?,?,?,'vezhgues')""",
-                       (oid, pid, bid, did, emri, p.get("kodi"), cm, cp, zb, stoku, p.get("link")))
+                          cmimi,cmimi_para,zbritja,stoku,linku,burimi,lexuar_me)
+                          VALUES(?,?,?,?,?,?,?,?,?,?,?,'vezhgues',?)""",
+                       (oid, pid, bid, did, emri, p.get("kodi"), cm, cp, zb, stoku, p.get("link"),
+                        KOHA_E_LEXIMIT))
             nof += 1
             if cm:
                 db.execute("INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) VALUES(?,?,?)", (oid, cm, stoku))
