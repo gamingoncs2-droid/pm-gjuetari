@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="sq"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRAHASO.AL — krahaso çmimet e dyqaneve në Shqipëri</title>
+<meta name="description" content="Krahaso çmimet e 44 dyqaneve shqiptare.">
+<style>
+:root{--sfond:#070D1B;--siper:#101A30;--rrezja:#14213B;--vije:#263751;
+--tekst:#F8FAFC;--tekst2:#94A3B8;--kuqe:#FF3B30;--jeshile:#16C784}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sfond);color:var(--tekst);
+font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.kuti{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header{background:var(--siper);border-bottom:1px solid var(--vije);padding:12px 0}
+header .kuti{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.shenja{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+background:linear-gradient(140deg,#FF3B30,#C81E2B);font-size:21px}
+.emri{font-weight:900;font-size:21px;letter-spacing:-.02em}
+.emri span{color:#38D9FF}
+.nenemri{color:var(--tekst2);font-size:12px}
+.baner{margin:16px 0;border-radius:18px;overflow:hidden;line-height:0}
+.baner img{width:100%;height:auto;display:block}
+form.kerko{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px 6px 6px 14px;
+max-width:620px;margin:0 0 18px;box-shadow:0 14px 34px rgba(0,0,0,.34)}
+form.kerko input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;color:#0b1220}
+form.kerko button{border:0;border-radius:999px;background:linear-gradient(140deg,#FF2E25,#E01B22);
+color:#fff;font-weight:800;padding:12px 22px;cursor:pointer;white-space:nowrap}
+h2{font-size:19px;margin:26px 0 12px}
+.kategorite{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+.kat{background:var(--siper);border:1px solid var(--vije);border-radius:14px;padding:14px;
+text-align:center;text-decoration:none;color:var(--tekst)}
+.kat .ik{font-size:24px;display:block;margin-bottom:6px}
+.kat b{display:block;font-size:14px}
+.kat i{display:block;color:var(--tekst2);font-size:12px;font-style:normal;margin-top:3px}
+.ofertat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px}
+.of{background:var(--siper);border:1px solid var(--vije);border-radius:14px;padding:13px}
+.of .em{font-size:13.5px;line-height:1.35;min-height:54px}
+.of .cm{margin-top:8px}
+.of s{color:var(--tekst2);font-size:12.5px}
+.of b{color:var(--jeshile);font-size:17px;margin-left:6px}
+.of .zb{background:var(--kuqe);border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:800}
+.of .dq{color:var(--tekst2);font-size:12px;margin-top:5px}
+#rez{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:11px}
+.pr{background:var(--siper);border:1px solid var(--vije);border-radius:14px;padding:13px}
+.pr a{color:var(--tekst);text-decoration:none;font-size:13.5px;line-height:1.35}
+.pr .c{color:var(--jeshile);font-weight:800;font-size:16px;margin-top:7px}
+.pr .d{color:var(--tekst2);font-size:12px}
+.njoftim{background:#1b2a1f;border:1px solid #2f5a3a;border-radius:12px;padding:11px 14px;
+margin:14px 0;font-size:13.5px;color:#b9f6ca}
+footer{margin-top:34px;padding:20px 0;border-top:1px solid var(--vije);
+color:var(--tekst2);font-size:13px;text-align:center}
+</style></head><body>
+<header><div class="kuti">
+  <div class="shenja">🔍</div>
+  <div><div class="emri">KRAHASO<span>.AL</span></div>
+       <div class="nenemri">Një kërkim. Të gjitha dyqanet.</div></div>
+</div></header>
+<main class="kuti">
+  <div class="baner"><img src="https://krahaso.printertechn.workers.dev/media/hero.webp" alt="KRAHASO.AL" loading="eager"></div>
+  <form class="kerko" onsubmit="kerko(event)">
+    <input id="q" placeholder="Kërko produktin…" autocomplete="off">
+    <button type="submit">Kërko →</button>
+  </form>
+  <div class="njoftim">Kjo faqe punon pa bazën e të dhënave: kërkimi bëhet te
+  shfletuesi yt mbi 59.774 produkte të përditësuara çdo tre orë.</div>
+  <div id="rez"></div>
+  <h2>🗂️ Kategoritë</h2>
+  <div class="kategorite"><a class="kat" href="#" data-kat="Supermarkete">
+      <span class="ik">🛒</span>
+      <b>Supermarkete</b><i>2.438 produkte</i></a><a class="kat" href="#" data-kat="Elektronikë">
+      <span class="ik">💻</span>
+      <b>Elektronikë</b><i>41.422 produkte</i></a><a class="kat" href="#" data-kat="Mobilie &amp; Shtëpi">
+      <span class="ik">🛋️</span>
+      <b>Mobilie &amp; Shtëpi</b><i>3.386 produkte</i></a><a class="kat" href="#" data-kat="Sport &amp; Hobi">
+      <span class="ik">⚽</span>
+      <b>Sport &amp; Hobi</b><i>10 produkte</i></a><a class="kat" href="#" data-kat="Produkte për Fëmijë">
+      <span class="ik">🧸</span>
+      <b>Produkte për Fëmijë</b><i>50 produkte</i></a><a class="kat" href="#" data-kat="Farmaci &amp; Kujdes Personal">
+      <span class="ik">💊</span>
+      <b>Farmaci &amp; Kujdes Personal</b><i>75 produkte</i></a><a class="kat" href="#" data-kat="Tjetër">
+      <span class="ik">📦</span>
+      <b>Tjetër</b><i>12.393 produkte</i></a></div>
+  <h2>🔥 Ofertat më të mira</h2>
+  <div class="ofertat"><div class="of">
+      <div class="em">Mikrofon Esperanza EH130, i zi/kuq</div>
+      <div class="cm"><s>1.400 L</s> <b>300 L</b>
+      <span class="zb">-79%</span></div>
+      <div class="dq">Foleja</div></div><div class="of">
+      <div class="em">Gjurmues Bluetooth Aiwa AT-ITAG100, kompatibil me Apple Find My, bateri CR2032, i bardhë, </div>
+      <div class="cm"><s>4.400 L</s> <b>950 L</b>
+      <span class="zb">-78%</span></div>
+      <div class="dq">Foleja</div></div><div class="of">
+      <div class="em">Mbështjellës Ringke Slim për iPhone 14 Plus, ultra i hollë, gjysmë-transparent</div>
+      <div class="cm"><s>1.700 L</s> <b>370 L</b>
+      <span class="zb">-78%</span></div>
+      <div class="dq">Foleja</div></div><div class="of">
+      <div class="em">Kabllo Unitek USB 3.1 tip A në tip C, e zezë</div>
+      <div class="cm"><s>1.810 L</s> <b>390 L</b>
+      <span class="zb">-78%</span></div>
+      <div class="dq">Foleja</div></div><div class="of">
+      <div class="em">Toner XEROX 006R01648 për Versant 80/180/280, 22000 faqe, magenta</div>
+      <div class="cm"><s>17.300 L</s> <b>3.800 L</b>
+      <span class="zb">-78%</span></div>
+      <div class="dq">Foleja</div></div><div class="of">
+      <div class="em">LOJE DIRT RALLY (PC)</div>
+      <div class="cm"><s>4.490 L</s> <b>990 L</b>
+      <span class="zb">-78%</span></div>
+      <div class="dq">Pazaro</div></div><div class="of">
+      <div class="em">FURRE INDESIT IFW 65Y0 J BL (NEW)</div>
+      <div class="cm"><s>63.990 L</s> <b>14.990 L</b>
+      <span class="zb">-77%</span></div>
+      <div class="dq">GoTech</div></div><div class="of">
+      <div class="em">Ventilator kasë DeepCool FL12, 12 cm, LED RGB, i zi</div>
+      <div class="cm"><s>3.700 L</s> <b>882 L</b>
+      <span class="zb">-76%</span></div>
+      <div class="dq">Foleja</div></div><div class="of">
+      <div class="em">Kartelë memorie ADATA microSDHC 64GB, Class 10, UHS-I, me adapter, e zezë/kaltër</div>
+      <div class="cm"><s>10.200 L</s> <b>2.400 L</b>
+      <span class="zb">-76%</span></div>
+      <div class="dq">Foleja</div></div><div class="of">
+      <div class="em">Kabllo rrjeti Cat6 Digitus 15m, RJ-45, LSZH, gri</div>
+      <div class="cm"><s>7.100 L</s> <b>1.700 L</b>
+      <span class="zb">-76%</span></div>
+      <div class="dq">Foleja</div></div><div class="of">
+      <div class="em">Kasë e jashtme LC-Power LC-35U3-Becrux, 3.5&quot;, Serial ATA, e zezë</div>
+      <div class="cm"><s>12.300 L</s> <b>3.100 L</b>
+      <span class="zb">-75%</span></div>
+      <div class="dq">Foleja</div></div><div class="of">
+      <div class="em">GRILE FELSEN SLG5015</div>
+      <div class="cm"><s>3.999 L</s> <b>999 L</b>
+      <span class="zb">-75%</span></div>
+      <div class="dq">GoTech</div></div></div>
+</main>
+<footer>© 2026 KRAHASO.AL · Made in Albania</footer>
+<script>
+let P = null, duke = false;
+async function ngarko() {
+  if (P || duke) return P;
+  duke = true;
+  const r = await fetch('../p.json');
+  const d = await r.json();
+  // formati i ngjeshur: [dyqani, lloji, emri, cmimi, ..., shtegu, modeli]
+  P = (d.p || []).filter(x => x[3] > 0).map(x => ({
+    emri: x[2], cmimi: x[3], dyqani: d.d[x[0]] || '', lloji: d.l[x[1]] || '',
+    link: (d.h[x[0]] || '') + (x[7] || '')
+  }));
+  duke = false;
+  return P;
+}
+function nrf(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+async function kerko(ev) {
+  if (ev) ev.preventDefault();
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const rez = document.getElementById('rez');
+  if (q.length < 2) { rez.innerHTML = ''; return; }
+  rez.innerHTML = '<p>Po kërkoj…</p>';
+  const p = await ngarko();
+  const fjalet = q.split(/\s+/);
+  const gj = p.filter(x => {
+    const em = (x.emri || '').toLowerCase();
+    return fjalet.every(f => em.includes(f));
+  }).sort((a, b) => a.cmimi - b.cmimi).slice(0, 60);
+  rez.innerHTML = gj.length
+    ? gj.map(x => `<div class="pr"><a href="${x.link || '#'}" target="_blank" rel="noopener">
+        ${(x.emri || '').replace(/[<>]/g, '')}</a>
+        <div class="c">${nrf(x.cmimi)} Lekë</div>
+        <div class="d">${(x.dyqani || '').replace(/[<>]/g, '')}</div></div>`).join('')
+    : '<p>Nuk u gjet asgjë për këtë kërkim.</p>';
+}
+document.querySelectorAll('.kat').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('q').value = a.dataset.kat;
+  kerko();
+}));
+</script></body></html>
