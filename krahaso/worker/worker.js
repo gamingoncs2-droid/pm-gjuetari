@@ -793,8 +793,22 @@ async function ofertatE(env, pid) {
   return r.results;
 }
 
+function njeRreshtPerDyqan(of) {
+  const sipas = new Map();
+  for (const x of of) {
+    if (!(x.cmimi > 0)) continue;
+    const q = sipas.get(x.biznesi_id);
+    if (!q) sipas.set(x.biznesi_id, { ...x, sa_oferta: 1 });
+    else {
+      q.sa_oferta++;
+      if (x.cmimi < q.cmimi) sipas.set(x.biznesi_id, { ...x, sa_oferta: q.sa_oferta });
+    }
+  }
+  return [...sipas.values()].sort((a, b) => a.cmimi - b.cmimi);
+}
+
 function bllokuKrahasimit(p, of) {
-  const me = of.filter(x => x.cmimi > 0).slice(0, 4);
+  const me = njeRreshtPerDyqan(of).slice(0, 4);
   if (!me.length) return "";
   const liri = me[0];
   return `<div class="krah">
@@ -803,7 +817,8 @@ function bllokuKrahasimit(p, of) {
       ${p.modeli ? `<span class="shen">${esc(p.modeli)}</span>` : ""}
       ${p.kategoria ? `<span class="shen">${esc(p.kategoria)}</span>` : ""}</div></div>
   ${me.map((o, i) => `<div class="dyqan${i === 0 ? " liri" : ""}">
-    <div class="emri">${esc(o.dyqani)}</div>
+    <div class="emri">${esc(o.dyqani)}${o.sa_oferta > 1
+      ? `<span class="shen" style="margin-left:5px;font-size:10.5px">${o.sa_oferta} oferta</span>` : ""}</div>
     <div class="c cmim">${L(o.cmimi)}</div>
     ${o.linku ? `<a class="shko" href="${esc(o.linku)}" rel="nofollow noopener" target="_blank">Shiko →</a>` : ""}
   </div>`).join("")}
