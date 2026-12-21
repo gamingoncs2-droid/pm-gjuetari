@@ -284,6 +284,15 @@ CREATE TABLE IF NOT EXISTS identiteti (
   varianti     TEXT,                  -- ngjyra ose varianti i këtij identiteti
   specifika    TEXT,                  -- JSON: ram, disk, ekran, faqe…
   produkte     INTEGER NOT NULL DEFAULT 0,
+  -- Numrat që e bëjnë faqen krahasues, jo katalog: sa dyqane e shesin vërtet
+  -- këtë produkt, dhe sa kursen mes më të lirit e më të shtrenjtit. Llogariten
+  -- një herë te mbushja, që faqja të mos i nxjerrë me pyetje të rënda.
+  dyqane       INTEGER NOT NULL DEFAULT 0,
+  cmimi_min    INTEGER,
+  cmimi_max    INTEGER,
+  kursimi      INTEGER NOT NULL DEFAULT 0,
+  slug         TEXT,
+  foto         TEXT,
   krijuar      TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -316,4 +325,5 @@ CREATE TABLE IF NOT EXISTS rishikimi (
 CREATE INDEX IF NOT EXISTS idx_lidhja_identitet ON lidhja_identitetit(identiteti_id);
 CREATE INDEX IF NOT EXISTS idx_identitet_marka ON identiteti(marka_id);
 CREATE INDEX IF NOT EXISTS idx_identitet_familja ON identiteti(familja);
+CREATE INDEX IF NOT EXISTS idx_identitet_krahaso ON identiteti(dyqane, kursimi);
 CREATE INDEX IF NOT EXISTS idx_rishikim_pa_vendim ON rishikimi(vendimi, ngjashmeria);

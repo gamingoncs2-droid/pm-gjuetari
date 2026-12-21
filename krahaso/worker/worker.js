@@ -317,7 +317,8 @@ const SHENJA = `<span class="shenja" aria-hidden="true"><svg viewBox="0 0 24 24"
  <path d="M9 7a3 3 0 0 1 6 0"/><circle cx="11.5" cy="12.5" r="2.6"/><path d="m14 15 2 2"/></svg></span>`;
 
 function koka(q = "") {
-  const lidhje = [["/", "🏠", "Kryefaqja"], ["/kategorite", "🗂️", "Kategoritë"], ["/dyqanet", "🏪", "Dyqanet"],
+  const lidhje = [["/", "🏠", "Kryefaqja"], ["/krahaso", "⚖️", "Krahaso"],
+    ["/kategorite", "🗂️", "Kategoritë"], ["/dyqanet", "🏪", "Dyqanet"],
     ["/ofertat", "🏷️", "Oferta"], ["/historiku", "📈", "Histori Çmimesh"], ["/rreth-nesh", "ℹ️", "Rreth Nesh"]];
   return `<header class="krye"><div class="vija">
   <a class="logo" href="/">${SHENJA}
@@ -377,8 +378,8 @@ const JS_FAQES = `
       if(!lista.length){ kuti.innerHTML='<div class="asgje">Asgjë për këtë kërkim</div>';
         kuti.hidden=false; return; }
       kuti.innerHTML=lista.map(function(x){
-        var cm = x.cmimi ? (''+x.cmimi).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' L' : '';
-        var nd = x.dyqane>1 ? x.dyqane+' dyqane' : '';
+        var cm = x.cmimi ? ((x.dyqane>1?'nga ':'')+(''+x.cmimi).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' L') : '';
+        var nd = x.dyqane>1 ? x.dyqane+' dyqane' : '1 dyqan';
         var fo = (x.foto||'').replace(/["<>]/g,'');
         return '<a href="/p/'+encodeURIComponent(x.slug)+'" role="option">'+
           (fo?'<img class="sfig" src="'+fo+'" alt="" loading="lazy" onerror="this.remove()">':'')+
@@ -504,6 +505,7 @@ export default {
       if (rr === "/kerko") return html(await kerkimi(env, baza, p));
       if (rr === "/kategorite") return html(await listaKategorive(env, baza));
       if (rr === "/dyqanet") return html(await listaDyqaneve(env, baza));
+      if (rr === "/krahaso") return html(await krahasimet(env, baza, p));
       if (rr === "/ofertat") return html(await ofertat(env, baza, p));
       if (rr === "/historiku") return html(await historiku(env, baza));
       if (rr === "/rreth-nesh") return html(rrethNesh(baza));
@@ -816,11 +818,14 @@ async function kryefaqja(env, baza, p) {
       return { p: n.produkte || 0, o: n.oferta || 0, b: n.dyqane || 0 }; })
   ]);
   const kr = { results: (await permbledhja(env)).krahasimet || [] };
+  const krn = (await permbledhja(env)).krahasimet_numrat || {};
   const bllok = [];
   for (const x of kr.results) bllok.push(bllokuKrahasimit(x, await ofertatE(env, x.id)));
   return shtresa({
     titulli: "KRAHASO.AL — krahaso çmimet e dyqaneve në Shqipëri",
-    pershkrimi: `Krahaso çmimet e ${nr(numrat.p)} produkteve nga ${numrat.b} dyqane shqiptare dhe gjej më të lirin.`,
+    pershkrimi: krn.n
+      ? `${nr(krn.n)} produkte krahasohen në ${krn.dyqane} dyqane shqiptare — mesatarisht kursen ${L(krn.mesatarja || 0)}.`
+      : `Krahaso çmimet e ${nr(numrat.p)} produkteve nga ${numrat.b} dyqane shqiptare dhe gjej më të lirin.`,
     kanonik: baza + "/",
     skema: { "@context": "https://schema.org", "@type": "WebSite", name: "KRAHASO.AL", url: baza,
       potentialAction: { "@type": "SearchAction", target: `${baza}/kerko?q={search_term_string}`,
@@ -828,13 +833,17 @@ async function kryefaqja(env, baza, p) {
     trupi: `${hero()}${rripi}
 <div class="panel">${majtas}
   <div class="qender"><div class="kuti">
-    <div class="tit">📊 Ku ka më shumë ndryshim çmimi</div>
+    <div class="tit">⚖️ Ku kursen më shumë
+      <a href="/krahaso" style="float:right;font-size:12.5px;font-weight:700;color:var(--blu);text-decoration:none">
+        Të gjitha →</a></div>
     ${bllok.join("") || `<div class="bosh">Ende s'ka produkte në disa dyqane.</div>`}
   </div>
   </div>
 ${djathtas}</div>
 <div class="rripi-fund">${await kutiaHistorise(env)}${vlerat()}${kutiaLajmerimit()}</div>
-<p class="nen" style="margin-top:22px">${nr(numrat.p)} produkte · ${nr(numrat.o)} çmime · ${numrat.b} dyqane</p>`
+<p class="nen" style="margin-top:22px">
+  ${krn.n ? `<b style="color:var(--tekst)">${nr(krn.n)} produkte krahasohen</b> në ${krn.dyqane} dyqane ·
+     mesatarisht kursen ${L(krn.mesatarja || 0)} · ` : ""}${nr(numrat.p)} produkte gjithsej · ${numrat.b} dyqane</p>`
   });
 }
 
@@ -1082,6 +1091,43 @@ async function listaDyqaneve(env, baza) {
       <td class="cmim">${nr(x.n)}</td>
       <td>${x.faqja ? `<a href="https://${esc(x.faqja)}" rel="nofollow noopener" target="_blank" style="color:var(--blu)">${esc(x.faqja)}</a>` : "—"}</td>
     </tr>`).join("")}</tbody></table></div>` });
+}
+
+// Zemra e faqes: produktet që i shesin dy a më shumë dyqane, ku krahasimi ka
+// kuptim. Lexohen nga identiteti kanonik, dhe tregohen vetëm ato ku diferenca
+// është e besueshme — roja e çmimit i ka lënë jashtë ato mbi 2,5 herë.
+async function krahasimet(env, baza, p) {
+  const faqe = Math.max(1, +(p.get("f") || 1));
+  const [r, b] = await Promise.all([
+    env.DB.prepare(
+      `SELECT emri, slug, foto, dyqane, cmimi_min, cmimi_max, kursimi
+       FROM identiteti WHERE dyqane > 1 AND kursimi > 0
+       ORDER BY kursimi DESC, dyqane DESC LIMIT 60 OFFSET ?`).bind((faqe - 1) * 60).all(),
+    permbledhja(env)
+  ]);
+  const n = b.krahasimet_numrat || {};
+  return shtresa({
+    titulli: "Krahaso çmimet — produktet që i shesin disa dyqane | KRAHASO.AL",
+    pershkrimi: `${nr(n.n || 0)} produkte që shiten në 2 a më shumë dyqane shqiptare, `
+      + `me diferencën e çmimit mes tyre.`,
+    kanonik: baza + "/krahaso", shtegu: `<a href="/">Kryefaqja</a> › Krahaso`,
+    trupi: `<h1 class="faqe">⚖️ Produktet që krahasohen</h1>
+    <p class="nen">${nr(n.n || 0)} produkte i shesin dy a më shumë nga ${n.dyqane || 0} dyqane.
+      Mesatarisht kursen <b>${L(n.mesatarja || 0)}</b> po të blesh te më i liri.
+      Produktet që i ka një dyqan i vetëm nuk dalin këtu — aty s'ka ç'të krahasosh.</p>
+    ${r.results.length ? `<div class="rrjet">${r.results.map(x => `
+      <a class="prod" href="/p/${encodeURIComponent(x.slug || "")}">
+        ${fotoja(x)}
+        <div class="em">${esc(x.emri)}</div>
+        <div style="margin-top:auto;padding-top:11px">
+          <div class="c cmim">nga ${L(x.cmimi_min)}</div>
+          <div class="vj cmim" style="font-size:12px;color:var(--tekst2)">deri ${L(x.cmimi_max)}</div>
+          <div class="dq" style="color:var(--mire);font-weight:700">kursen ${L(x.kursimi)}</div>
+          <div class="dq">${x.dyqane} dyqane</div>
+        </div></a>`).join("")}</div>
+    ${r.results.length === 60 ? `<div style="margin-top:18px;text-align:center">
+      <a class="butoni" style="width:auto;padding:11px 20px" href="/krahaso?f=${faqe + 1}">Shfaq më shumë →</a></div>` : ""}`
+    : `<p class="nen">Krahasimet po llogariten. Kthehu pas leximit të radhës.</p>`}` });
 }
 
 async function ofertat(env, baza, p) {

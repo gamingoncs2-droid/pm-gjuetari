@@ -684,12 +684,76 @@ def shkruaj_identitetet(shtegu, produktet, b, familja, te_dyshimta, pa_kuptim,
         "INSERT OR REPLACE INTO rishikimi(id,produkti_a,produkti_b,ngjashmeria,"
         "arsyeja,shenim) VALUES(?,?,?,?,?,?)", radha)
 
+    # Numrat e krahasimit: sa dyqane e shesin këtë identitet dhe sa kursen.
+    # Llogariten këtu, mbi ofertat reale, që faqja t'i lexojë gati.
+    db.execute("""
+      UPDATE identiteti SET
+        dyqane = COALESCE((SELECT COUNT(DISTINCT o.biznesi_id)
+                           FROM lidhja_identitetit l JOIN oferta o ON o.produkti_id = l.produkti_id
+                           WHERE l.identiteti_id = identiteti.id AND o.cmimi IS NOT NULL), 0),
+        cmimi_min = (SELECT MIN(o.cmimi) FROM lidhja_identitetit l
+                     JOIN oferta o ON o.produkti_id = l.produkti_id
+                     WHERE l.identiteti_id = identiteti.id AND o.cmimi IS NOT NULL),
+        cmimi_max = (SELECT MAX(o.cmimi) FROM lidhja_identitetit l
+                     JOIN oferta o ON o.produkti_id = l.produkti_id
+                     WHERE l.identiteti_id = identiteti.id AND o.cmimi IS NOT NULL),
+        slug = (SELECT p.slug FROM lidhja_identitetit l JOIN produkti p ON p.id = l.produkti_id
+                WHERE l.identiteti_id = identiteti.id ORDER BY LENGTH(p.emri) DESC LIMIT 1),
+        foto = (SELECT p.foto FROM lidhja_identitetit l JOIN produkti p ON p.id = l.produkti_id
+                WHERE l.identiteti_id = identiteti.id AND p.foto IS NOT NULL AND p.foto <> ''
+                ORDER BY LENGTH(p.emri) DESC LIMIT 1)
+    """)
+    # ROJA E ÇMIMIT edhe këtu, jo vetëm te raporti: kur më i shtrenjti është mbi
+    # dy herë e gjysmë sa më i liri, ka shumë gjasa të mos jetë i njëjti produkt ose
+    # njëri çmim të jetë i pavlefshëm. Nuk tregohet si kursim — shkon te
+    # rishikimi. Një krahasim i rremë te faqja është më i dëmshëm se asnjë.
+    db.execute("UPDATE identiteti SET kursimi = CASE "
+               "WHEN cmimi_max > cmimi_min AND cmimi_max <= 2.5 * MAX(cmimi_min, 1) "
+               "THEN cmimi_max - cmimi_min ELSE 0 END")
+    db.execute("""
+      INSERT OR REPLACE INTO rishikimi(id, produkti_a, produkti_b, ngjashmeria, arsyeja, shenim)
+      SELECT MIN(l.produkti_id) * 1000 + 7, MIN(l.produkti_id), MAX(l.produkti_id), 0.0,
+             'roja_cmimit', i.cmimi_min || ' ndaj ' || i.cmimi_max || ' lekë'
+      FROM identiteti i JOIN lidhja_identitetit l ON l.identiteti_id = i.id
+      WHERE i.dyqane > 1 AND i.cmimi_max > 2.5 * MAX(i.cmimi_min, 1)
+      GROUP BY i.id HAVING MIN(l.produkti_id) <> MAX(l.produkti_id)
+    """)
+
     pas = {t: db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
            for t in ("produkti", "oferta", "historia_cmimit")}
     if para != pas:
         db.rollback(); db.close()
         raise SystemExit(f"NDALOVA: të dhënat u prekën {para} → {pas}")
     db.commit()
+    # Përmbledhja që lexon faqja: numri i vërtetë i krahasimeve dhe dymbëdhjetë
+    # më të mirët. Pa këtë, kryefaqja do të nxirrte vetë një pyetje të rëndë.
+    rr = db.execute("""
+        SELECT COUNT(*) n, CAST(AVG(kursimi) AS INT) mesatarja,
+               (SELECT COUNT(DISTINCT o.biznesi_id) FROM identiteti i2
+                JOIN lidhja_identitetit l ON l.identiteti_id = i2.id
+                JOIN oferta o ON o.produkti_id = l.produkti_id
+                WHERE i2.dyqane > 1 AND i2.kursimi > 0) dyqane,
+               (SELECT SUM(kursimi) FROM identiteti WHERE dyqane > 1 AND kursimi > 0) gjithsej
+        FROM identiteti WHERE dyqane > 1 AND kursimi > 0""").fetchone()
+    db.execute("INSERT OR REPLACE INTO permbledhje(id,celesi,vlera) VALUES(?,?,?)",
+               (nr("permbledhje", "krahasimet_numrat"), "krahasimet_numrat",
+                json.dumps({"n": rr[0], "mesatarja": rr[1], "dyqane": rr[2],
+                            "gjithsej": rr[3]}, ensure_ascii=False)))
+    me_te_mirat = [dict(zip(("emri", "slug", "foto", "dyqane", "cmimi_min",
+                             "cmimi_max", "kursimi"), x))
+                   for x in db.execute(
+        "SELECT emri, slug, foto, dyqane, cmimi_min, cmimi_max, kursimi "
+        "FROM identiteti WHERE dyqane > 1 AND kursimi > 0 "
+        "ORDER BY kursimi DESC LIMIT 12")]
+    db.execute("INSERT OR REPLACE INTO permbledhje(id,celesi,vlera) VALUES(?,?,?)",
+               (nr("permbledhje", "krahasimet_top"), "krahasimet_top",
+                json.dumps(me_te_mirat, ensure_ascii=False)))
+
+    db.commit()          # përmbledhja shkruhet pas kontrollit, ndaj ruhet këtu
+
+    krahasueshme = db.execute(
+        "SELECT COUNT(*) FROM identiteti WHERE dyqane > 1").fetchone()[0]
+    print(f"identitete q\u00eb krahasohen (2+ dyqane): {krahasueshme}")
     sa = (db.execute("SELECT COUNT(*) FROM identiteti").fetchone()[0],
           db.execute("SELECT COUNT(*) FROM lidhja_identitetit").fetchone()[0],
           db.execute("SELECT COUNT(*) FROM rishikimi").fetchone()[0])

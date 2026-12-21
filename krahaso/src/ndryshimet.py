@@ -55,7 +55,8 @@ def lexo_gjendjen(shtegu):
         for rr in f:
             p = rr.rstrip("\n").split("\t")
             if len(p) == 3:
-                e.setdefault(p[0], {})[int(p[1])] = p[2]
+                celesi = p[1] if p[1] == "__kolonat__" else int(p[1])
+                e.setdefault(p[0], {})[celesi] = p[2]
     return e
 
 
@@ -64,6 +65,27 @@ SKEMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RENDI_FSHIRJES = ["historia_cmimit", "pershtatshmeria", "kodi_i_barabarte", "oferta",
                   "produkti", "dega", "biznesi", "marka", "kategoria", "permbledhje",
                   "lajmerimi", "raportimi", "importi", "kerkimi"]
+
+
+def urdhrat_e_tabeles(emri):
+    """CREATE-i i një tabele të vetme (plus indekset e saj) nga skema."""
+    teksti = io.open(SKEMA, encoding="utf-8").read()
+    pa_komente = "\n".join(r for r in teksti.splitlines()
+                           if not r.strip().startswith("--"))
+    krijo, indekset = None, []
+    for urdher in pa_komente.split(";"):
+        urdher = urdher.strip()
+        if not urdher:
+            continue
+        m = re.match(r"CREATE\s+(?:VIRTUAL\s+)?TABLE\s+(?:IF NOT EXISTS\s+)?(\w+)",
+                     urdher, re.I)
+        if m and m.group(1) == emri:
+            krijo = urdher + ";"
+        mi = re.match(r"CREATE\s+(?:UNIQUE\s+)?INDEX\s+(?:IF NOT EXISTS\s+)?\w+\s+ON\s+(\w+)",
+                      urdher, re.I)
+        if mi and mi.group(1) == emri:
+            indekset.append(urdher + ";")
+    return krijo, indekset
 
 
 def rindertimi():
@@ -127,6 +149,23 @@ def main():
         kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
         pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
         v, tani, ndryshuar = vjeter.get(t, {}), set(), []
+        kolonat_tani = [x[1] for x in db.execute(f"PRAGMA table_info({t})")]
+        shenja_e_kolonave = hashlib.blake2b(
+            ",".join(kolonat_tani).encode("utf-8"), digest_size=8).hexdigest()
+        skema_ndryshoi = (v and v.get("__kolonat__") != shenja_e_kolonave)
+        if skema_ndryshoi:
+            krijo, indekset_e_saj = urdhrat_e_tabeles(t)
+            if krijo:
+                print(f"  skema e {t} ndryshoi — rikrijohet")
+                punet.append(("PRAGMA foreign_keys = OFF;", []))
+                punet.append((f"DROP TABLE IF EXISTS {t};",
+                              [f"-\t{t}\t{oid}\t" for oid in v if oid != "__kolonat__"]))
+                punet.append((krijo, []))
+                punet.append(("PRAGMA foreign_keys = ON;", []))
+                indekset_ne_fund += [(x, []) for x in indekset_e_saj]
+                v = {}
+        if v.get("__kolonat__") != shenja_e_kolonave:
+            punet.append(("SELECT 1;", [f"+\t{t}\t__kolonat__\t{shenja_e_kolonave}"]))
         for rr in db.execute(f"SELECT * FROM {t} {RENDI.get(t, '')}"):
             vlerat = [rr[k] for k in kolonat]
             oid = rr["id"]
@@ -171,7 +210,7 @@ def main():
                     punet.append((
                         f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
                         f"VALUES{rreshti_x};", [f"+\t{t}\t{oid_x}\t{g_x}"]))
-        for oid in v.keys() - tani:
+        for oid in v.keys() - tani - {"__kolonat__"}:
             punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
 
     # Treguesi i kërkimit (FTS). Mbahet me gjendje si çdo tabelë tjetër: po u ndërpre
@@ -237,6 +276,23 @@ def main():
         kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
         pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
         v, tani, ndryshuar = vjeter.get(t, {}), set(), []
+        kolonat_tani = [x[1] for x in db.execute(f"PRAGMA table_info({t})")]
+        shenja_e_kolonave = hashlib.blake2b(
+            ",".join(kolonat_tani).encode("utf-8"), digest_size=8).hexdigest()
+        skema_ndryshoi = (v and v.get("__kolonat__") != shenja_e_kolonave)
+        if skema_ndryshoi:
+            krijo, indekset_e_saj = urdhrat_e_tabeles(t)
+            if krijo:
+                print(f"  skema e {t} ndryshoi — rikrijohet")
+                punet.append(("PRAGMA foreign_keys = OFF;", []))
+                punet.append((f"DROP TABLE IF EXISTS {t};",
+                              [f"-\t{t}\t{oid}\t" for oid in v if oid != "__kolonat__"]))
+                punet.append((krijo, []))
+                punet.append(("PRAGMA foreign_keys = ON;", []))
+                indekset_ne_fund += [(x, []) for x in indekset_e_saj]
+                v = {}
+        if v.get("__kolonat__") != shenja_e_kolonave:
+            punet.append(("SELECT 1;", [f"+\t{t}\t__kolonat__\t{shenja_e_kolonave}"]))
         for rr in db.execute(f"SELECT * FROM {t} {RENDI.get(t, '')}"):
             vlerat = [rr[k] for k in kolonat]
             oid = rr["id"]
@@ -281,7 +337,7 @@ def main():
                     punet.append((
                         f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
                         f"VALUES{rreshti_x};", [f"+\t{t}\t{oid_x}\t{g_x}"]))
-        for oid in v.keys() - tani:
+        for oid in v.keys() - tani - {"__kolonat__"}:
             punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
 
     # Historia ngarkohet gjithmonë, edhe te mbushja e parë: ato 63 mijë pika
