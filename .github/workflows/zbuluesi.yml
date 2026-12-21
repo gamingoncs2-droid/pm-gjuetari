@@ -1,0 +1,34 @@
+name: Zbuluesi i dyqaneve
+
+# Gjen se cilat faqe kanë hyrje të lexueshme të dhënash — duke respektuar
+# robots.txt-në e secilës. Nuk merr asnjë produkt: vetëm raporton.
+on:
+  workflow_dispatch:
+    inputs:
+      lista:
+        description: "Skedari me kandidatët"
+        default: "kandidatet.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  zbulo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -I krahaso/src/zbuluesi.py ${{ inputs.lista }}
+      - name: Ruaj raportin
+        run: |
+          git config user.name "pm-gjuetari"
+          git config user.email "pm-gjuetari@users.noreply.github.com"
+          git add -A krahaso/raporte
+          git commit -qm "Zbuluesi: $(date +%d.%m.%Y-%H:%M)" || exit 0
+          for i in 1 2 3; do
+            git pull -q --rebase --autostash origin main && git push -q && break
+            sleep 5
+          done
