@@ -150,20 +150,33 @@ def main():
         pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
         v, tani, ndryshuar = vjeter.get(t, {}), set(), []
         kolonat_tani = [x[1] for x in db.execute(f"PRAGMA table_info({t})")]
-        shenja_e_kolonave = hashlib.blake2b(
-            ",".join(kolonat_tani).encode("utf-8"), digest_size=8).hexdigest()
-        skema_ndryshoi = (v and v.get("__kolonat__") != shenja_e_kolonave)
+        shenja_e_kolonave = ",".join(kolonat_tani)
+        te_vjetrat = v.get("__kolonat__")
+        skema_ndryshoi = bool(v) and te_vjetrat is not None and te_vjetrat != shenja_e_kolonave
         if skema_ndryshoi:
-            krijo, indekset_e_saj = urdhrat_e_tabeles(t)
-            if krijo:
-                print(f"  skema e {t} ndryshoi — rikrijohet")
-                punet.append(("PRAGMA foreign_keys = OFF;", []))
-                punet.append((f"DROP TABLE IF EXISTS {t};",
-                              [f"-\t{t}\t{oid}\t" for oid in v if oid != "__kolonat__"]))
-                punet.append((krijo, []))
-                punet.append(("PRAGMA foreign_keys = ON;", []))
+            kol_vjetra = te_vjetrat.split(",")
+            vetem_shtuan = all(k in kolonat_tani for k in kol_vjetra)
+            if vetem_shtuan:
+                # Rruga e butë: kolonat e reja shtohen te tabela që ekziston.
+                # Faqja nuk e ndien fare — rreshtat rrinë në vend.
+                tipat = {x[1]: (x[2] or "TEXT") for x in db.execute(f"PRAGMA table_info({t})")}
+                for k in kolonat_tani:
+                    if k not in kol_vjetra:
+                        print(f"  {t}: kolonë e re '{k}' — shtohet pa e prekur tabelën")
+                        punet.append((f"ALTER TABLE {t} ADD COLUMN {k} {tipat[k]};", []))
+                _, indekset_e_saj = urdhrat_e_tabeles(t)
                 indekset_ne_fund += [(x, []) for x in indekset_e_saj]
-                v = {}
+            else:
+                krijo, indekset_e_saj = urdhrat_e_tabeles(t)
+                if krijo:
+                    print(f"  skema e {t} ndryshoi rrënjësisht — rikrijohet")
+                    punet.append(("PRAGMA foreign_keys = OFF;", []))
+                    punet.append((f"DROP TABLE IF EXISTS {t};",
+                                  [f"-\t{t}\t{oid}\t" for oid in v if oid != "__kolonat__"]))
+                    punet.append((krijo, []))
+                    punet.append(("PRAGMA foreign_keys = ON;", []))
+                    indekset_ne_fund += [(x, []) for x in indekset_e_saj]
+                    v = {}
         if v.get("__kolonat__") != shenja_e_kolonave:
             punet.append(("SELECT 1;", [f"+\t{t}\t__kolonat__\t{shenja_e_kolonave}"]))
         for rr in db.execute(f"SELECT * FROM {t} {RENDI.get(t, '')}"):
@@ -277,20 +290,33 @@ def main():
         pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
         v, tani, ndryshuar = vjeter.get(t, {}), set(), []
         kolonat_tani = [x[1] for x in db.execute(f"PRAGMA table_info({t})")]
-        shenja_e_kolonave = hashlib.blake2b(
-            ",".join(kolonat_tani).encode("utf-8"), digest_size=8).hexdigest()
-        skema_ndryshoi = (v and v.get("__kolonat__") != shenja_e_kolonave)
+        shenja_e_kolonave = ",".join(kolonat_tani)
+        te_vjetrat = v.get("__kolonat__")
+        skema_ndryshoi = bool(v) and te_vjetrat is not None and te_vjetrat != shenja_e_kolonave
         if skema_ndryshoi:
-            krijo, indekset_e_saj = urdhrat_e_tabeles(t)
-            if krijo:
-                print(f"  skema e {t} ndryshoi — rikrijohet")
-                punet.append(("PRAGMA foreign_keys = OFF;", []))
-                punet.append((f"DROP TABLE IF EXISTS {t};",
-                              [f"-\t{t}\t{oid}\t" for oid in v if oid != "__kolonat__"]))
-                punet.append((krijo, []))
-                punet.append(("PRAGMA foreign_keys = ON;", []))
+            kol_vjetra = te_vjetrat.split(",")
+            vetem_shtuan = all(k in kolonat_tani for k in kol_vjetra)
+            if vetem_shtuan:
+                # Rruga e butë: kolonat e reja shtohen te tabela që ekziston.
+                # Faqja nuk e ndien fare — rreshtat rrinë në vend.
+                tipat = {x[1]: (x[2] or "TEXT") for x in db.execute(f"PRAGMA table_info({t})")}
+                for k in kolonat_tani:
+                    if k not in kol_vjetra:
+                        print(f"  {t}: kolonë e re '{k}' — shtohet pa e prekur tabelën")
+                        punet.append((f"ALTER TABLE {t} ADD COLUMN {k} {tipat[k]};", []))
+                _, indekset_e_saj = urdhrat_e_tabeles(t)
                 indekset_ne_fund += [(x, []) for x in indekset_e_saj]
-                v = {}
+            else:
+                krijo, indekset_e_saj = urdhrat_e_tabeles(t)
+                if krijo:
+                    print(f"  skema e {t} ndryshoi rrënjësisht — rikrijohet")
+                    punet.append(("PRAGMA foreign_keys = OFF;", []))
+                    punet.append((f"DROP TABLE IF EXISTS {t};",
+                                  [f"-\t{t}\t{oid}\t" for oid in v if oid != "__kolonat__"]))
+                    punet.append((krijo, []))
+                    punet.append(("PRAGMA foreign_keys = ON;", []))
+                    indekset_ne_fund += [(x, []) for x in indekset_e_saj]
+                    v = {}
         if v.get("__kolonat__") != shenja_e_kolonave:
             punet.append(("SELECT 1;", [f"+\t{t}\t__kolonat__\t{shenja_e_kolonave}"]))
         for rr in db.execute(f"SELECT * FROM {t} {RENDI.get(t, '')}"):
