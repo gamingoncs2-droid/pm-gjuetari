@@ -461,26 +461,40 @@ const JS_FAQES = `
         if(v[nr]&&v[nr].scrollIntoView) v[nr].scrollIntoView({block:'nearest'});
       } else if(e.key==='Enter' && nr>=0){ e.preventDefault(); v[nr].click(); }
     });
-    function pershtat(){
+    // Tastiera: matja e vërtetë e hapësirës së dukshme. Pozicioni i listës
+    // brenda ekranit të dukshëm është (top - offsetTop); pa atë zbritje dilte
+    // numër negativ dhe lista ngushtohej në një shirit nën tastierë.
+    function hapsira(){
       var vv = window.visualViewport;
-      if(!vv || !kuti || kuti.hidden) return;
+      if(!vv) return null;
       var r = kuti.getBoundingClientRect();
-      var hapsira = vv.height - r.top - 10;
-      kuti.style.maxHeight = Math.max(120, hapsira) + 'px';
+      return Math.round(vv.height - (r.top - vv.offsetTop) - 12);
+    }
+    function pershtat(){
+      if(!kuti || kuti.hidden) return;
+      var h = hapsira();
+      if(h === null) return;
+      if(h < 170){
+        // s'ka vend sa duhet: ngjitet fusha lart dhe matet sërish
+        inp.scrollIntoView({ block: 'start' });
+        setTimeout(function(){
+          var h2 = hapsira();
+          if(h2) kuti.style.maxHeight = Math.max(150, h2) + 'px';
+        }, 150);
+        return;
+      }
+      kuti.style.maxHeight = h + 'px';
     }
     if(window.visualViewport){
       window.visualViewport.addEventListener('resize', pershtat);
       window.visualViewport.addEventListener('scroll', pershtat);
     }
     var _vizato = vizato;
-    vizato = function(lista){ _vizato(lista); pershtat(); };
+    vizato = function(lista){ _vizato(lista); setTimeout(pershtat, 30); };
     inp.addEventListener('focus', function(){
       if(window.innerWidth > 860) return;
-      setTimeout(function(){
-        var r = inp.getBoundingClientRect();
-        window.scrollBy({ top: r.top - 70, behavior: 'smooth' });
-        setTimeout(pershtat, 400);
-      }, 250);
+      setTimeout(function(){ inp.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 200);
+      setTimeout(pershtat, 650);
     });
     inp.addEventListener('blur', function(){ setTimeout(mbyll, 180); });
     inp.addEventListener('focus', function(){ if(inp.value.trim().length>1) inp.dispatchEvent(new Event('input')); });
