@@ -211,6 +211,15 @@ def main():
                          COALESCE(k.emri,'')
                   FROM produkti p LEFT JOIN marka m ON m.id=p.marka_id
                                   LEFT JOIN kategoria k ON k.id=p.kategoria_id""")
+    # --- çmimi më i ulët dhe numri i dyqaneve, te vetë produkti ---
+    db.execute("""UPDATE produkti SET
+        cmimi_min = (SELECT MIN(cmimi) FROM oferta
+                     WHERE produkti_id = produkti.id AND aktive = 1 AND cmimi > 0),
+        cmimi_max = (SELECT MAX(cmimi) FROM oferta
+                     WHERE produkti_id = produkti.id AND aktive = 1 AND cmimi > 0),
+        dyqane    = (SELECT COUNT(DISTINCT biznesi_id) FROM oferta
+                     WHERE produkti_id = produkti.id AND aktive = 1 AND cmimi > 0)""")
+
     # --- përmbledhjet për kryefaqen dhe filtrat ---
     def ruaj(celesi, vlera):
         db.execute("INSERT OR REPLACE INTO permbledhje(id,celesi,vlera) VALUES(?,?,?)",

@@ -428,7 +428,7 @@ export default {
     if (kesh && kerkesa.method === "GET" && pergjigja.status === 200
         && !pergjigja.headers.get("cache-control")) {
       const kopja = new Response(pergjigja.body, pergjigja);
-      kopja.headers.set("cache-control", "public, max-age=600");
+      kopja.headers.set("cache-control", "public, max-age=1800");
       if (ctx && ctx.waitUntil) ctx.waitUntil(kesh.put(kerkesa, kopja.clone()));
       else await kesh.put(kerkesa, kopja.clone());
       return kopja;
@@ -658,17 +658,14 @@ function filtra(p) {
 }
 
 async function gjej(env, f, kufi = 60) {
-  // kushtet dhe argumentet ndërtohen bashkë, në të njëjtën radhë si në SQL
-  const ku = ["o.aktive = 1", "o.cmimi > 0"], arg = [];
-  let nga = `FROM oferta o
-    JOIN produkti p ON p.id = o.produkti_id
-    JOIN biznesi b ON b.id = o.biznesi_id
-    LEFT JOIN dega d ON d.id = o.dega_id
+  // Listimi lexon VETËM tabelën e produkteve, ku çmimi më i ulët dhe numri i
+  // dyqaneve rrinë të shkruar. Më parë grupohej gjithë tabela e ofertave për
+  // çdo faqe — rreth 120 mijë rreshta të lexuar për 24 produkte, dhe kuota
+  // ditore e D1-së falas mbushej me pak dhjetëra hapje.
+  const ku = ["p.cmimi_min IS NOT NULL"], arg = [];
+  let nga = `FROM produkti p
     LEFT JOIN marka m ON m.id = p.marka_id
     LEFT JOIN kategoria k ON k.id = p.kategoria_id`;
-  // Pesha e përputhjes nxirret me bm25 në një CTE të materializuar: brenda një
-  // grupimi SQLite nuk e lejon, dhe pa të kërkimi "toner hp" kthen më të lirin
-  // e jo më të përafërtin.
   let me = "";
   if (f.q) {
     me = `WITH kk AS MATERIALIZED (SELECT rowid rid,
@@ -677,21 +674,33 @@ async function gjej(env, f, kufi = 60) {
     nga += ` JOIN kk ON kk.rid = p.id`;
     arg.push(f.q.replace(/["']/g, " ").split(/\s+/).filter(Boolean).map(w => `"${w}"*`).join(" "));
   }
-  if (f.cmin)   { ku.push("o.cmimi >= ?"); arg.push(+f.cmin); }
-  if (f.cmax)   { ku.push("o.cmimi <= ?"); arg.push(+f.cmax); }
-  if (f.stok === "ne_stok") ku.push("o.stoku = 'ne_stok'");
-  if (f.dyqan)  { ku.push("b.slug = ?");   arg.push(f.dyqan); }
-  if (f.qyteti) { ku.push("d.qyteti = ?"); arg.push(f.qyteti); }
-  if (f.marka)  { ku.push("m.emri = ?");   arg.push(f.marka); }
-  if (f.kat)    { ku.push("(k.slug = ? OR k.prindi_id = (SELECT id FROM kategoria WHERE slug = ?))");
-                  arg.push(f.kat, f.kat); }
-  const sql = `${me}SELECT p.id, p.emri, p.slug, p.modeli, p.foto, MIN(o.cmimi) cm, MAX(o.cmimi) cmax,
-    COUNT(DISTINCT o.biznesi_id) nd, MAX(m.emri) marka, MAX(k.emri) kategoria
-    ${nga} WHERE ${ku.join(" AND ")} GROUP BY p.id
+  // Filtrat mbi dyqanin, qytetin dhe gjendjen prekin ofertat; përdoret EXISTS,
+  // që lexon vetëm rreshtat e atij produkti përmes indeksit, jo gjithë tabelën.
+  const oKu = [];
+  if (f.dyqan)  { oKu.push("b.slug = ?"); }
+  if (f.qyteti) { oKu.push("d.qyteti = ?"); }
+  if (f.stok === "ne_stok") oKu.push("o.stoku = 'ne_stok'");
+  if (oKu.length) {
+    ku.push(`EXISTS (SELECT 1 FROM oferta o
+      JOIN biznesi b ON b.id = o.biznesi_id
+      LEFT JOIN dega d ON d.id = o.dega_id
+      WHERE o.produkti_id = p.id AND o.aktive = 1 AND o.cmimi > 0
+        AND ${oKu.join(" AND ")})`);
+    if (f.dyqan) arg.push(f.dyqan);
+    if (f.qyteti) arg.push(f.qyteti);
+  }
+  if (f.cmin)  { ku.push("p.cmimi_min >= ?"); arg.push(+f.cmin); }
+  if (f.cmax)  { ku.push("p.cmimi_min <= ?"); arg.push(+f.cmax); }
+  if (f.marka) { ku.push("m.emri = ?"); arg.push(f.marka); }
+  if (f.kat)   { ku.push("(k.slug = ? OR k.prindi_id = (SELECT id FROM kategoria WHERE slug = ?))");
+                 arg.push(f.kat, f.kat); }
+  const sql = `${me}SELECT p.id, p.emri, p.slug, p.modeli, p.foto,
+    p.cmimi_min cm, p.cmimi_max cmax, p.dyqane nd, m.emri marka, k.emri kategoria
+    ${nga} WHERE ${ku.join(" AND ")}
     ORDER BY ${f.rendit === "shtrenjte" ? "cm DESC"
       : f.rendit === "dyqane" ? "nd DESC, cm ASC"
       : f.rendit === "lire" ? "cm ASC, nd DESC"
-      : f.q ? "MIN(kk.pesha) ASC, cm ASC"
+      : f.q ? "kk.pesha ASC, cm ASC"
       : "cm ASC, nd DESC"}
     LIMIT ${Math.min(200, Math.max(1, kufi))}`;
   const r = await env.DB.prepare(sql).bind(...arg).all();

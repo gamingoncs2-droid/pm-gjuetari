@@ -79,6 +79,9 @@ CREATE TABLE IF NOT EXISTS produkti (
   foto          TEXT,
   sasia         REAL,                         -- 1.5 (për njësinë më poshtë)
   njesia        TEXT,                         -- l | kg | g | ml | cope | faqe
+  cmimi_min     INTEGER,                      -- parallogaritur nga ofertat
+  cmimi_max     INTEGER,
+  dyqane        INTEGER DEFAULT 0,
   krijuar       TEXT NOT NULL DEFAULT (datetime('now')),
   perditesuar   TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -205,3 +208,11 @@ CREATE TABLE IF NOT EXISTS permbledhje (
   celesi  TEXT NOT NULL UNIQUE,
   vlera   TEXT NOT NULL
 );
+
+-- Çmimi më i ulët dhe numri i dyqaneve, të shkruar te vetë produkti.
+-- Pa to, çdo faqe listimi grupon gjithë tabelën e ofertave: rreth 120 mijë
+-- rreshta të lexuar për një faqe me 24 produkte, dhe 40 hapje e mbushin kuotën
+-- ditore prej 5 milionësh. Me to, listimi lexon vetëm produktet, me indeks.
+CREATE INDEX IF NOT EXISTS idx_prod_cmim ON produkti(cmimi_min);
+CREATE INDEX IF NOT EXISTS idx_prod_kat_cmim ON produkti(kategoria_id, cmimi_min);
+CREATE INDEX IF NOT EXISTS idx_prod_marka_cmim ON produkti(marka_id, cmimi_min);

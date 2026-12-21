@@ -156,6 +156,15 @@ def main():
     if p.returncode != 0:
         print(p.stdout[-1500:], p.stderr[-1500:]); return 1
 
+    mig = os.path.join(RRENJA, "db", "migrime.sql")
+    if os.path.exists(mig):
+        for rresht in io.open(mig, encoding="utf-8"):
+            rresht = rresht.strip()
+            if not rresht or rresht.startswith("--"):
+                continue
+            # dështimi këtu do të thotë "është bërë më parë" — vazhdo
+            wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y", "--command", rresht)
+
     # Vetë-ndreqje: nëse tabela e kërkimit është e vjetra "contentless", fshirja
     # e rreshtave është e pamundur dhe ngarkimi ndalet. S'mbështetemi te një
     # skedar shenjë — e pyesim vetë bazën se si është bërë.
