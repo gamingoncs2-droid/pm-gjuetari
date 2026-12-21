@@ -775,60 +775,79 @@ function filtra(p) {
 }
 
 async function gjej(env, f, kufi = 60) {
-  // Listimi lexon VETËM tabelën e produkteve, ku çmimi më i ulët dhe numri i
-  // dyqaneve rrinë të shkruar. Më parë grupohej gjithë tabela e ofertave për
-  // çdo faqe — rreth 120 mijë rreshta të lexuar për 24 produkte, dhe kuota
-  // ditore e D1-së falas mbushej me pak dhjetëra hapje.
-  const ku = ["p.cmimi_min IS NOT NULL"], arg = [];
-  let nga = `FROM produkti p
-    LEFT JOIN marka m ON m.id = p.marka_id
-    LEFT JOIN kategoria k ON k.id = p.kategoria_id`;
-  let me = "";
+  // NJËSIA E FAQES ËSHTË PRODUKTI I VËRTETË, JO LISTIMI I DYQANIT.
+  // Më parë listoheshin rreshtat e tabelës 'produkti' — pra po e shitnin dy
+  // dyqane të njëjtin telefon me emra pak të ndryshëm, dilnin dy karta, secila
+  // me "1 dyqan", dhe krahasimi humbiste pikërisht aty ku duhej. Tani grupohet
+  // mbi identitetin kanonik: një kartë për produkt, me numrin e vërtetë të
+  // dyqaneve dhe me çmimin nga–deri.
+  const ku = ["i.cmimi_min IS NOT NULL"], arg = [];
+  let nga = `FROM identiteti i
+    LEFT JOIN marka m ON m.id = i.marka_id
+    LEFT JOIN kategoria k ON k.id = i.kategoria_id`;
+  let me = "", grupo = "";
   if (f.q) {
     me = `WITH kk AS MATERIALIZED (SELECT rowid rid,
             bm25(kerkimi, 12.0, 4.0, 6.0, 5.0, 1.0) pesha
             FROM kerkimi WHERE kerkimi MATCH ?) `;
-    nga += ` JOIN kk ON kk.rid = p.id`;
+    nga = `FROM kk
+      JOIN lidhja_identitetit l ON l.produkti_id = kk.rid
+      JOIN identiteti i ON i.id = l.identiteti_id
+      LEFT JOIN marka m ON m.id = i.marka_id
+      LEFT JOIN kategoria k ON k.id = i.kategoria_id`;
+    grupo = " GROUP BY i.id";
     arg.push(f.q.replace(/["']/g, " ").split(/\s+/).filter(Boolean).map(w => `"${w}"*`).join(" "));
   }
-  // Filtrat mbi dyqanin, qytetin dhe gjendjen prekin ofertat; përdoret EXISTS,
-  // që lexon vetëm rreshtat e atij produkti përmes indeksit, jo gjithë tabelën.
+  // Filtrat e dyqanit, qytetit dhe gjendjes prekin ofertat e ÇDO produkti që
+  // i përket këtij identiteti — ndryshe një filtër dyqani do ta fshihte
+  // produktin edhe kur ai dyqan e shet vërtet.
   const oKu = [];
   if (f.dyqan)  { oKu.push("b.slug = ?"); }
   if (f.qyteti) { oKu.push("d.qyteti = ?"); }
   if (f.stok === "ne_stok") oKu.push("o.stoku = 'ne_stok'");
   if (oKu.length) {
-    ku.push(`EXISTS (SELECT 1 FROM oferta o
+    // Bashkësia llogaritet NJË HERË, duke nisur nga ofertat e atij dyqani —
+    // jo duke e pyetur çdo identitet një nga një. Me EXISTS të kthyer mbrapsht
+    // filtri i dyqanit zgjaste 1,2 sekonda; kështu bie nën 0,4.
+    ku.push(`i.id IN (SELECT l2.identiteti_id FROM oferta o
       JOIN biznesi b ON b.id = o.biznesi_id
       LEFT JOIN dega d ON d.id = o.dega_id
-      WHERE o.produkti_id = p.id AND o.aktive = 1 AND o.cmimi > 0
-        AND ${oKu.join(" AND ")})`);
+      JOIN lidhja_identitetit l2 ON l2.produkti_id = o.produkti_id
+      WHERE o.aktive = 1 AND o.cmimi > 0 AND ${oKu.join(" AND ")})`);
     if (f.dyqan) arg.push(f.dyqan);
     if (f.qyteti) arg.push(f.qyteti);
   }
-  if (f.cmin)  { ku.push("p.cmimi_min >= ?"); arg.push(+f.cmin); }
-  if (f.cmax)  { ku.push("p.cmimi_min <= ?"); arg.push(+f.cmax); }
+  if (f.cmin)  { ku.push("i.cmimi_min >= ?"); arg.push(+f.cmin); }
+  if (f.cmax)  { ku.push("i.cmimi_min <= ?"); arg.push(+f.cmax); }
   if (f.marka) { ku.push("m.emri = ?"); arg.push(f.marka); }
   if (f.kat)   { ku.push("(k.slug = ? OR k.prindi_id = (SELECT id FROM kategoria WHERE slug = ?))");
                  arg.push(f.kat, f.kat); }
-  const sql = `${me}SELECT p.id, p.emri, p.slug, p.modeli, p.foto,
-    p.cmimi_min cm, p.cmimi_max cmax, p.dyqane nd, m.emri marka, k.emri kategoria
-    ${nga} WHERE ${ku.join(" AND ")}
+  const sql = `${me}SELECT i.id, i.emri, i.slug, i.modeli, i.foto,
+    i.cmimi_min cm, i.cmimi_max cmax, i.dyqane nd, m.emri marka, k.emri kategoria${
+      f.q ? ", MIN(kk.pesha) pesha" : ""}
+    ${nga} WHERE ${ku.join(" AND ")}${grupo}
     ORDER BY ${f.rendit === "shtrenjte" ? "cm DESC"
       : f.rendit === "dyqane" ? "nd DESC, cm ASC"
       : f.rendit === "lire" ? "cm ASC, nd DESC"
-      : f.q ? "kk.pesha ASC, cm ASC"
-      : "cm ASC, nd DESC"}
+      : f.q ? "pesha ASC, cm ASC"
+      : "nd DESC, cm ASC"}
     LIMIT ${Math.min(200, Math.max(1, kufi))}`;
   const r = await env.DB.prepare(sql).bind(...arg).all();
   return r.results;
 }
 
 async function ofertatE(env, pid) {
+  // Faqja e produktit tregon ofertat e GJITHË produkteve që janë i njëjti
+  // produkt i vërtetë — jo vetëm të atij listimi. Pa këtë, një telefon i shitur
+  // nga tre dyqane me emra pak të ndryshëm dukej si tre faqe me nga një dyqan.
   const r = await env.DB.prepare(
     `SELECT o.*, b.emri dyqani, b.slug dslug, d.qyteti FROM oferta o
      JOIN biznesi b ON b.id = o.biznesi_id LEFT JOIN dega d ON d.id = o.dega_id
-     WHERE o.produkti_id = ? AND o.aktive = 1 ORDER BY (o.cmimi IS NULL), o.cmimi ASC`).bind(pid).all();
+     WHERE o.aktive = 1 AND (o.produkti_id = ? OR o.produkti_id IN (
+       SELECT l2.produkti_id FROM lidhja_identitetit l2
+       WHERE l2.identiteti_id = (SELECT identiteti_id FROM lidhja_identitetit
+                                 WHERE produkti_id = ?)))
+     ORDER BY (o.cmimi IS NULL), o.cmimi ASC`).bind(pid, pid).all();
   return r.results;
 }
 
