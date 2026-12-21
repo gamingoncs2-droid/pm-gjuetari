@@ -126,7 +126,7 @@ def main():
     for t in TABELAT:
         kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
         pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
-        v, tani = vjeter.get(t, {}), set()
+        v, tani, ndryshuar = vjeter.get(t, {}), set(), []
         for rr in db.execute(f"SELECT * FROM {t} {RENDI.get(t, '')}"):
             vlerat = [rr[k] for k in kolonat]
             oid = rr["id"]
@@ -145,14 +145,32 @@ def main():
                 if len(grumbull[t][1]) >= PER_URDHER:
                     punet.append(shkarko(t, grumbull))
             else:
-                punet.append((f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
-                              f"VALUES{rreshti};", [f"+\t{t}\t{oid}\t{g}"]))
+                ndryshuar.append((oid, rreshti, g))
             if t == "produkti":
                 prekur.add(oid)
             if t == "oferta" and rr["cmimi"]:
                 cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
         if nga_fillimi and grumbull.get(t) and grumbull[t][1]:
             punet.append(shkarko(t, grumbull))
+
+        # Një urdhër për rresht është i drejtë kur ndryshojnë pak çmime, dhe i
+        # gabuar kur hyn një tabelë e re: shtresa e identitetit dha 118 mijë
+        # urdhra dhe ngarkimi zgjati një orë. Kur ndryshon gati e gjithë tabela,
+        # rreshtat shkojnë në grupe, si te mbushja e parë.
+        if ndryshuar:
+            ne_grupe = (not v) or len(ndryshuar) > 0.4 * max(1, len(tani))
+            if ne_grupe:
+                for i in range(0, len(ndryshuar), PER_URDHER):
+                    grup = ndryshuar[i:i + PER_URDHER]
+                    punet.append((
+                        f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) VALUES"
+                        + ",".join(x[1] for x in grup) + ";",
+                        [f"+\t{t}\t{x[0]}\t{x[2]}" for x in grup]))
+            else:
+                for oid_x, rreshti_x, g_x in ndryshuar:
+                    punet.append((
+                        f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
+                        f"VALUES{rreshti_x};", [f"+\t{t}\t{oid_x}\t{g_x}"]))
         for oid in v.keys() - tani:
             punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
 
@@ -218,7 +236,7 @@ def main():
     for t in TABELAT_PAS:
         kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
         pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
-        v, tani = vjeter.get(t, {}), set()
+        v, tani, ndryshuar = vjeter.get(t, {}), set(), []
         for rr in db.execute(f"SELECT * FROM {t} {RENDI.get(t, '')}"):
             vlerat = [rr[k] for k in kolonat]
             oid = rr["id"]
@@ -237,14 +255,32 @@ def main():
                 if len(grumbull[t][1]) >= PER_URDHER:
                     punet.append(shkarko(t, grumbull))
             else:
-                punet.append((f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
-                              f"VALUES{rreshti};", [f"+\t{t}\t{oid}\t{g}"]))
+                ndryshuar.append((oid, rreshti, g))
             if t == "produkti":
                 prekur.add(oid)
             if t == "oferta" and rr["cmimi"]:
                 cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
         if nga_fillimi and grumbull.get(t) and grumbull[t][1]:
             punet.append(shkarko(t, grumbull))
+
+        # Një urdhër për rresht është i drejtë kur ndryshojnë pak çmime, dhe i
+        # gabuar kur hyn një tabelë e re: shtresa e identitetit dha 118 mijë
+        # urdhra dhe ngarkimi zgjati një orë. Kur ndryshon gati e gjithë tabela,
+        # rreshtat shkojnë në grupe, si te mbushja e parë.
+        if ndryshuar:
+            ne_grupe = (not v) or len(ndryshuar) > 0.4 * max(1, len(tani))
+            if ne_grupe:
+                for i in range(0, len(ndryshuar), PER_URDHER):
+                    grup = ndryshuar[i:i + PER_URDHER]
+                    punet.append((
+                        f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) VALUES"
+                        + ",".join(x[1] for x in grup) + ";",
+                        [f"+\t{t}\t{x[0]}\t{x[2]}" for x in grup]))
+            else:
+                for oid_x, rreshti_x, g_x in ndryshuar:
+                    punet.append((
+                        f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
+                        f"VALUES{rreshti_x};", [f"+\t{t}\t{oid_x}\t{g_x}"]))
         for oid in v.keys() - tani:
             punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
 
