@@ -24,8 +24,12 @@ TOKEN = (os.environ.get("TURSO_TOKEN") or "").strip()
 PER_KERKESE = 40          # sa urdhra në një kërkesë
 
 
+KOHA = {"kerkesa": 0, "sekonda": 0.0, "bajte": 0}
+
+
 def pipeline(urdhrat):
     """Dërgon një varg urdhrash dhe kthen (ok, mesazhi i gabimit)."""
+    nisi = time.time()
     trupi = {"requests": [{"type": "execute", "stmt": {"sql": u}} for u in urdhrat]}
     trupi["requests"].append({"type": "close"})
     k = urllib.request.Request(
@@ -34,9 +38,12 @@ def pipeline(urdhrat):
         headers={"Authorization": f"Bearer {TOKEN}",
                  "Content-Type": "application/json"},
         method="POST")
+    KOHA["kerkesa"] += 1
+    KOHA["bajte"] += len(k.data or b"")
     try:
         with urllib.request.urlopen(k, timeout=180) as p:
             d = json.loads(p.read())
+        KOHA["sekonda"] += time.time() - nisi
         for nr, r in enumerate(d.get("results", [])):
             # gabimi mund të vijë si rezultat i tipit "error", ose brenda një
             # përgjigjeje "ok" — kontrollohen të dyja, që asnjë të mos kalojë heshtur
@@ -133,8 +140,13 @@ def main():
         sql = os.path.join(D1, c)
         urdhrat = ndaj(io.open(sql, encoding="utf-8").read())
         mire = True
-        for i in range(0, len(urdhrat), PER_KERKESE):
+        gjithsej = (len(urdhrat) + PER_KERKESE - 1) // PER_KERKESE
+        for nr_k, i in enumerate(range(0, len(urdhrat), PER_KERKESE), 1):
             ok, gab = pipeline(urdhrat[i:i + PER_KERKESE])
+            if nr_k == 1 or nr_k % 10 == 0 or nr_k == gjithsej:
+                mes = KOHA["sekonda"] / max(1, KOHA["kerkesa"])
+                print(f"   {c}: kërkesa {nr_k}/{gjithsej} · "
+                      f"{mes:.1f}s mesatarja · {KOHA['bajte'] // 1024} KB", flush=True)
             if not ok:
                 print(f"   ndalova te {c}: {gab}")
                 mire = False
