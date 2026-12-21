@@ -129,15 +129,58 @@ form.kerko.poshte{gap:8px;max-width:620px;background:#fff;border-radius:999px;
 .premtimet{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:13px;color:var(--tekst2)}
 .premtimet b{color:var(--tekst);font-weight:600}
 
+/* ---- hero: një skenë e vetme, jo kuti të ngjitura ---- */
+.hero{margin-top:14px}
+.hero .skene{position:relative;overflow:hidden;border-radius:24px;border:1px solid #1b2a49;
+  min-height:clamp(300px,33vw,440px);display:flex;align-items:center;
+  padding:clamp(20px,3.2vw,46px);box-shadow:0 26px 70px rgba(0,0,0,.55);
+  background:
+    radial-gradient(52% 80% at 76% 46%,rgba(240,45,69,.30),transparent 62%),
+    radial-gradient(70% 100% at 8% 14%,rgba(22,139,255,.20),transparent 58%),
+    linear-gradient(135deg,#0b1430 0%,#0a1226 48%,#070d1b 100%)}
+.hero .vajza{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:54%;
+  object-fit:contain;object-position:right bottom;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 20%,#000 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 20%,#000 100%)}
+.hero .fjalet{position:relative;z-index:2;max-width:min(640px,58%)}
+.hero .tit{margin:0;font-weight:900;line-height:1.02;letter-spacing:-.025em;color:#fff;
+  font-size:clamp(30px,5.2vw,62px);text-shadow:0 3px 18px rgba(0,0,0,.45)}
+.hero .tit .kuqe{color:var(--kuqe)}
+.hero .nenfjale{margin:12px 0 20px;color:#cfdaf0;font-weight:600;
+  font-size:clamp(14px,1.55vw,19px)}
+form.kerko.kryesore{position:relative;display:flex;gap:9px;max-width:620px;background:#fff;
+  border-radius:999px;padding:7px 7px 7px 12px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.kerko.kryesore .kuti{flex:1;min-width:0;display:flex;align-items:center;gap:9px;
+  background:transparent;border:0;padding:0 4px}
+.kerko.kryesore .kuti span{opacity:.5;font-size:17px}
+.kerko.kryesore input{flex:1;min-width:0;border:0;background:transparent;outline:0;color:#0b1220;
+  font:inherit;font-size:15.5px;padding:12px 0}
+.kerko.kryesore input::placeholder{color:#94a3b8}
+.kerko.kryesore button{border:0;border-radius:999px;cursor:pointer;color:#fff;font-weight:800;
+  font-size:15.5px;padding:12px 26px;white-space:nowrap;
+  background:linear-gradient(140deg,#FF2E25,#D8121C)}
+.kerko.kryesore button:hover{filter:brightness(1.07)}
+@media(max-width:860px){
+  .hero .skene{min-height:0;flex-direction:column;align-items:stretch;padding:18px 16px 0;border-radius:20px}
+  .hero .fjalet{max-width:none;text-align:center;order:2;padding-bottom:18px}
+  .hero .tit{font-size:clamp(28px,8.6vw,40px)}
+  .hero .vajza{position:static;order:1;width:100%;max-width:none;height:auto;margin:0 auto 14px;
+    -webkit-mask-image:none;mask-image:none}
+  form.kerko.kryesore{flex-direction:column;border-radius:20px;padding:7px;gap:7px;margin:0 auto}
+  .kerko.kryesore .kuti{background:#f1f5f9;border-radius:14px;padding:3px 12px}
+  .kerko.kryesore button{width:100%;border-radius:14px;padding:13px}
+}
+
 /* ---- rripi i kategorive ---- */
-.rripi{display:flex;gap:10px;overflow:auto;padding:4px 2px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+.rripi{display:flex;gap:8px;overflow:auto;padding:12px 2px 2px;scrollbar-width:none;scroll-snap-type:x proximity}
 .rripi::-webkit-scrollbar{display:none}
-.kat{flex:0 0 auto;width:132px;scroll-snap-align:start;background:var(--karta);border:1px solid var(--vija);
- border-radius:var(--r);padding:14px 12px;text-align:center;transition:.15s}
+.kat{flex:0 0 auto;width:104px;scroll-snap-align:start;background:rgba(20,33,59,.72);
+ border:1px solid #1b2a49;border-radius:14px;padding:10px 8px;text-align:center;transition:.15s;
+ backdrop-filter:blur(4px)}
 .kat:hover{border-color:var(--blu);transform:translateY(-2px)}
-.kat .ik{font-size:24px;line-height:1}
-.kat .em{font-size:12.5px;font-weight:600;margin-top:8px;line-height:1.25}
-.kat .n{font-size:11px;color:var(--tekst2);margin-top:2px}
+.kat .ik{font-size:20px;line-height:1}
+.kat .em{font-size:11.5px;font-weight:600;margin-top:6px;line-height:1.2}
+.kat .n{font-size:10px;color:var(--tekst2);margin-top:1px}
 
 /* ---- rrjeti i panelit ---- */
 .panel{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:16px;align-items:start;margin-top:18px}
@@ -628,31 +671,25 @@ const ILUSTRIMI_VIZATIM = `<svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2
 </svg>`;
 
 function hero(q = "") {
-  const fusha = (kl) => `<form class="kerko ${kl}" action="/kerko" method="get">
+  const fusha = () => `<form class="kerko kryesore" action="/kerko" method="get">
     <div class="kuti"><span>🔎</span>
-      <input name="q" value="${esc(q)}" placeholder="Kërko produktin…" aria-label="Kërko produkt"
-             autocomplete="off" enterkeyhint="search" aria-autocomplete="list">
-      </div>
+      <input name="q" value="${esc(q)}" placeholder="Çfarë produkti kërkon? (p.sh. iPhone, laptop, televizor…)"
+             aria-label="Kërko produkt" autocomplete="off" enterkeyhint="search" aria-autocomplete="list"></div>
     <button type="submit">Kërko <span class="shigjeta">→</span></button>
     <div class="sugj" hidden role="listbox" aria-label="Sugjerime"></div>
   </form>`;
+  // Një skenë e vetme: sfondi, teksti dhe vajza bashkë. Fotoja shkrihet te
+  // sfondi me një maskë në buzën e majtë, që të mos duket si kuti e ngjitur.
   return `<section class="hero">
-  <h1 class="vetem-lexuesve">Krahaso çmimet e dyqaneve në Shqipëri</h1>
-  <div class="baner i-gjere">
-    <img src="/media/hero.webp" width="1400" height="933" fetchpriority="high" decoding="async"
-      alt="KRAHASO.AL — Krahaso çmimet në Shqipëri. Gjej ofertat më të mira, kurse më shumë, bli me besim.">
-    ${fusha("mbi")}
+  <div class="skene">
+    <img class="vajza" src="/media/vajza.webp" width="800" height="933" fetchpriority="high" decoding="async"
+      alt="Vajzë me fustan blu që mban një çantë KRAHASO.AL para flamurit shqiptar.">
+    <div class="fjalet">
+      <h1 class="tit">Krahaso çmimet<br><span class="kuqe">në Shqipëri!</span></h1>
+      <p class="nenfjale">Një kërkim. Shumë dyqane. Çmimi më i mirë.</p>
+      ${fusha()}
+    </div>
   </div>
-  <div class="baner i-ngushte">
-    <img src="/media/hero-tel.webp" width="880" height="371" fetchpriority="high" decoding="async"
-      alt="KRAHASO.AL — krahaso çmimet në Shqipëri.">
-  </div>
-  <ul class="pikat i-ngushte" hidden>
-    <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 11.5 3H20v8.5L11.5 20 3 11.5Z"/><circle cx="15.5" cy="7.5" r="1.3" fill="#fff" stroke="none"/></svg></i>Gjej ofertat më të mira</li>
-    <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg></i>Kurse më shumë</li>
-    <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 6.6 7 8 4-1.4 7-4 7-8V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></i>Bli me besim</li>
-  </ul>
-  ${fusha("poshte")}
 </section>`;
 }
 
