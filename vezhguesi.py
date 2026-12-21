@@ -1357,6 +1357,23 @@ def faqja_kompakte(te_reja, hist, tani, dyqane_ok, gabime):
 
 
 KERKIM = {"GjirafaMall", "Gjirafa50", "Globe", "Blingu"}  # dyqane që lexohen me kërkim, jo të plota
+# Burime që rrotullohen: i lexojmë vetëm faqet e para, ndaj një njoftim që del
+# jashtë tyre duket "i hequr" pa qenë. Para se ta themi, hapet vetë njoftimi.
+VERIFIKO = {"MerrJep (njoftime)"}
+MAX_VERIFIKIME = 60  # sa njoftime kontrollohen në një lexim (të tjerat presin radhën)
+
+def vertet_hequr(lidhja):
+    """E quan një njoftim të hequr vetëm nëse faqja e tij nuk hapet më."""
+    if not lidhja or not str(lidhja).startswith("http"): return True
+    for _ in range(2):
+        try: h = merr(lidhja, timeout=30)
+        except Exception as e:
+            if any(k in str(e) for k in ("404", "410", "Gone", "Not Found")): return True
+            time.sleep(2); continue
+        t = re.sub(r"<[^>]+>", " ", h).lower()
+        return any(x in t for x in ("njoftimi nuk u gjet", "nuk u gjet", "nuk ekziston", "u fshi",
+                                    "not found", "skaduar", "nuk është aktiv", "nuk eshte aktiv"))
+    return False  # s'u mor dot përgjigje — nuk e quajmë të hequr
 
 def main():
     tani = datetime.now(TIRANE).strftime("%Y-%m-%d %H:%M")
@@ -1528,6 +1545,7 @@ def main():
     # Te dyqanet që i lexojmë me kërkim (Gjirafa, Globe, Blingu) kërkimi s'i kap gjithmonë të gjitha,
     # ndaj atje s'njoftojmë "u hoq" dhe i mbajmë produktet 5 ditë.
     aktive = {e for e, _ in burimet}
+    verifikuar = [0]
     for pid, v in vjeter.items():
         if v["dyqani"] not in aktive: continue  # dyqan i hequr nga lista
         if pid in te_reja or v["dyqani"] not in dyqane_ok:
@@ -1535,9 +1553,15 @@ def main():
             continue
         v = dict(v); v["mungon"] = v.get("mungon", 0) + 1
         kerkim = v["dyqani"] in KERKIM
+        verifiko = v["dyqani"] in VERIFIKO
         if v["mungon"] == 2 and v.get("lloji") != "Tjetër" and not zgjerim and not kerkim:
-            ngjarje("U HOQ", v, cmimi=v.get("cmimi"))
-        if v["mungon"] < (30 if kerkim else 6):
+            if verifiko and verifikuar[0] < MAX_VERIFIKIME:
+                verifikuar[0] += 1
+                if vertet_hequr(v.get("link")): ngjarje("U HOQ", v, cmimi=v.get("cmimi"))
+                else: v["mungon"] = 0   # ra jashtë faqeve të lexuara, nuk u hoq
+            elif not verifiko:
+                ngjarje("U HOQ", v, cmimi=v.get("cmimi"))
+        if v["mungon"] < (30 if (kerkim or verifiko) else 6):
             te_reja[pid] = v
 
     hist = (ndryshime + hist)[:5000]
