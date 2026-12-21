@@ -277,21 +277,22 @@ footer.fund .flamuri{margin-left:auto;display:inline-flex;align-items:center;gap
 
 .kerko{position:relative}
 .sugj{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;overflow:hidden;
-  background:var(--siper);border:1px solid var(--vije);border-radius:14px;
+  backdrop-filter:saturate(140%) blur(6px);
+  background:var(--karta);border:1px solid var(--vija);border-radius:14px;
   box-shadow:0 22px 50px rgba(0,0,0,.45);max-height:58vh;overflow-y:auto}
 .sugj a{display:flex;align-items:center;gap:10px;padding:10px 13px;text-decoration:none;
-  color:var(--tekst);border-bottom:1px solid var(--vije);font-size:14.5px;line-height:1.3}
+  color:var(--tekst);border-bottom:1px solid var(--vija);font-size:14.5px;line-height:1.3}
 .sugj a:last-child{border-bottom:0}
-.sugj a:hover,.sugj a.zgjedhur{background:var(--rrezja)}
+.sugj a:hover,.sugj a.zgjedhur{background:var(--sfondi2)}
 .sugj .sfig{flex:0 0 auto;width:34px;height:34px;object-fit:contain;border-radius:7px;background:#fff}
 .sugj .em{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sugj .cm{flex:0 0 auto;font-weight:800;color:var(--jeshile);font-size:14px;
+.sugj .cm{flex:0 0 auto;font-weight:800;color:var(--mire);font-size:14px;
   font-family:'JetBrains Mono',ui-monospace,monospace}
 .sugj .nd{flex:0 0 auto;font-size:11.5px;color:var(--tekst2)}
 .sugj .asgje{padding:12px 13px;color:var(--tekst2);font-size:14px}
 
 .fig{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;
-  background:var(--rrezja);margin-bottom:9px}
+  background:var(--sfondi2);margin-bottom:9px}
 .fig::before{content:attr(data-sh);position:absolute;inset:0;display:grid;place-items:center;
   font-size:30px;font-weight:800;color:var(--tekst2);opacity:.35}
 .fig img{position:relative;width:100%;height:100%;object-fit:contain;display:block;background:#fff}
