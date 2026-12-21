@@ -88,14 +88,26 @@ def rindertimi():
     return u, indekset
 
 
+PER_URDHER = 120    # sa rreshta në një INSERT; D1 e pret urdhrin te 100 KB
+
+
+def shkarko(t, grumbull):
+    kolonat, rreshtat, gjendja = grumbull[t]
+    sql = f"INSERT INTO {t}({','.join(kolonat)}) VALUES" + ",".join(rreshtat) + ";"
+    grumbull[t] = (kolonat, [], [])
+    return (sql, gjendja)
+
+
 def main():
     db = sqlite3.connect(BAZA)
     db.row_factory = sqlite3.Row
     vjeter = lexo_gjendjen(GJENDJA)
     punet = []                      # (sql, [rreshta gjendjeje])
+    grumbull = {}                   # tabela → (kolonat, rreshtat, gjendja)
     prekur, cmimi_ri = set(), {}
     indekset_ne_fund = []
-    if not vjeter:
+    nga_fillimi = not vjeter
+    if nga_fillimi:
         fillimi, indekset_ne_fund = rindertimi()
         punet += fillimi
 
@@ -110,13 +122,25 @@ def main():
             g = gjurma([vlerat[i] for i in pa_ore])
             if v.get(oid) == g:
                 continue
-            punet.append((f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
-                          f"VALUES({','.join(cit(x) for x in vlerat)});",
-                          [f"+\t{t}\t{oid}\t{g}"]))
+            rreshti = f"({','.join(cit(x) for x in vlerat)})"
+            if nga_fillimi:
+                # Tabela sapo u krijua: s'ka ç'të zëvendësohet, ndaj hiqet
+                # kontrolli "OR REPLACE" — pikërisht ai kontroll numërohet si
+                # lexim. Dhe shumë rreshta shkojnë në një urdhër të vetëm.
+                grumbull.setdefault(t, (kolonat, [], []))
+                grumbull[t][1].append(rreshti)
+                grumbull[t][2].append(f"+\t{t}\t{oid}\t{g}")
+                if len(grumbull[t][1]) >= PER_URDHER:
+                    punet.append(shkarko(t, grumbull))
+            else:
+                punet.append((f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
+                              f"VALUES{rreshti};", [f"+\t{t}\t{oid}\t{g}"]))
             if t == "produkti":
                 prekur.add(oid)
             if t == "oferta" and rr["cmimi"]:
                 cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
+        if nga_fillimi and grumbull.get(t) and grumbull[t][1]:
+            punet.append(shkarko(t, grumbull))
         for oid in v.keys() - tani:
             punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
 
@@ -152,12 +176,19 @@ def main():
             grup = lista[i:i + 400]
             if not rikrijo:
                 punet.append((f"DELETE FROM kerkimi WHERE rowid IN ({','.join(str(x) for x in grup)});", []))
+            vlerat_f, gjendja_f = [], []
             for pid in grup:
                 rr, g = rreshtat_fts[pid]
-                punet.append((
-                    "INSERT INTO kerkimi(rowid,emri,marka,modeli,kodet,kategoria) VALUES("
-                    f"{pid},{cit(rr['emri'])},{cit(rr['mm'])},{cit(rr['mo'])},"
-                    f"{cit(rr['kk'])},{cit(rr['ke'])});", [f"+\tkerkimi\t{pid}\t{g}"]))
+                vlerat_f.append(f"({pid},{cit(rr['emri'])},{cit(rr['mm'])},"
+                                f"{cit(rr['mo'])},{cit(rr['kk'])},{cit(rr['ke'])})")
+                gjendja_f.append(f"+\tkerkimi\t{pid}\t{g}")
+                if len(vlerat_f) >= PER_URDHER:
+                    punet.append(("INSERT INTO kerkimi(rowid,emri,marka,modeli,kodet,kategoria) "
+                                  "VALUES" + ",".join(vlerat_f) + ";", gjendja_f))
+                    vlerat_f, gjendja_f = [], []
+            if vlerat_f:
+                punet.append(("INSERT INTO kerkimi(rowid,emri,marka,modeli,kodet,kategoria) "
+                              "VALUES" + ",".join(vlerat_f) + ";", gjendja_f))
     if not rikrijo:
         for pid in vf.keys() - tani_fts:
             punet.append((f"DELETE FROM kerkimi WHERE rowid={pid};", [f"-\tkerkimi\t{pid}\t"]))
@@ -173,19 +204,36 @@ def main():
             g = gjurma([vlerat[i] for i in pa_ore])
             if v.get(oid) == g:
                 continue
-            punet.append((f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
-                          f"VALUES({','.join(cit(x) for x in vlerat)});",
-                          [f"+\t{t}\t{oid}\t{g}"]))
+            rreshti = f"({','.join(cit(x) for x in vlerat)})"
+            if nga_fillimi:
+                # Tabela sapo u krijua: s'ka ç'të zëvendësohet, ndaj hiqet
+                # kontrolli "OR REPLACE" — pikërisht ai kontroll numërohet si
+                # lexim. Dhe shumë rreshta shkojnë në një urdhër të vetëm.
+                grumbull.setdefault(t, (kolonat, [], []))
+                grumbull[t][1].append(rreshti)
+                grumbull[t][2].append(f"+\t{t}\t{oid}\t{g}")
+                if len(grumbull[t][1]) >= PER_URDHER:
+                    punet.append(shkarko(t, grumbull))
+            else:
+                punet.append((f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
+                              f"VALUES{rreshti};", [f"+\t{t}\t{oid}\t{g}"]))
             if t == "produkti":
                 prekur.add(oid)
             if t == "oferta" and rr["cmimi"]:
                 cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
+        if nga_fillimi and grumbull.get(t) and grumbull[t][1]:
+            punet.append(shkarko(t, grumbull))
         for oid in v.keys() - tani:
             punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
 
-    for oid, (cm, stoku) in cmimi_ri.items():
-        punet.append((f"INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) "
-                      f"VALUES({oid},{cm},{cit(stoku)});", []))
+    # Te mbushja e parë historia nuk ngarkohet: do ishin 63 mijë rreshta që
+    # tregojnë një pikë të vetme, pa asnjë lëvizje për të parë. Fillon të
+    # mblidhet nga xhirimi i parë e tutje.
+    if not nga_fillimi:
+        rreshtat_h = [f"({oid},{cm},{cit(stoku)})" for oid, (cm, stoku) in cmimi_ri.items()]
+        for i in range(0, len(rreshtat_h), PER_URDHER):
+            punet.append(("INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) VALUES"
+                          + ",".join(rreshtat_h[i:i + PER_URDHER]) + ";", []))
 
     punet += indekset_ne_fund
 
