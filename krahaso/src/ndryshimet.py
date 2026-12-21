@@ -73,14 +73,19 @@ def rindertimi():
     """
     u = [(f"DROP TABLE IF EXISTS {t};", []) for t in RENDI_FSHIRJES]
     teksti = io.open(SKEMA, encoding="utf-8").read()
-    # ndaj skemën në urdhra; rreshtat e komenteve hiqen
     pa_komente = "\n".join(r for r in teksti.splitlines()
                            if not r.strip().startswith("--"))
+    indekset = []
     for urdher in pa_komente.split(";"):
         urdher = urdher.strip()
-        if urdher:
-            u.append((urdher + ";", []))
-    return u
+        if not urdher:
+            continue
+        # Indekset krijohen NË FUND. Po të ekzistojnë gjatë mbushjes, çdo rresht
+        # i futur kontrollon secilin prej tyre, dhe ato kontrolle numërohen si
+        # lexime — pikërisht ato që e shpojnë kuotën.
+        (indekset if urdher.upper().startswith("CREATE INDEX") else u).append(
+            (urdher + ";", []))
+    return u, indekset
 
 
 def main():
@@ -89,8 +94,10 @@ def main():
     vjeter = lexo_gjendjen(GJENDJA)
     punet = []                      # (sql, [rreshta gjendjeje])
     prekur, cmimi_ri = set(), {}
+    indekset_ne_fund = []
     if not vjeter:
-        punet += rindertimi()
+        fillimi, indekset_ne_fund = rindertimi()
+        punet += fillimi
 
     for t in TABELAT:
         kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
@@ -179,6 +186,8 @@ def main():
     for oid, (cm, stoku) in cmimi_ri.items():
         punet.append((f"INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) "
                       f"VALUES({oid},{cm},{cit(stoku)});", []))
+
+    punet += indekset_ne_fund
 
     os.makedirs(DALJA, exist_ok=True)
     for f in os.listdir(DALJA):
