@@ -12,6 +12,11 @@ on:
       - "krahaso/src/**"
       - "krahaso/db/**"
       - ".github/workflows/krahaso.yml"
+  # Vëzhguesin e nis "Ora" me token-in e GitHub-it, dhe GitHub NUK prodhon
+  # ngjarje "workflow_run" për xhirime të nisura kështu — prandaj ky workflow
+  # rrinte pa u nisur gjithë natën. Orari i vet e zgjidh.
+  schedule:
+    - cron: "47 1,4,7,10,13,16,19,22 * * *"
   workflow_dispatch:
     inputs:
       nga_fillimi:

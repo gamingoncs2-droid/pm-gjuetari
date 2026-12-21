@@ -188,9 +188,12 @@ CREATE TABLE IF NOT EXISTS raportimi (
 );
 
 -- ---------- 9. KËRKIMI ----------
+-- Pa 'content' të zbrazët: një tabelë FTS5 "contentless" NUK pranon DELETE,
+-- dhe rifreskimi i treguesit ndalej me "cannot DELETE from contentless fts5".
+-- Me tabelë të rregullt teksti ruhet dy herë, po fshirja dhe përditësimi punojnë.
 CREATE VIRTUAL TABLE IF NOT EXISTS kerkimi USING fts5(
   emri, marka, modeli, kodet, kategoria,
-  content='', tokenize='unicode61 remove_diacritics 2'
+  tokenize='unicode61 remove_diacritics 2'
 );
 
 -- Përmbledhje e parallogaritur: kryefaqja dhe filtrat lexonin 15 skanime të
