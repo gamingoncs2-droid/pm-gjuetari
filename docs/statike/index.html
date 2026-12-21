@@ -17,13 +17,36 @@ background:linear-gradient(140deg,#FF3B30,#C81E2B);font-size:21px}
 .emri{font-weight:900;font-size:21px;letter-spacing:-.02em}
 .emri span{color:#38D9FF}
 .nenemri{color:var(--tekst2);font-size:12px}
-.baner{margin:16px 0;border-radius:18px;overflow:hidden;line-height:0}
-.baner img{width:100%;height:auto;display:block}
-form.kerko{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px 6px 6px 14px;
-max-width:620px;margin:0 0 18px;box-shadow:0 14px 34px rgba(0,0,0,.34)}
-form.kerko input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;color:#0b1220}
-form.kerko button{border:0;border-radius:999px;background:linear-gradient(140deg,#FF2E25,#E01B22);
-color:#fff;font-weight:800;padding:12px 22px;cursor:pointer;white-space:nowrap}
+.baner{position:relative;margin:16px 0;border-radius:18px;overflow:hidden;line-height:0;
+background:#0d1830;box-shadow:0 18px 50px rgba(0,0,0,.42)}
+/* Raporti mbahet edhe nëse figura vonon ose s'ngarkohet: ndryshe kutia e
+   kërkimit, që rri mbi të, do të shembej bashkë me të. */
+.i-gjere{aspect-ratio:1536/1024}
+.i-ngushte{aspect-ratio:1210/510}
+.baner img{width:100%;height:100%;object-fit:cover;display:block}
+.i-ngushte,.pikat,form.kerko.poshte{display:none}
+/* kutia e vërtetë pikërisht mbi atë të vizatuarin, në përqindje të figurës */
+form.kerko.mbi{position:absolute;left:3.15%;top:75.3%;width:35.05%;height:8.35%;
+display:flex;background:#fff;border-radius:999px;padding:0}
+form.kerko.mbi input{flex:1;min-width:0;border:0;outline:0;background:transparent;
+font:inherit;font-size:min(1.45vw,21px);color:#0b1220;padding:0 2% 0 4.4%}
+form.kerko.mbi button{border:0;border-radius:999px;cursor:pointer;color:#fff;font-weight:800;
+white-space:nowrap;font-size:min(1.45vw,21px);padding:0 min(2.6vw,38px);
+background:linear-gradient(140deg,#FF2E25,#E01B22)}
+@media(max-width:860px){
+  .i-gjere{display:none}
+  .i-ngushte{display:block}
+  .pikat{display:flex;flex-direction:column;gap:9px;list-style:none;margin:12px 0 0;padding:0}
+  .pikat li{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px}
+  .pikat i{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-style:normal;font-size:14px;background:linear-gradient(140deg,#FF3B30,#C81E2B)}
+  form.kerko.poshte{display:flex;flex-direction:column;gap:7px;background:#fff;border-radius:18px;
+    padding:7px;margin:12px 0 0;box-shadow:0 14px 34px rgba(0,0,0,.34)}
+  form.kerko.poshte input{border:0;outline:0;background:#f1f5f9;border-radius:13px;
+    font:inherit;font-size:16px;color:#0b1220;padding:13px 12px}
+  form.kerko.poshte button{border:0;border-radius:13px;background:linear-gradient(140deg,#FF2E25,#E01B22);
+    color:#fff;font-weight:800;padding:13px;cursor:pointer;width:100%}
+}
 h2{font-size:19px;margin:26px 0 12px}
 .kategorite{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
 .kat{background:var(--siper);border:1px solid var(--vije);border-radius:14px;padding:14px;
@@ -41,6 +64,9 @@ text-align:center;text-decoration:none;color:var(--tekst)}
 .of .dq{color:var(--tekst2);font-size:12px;margin-top:5px}
 #rez{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:11px}
 .pr{background:var(--siper);border:1px solid var(--vije);border-radius:14px;padding:13px}
+.pr .fig{width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--rrezja);
+margin-bottom:9px;display:block}
+.pr .fig img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
 .pr a{color:var(--tekst);text-decoration:none;font-size:13.5px;line-height:1.35}
 .pr .c{color:var(--jeshile);font-weight:800;font-size:16px;margin-top:7px}
 .pr .d{color:var(--tekst2);font-size:12px}
@@ -55,9 +81,23 @@ color:var(--tekst2);font-size:13px;text-align:center}
        <div class="nenemri">Një kërkim. Të gjitha dyqanet.</div></div>
 </div></header>
 <main class="kuti">
-  <div class="baner"><img src="https://krahaso.printertechn.workers.dev/media/hero.webp" alt="KRAHASO.AL" loading="eager"></div>
-  <form class="kerko" onsubmit="kerko(event)">
-    <input id="q" placeholder="Kërko produktin…" autocomplete="off">
+  <div class="baner i-gjere">
+    <img src="https://krahaso.printertechn.workers.dev/media/hero.webp" alt="KRAHASO.AL" loading="eager">
+    <form class="kerko mbi" onsubmit="kerko(event)">
+      <input id="q" placeholder="Kërko produktin…" autocomplete="off">
+      <button type="submit">Kërko →</button>
+    </form>
+  </div>
+  <div class="baner i-ngushte">
+    <img src="https://krahaso.printertechn.workers.dev/media/hero-tel.webp" alt="KRAHASO.AL" loading="eager">
+  </div>
+  <ul class="pikat">
+    <li><i>🏷️</i>Gjej ofertat më të mira</li>
+    <li><i>%</i>Kurse më shumë</li>
+    <li><i>🛡️</i>Bli me besim</li>
+  </ul>
+  <form class="kerko poshte" onsubmit="kerko(event)">
+    <input id="q2" placeholder="Kërko produktin…" autocomplete="off">
     <button type="submit">Kërko →</button>
   </form>
   <div class="njoftim">Kjo faqe punon pa bazën e të dhënave: kërkimi bëhet te
@@ -144,7 +184,7 @@ async function ngarko() {
   // formati i ngjeshur: [dyqani, lloji, emri, cmimi, ..., shtegu, modeli]
   P = (d.p || []).filter(x => x[3] > 0).map(x => ({
     emri: x[2], cmimi: x[3], dyqani: d.d[x[0]] || '', lloji: d.l[x[1]] || '',
-    link: (d.h[x[0]] || '') + (x[7] || '')
+    link: (d.h[x[0]] || '') + (x[7] || ''), foto: x[9] || ''
   }));
   duke = false;
   return P;
@@ -152,7 +192,10 @@ async function ngarko() {
 function nrf(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 async function kerko(ev) {
   if (ev) ev.preventDefault();
-  const q = document.getElementById('q').value.trim().toLowerCase();
+  const q = (document.activeElement && document.activeElement.value !== undefined
+             ? document.activeElement.value
+             : (document.getElementById('q').value || document.getElementById('q2').value)
+            ).trim().toLowerCase();
   const rez = document.getElementById('rez');
   if (q.length < 2) { rez.innerHTML = ''; return; }
   rez.innerHTML = '<p>Po kërkoj…</p>';
@@ -163,7 +206,7 @@ async function kerko(ev) {
     return fjalet.every(f => em.includes(f));
   }).sort((a, b) => a.cmimi - b.cmimi).slice(0, 60);
   rez.innerHTML = gj.length
-    ? gj.map(x => `<div class="pr"><a href="${x.link || '#'}" target="_blank" rel="noopener">
+    ? gj.map(x => `<div class="pr">${x.foto ? `<span class="fig"><img src="${x.foto}" alt="" loading="lazy" onerror="this.style.display='none'"></span>` : ''}<a href="${x.link || '#'}" target="_blank" rel="noopener">
         ${(x.emri || '').replace(/[<>]/g, '')}</a>
         <div class="c">${nrf(x.cmimi)} Lekë</div>
         <div class="d">${(x.dyqani || '').replace(/[<>]/g, '')}</div></div>`).join('')
@@ -172,6 +215,7 @@ async function kerko(ev) {
 document.querySelectorAll('.kat').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
   document.getElementById('q').value = a.dataset.kat;
+  document.getElementById('q2').value = a.dataset.kat;
   kerko();
 }));
 </script></body></html>

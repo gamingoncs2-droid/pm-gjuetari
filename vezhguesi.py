@@ -1236,7 +1236,8 @@ def faqja_kompakte(te_reja, hist, tani, dyqane_ok, gabime):
         lk = p.get("link") or ""; h = hosti.get(p["dyqani"], "")
         return lk[len(h):] if h and lk.startswith(h) else lk
     rr = [[di[p["dyqani"]], li[p["lloji"]], p["emri"], p["cmimi"], p.get("cmimi_rregullt") or 0, 2 if p.get("stok") is None else (1 if p.get("stok") else 0),
-           p.get("sasia") if p.get("sasia") is not None else -1, lidhja(p), p.get("modeli") or ""] for p in ak]
+           p.get("sasia") if p.get("sasia") is not None else -1, lidhja(p), p.get("modeli") or "",
+           p.get("foto") or ""] for p in ak]
     # Ndahet në dy skedarë me të njëjtin fjalor (d/l/h), që faqja të ngarkojë vetëm atë që i duhet
     teknologji = [r for r, p in zip(rr, ak) if grupi(p["lloji"]) == "teknologji"]
     ushqime = [r for r, p in zip(rr, ak) if grupi(p["lloji"]) == "ushqime"]
