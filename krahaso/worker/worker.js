@@ -406,6 +406,9 @@ const JS_FAQES = `
         nr += (e.key==='ArrowDown'?1:-1);
         if(nr<0) nr=v.length-1; if(nr>=v.length) nr=0;
         [].forEach.call(v,function(a,k){ a.classList.toggle('zgjedhur',k===nr); });
+        // lista rri brenda një kutie me lartësi të kufizuar: pa këtë, shigjeta
+        // zbret te një rresht që s'duket, dhe duket sikur s'ndodh asgjë
+        if(v[nr]&&v[nr].scrollIntoView) v[nr].scrollIntoView({block:'nearest'});
       } else if(e.key==='Enter' && nr>=0){ e.preventDefault(); v[nr].click(); }
     });
     inp.addEventListener('blur', function(){ setTimeout(mbyll, 180); });
