@@ -137,8 +137,15 @@ def main():
         return 0
 
     print("1) skema")
-    ok, gab = pipeline(ndaj(io.open(os.path.join(RRENJA, "db", "skema.sql"),
-                                   encoding="utf-8").read()))
+    # Indekset ndahen nga tabelat dhe krijohen NË FUND. Arsyeja: kur skema
+    # shton një kolonë, CREATE TABLE IF NOT EXISTS nuk e prek tabelën që
+    # ekziston, ndaj një indeks mbi kolonën e re dështon këtu — ndërsa tabela
+    # rikrijohet më vonë, te të dhënat. Në fund kolona është aty.
+    te_gjitha = ndaj(io.open(os.path.join(RRENJA, "db", "skema.sql"),
+                             encoding="utf-8").read())
+    indekset = [u for u in te_gjitha if u.upper().lstrip().startswith("CREATE INDEX")
+                or u.upper().lstrip().startswith("CREATE UNIQUE INDEX")]
+    ok, gab = pipeline([u for u in te_gjitha if u not in indekset])
     if not ok:
         print("   ", gab); return 1
 
@@ -169,6 +176,15 @@ def main():
         if ngarkuar % 5 == 0 or ngarkuar == len(copat):
             print(f"   {ngarkuar}/{len(copat)} copa")
     print(f"   u ngarkuan {ngarkuar} nga {len(copat)}")
+    # Indekset krijohen tani, kur tabelat kanë marrë formën e sotme.
+    if indekset:
+        deshtuan = 0
+        for u in indekset:
+            ok, gab = pipeline([u])
+            if not ok:
+                deshtuan += 1
+                print(f"   indeksi s'u krijua: {gab[:120]}")
+        print(f"3) indekset: {len(indekset) - deshtuan}/{len(indekset)}")
     return 0 if ngarkuar == len(copat) else 1
 
 
