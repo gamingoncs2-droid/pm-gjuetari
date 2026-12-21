@@ -156,6 +156,31 @@ def main():
     if p.returncode != 0:
         print(p.stdout[-1500:], p.stderr[-1500:]); return 1
 
+    # Vetë-ndreqje: nëse tabela e kërkimit është e vjetra "contentless", fshirja
+    # e rreshtave është e pamundur dhe ngarkimi ndalet. S'mbështetemi te një
+    # skedar shenjë — e pyesim vetë bazën se si është bërë.
+    p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y", "--json",
+                 "--command", "SELECT sql FROM sqlite_master WHERE name='kerkimi'")
+    if p.returncode == 0 and "content=" in (p.stdout or ""):
+        print("3c) treguesi i kërkimit është i formës së vjetër — po e rikrijoj")
+        q = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y",
+                     "--command", "DROP TABLE IF EXISTS kerkimi")
+        if q.returncode != 0:
+            print((q.stdout + q.stderr)[-700:]); return 1
+        q = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y",
+                     "--file", os.path.join(RRENJA, "db", "skema.sql"))
+        if q.returncode != 0:
+            print((q.stdout + q.stderr)[-700:]); return 1
+        print("   u rikrijua; treguesi do rimbushet nga gjendja")
+        # gjendja e tij s'vlen më: hiqi rreshtat e kerkimit që të rishkruhen
+        if os.path.exists(GJENDJA):
+            import gzip as gz
+            mbeten = []
+            with gz.open(GJENDJA, "rt", encoding="utf-8") as f:
+                mbeten = [r for r in f if not r.startswith("kerkimi\t")]
+            with gz.open(GJENDJA, "wt", encoding="utf-8", compresslevel=9) as f:
+                f.writelines(mbeten)
+
     shenja = os.path.join(RRENJA, ".pastro")
     if os.path.exists(shenja):
         print("3b) pastrim i plotë (ID-të kanë ndërruar)")
