@@ -100,19 +100,32 @@ def main():
         tani_fts.add(rr["id"])
         if vf.get(rr["id"]) != g:
             rreshtat_fts[rr["id"]] = (rr, g)
+    # Kur treguesi rishkruhet gati i tëri, rikrijoje nga e para. Kjo e heq edhe
+    # formën e vjetër "contentless", që nuk pranon DELETE dhe e ndalte ngarkimin.
+    # Rikrijimi shkon brenda vetë SQL-së, pa varësi nga mjete të jashtme.
+    rikrijo = len(rreshtat_fts) > 0.5 * max(1, len(tani_fts))
+    if rikrijo:
+        punet.append(("DROP TABLE IF EXISTS kerkimi;", []))
+        punet.append(("""CREATE VIRTUAL TABLE kerkimi USING fts5(
+            emri, marka, modeli, kodet, kategoria,
+            tokenize='unicode61 remove_diacritics 2');""",
+                      [f"-\tkerkimi\t{oid}\t" for oid in vf]))
+
     if rreshtat_fts:
         lista = sorted(rreshtat_fts)
         for i in range(0, len(lista), 400):
             grup = lista[i:i + 400]
-            punet.append((f"DELETE FROM kerkimi WHERE rowid IN ({','.join(str(x) for x in grup)});", []))
+            if not rikrijo:
+                punet.append((f"DELETE FROM kerkimi WHERE rowid IN ({','.join(str(x) for x in grup)});", []))
             for pid in grup:
                 rr, g = rreshtat_fts[pid]
                 punet.append((
                     "INSERT INTO kerkimi(rowid,emri,marka,modeli,kodet,kategoria) VALUES("
                     f"{pid},{cit(rr['emri'])},{cit(rr['mm'])},{cit(rr['mo'])},"
                     f"{cit(rr['kk'])},{cit(rr['ke'])});", [f"+\tkerkimi\t{pid}\t{g}"]))
-    for pid in vf.keys() - tani_fts:
-        punet.append((f"DELETE FROM kerkimi WHERE rowid={pid};", [f"-\tkerkimi\t{pid}\t"]))
+    if not rikrijo:
+        for pid in vf.keys() - tani_fts:
+            punet.append((f"DELETE FROM kerkimi WHERE rowid={pid};", [f"-\tkerkimi\t{pid}\t"]))
 
     for t in TABELAT_PAS:
         kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
