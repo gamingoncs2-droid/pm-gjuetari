@@ -87,9 +87,9 @@ nav.menu a.on{color:#fff;background:linear-gradient(135deg,var(--blu),#0e6fd6)}
 /* ---- heroi ---- */
 .hero{position:relative;margin-top:16px}
 .vetem-lexuesve{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.baner{position:relative;border-radius:20px;overflow:hidden;line-height:0;
+.baner{position:relative;border-radius:20px;line-height:0;
   box-shadow:0 18px 50px rgba(0,0,0,.42)}
-.baner img{width:100%;height:auto;display:block}
+.baner img{width:100%;height:auto;display:block;border-radius:20px}
 .hero .i-ngushte{display:none}
 .hero .i-gjere{display:block}
 /* kutia e vertete e kerkimit, pikerisht mbi ate te vizatuarin (perqindje te banerit) */
