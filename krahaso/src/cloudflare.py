@@ -181,6 +181,13 @@ def main():
                 else:
                     time.sleep(4)
 
+    # Kur të dhënat rrinë te Turso, D1-ja nuk lexohet më nga faqja: mbetet
+    # vetëm si kopje e ftohtë. Hapat e saj kapërcehen, se një kolonë e re te
+    # skema e ndalte gjithë vendosjen pa asnjë dobi.
+    if os.environ.get("TURSO_URL"):
+        print("3) skema te D1 — kapërcehet (baza e gjallë është Turso)")
+        return 0
+
     print("3) skema")
     p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y",
                  "--file", os.path.join(RRENJA, "db", "skema.sql"))
