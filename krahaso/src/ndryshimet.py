@@ -182,7 +182,17 @@ def main():
             tokenize='unicode61 remove_diacritics 2');""",
                       [f"-\tkerkimi\t{oid}\t" for oid in vf]))
 
-    if rreshtat_fts:
+    if rikrijo and rreshtat_fts:
+        gjendja_f = [f"+\tkerkimi\t{pid}\t{rreshtat_fts[pid][1]}"
+                     for pid in sorted(rreshtat_fts)]
+        punet.append(("""INSERT INTO kerkimi(rowid,emri,marka,modeli,kodet,kategoria)
+            SELECT p.id, p.emri, COALESCE(m.emri,''), COALESCE(p.modeli,''),
+                   COALESCE((SELECT group_concat(kodi,' ') FROM kodi_i_barabarte
+                             WHERE produkti_id=p.id),''), COALESCE(k.emri,'')
+            FROM produkti p LEFT JOIN marka m ON m.id=p.marka_id
+                            LEFT JOIN kategoria k ON k.id=p.kategoria_id;""",
+                      gjendja_f))
+    elif rreshtat_fts:
         lista = sorted(rreshtat_fts)
         for i in range(0, len(lista), 400):
             grup = lista[i:i + 400]
@@ -242,10 +252,15 @@ def main():
     # janë pika e nisjes, dhe pa to grafiku do të priste edhe një ditë tjetër
     # për të pasur dy lexime. Te D1 kjo e shponte kuotën e shkrimeve; te Turso
     # (10 milionë rreshta në muaj) s'ka rëndësi.
-    rreshtat_h = [f"({oid},{cm},{cit(stoku)})" for oid, (cm, stoku) in cmimi_ri.items()]
-    for i in range(0, len(rreshtat_h), PER_URDHER):
-        punet.append(("INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) VALUES"
-                      + ",".join(rreshtat_h[i:i + PER_URDHER]) + ";", []))
+    if nga_fillimi:
+        punet.append(("INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) "
+                      "SELECT id, cmimi, stoku FROM oferta WHERE cmimi IS NOT NULL;", []))
+    else:
+        rreshtat_h = [f"({oid},{cm},{cit(stoku)})"
+                      for oid, (cm, stoku) in cmimi_ri.items()]
+        for i in range(0, len(rreshtat_h), PER_URDHER):
+            punet.append(("INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) VALUES"
+                          + ",".join(rreshtat_h[i:i + PER_URDHER]) + ";", []))
 
     punet += indekset_ne_fund
 

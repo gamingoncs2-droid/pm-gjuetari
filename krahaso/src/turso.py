@@ -25,6 +25,7 @@ PER_KERKESE = 40          # sa urdhra në një kërkesë
 
 
 KOHA = {"kerkesa": 0, "sekonda": 0.0, "bajte": 0}
+NGJESH = [True]      # provohet njëherë; po s'e pranoi serveri, fiket përgjithmonë
 
 
 def pipeline(urdhrat):
@@ -32,12 +33,16 @@ def pipeline(urdhrat):
     nisi = time.time()
     trupi = {"requests": [{"type": "execute", "stmt": {"sql": u}} for u in urdhrat]}
     trupi["requests"].append({"type": "close"})
-    k = urllib.request.Request(
-        f"{URL}/v2/pipeline",
-        data=json.dumps(trupi).encode("utf-8"),
-        headers={"Authorization": f"Bearer {TOKEN}",
-                 "Content-Type": "application/json"},
-        method="POST")
+    lenda = json.dumps(trupi).encode("utf-8")
+    koka = {"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"}
+    # Mbushja e plotë është rreth 40 MB SQL. E dërguar ashtu siç është, ajo
+    # merr dhjetëra minuta; e ngjeshur bie gati gjashtë herë. Po s'e pranoi
+    # serveri ngjeshjen, provohet një herë dhe fiket — pa e ndalur punën.
+    if NGJESH[0] and len(lenda) > 64_000:
+        lenda = gzip.compress(lenda, 6)
+        koka["Content-Encoding"] = "gzip"
+    k = urllib.request.Request(f"{URL}/v2/pipeline", data=lenda,
+                               headers=koka, method="POST")
     KOHA["kerkesa"] += 1
     KOHA["bajte"] += len(k.data or b"")
     try:
@@ -57,6 +62,10 @@ def pipeline(urdhrat):
                 return False, f"urdhri {nr + 1} [{cili[:70].replace(chr(10), ' ')}] → {str(gab)[:200]}"
         return True, ""
     except urllib.error.HTTPError as e:
+        if koka.get("Content-Encoding") == "gzip" and e.code in (400, 405, 411, 415):
+            NGJESH[0] = False
+            print("   (serveri s'e pranon ngjeshjen — vazhdoj pa të)", flush=True)
+            return pipeline(urdhrat)
         return False, f"HTTP {e.code}: {e.read()[:260].decode('utf-8', 'replace')}"
     except Exception as e:
         return False, f"{type(e).__name__}: {str(e)[:200]}"
