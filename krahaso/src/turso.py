@@ -152,3 +152,5 @@ def main():
 
 
 sys.exit(main())
+
+# Gjendja u hoq me dore me 21.12.2026 qe historia te marre piken e nisjes.
