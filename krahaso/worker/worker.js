@@ -1055,7 +1055,7 @@ async function dyqani(env, baza, slug) {
     trupi: `<div class="bosh"><span class="ik">🏪</span>Dyqani nuk u gjet.</div>` });
   const [deget, pr, numri] = await Promise.all([
     env.DB.prepare(`SELECT * FROM dega WHERE biznesi_id = ? AND aktive = 1`).bind(b.id).all(),
-    env.DB.prepare(`SELECT p.emri, p.slug, o.cmimi cm, 1 nd FROM oferta o JOIN produkti p ON p.id = o.produkti_id
+    env.DB.prepare(`SELECT p.emri, p.slug, p.foto, o.cmimi cm, 1 nd FROM oferta o JOIN produkti p ON p.id = o.produkti_id
                     WHERE o.biznesi_id = ? AND o.cmimi > 0 AND o.aktive = 1 ORDER BY o.cmimi ASC LIMIT 48`).bind(b.id).all(),
     env.DB.prepare(`SELECT COUNT(*) n FROM oferta WHERE biznesi_id = ? AND aktive = 1`).bind(b.id).first()
   ]);
@@ -1152,7 +1152,7 @@ async function krahasimet(env, baza, p) {
 async function ofertat(env, baza, p) {
   const faqe = Math.max(1, +(p.get("f") || 1));
   const o = await env.DB.prepare(
-    `SELECT p.emri, p.slug, o.cmimi, o.cmimi_para, o.zbritja, b.emri dyqani FROM oferta o
+    `SELECT p.emri, p.slug, p.foto, o.cmimi, o.cmimi_para, o.zbritja, b.emri dyqani FROM oferta o
      JOIN produkti p ON p.id = o.produkti_id JOIN biznesi b ON b.id = o.biznesi_id
      WHERE o.aktive = 1 AND o.cmimi_para > o.cmimi AND o.cmimi > 0 AND o.zbritja BETWEEN 5 AND 79
      ORDER BY o.zbritja DESC, (o.cmimi_para - o.cmimi) DESC LIMIT 60 OFFSET ?`).bind((faqe - 1) * 60).all();
@@ -1164,6 +1164,7 @@ async function ofertat(env, baza, p) {
     trupi: `<h1 class="faqe">🏷️ Ofertat</h1>
     <p class="nen">${nr(sa.n)} produkte me çmim të ulur. Ulja llogaritet vetëm kur dyqani e tregon vetë çmimin e vjetër.</p>
     <div class="rrjet">${o.results.map(x => `<a class="prod" href="/p/${encodeURIComponent(x.slug)}">
+      ${fotoja(x)}
       <div class="em">${esc(x.emri)}</div>
       <div style="margin-top:auto;padding-top:11px">
         <div class="vj cmim" style="font-size:12px;color:var(--tekst2);text-decoration:line-through">${L(x.cmimi_para)}</div>
