@@ -1,0 +1,68 @@
+name: KRAHASO.AL — rezervë dhe kontroll
+
+# Rezerva e bazës dhe kontrolli i integritetit. Nuk prek asgjë te baza: lexon,
+# ruan dhe raporton. Niset vetë çdo natë, dhe me dorë para çdo migrimi.
+on:
+  schedule:
+    - cron: "19 2 * * *"
+  workflow_dispatch:
+    inputs:
+      vetem_kontroll:
+        description: "Vetëm kontrolli, pa rezervë"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: krahaso-rezerva
+  cancel-in-progress: false
+
+jobs:
+  rezerva:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rezervë e plotë, e provuar me rikthim
+        if: ${{ !inputs.vetem_kontroll }}
+        working-directory: krahaso
+        env:
+          TURSO_URL: ${{ secrets.TURSO_URL }}
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+        run: python3 -I src/rezerva.py
+
+      - name: Ruaj rezervën si artifakt (90 ditë)
+        if: ${{ !inputs.vetem_kontroll }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rezerva-turso
+          path: krahaso/rezerva/*.sql.gz
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Kontroll i integritetit
+        working-directory: krahaso
+        env:
+          TURSO_URL: ${{ secrets.TURSO_URL }}
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+        run: python3 -I src/kontrolli.py
+
+      - name: Ruaj raportin te repo-ja
+        run: |
+          rm -rf krahaso/rezerva
+          git config user.name "pm-gjuetari"
+          git config user.email "pm-gjuetari@users.noreply.github.com"
+          git add -A krahaso/raporte
+          git commit -qm "KRAHASO: kontrolli $(date +%d.%m.%Y-%H:%M)" || exit 0
+          for i in 1 2 3; do
+            git pull -q --rebase --autostash origin main && git push -q && break
+            sleep 5
+          done
