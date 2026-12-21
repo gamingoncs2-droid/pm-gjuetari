@@ -594,6 +594,22 @@ def _kuti(h):
     for n, p in enumerate(pos):
         yield re.search(r'data-productid="(\d+)"', h[p:]).group(1), h[p:pos[n + 1] if n + 1 < len(pos) else p + 6000]
 
+def _foto_kutie(b, baza):
+    """Adresa e figurës brenda kutisë së produktit, cilado formë të ketë."""
+    for rx in (r'<img[^>]+data-src="([^"]+)"',
+               r'<img[^>]+data-lazy(?:-src)?="([^"]+)"',
+               r'<img[^>]+srcset="([^",\s]+)',
+               r'<img[^>]+src="([^"]+)"'):
+        m = re.search(rx, b, re.I)
+        if not m:
+            continue
+        u = html.unescape(m.group(1)).strip()
+        if not u or u.startswith("data:") or re.search(r"placeholder|no-?image|spacer|blank\.", u, re.I):
+            continue
+        return urllib.parse.urljoin(baza, u)
+    return None
+
+
 def _lexo_kuti(dyqani, baza, h, pare, dalja, kat=""):
     te_reja = 0
     for pid, b in _kuti(h):
@@ -613,7 +629,8 @@ def _lexo_kuti(dyqani, baza, h, pare, dalja, kat=""):
         dalja.append(dict(dyqani=dyqani, id=f"{dyqani}:{pid}", emri=emri, kategoria=kat, cmimi=c,
                           cmimi_rregullt=o if o and o != c else None, monedha="ALL",
                           stok=not re.search(r"out-of-stock|jashtë stok|nuk ka në stok|s'ka", b, re.I), sasia=None,
-                          kodi="", link=urllib.parse.urljoin(baza, link)))
+                          kodi="", link=urllib.parse.urljoin(baza, link),
+                          foto=_foto_kutie(b, baza)))
     return te_reja
 
 def infosoft():
@@ -711,7 +728,8 @@ def planet():
                 dalja.append(dict(dyqani="Planet Computers", id=f"Planet:{pid.group(1)}", emri=html.unescape(n.group(1)).strip(),
                                   kategoria=k, cmimi=c, cmimi_rregullt=o if o > c else None, monedha="ALL",
                                   stok=not re.search(r"out-of-stock|stock unavailable|jashtë stok", b, re.I), sasia=None, kodi="",
-                                  link=ln.group(1) if ln else baza + k))
+                                  link=ln.group(1) if ln else baza + k,
+                                  foto=_foto_kutie(b, baza)))
             if te_reja == 0: break
             time.sleep(1)
     return dalja
@@ -737,7 +755,8 @@ def tonerandtoner():
                 akt = min(nr); rr = max(nr) if len(nr) > 1 and max(nr) > akt else None
                 dalja.append(dict(dyqani="Toner & Toner", id=f"TT:{pid}", emri=html.unescape(m.group(2)).strip(), kategoria=kat,
                                   cmimi=akt, cmimi_rregullt=rr, monedha="ALL", stok=None, sasia=None, kodi="",
-                                  link=f"{baza}/index.php?route=product/product&product_id={pid}"))  # faqja s'e tregon stokun
+                                  link=f"{baza}/index.php?route=product/product&product_id={pid}",
+                                  foto=_foto_kutie(blok, baza)))  # faqja s'e tregon stokun
             if te_reja == 0: break
             time.sleep(1)
     return dalja
@@ -763,7 +782,7 @@ def foleja():
                 rr = int(re.sub(r"\D", "", lp.group(1))) if lp else None
                 dalja.append(dict(dyqani="Foleja", id=f"Foleja:{pid}", emri=html.unescape(a.group(2)).strip(), kategoria=k.split("/")[-2].replace("-", " "),
                                   cmimi=cm, cmimi_rregullt=rr if rr and rr > cm else None, monedha="ALL", stok=True, sasia=None, kodi=pid,
-                                  link=a.group(1)))
+                                  link=a.group(1), foto=_foto_kutie(b, baza)))
             if te_reja == 0: break
             time.sleep(1)
     return dalja

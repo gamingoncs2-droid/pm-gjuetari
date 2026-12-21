@@ -655,7 +655,7 @@ async function anaMajte(env, pr = {}) {
   <form class="trup" method="get" action="${pr.veprimi || "/kerko"}">
     ${pr.q !== undefined ? `<input type="hidden" name="q" value="${esc(pr.q)}">` : ""}
     ${qytetet.results.length ? `<label class="fsh">Qyteti</label>
-    <select name="qyteti"><option value="">Të gjitha</option>
+    <select name="qyteti" onchange="this.form.submit()"><option value="">Të gjitha</option>
       ${qytetet.results.map(x => `<option${zgjedhur(x.qyteti, pr.qyteti)}>${esc(x.qyteti)}</option>`).join("")}</select>` : ""}
     <label class="fsh">Çmimi <span id="cm-eti" style="float:right;text-transform:none;letter-spacing:0;color:var(--tekst)">0 – 500.000 Lekë</span></label>
     <input id="cm-rr" type="range" min="0" max="500000" step="1000" value="${esc(pr.cmax || "500000")}"
@@ -663,16 +663,16 @@ async function anaMajte(env, pr = {}) {
     <div class="dy"><input class="fush" type="number" name="cmin" placeholder="nga" value="${esc(pr.cmin || "")}">
       <input class="fush" id="cm-max" type="number" name="cmax" placeholder="deri" value="${esc(pr.cmax || "")}"></div>
     <label class="fsh">Dyqani</label>
-    <select name="dyqan"><option value="">Të gjithë dyqanet</option>
+    <select name="dyqan" onchange="this.form.submit()"><option value="">Të gjithë dyqanet</option>
       ${dyqanet.results.map(x => `<option value="${esc(x.slug)}"${zgjedhur(x.slug, pr.dyqan)}>${esc(x.emri)} (${nr(x.n)})</option>`).join("")}</select>
     <label class="fsh">Marka</label>
-    <select name="marka"><option value="">Të gjitha markat</option>
+    <select name="marka" onchange="this.form.submit()"><option value="">Të gjitha markat</option>
       ${markat.results.map(x => `<option${zgjedhur(x.emri, pr.marka)}>${esc(x.emri)}</option>`).join("")}</select>
     <label class="fsh">Kategoria</label>
-    <select name="kat"><option value="">Të gjitha</option>
+    <select name="kat" onchange="this.form.submit()"><option value="">Të gjitha</option>
       ${kategorite.results.map(x => `<option value="${esc(x.slug)}"${zgjedhur(x.slug, pr.kat)}>${esc(x.emri)}</option>`).join("")}</select>
     <label class="fsh">Gjendja</label>
-    <select name="stok"><option value="">Pa rëndësi</option>
+    <select name="stok" onchange="this.form.submit()"><option value="">Pa rëndësi</option>
       <option value="ne_stok"${zgjedhur("ne_stok", pr.stok)}>Vetëm në stok</option></select>
     <div style="margin-top:14px;display:grid;gap:8px">
       <button class="butoni" type="submit">Zbato filtrat</button>
