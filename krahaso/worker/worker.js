@@ -483,10 +483,14 @@ export default {
       if (gjetur) return gjetur;
     }
     const pergjigja = await this.puno(kerkesa, env);
+    // Një faqe e dalë gabim nuk ruhet kurrë: gjatë një ngarkimi të gjatë, ajo
+    // do mbetej e ruajtur për gjysmë ore dhe do dukej sikur faqja s'punon edhe
+    // pasi baza është gati. Prandaj ruhen vetëm përgjigjet 200 me përmbajtje,
+    // dhe për pesë minuta, jo për tridhjetë.
     if (kesh && kerkesa.method === "GET" && pergjigja.status === 200
         && !pergjigja.headers.get("cache-control")) {
       const kopja = new Response(pergjigja.body, pergjigja);
-      kopja.headers.set("cache-control", "public, max-age=1800");
+      kopja.headers.set("cache-control", "public, max-age=300");
       if (ctx && ctx.waitUntil) ctx.waitUntil(kesh.put(kerkesa, kopja.clone()));
       else await kesh.put(kerkesa, kopja.clone());
       return kopja;
