@@ -1,10 +1,10 @@
 KËRKESË PËR OFERTË (RFQ)
-P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 20.12.2026
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 21.12.2026
 
 Tender publik: ”Sistemi Multifunksional për sallën e Këshillit Bashkiak”
 Autoriteti: Bashkia Tirane
 Referenca: REF-93126-07-10-2026
-Afati i ofertës: 28.12.2026  (8 ditë)
+Afati i ofertës: 28.12.2026  (7 ditë)
 Fondi limit: 14.623.360 L
 
 ARTIKUJT
@@ -12,12 +12,12 @@ ARTIKUJT
     Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 10.906.134 L
+  Oferta që planifikojmë: 9.586.092 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 7.818.600 L
+  Kosto maksimale e mallit në Tiranë (landed): 6.871.295 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 7.818.600 L
+    • Shqipëri / shumicë lokale: deri në 6.871.295 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali

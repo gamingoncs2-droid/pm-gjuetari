@@ -1,10 +1,10 @@
 KËRKESË PËR OFERTË (RFQ)
-P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 20.12.2026
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 21.12.2026
 
 Tender publik: Blerje materiale kancelarie
 Autoriteti: Bashkia Shkoder
 Referenca: REF-06759-10-29-2026
-Afati i ofertës: 23.12.2026  (3 ditë)
+Afati i ofertës: 23.12.2026  (2 ditë)
 Fondi limit: 6.224.900 L
 
 ARTIKUJT
@@ -12,12 +12,12 @@ ARTIKUJT
     Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 3.718.029 L
+  Oferta që planifikojmë: 3.719.106 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 2.660.180 L
+  Kosto maksimale e mallit në Tiranë (landed): 2.660.952 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 2.660.180 L
+    • Shqipëri / shumicë lokale: deri në 2.660.952 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali

@@ -1,10 +1,10 @@
 KËRKESË PËR OFERTË (RFQ)
-P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 20.12.2026
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 21.12.2026
 
 Tender publik: “BLERJE PJESE KËMBIMI DHE TONERA PËR PRINTERA, MARRËVESHJE KUADËR, 24 MUAJ”
 Autoriteti: Kuvendi
 Referenca: REF-06256-10-27-2026
-Afati i ofertës: 28.12.2026  (8 ditë)
+Afati i ofertës: 28.12.2026  (7 ditë)
 Fondi limit: 6.244.433 L
 
 ARTIKUJT
@@ -12,12 +12,12 @@ ARTIKUJT
     Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 3.352.663 L
+  Oferta që planifikojmë: 3.353.744 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 2.397.981 L
+  Kosto maksimale e mallit në Tiranë (landed): 2.398.757 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 2.397.981 L
+    • Shqipëri / shumicë lokale: deri në 2.398.757 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali

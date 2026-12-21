@@ -1,10 +1,10 @@
 KËRKESË PËR OFERTË (RFQ)
-P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 20.12.2026
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 21.12.2026
 
 Tender publik: Loti 1.Loti 1. Blerje pajisje informatike për Entin Rregullator të Sektorit të Furnizimit me Ujë dhe Largimit e Përpunimit të Ujërave të Ndotura
 Autoriteti: Operatori i Blerjeve te Perqendruara
 Referenca: REF-11303-12-04-2026
-Afati i ofertës: 24.12.2026  (4 ditë)
+Afati i ofertës: 24.12.2026  (3 ditë)
 Fondi limit: 1.411.391 L
 
 ARTIKUJT
@@ -12,12 +12,12 @@ ARTIKUJT
     Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 1.118.915 L
+  Oferta që planifikojmë: 1.119.205 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 794.970 L
+  Kosto maksimale e mallit në Tiranë (landed): 795.178 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 794.970 L
+    • Shqipëri / shumicë lokale: deri në 795.178 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali

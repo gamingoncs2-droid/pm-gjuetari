@@ -1,10 +1,10 @@
 KËRKESË PËR OFERTË (RFQ)
-P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 20.12.2026
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 21.12.2026
 
 Tender publik: “Blerje tonera dhe drum”
 Autoriteti: Identitek Sh.a
 Referenca: REF-06583-10-28-2026
-Afati i ofertës: 24.12.2026  (4 ditë)
+Afati i ofertës: 24.12.2026  (3 ditë)
 Fondi limit: 4.682.733 L
 
 ARTIKUJT
@@ -12,12 +12,12 @@ ARTIKUJT
     Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 2.732.560 L
+  Oferta që planifikojmë: 2.733.775 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 1.952.975 L
+  Kosto maksimale e mallit në Tiranë (landed): 1.953.847 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 1.952.975 L
+    • Shqipëri / shumicë lokale: deri në 1.953.847 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali

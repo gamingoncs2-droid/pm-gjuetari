@@ -1,10 +1,10 @@
 KËRKESË PËR OFERTË (RFQ)
-P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 20.12.2026
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 21.12.2026
 
 Tender publik: Loti 4. Blerje Kompjutera për Ministrinë e Bujqësisë dhe Zhvillimit Rural
 Autoriteti: Operatori i Blerjeve te Perqendruara
 Referenca: REF-11310-12-04-2026
-Afati i ofertës: 24.12.2026  (4 ditë)
+Afati i ofertës: 24.12.2026  (3 ditë)
 Fondi limit: 3.322.956 L
 
 ARTIKUJT
@@ -12,12 +12,12 @@ ARTIKUJT
     Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 2.634.355 L
+  Oferta që planifikojmë: 2.635.038 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 1.882.500 L
+  Kosto maksimale e mallit në Tiranë (landed): 1.882.990 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 1.882.500 L
+    • Shqipëri / shumicë lokale: deri në 1.882.990 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali
