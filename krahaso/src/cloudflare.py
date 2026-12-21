@@ -12,7 +12,7 @@ Kuota: D1 falas lejon 100.000 rreshta të shkruar në ditë për gjithë llogari
 Mbajmë 85.000 si tavan, që të mbetet vend edhe për njoftimet e çmimeve.
 Çfarë s'hyn sot, vazhdon vetvetiu në xhirimin e radhës.
 """
-import json, os, subprocess, sys, io, gzip, datetime, shutil
+import json, os, subprocess, time, sys, io, gzip, datetime, shutil
 
 RRENJA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMRI_BAZES = os.environ.get("D1_EMRI", "krahaso")
@@ -157,8 +157,20 @@ def main():
             rresht = rresht.strip()
             if not rresht or rresht.startswith("--"):
                 continue
-            # dështimi këtu do të thotë "është bërë më parë" — vazhdo
-            wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y", "--command", rresht)
+            # "duplicate column" do të thotë "është bërë më parë" — vazhdo.
+            # Çdo dështim tjetër duhet parë, jo gëlltitur në heshtje.
+            for prova in (1, 2):
+                q = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y", "--command", rresht)
+                dalja = (q.stdout or "") + (q.stderr or "")
+                if q.returncode == 0:
+                    print(f"   {rresht[:52]} → u shtua")
+                    break
+                if "duplicate column" in dalja.lower():
+                    break
+                if prova == 2:
+                    print(f"   {rresht[:52]} → DËSHTOI: {dalja.strip()[-160:]}")
+                else:
+                    time.sleep(4)
 
     print("3) skema")
     p = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y",
