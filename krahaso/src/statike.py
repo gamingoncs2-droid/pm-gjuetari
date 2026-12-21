@@ -112,11 +112,14 @@ color:var(--tekst2);font-size:13px;text-align:center}}
 </main>
 <footer>© 2026 KRAHASO.AL · Made in Albania</footer>
 <script>
+// Adresa e plotë: kjo faqe shërbehet edhe nga Worker-i, ku një shteg relativ
+// do të tregonte te një vend ku p.json nuk ndodhet.
+const BURIMI = 'https://gamingoncs2-droid.github.io/pm-gjuetari/p.json';
 let P = null, duke = false;
 async function ngarko() {{
   if (P || duke) return P;
   duke = true;
-  const r = await fetch('../p.json');
+  const r = await fetch(BURIMI);
   const d = await r.json();
   // formati i ngjeshur: [dyqani, lloji, emri, cmimi, ..., shtegu, modeli]
   P = (d.p || []).filter(x => x[3] > 0).map(x => ({{
