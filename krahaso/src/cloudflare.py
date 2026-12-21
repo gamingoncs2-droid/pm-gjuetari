@@ -207,6 +207,25 @@ def main():
         os.remove(shenja)
         print("   tabelat u zbrazën")
 
+    # Çmimi më i ulët llogaritet brenda vetë bazës, me një urdhër të vetëm.
+    # Kështu listimi punon edhe kur ngarkimi i të dhënave s'ka më kuotë: faqja
+    # nuk mbetet bosh vetëm se radha e copave u ndërpre.
+    print("3d) çmimet te produktet")
+    q = wrangler("d1", "execute", EMRI_BAZES, "--remote", "-y", "--command",
+                 "UPDATE produkti SET "
+                 "cmimi_min=(SELECT MIN(cmimi) FROM oferta WHERE produkti_id=produkti.id "
+                 "AND aktive=1 AND cmimi>0), "
+                 "cmimi_max=(SELECT MAX(cmimi) FROM oferta WHERE produkti_id=produkti.id "
+                 "AND aktive=1 AND cmimi>0), "
+                 "dyqane=(SELECT COUNT(DISTINCT biznesi_id) FROM oferta "
+                 "WHERE produkti_id=produkti.id AND aktive=1 AND cmimi>0) "
+                 "WHERE EXISTS (SELECT 1 FROM oferta WHERE produkti_id=produkti.id "
+                 "AND aktive=1 AND cmimi>0)")
+    if q.returncode != 0:
+        print("   s'u bë dot:", (q.stdout + q.stderr)[-300:])
+    else:
+        print("   u shkruan")
+
     print("4) të dhënat")
     copat = sorted(f for f in os.listdir(D1) if f.startswith("ndr-") and f.endswith(".sql"))
     kuota = lexo_kuoten()
