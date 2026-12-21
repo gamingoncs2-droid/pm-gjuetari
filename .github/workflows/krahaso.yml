@@ -61,6 +61,10 @@ jobs:
         working-directory: krahaso
         run: python3 -I src/mbush.py ../docs/produktet.json krahaso.db
 
+      - name: Grupo produktet (identiteti kanonik)
+        working-directory: krahaso
+        run: python3 -I src/identiteti.py krahaso.db
+
       - name: Ndërto faqen rezervë (punon pa bazën)
         working-directory: krahaso
         run: python3 -I src/statike.py krahaso.db ../docs/statike

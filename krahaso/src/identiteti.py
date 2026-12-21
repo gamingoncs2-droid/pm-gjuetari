@@ -27,7 +27,7 @@ Përdorimi:
     python3 -I src/identiteti.py ../docs/produktet.json          # simulim
     python3 -I src/identiteti.py ../docs/produktet.json --sql dalja.sql
 """
-import io, json, os, re, sys, unicodedata
+import hashlib, io, json, os, re, sqlite3, sys, unicodedata
 from collections import defaultdict
 
 RRENJA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -104,6 +104,7 @@ def normalizo(emri):
                + {"watt": "w", "mt": "m"}.get(m.group(2), m.group(2)), t)
     t = re.sub(r"(\d+(?:[.,]\d+)?)\s*(?:inch|inç|inc|''|\")",
                lambda m: m.group(1).replace(",", ".") + '"', t)
+    t = re.sub(r"(\d)(magenta|cyan|yellow|black|bk)\b", r"\1 \2", t)
     t = re.sub(r"[^\w\".\-/+]+", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t
@@ -128,14 +129,25 @@ def shenjat(teksti):
 BARKOD = re.compile(r"(?<!\d)(\d{13}|\d{12}|\d{8})(?!\d)")
 # kod modeli: shkronja+shifra të përziera, p.sh. CE505A, W1106A, ANV16-A71-R0YK,
 # MK1E3LL/A, SR630V2. Jo matje (16GB, 512GB, 1TB) dhe jo vite.
-MATJE = re.compile(r"^\d+(?:[.,]\d+)?(gb|tb|mb|ghz|mhz|w|v|mah|ml|l|kg|g|mm|cm|k|p)?$")
+NJESITE = ("gbps|mbps|kbps|gb|tb|mb|ghz|mhz|khz|hz|wh|mah|w|v|a|ml|l|kg|gr|g|"
+           "mm|cm|m|dpi|ppm|rpm|nits|lumen|bit|ms|faqe|flete|fletë|cope|copë|"
+           "pack|pako|ks|x|k|p|\"")
+MATJE = re.compile(r"^\d+(?:[.,]\d+)?(?:" + NJESITE + r")?$")
 
 
 def barkodi_i(p):
-    """Barkod nga fusha 'kodi' ose nga emri. Kontrollon shifrën e kontrollit."""
-    for burim in (p.get("kodi") or "", p.get("emri") or ""):
+    """Barkod nga fusha 'kodi' ose nga emri. Kontrollon shifrën e kontrollit.
+
+    Nga emri pranohen vetëm 13 ose 12 shifra. Një numër me 8 shifra brenda
+    emrit është pothuajse gjithmonë kod pjese (p.sh. toneri Oki 44844616) dhe
+    një në dhjetë prej tyre e kalon rastësisht provën e barkodit — kjo i
+    bashkonte produkte krejt të ndryshme.
+    """
+    for burim, lejo_8 in ((p.get("kodi") or "", True), (p.get("emri") or "", False)):
         for m in BARKOD.finditer(str(burim)):
             k = m.group(1)
+            if len(k) == 8 and not lejo_8:
+                continue
             if kontrolli_i_barkodit(k):
                 return k
     return None
@@ -155,18 +167,49 @@ def kontrolli_i_barkodit(k):
     return (10 - shuma % 10) % 10 == kontrolli
 
 
+# Kode që duken si modele por janë aftësi teknike: AC600 (shpejtësia e WiFi-t),
+# 600D (trashësia e fijes), DDR4, PCIE4, USB3. I ndajnë me dhjetëra produkte,
+# ndaj si kod modeli bashkojnë gjëra që s'kanë lidhje.
+AFTESI = re.compile(r"^(ac|ax|ad|bt|ddr|pcie|sata|usb|hd|fhd|uhd|wifi|n|g|cat)?"
+                    r"\d+[a-z]?$")
+# procesorët: i5-8265U, i7-13620H, R5-5600 — kod i vërtetë, por i pjesës, jo i
+# produktit; i njëjti procesor del te dhjetëra makina të ndryshme
+PROCESOR = re.compile(r"^(i[3579]|m[1-4]|r[3579]|ryzen|ultra)-?\d{3,5}[a-z]{0,3}$")
+# fjalë që tregojnë veti, jo model: 24-port, 2r-460, 4-bay
+FJALE_JO_KOD = {"port", "ports", "pin", "pins", "core", "cores", "bay", "bays",
+                "slot", "way", "pack", "pako", "white", "black", "round", "led",
+                "usb", "hdmi", "vga", "rgb", "dpi", "rack", "desktop", "watt",
+                "volt", "set", "key", "keys", "r", "x", "cdn", "dn", "dw",
+                # '12th Gen', '3rd Gen' — brezi i procesorit, jo modeli
+                "th", "st", "nd", "rd", "gen", "generation", "v", "ver"}
+
+
 def kodi_i_modelit(teksti, marka=None):
     """Kodet e mundshme të modelit brenda emrit, nga më i gjati te më i shkurti."""
     kandidate = []
+    pa_marre = matjet(teksti)
     for x in re.split(r"[\s,;()\[\]]+", teksti):
         x = x.strip(".-/")
         if len(x) < 4 or len(x) > 24:
             continue
-        if MATJE.match(x):
+        if MATJE.match(x) or x in pa_marre:
             continue
         ka_shkronje = any(c.isalpha() for c in x)
         ka_shifer = any(c.isdigit() for c in x)
         if not (ka_shkronje and ka_shifer):
+            continue
+        # një shkronjë e vetme s'mjafton për kod: '600d' është trashësi, jo model
+        if sum(c.isalpha() for c in x) < 2:
+            continue
+        if PROCESOR.match(x):
+            continue
+        shkronjat = [y for y in re.split(r"[\d\W_]+", x) if y]
+        if shkronjat and all(y in FJALE_JO_KOD for y in shkronjat):
+            continue
+        if AFTESI.match(x):
+            continue
+        pjeset = [y for y in re.split(r"[/\-]", x) if y]
+        if pjeset and all(MATJE.match(y) or y in pa_marre for y in pjeset):
             continue
         if marka and x == marka.lower():
             continue
@@ -211,10 +254,18 @@ NGJYRAT = {"zeze", "bardhe", "blu", "blue", "kuq", "kuqe", "red", "gri", "grey",
            "jeshil", "jeshile", "green", "roze", "rozë", "pink", "vjollce",
            "portokalli", "orange", "verdhe", "yellow", "cyan", "magenta",
            "black", "white", "titanium", "titan", "grafit", "bezhe", "kafe",
-           "hiri", "ngjyre-hiri"}
+           "hiri", "ngjyre-hiri",
+           # kodet e ngjyrave te tonerët
+           "bk", "b", "c", "m", "y", "k", "kaltër", "kalter", "e-zeze"}
 
 
-MATJET = re.compile(r"\b(\d+(?:\.\d+)?)(gb|tb|mb|ghz|w|v|mah|ml|l|kg|mm|cm|m|\")")
+MATJET = re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(" + NJESITE + r")\b")
+
+
+def numrat_e_matjeve(teksti):
+    """Vetëm numrat e matjeve: 7000 nga '7000 faqe', 200 nga '200gr'."""
+    return {v.replace(",", ".").rstrip("0").rstrip(".") or v
+            for v, _ in MATJET.findall(teksti)} | {v for v, _ in MATJET.findall(teksti)}
 
 
 def matjet(teksti):
@@ -223,11 +274,17 @@ def matjet(teksti):
     dalje = set()
     for v, nj in MATJET.findall(teksti):
         try:
-            n = float(v)
+            n = float(v.replace(",", "."))
         except ValueError:
             continue
         if nj == "tb":
             n, nj = n * 1024, "gb"
+        elif nj in ("flete", "fletë"):
+            nj = "flete"
+        elif nj in ("cope", "copë", "ks", "pack", "pako"):
+            nj = "cope"
+        elif nj == "g":
+            nj = "gr"
         dalje.add(f"{n:g}{nj}")
     return dalje
 
@@ -251,7 +308,8 @@ def varianti(fjalet):
 class Produkt:
     __slots__ = ("nr", "dyqani", "emri", "kategoria", "cmimi", "kodi", "link",
                  "teksti", "fjalet", "marka", "barkodi", "kodet", "spec",
-                 "matjet", "variant", "celesi", "metoda", "siguria")
+                 "matjet", "nr_matjeve", "variant", "celesi", "metoda", "siguria",
+                 "baza_id", "marka_id", "kategoria_id", "cmimi_max", "dyqane")
 
     def __init__(self, nr, p):
         self.nr = nr
@@ -274,10 +332,16 @@ class Produkt:
             self.kodet = [vet] + [x for x in self.kodet if x != vet]
         self.spec = specifikat(self.teksti)
         self.matjet = matjet(self.teksti)
+        self.nr_matjeve = numrat_e_matjeve(self.teksti)
         self.variant = varianti(self.fjalet)
         self.celesi = None
         self.metoda = None
         self.siguria = 0.0
+        self.baza_id = None
+        self.marka_id = None
+        self.kategoria_id = None
+        self.cmimi_max = None
+        self.dyqane = 0
 
 
 class Bashkimi:
@@ -308,8 +372,33 @@ class Bashkimi:
         return g
 
 
+def shenje_dalluese(a, c):
+    """A ndajnë të dy një shenjë që vërtet identifikon një model?
+
+    Pa këtë, fuzzy-ja bashkon çdo dy emra që ndajnë shumë fjalë: 'DESPAR
+    SFOGLIATINE 200GR' me 'DESPAR COKOKREM 200GR' — i njëjti dyqan, i njëjti
+    peshë, produkt krejt tjetër. Matjet nuk vlejnë si shenjë: 200GR e ka gjysma
+    e dyqanit. Vlen vetëm kodi: shkronja+shifra (G10, CF287A) ose një numër i
+    gjatë (45488802).
+    """
+    bashke = set(a.fjalet) & set(c.fjalet)
+    for x in bashke:
+        if (x in a.matjet or x in c.matjet or MATJE.match(x)
+                or x in a.nr_matjeve or x in c.nr_matjeve):
+            continue
+        ka_shifer = any(ch.isdigit() for ch in x)
+        ka_shkronje = any(ch.isalpha() for ch in x)
+        if ka_shifer and ka_shkronje and len(x) >= 3:
+            return x
+        if x.isdigit() and len(x) >= 4:
+            return x
+    return None
+
+
 def ngjashmeria(a, b):
     """Jaccard mbi fjalët, me peshë te fjalët e rralla. 0–1."""
+    if a.marka and b.marka and a.marka != b.marka:
+        return 0.0
     sa, sb = set(a.fjalet), set(b.fjalet)
     if not sa or not sb:
         return 0.0
@@ -337,6 +426,7 @@ def grupo(produktet, prag_fuzzy=0.70):
     b = Bashkimi(len(produktet))
     familja = Bashkimi(len(produktet))
     stat = defaultdict(int)
+    te_dyshimta = []
 
     # --- 1. barkodi ---------------------------------------------------------
     sipas_barkodit = defaultdict(list)
@@ -344,14 +434,29 @@ def grupo(produktet, prag_fuzzy=0.70):
         if p.barkodi:
             sipas_barkodit[p.barkodi].append(p.nr)
     for k, lista in sorted(sipas_barkodit.items()):
+        kryesori = lista[0]
         for x in lista[1:]:
-            if b.bashko(lista[0], x, "barkod", 1.00):
-                stat["barkod"] += 1
+            a, c = produktet[kryesori], produktet[x]
+            sa, sc = set(a.fjalet), set(c.fjalet)
+            afersia = len(sa & sc) / max(1, len(sa | sc))
+            if afersia >= 0.75 and a.matjet == c.matjet and a.variant == c.variant:
+                if b.bashko(kryesori, x, "barkod", 1.00):
+                    stat["barkod"] += 1
+            else:
+                familja.bashko(kryesori, x, "barkod-familje", 0.80)
+                stat["barkod-familje"] += 1
+                te_dyshimta.append((round(afersia, 2), kryesori, x))
 
     # --- 2. markë + kod modeli ---------------------------------------------
+    sa_kodi = defaultdict(int)
+    for p in produktet:
+        if p.kodet:
+            sa_kodi[p.kodet[0]] += 1
+    KUFIRI_I_KODIT = 20
+
     sipas_kodit = defaultdict(list)
     for p in produktet:
-        if p.marka and p.kodet:
+        if p.marka and p.kodet and sa_kodi[p.kodet[0]] <= KUFIRI_I_KODIT:
             gjurma = tuple(sorted(p.matjet))
             sipas_kodit[(p.marka, p.kodet[0], gjurma, tuple(p.variant))].append(p.nr)
     for k, lista in sorted(sipas_kodit.items(), key=lambda kv: str(kv[0])):
@@ -366,7 +471,8 @@ def grupo(produktet, prag_fuzzy=0.70):
     for p in produktet:
         if not p.marka or not p.spec:
             continue
-        thelbi = tuple(sorted(x for x in p.fjalet if not MATJE.match(x))[:4])
+        thelbi = tuple(sorted(x for x in p.fjalet
+                              if x not in p.matjet and x not in p.nr_matjeve))
         celes = (p.marka, thelbi, tuple(sorted(p.matjet)), tuple(p.variant))
         sipas_specifikave[celes].append(p.nr)
     for k, lista in sorted(sipas_specifikave.items(), key=lambda kv: str(kv[0])):
@@ -389,7 +495,6 @@ def grupo(produktet, prag_fuzzy=0.70):
         for _, f in te_rralla:
             blloqe[(p.marka or p.kategoria, f)].append(p.nr)
 
-    te_dyshimta = []
     for celes, lista in sorted(blloqe.items(), key=lambda kv: str(kv[0])):
         lista = sorted(lista)
         if len(lista) < 2 or len(lista) > 160:      # blloqe gjigante s'kanë kuptim
@@ -402,20 +507,28 @@ def grupo(produktet, prag_fuzzy=0.70):
                     continue
                 # ngjyra hiqet nga llogaria: po ndryshojnë vetëm te ajo, janë
                 # variante të së njëjtës familje, jo dy produkte të ndryshme
-                vetem_ngjyra = (a.variant != c.variant
-                                and set(a.fjalet) - set(c.fjalet) <= NGJYRAT
-                                and set(c.fjalet) - set(a.fjalet) <= NGJYRAT)
+                ndA = set(a.fjalet) - set(c.fjalet)
+                ndC = set(c.fjalet) - set(a.fjalet)
+                fjale_te_thjeshta = (
+                    0 < len(ndA) <= 2 and 0 < len(ndC) <= 2
+                    and all(x.isalpha() for x in ndA | ndC))
+                vetem_ngjyra = (ndA <= NGJYRAT and ndC <= NGJYRAT and (ndA or ndC)) \
+                    or fjale_te_thjeshta
                 if vetem_ngjyra:
                     if familja.bashko(a.nr, c.nr, "variant", 0.90):
                         stat["variant"] += 1
                     continue
                 n = ngjashmeria(a, c)
-                if n >= 0.80:
-                    if b.bashko(a.nr, c.nr, "fuzzy", round(min(0.80, n), 2)):
-                        stat["fuzzy"] += 1
-                        familja.bashko(a.nr, c.nr, "fuzzy", n)
-                elif n >= prag_fuzzy:
-                    te_dyshimta.append((round(n, 2), a.nr, c.nr))
+                if n < prag_fuzzy:
+                    continue
+                # FUZZY NUK KRIJON IDENTITET. Vetëm barkodi, marka+kodi dhe
+                # marka+specifikat e krijojnë atë. Arsyeja: 'Archer T2U Nano'
+                # dhe 'Archer T2U Plus' ndajnë çdo fjalë të rëndësishme dhe
+                # prapë janë dy produkte. Ngjashmëria e lartë hyn te familja
+                # dhe te radha e rishikimit, ku vendos njeriu ose AI-ja.
+                familja.bashko(a.nr, c.nr, "afer", n)
+                stat["fuzzy"] += 1
+                te_dyshimta.append((round(n, 2), a.nr, c.nr))
 
     # çdo identitet i grupuar bën pjesë edhe te familja e vet
     for rrenja, lista in b.grupet().items():
@@ -423,6 +536,165 @@ def grupo(produktet, prag_fuzzy=0.70):
             familja.bashko(lista[0], x, "identitet", 1.0)
 
     return b, familja, stat, te_dyshimta
+
+
+
+
+def vlereso(produktet, shume):
+    """Për çdo grup: diferenca e çmimit, dublikatat brenda dyqanit, dhe grupet
+    që roja e çmimit i ndalon.
+
+    ROJA E ÇMIMIT: po qe çmimi më i lartë mbi 4 herë sa më i ulëti, ka shumë
+    gjasa të mos jetë i njëjti produkt — ose një nga çmimet të jetë i pavlefshëm
+    (njoftim, kapar, çmim për copë ndaj kutie). Nuk tregohet si kursim: shkon
+    te rishikimi. Një gabim i tillë te faqja do të ishte më i keq se mosgrupimi.
+    """
+    kursimi, pa_kuptim, brenda_dyqanit = [], [], 0
+    for v in shume.values():
+        dyqanet = defaultdict(int)
+        cmimet = []
+        for x in v:
+            p = produktet[x]
+            dyqanet[p.dyqani] += 1
+            if p.cmimi:
+                cmimet.append((p.cmimi, p.dyqani, p.emri, x))
+        if any(n > 1 for n in dyqanet.values()):
+            brenda_dyqanit += 1
+        nd = len(dyqanet) if any(d for d in dyqanet) else len(v)
+        if len(cmimet) > 1 and nd > 1:
+            cmimet.sort()
+            if cmimet[-1][0] > 4 * max(1, cmimet[0][0]):
+                pa_kuptim.append((cmimet[0], cmimet[-1], len(v),
+                                  cmimet[0][3], cmimet[-1][3]))
+                continue
+            kursimi.append((cmimet[-1][0] - cmimet[0][0], cmimet[0], cmimet[-1], nd))
+    kursimi.sort(reverse=True)
+    pa_kuptim.sort(key=lambda x: x[1][0] / max(1, x[0][0]), reverse=True)
+    return kursimi, pa_kuptim, brenda_dyqanit
+
+
+# ------------------------------------------------- shkrimi te baza vendore ---
+
+def nr(*pjese):
+    """E njëjta mënyrë si te mbush.py: ID e qëndrueshme nga çelësi natyror,
+    6 bajt, që të mos kalojë kufirin e sigurt të numrave në JavaScript."""
+    k = "\x1f".join("" if x is None else str(x) for x in pjese).encode("utf-8")
+    return int.from_bytes(hashlib.blake2b(k, digest_size=6).digest(), "big")
+
+
+def nga_baza(shtegu):
+    """Produktet lexohen nga baza vendore, jo nga JSON-i: atje ID-të janë ato
+    që njeh faqja, dhe lidhja duhet të tregojë pikërisht te ato."""
+    db = sqlite3.connect(shtegu)
+    db.row_factory = sqlite3.Row
+    rreshtat = db.execute(
+        "SELECT p.id, p.emri, p.modeli, p.barkodi, p.marka_id, p.kategoria_id, "
+        "       p.cmimi_min, p.cmimi_max, p.dyqane, m.emri AS marka_emri, "
+        "       k.emri AS kategoria_emri "
+        "FROM produkti p LEFT JOIN marka m ON m.id = p.marka_id "
+        "LEFT JOIN kategoria k ON k.id = p.kategoria_id ORDER BY p.id").fetchall()
+    produktet = []
+    for i, rr in enumerate(rreshtat):
+        p = Produkt(i, {
+            "dyqani": "", "emri": rr["emri"], "kategoria": rr["kategoria_emri"] or "",
+            "cmimi": rr["cmimi_min"], "kodi": rr["modeli"] or rr["barkodi"] or "",
+            "marka": rr["marka_emri"] or "", "link": "",
+        })
+        p.baza_id = rr["id"]
+        p.marka_id = rr["marka_id"]
+        p.kategoria_id = rr["kategoria_id"]
+        p.cmimi_max = rr["cmimi_max"]
+        p.dyqane = rr["dyqane"] or 0
+        if rr["barkodi"]:
+            p.barkodi = rr["barkodi"]
+        produktet.append(p)
+    db.close()
+    return produktet
+
+
+def shkruaj_identitetet(shtegu, produktet, b, familja, te_dyshimta, pa_kuptim,
+                        kufiri_i_rishikimit=3000):
+    """Shkruan identitetin, lidhjen dhe radhën e rishikimit te baza vendore.
+
+    Vetëm këto tri tabela preken. Para e pas shkrimit numërohen produktet,
+    ofertat dhe historia: po ndryshoi qoftë edhe një rresht prej tyre, puna
+    ndalet dhe asgjë nuk ruhet.
+    """
+    db = sqlite3.connect(shtegu)
+    db.executescript(io.open(os.path.join(RRENJA, "db", "skema.sql"),
+                             encoding="utf-8").read())
+    para = {t: db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+            for t in ("produkti", "oferta", "historia_cmimit")}
+
+    db.execute("DELETE FROM lidhja_identitetit")
+    db.execute("DELETE FROM identiteti")
+    db.execute("DELETE FROM rishikimi WHERE vendimi IS NULL")   # vendimet mbeten
+
+    grupet = b.grupet()
+    familjet = familja.grupet()
+    rrenja_e_familjes = {}
+    for rrenje, lista in familjet.items():
+        emri = min((produktet[x].teksti for x in lista), key=len)
+        for x in lista:
+            rrenja_e_familjes[x] = nr("familje", emri)
+
+    ident, lidhje = [], []
+    for rrenje, lista in grupet.items():
+        # përfaqësuesi: emri më i pasur, se ai mban më shumë të dhëna
+        kryesori = max(lista, key=lambda x: len(produktet[x].emri))
+        p = produktet[kryesori]
+        celesi = (f"ean:{p.barkodi}" if p.barkodi else
+                  f"mpn:{p.marka}:{p.kodet[0]}" if (p.marka and p.kodet) else
+                  f"sh:{nr('shenje', p.marka or '', ' '.join(sorted(set(p.fjalet))))}")
+        iid = nr("identitet", celesi)
+        ident.append((iid, celesi, p.emri, p.marka_id, p.kategoria_id, p.barkodi,
+                      p.kodet[0] if p.kodet else None,
+                      str(rrenja_e_familjes.get(kryesori, "")) or None,
+                      ",".join(p.variant) or None,
+                      json.dumps(p.spec, ensure_ascii=False) if p.spec else None,
+                      len(lista)))
+        for x in lista:
+            metoda, siguria = ("vetem", 1.0) if len(lista) == 1 else \
+                b.pse.get((min(kryesori, x), max(kryesori, x)), ("grup", 0.85))
+            lidhje.append((nr("lidhje", iid, produktet[x].baza_id), iid,
+                           produktet[x].baza_id, metoda, round(float(siguria), 2),
+                           "aktive"))
+
+    db.executemany(
+        "INSERT OR REPLACE INTO identiteti(id,celesi,emri,marka_id,kategoria_id,"
+        "barkodi,modeli,familja,varianti,specifika,produkte) "
+        "VALUES(?,?,?,?,?,?,?,?,?,?,?)", ident)
+    db.executemany(
+        "INSERT OR REPLACE INTO lidhja_identitetit(id,identiteti_id,produkti_id,"
+        "metoda,siguria,gjendja) VALUES(?,?,?,?,?,?)", lidhje)
+
+    # radha e rishikimit: më të fortat e para, plus çdo grup që roja e çmimit e ndali
+    radha = []
+    for n, a, c in sorted(te_dyshimta, reverse=True)[:kufiri_i_rishikimit]:
+        pa, pb = produktet[a].baza_id, produktet[c].baza_id
+        radha.append((nr("rishikim", min(pa, pb), max(pa, pb)), min(pa, pb),
+                      max(pa, pb), float(n), "fuzzy", None))
+    for cift in pa_kuptim:
+        (ul, lart, _sa, a, c) = cift
+        pa, pb = produktet[a].baza_id, produktet[c].baza_id
+        radha.append((nr("rishikim", min(pa, pb), max(pa, pb)), min(pa, pb),
+                      max(pa, pb), 0.0, "roja_cmimit",
+                      f"{ul[0]} ndaj {lart[0]} lekë"))
+    db.executemany(
+        "INSERT OR REPLACE INTO rishikimi(id,produkti_a,produkti_b,ngjashmeria,"
+        "arsyeja,shenim) VALUES(?,?,?,?,?,?)", radha)
+
+    pas = {t: db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+           for t in ("produkti", "oferta", "historia_cmimit")}
+    if para != pas:
+        db.rollback(); db.close()
+        raise SystemExit(f"NDALOVA: të dhënat u prekën {para} → {pas}")
+    db.commit()
+    sa = (db.execute("SELECT COUNT(*) FROM identiteti").fetchone()[0],
+          db.execute("SELECT COUNT(*) FROM lidhja_identitetit").fetchone()[0],
+          db.execute("SELECT COUNT(*) FROM rishikimi").fetchone()[0])
+    db.close()
+    return sa, para
 
 
 # ---------------------------------------------------------------- raporti ---
@@ -439,6 +711,25 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
+
+    # Mënyra e bazës: lexon produktet nga krahaso.db, llogarit identitetet dhe
+    # i shkruan po aty. Mënyra e JSON-it: vetëm simulim, pa prekur asgjë.
+    if sys.argv[1].endswith(".db"):
+        shtegu = sys.argv[1]
+        produktet = nga_baza(shtegu)
+        print(f"produkte nga baza: {len(produktet)}")
+        b, familja, stat, te_dyshimta = grupo(produktet)
+        grupet = b.grupet()
+        shume = {k: v for k, v in grupet.items() if len(v) > 1}
+        _, pa_kuptim, _ = vlereso(produktet, shume)
+        (sa_ident, sa_lidhje, sa_rishikim), para = shkruaj_identitetet(
+            shtegu, produktet, b, familja, te_dyshimta, pa_kuptim)
+        print(f"identitete: {sa_ident}  lidhje: {sa_lidhje}  rishikime: {sa_rishikim}")
+        print(f"grupe me 2+: {len(shume)}  metodat: {dict(stat)}")
+        print(f"të dhënat e prekura: asnjë ({para['produkti']} produkte, "
+              f"{para['oferta']} oferta, {para['historia_cmimit']} pika historie)")
+        return 0
+
     produktet, kur = lexo(sys.argv[1])
     print(f"produkte të lexuara: {len(produktet)}  (nga {kur})")
 
@@ -448,30 +739,7 @@ def main():
     shume = {k: v for k, v in grupet.items() if len(v) > 1}
 
     ne_grupe = sum(len(v) for v in shume.values())
-    kursimi, pa_kuptim = [], []
-    brenda_dyqanit = 0
-    for v in shume.values():
-        dyqanet = defaultdict(int)
-        cmimet = []
-        for x in v:
-            p = produktet[x]
-            dyqanet[p.dyqani] += 1
-            if p.cmimi:
-                cmimet.append((p.cmimi, p.dyqani, p.emri))
-        if any(n > 1 for n in dyqanet.values()):
-            brenda_dyqanit += 1
-        if len(cmimet) > 1 and len(dyqanet) > 1:
-            cmimet.sort()
-            # ROJA E ÇMIMIT: po qe çmimi më i lartë mbi 8 herë sa më i ulëti,
-            # ka shumë gjasa të mos jetë i njëjti produkt. Nuk tregohet si
-            # kursim — shkon te rishikimi. Një gabim i tillë te faqja do të
-            # ishte më i keq se mosgrupimi fare.
-            if cmimet[-1][0] > 4 * max(1, cmimet[0][0]):
-                pa_kuptim.append((cmimet[0], cmimet[-1], len(v)))
-                continue
-            kursimi.append((cmimet[-1][0] - cmimet[0][0], cmimet[0], cmimet[-1], len(dyqanet)))
-    kursimi.sort(reverse=True)
-    pa_kuptim.sort(key=lambda x: x[1][0] / max(1, x[0][0]), reverse=True)
+    kursimi, pa_kuptim, brenda_dyqanit = vlereso(produktet, shume)
 
     def num(n):
         return format(n, ",").replace(",", ".")
@@ -507,7 +775,7 @@ def main():
     w("| metoda | bashkime | siguria |")
     w("|---|---:|---:|")
     sigurite = {"barkod": "1.00", "marka+kod": "0.95",
-                "marka+specifika": "0.88", "fuzzy": "0.70–0.80",
+                "marka+specifika": "0.88", "fuzzy": "vetëm familje + rishikim",
                 "variant": "0.90 (familje, jo identitet)"}
     for k in ("barkod", "marka+kod", "marka+specifika", "fuzzy", "variant"):
         w(f"| {k} | {num(stat.get(k, 0))} | {sigurite[k]} |")

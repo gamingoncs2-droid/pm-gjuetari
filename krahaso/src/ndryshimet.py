@@ -21,7 +21,9 @@ DALJA = sys.argv[3] if len(sys.argv) > 3 else "d1"
 # Radha ka rëndësi kur ngarkimi ndahet në ditë: pa treguesin e kërkimit faqja
 # duket bosh sado produkte të ketë. Prandaj kërkimi hyn para ofertave.
 TABELAT = ["biznesi", "dega", "kategoria", "marka", "produkti", "kodi_i_barabarte",
-           "permbledhje"]
+           "permbledhje",
+           # shtresa e identitetit kanonik; prindërit e saj janë më lart
+           "identiteti", "lidhja_identitetit", "rishikimi"]
 TABELAT_PAS = ["oferta"]
 # Orët shkruhen rishtaz në çdo rindërtim. Po t'i numëronim si ndryshim,
 # çdo xhirim do të dukej sikur ndryshoi e gjithë baza.

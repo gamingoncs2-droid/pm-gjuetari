@@ -266,3 +266,54 @@ CREATE INDEX IF NOT EXISTS idx_post_profil ON postimi(profili_id, botuar_me);
 CREATE INDEX IF NOT EXISTS idx_post_produkt ON postimi(produkti_id);
 CREATE INDEX IF NOT EXISTS idx_gjurma ON gjurma_fotos(gjurma);
 CREATE INDEX IF NOT EXISTS idx_profil_biznes ON profili(biznesi_id);
+
+-- ===== Identiteti Kanonik =========================================
+-- Një "identitet" është produkti i vërtetë, ai që klienti kërkon: HP CE505A,
+-- jo gjashtë emrat me të cilët e shkruajnë gjashtë dyqane. Produktet dhe
+-- ofertat NUK preken — identiteti është një shtresë sipër tyre, dhe lidhja
+-- mban me ç'metodë u vendos dhe sa e sigurt është.
+CREATE TABLE IF NOT EXISTS identiteti (
+  id           INTEGER PRIMARY KEY,
+  celesi       TEXT NOT NULL UNIQUE,  -- barkod, markë+kod, ose shenjë e llogaritur
+  emri         TEXT NOT NULL,         -- emri përfaqësues (më i plotë i grupit)
+  marka_id     INTEGER REFERENCES marka(id) ON DELETE SET NULL,
+  kategoria_id INTEGER REFERENCES kategoria(id) ON DELETE SET NULL,
+  barkodi      TEXT,
+  modeli       TEXT,
+  familja      TEXT,                  -- i njëjti model me ngjyra/variante të tjera
+  varianti     TEXT,                  -- ngjyra ose varianti i këtij identiteti
+  specifika    TEXT,                  -- JSON: ram, disk, ekran, faqe…
+  produkte     INTEGER NOT NULL DEFAULT 0,
+  krijuar      TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Një produkt i përket një identiteti të vetëm. Hiqet lidhja, jo produkti.
+CREATE TABLE IF NOT EXISTS lidhja_identitetit (
+  id            INTEGER PRIMARY KEY,
+  identiteti_id INTEGER NOT NULL REFERENCES identiteti(id) ON DELETE CASCADE,
+  produkti_id   INTEGER NOT NULL REFERENCES produkti(id) ON DELETE CASCADE,
+  metoda        TEXT NOT NULL,        -- barkod | marka+kod | marka+specifika | fuzzy | ai | dore
+  siguria       REAL NOT NULL,        -- 0–1
+  gjendja       TEXT NOT NULL DEFAULT 'aktive',  -- aktive | per_rishikim | refuzuar
+  krijuar       TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE(produkti_id)
+);
+
+-- Radha e rishikimit: çiftet ku makina nuk është e sigurt. Asgjë nuk bashkohet
+-- prej këtej pa një vendim.
+CREATE TABLE IF NOT EXISTS rishikimi (
+  id          INTEGER PRIMARY KEY,
+  produkti_a  INTEGER NOT NULL REFERENCES produkti(id) ON DELETE CASCADE,
+  produkti_b  INTEGER NOT NULL REFERENCES produkti(id) ON DELETE CASCADE,
+  ngjashmeria REAL NOT NULL,
+  arsyeja     TEXT NOT NULL,          -- fuzzy | roja_cmimit | ai
+  shenim      TEXT,
+  vendimi     TEXT,                   -- NULL = pa vendim | i_njejti | ndryshe
+  vendosur_me TEXT,
+  UNIQUE(produkti_a, produkti_b)
+);
+
+CREATE INDEX IF NOT EXISTS idx_lidhja_identitet ON lidhja_identitetit(identiteti_id);
+CREATE INDEX IF NOT EXISTS idx_identitet_marka ON identiteti(marka_id);
+CREATE INDEX IF NOT EXISTS idx_identitet_familja ON identiteti(familja);
+CREATE INDEX IF NOT EXISTS idx_rishikim_pa_vendim ON rishikimi(vendimi, ngjashmeria);

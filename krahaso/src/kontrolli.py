@@ -45,6 +45,11 @@ CELESAT = [
 rreshtat_e_raportit = []
 
 
+def num(n):
+    """Numri me pika për mijëshet — pa prekur presjet e tekstit."""
+    return format(n, ",")
+
+
 def shkruaj(rr=""):
     print(rr)
     rreshtat_e_raportit.append(rr)
@@ -75,7 +80,7 @@ def main():
     numrat = {}
     for t in reale:
         numrat[t] = lidhja.numri(f"SELECT COUNT(*) FROM {t}")
-        shkruaj(f"| {t} | {numrat[t]:,} |".replace(",", "."))
+        shkruaj(f"| {t} | {num(numrat[t])} |")
     shkruaj()
 
     bosh = [t for t in ("biznesi", "produkti", "oferta") if not numrat.get(t)]
@@ -158,7 +163,7 @@ def main():
         except lidhja.Gabim as e:
             shkruaj(f"- {emri}: s'u lexua ({str(e)[:70]})")
             continue
-        shkruaj(f"- {emri}: **{sa:,}**".replace(",", ".") if sa else f"- {emri}: 0")
+        shkruaj(f"- {emri}: **{num(sa)}**" if sa else f"- {emri}: 0")
     shkruaj()
     shkruaj("> Dublikata këtu do të thotë rreshta identikë te e njëjta tabelë. "
             "I njëjti produkt me emra të ndryshëm nëpër dyqane nuk kapet kështu — "
@@ -173,7 +178,7 @@ def main():
             "SELECT COUNT(*), COUNT(DISTINCT oferta_id), MIN(data), MAX(data) "
             "FROM historia_cmimit")
         sa, oferta_t, nga, deri = r[0]
-        shkruaj(f"- {sa:,} pika për {oferta_t:,} oferta".replace(",", "."))
+        shkruaj(f"- {num(sa)} pika për {num(oferta_t)} oferta")
         shkruaj(f"- nga {nga} deri {deri}")
         jetime = lidhja.numri(
             "SELECT COUNT(*) FROM historia_cmimit h LEFT JOIN oferta o ON o.id=h.oferta_id "
@@ -184,7 +189,7 @@ def main():
         me_shume = lidhja.numri(
             "SELECT COUNT(*) FROM (SELECT oferta_id FROM historia_cmimit "
             "GROUP BY oferta_id HAVING COUNT(*)>1)")
-        shkruaj(f"- oferta me 2+ pika (ku grafiku vizatohet): {me_shume:,}".replace(",", "."))
+        shkruaj(f"- oferta me 2+ pika (ku grafiku vizatohet): {num(me_shume)}")
     else:
         shkruaj("- **bosh** — grafiku s'ka ç'të tregojë")
         probleme += 1
@@ -199,12 +204,12 @@ def main():
     prapthi = lidhja.numri(
         "SELECT COUNT(*) FROM produkti WHERE cmimi_min IS NOT NULL "
         "AND cmimi_max IS NOT NULL AND cmimi_min > cmimi_max")
-    shkruaj(f"- produkte me ofertë me çmim por pa `cmimi_min`: {pa_cmim:,}".replace(",", "."))
+    shkruaj(f"- produkte me ofertë me çmim por pa `cmimi_min`: {num(pa_cmim)}")
     shkruaj(f"- produkte ku minimumi del më i madh se maksimumi: {prapthi}")
     if pa_cmim or prapthi:
         probleme += 1
     me_cmim = lidhja.numri("SELECT COUNT(*) FROM produkti WHERE cmimi_min IS NOT NULL")
-    shkruaj(f"- produkte që dalin te faqja (kanë çmim): {me_cmim:,}".replace(",", "."))
+    shkruaj(f"- produkte që dalin te faqja (kanë çmim): {num(me_cmim)}")
     shkruaj()
 
     shkruaj("---")
