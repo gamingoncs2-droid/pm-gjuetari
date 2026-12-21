@@ -236,14 +236,14 @@ def main():
         for oid in v.keys() - tani:
             punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
 
-    # Te mbushja e parë historia nuk ngarkohet: do ishin 63 mijë rreshta që
-    # tregojnë një pikë të vetme, pa asnjë lëvizje për të parë. Fillon të
-    # mblidhet nga xhirimi i parë e tutje.
-    if not nga_fillimi:
-        rreshtat_h = [f"({oid},{cm},{cit(stoku)})" for oid, (cm, stoku) in cmimi_ri.items()]
-        for i in range(0, len(rreshtat_h), PER_URDHER):
-            punet.append(("INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) VALUES"
-                          + ",".join(rreshtat_h[i:i + PER_URDHER]) + ";", []))
+    # Historia ngarkohet gjithmonë, edhe te mbushja e parë: ato 63 mijë pika
+    # janë pika e nisjes, dhe pa to grafiku do të priste edhe një ditë tjetër
+    # për të pasur dy lexime. Te D1 kjo e shponte kuotën e shkrimeve; te Turso
+    # (10 milionë rreshta në muaj) s'ka rëndësi.
+    rreshtat_h = [f"({oid},{cm},{cit(stoku)})" for oid, (cm, stoku) in cmimi_ri.items()]
+    for i in range(0, len(rreshtat_h), PER_URDHER):
+        punet.append(("INSERT INTO historia_cmimit(oferta_id,cmimi,stoku) VALUES"
+                      + ",".join(rreshtat_h[i:i + PER_URDHER]) + ";", []))
 
     punet += indekset_ne_fund
 
