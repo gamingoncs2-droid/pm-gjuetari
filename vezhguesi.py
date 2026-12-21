@@ -756,7 +756,7 @@ def tonerandtoner():
                 dalja.append(dict(dyqani="Toner & Toner", id=f"TT:{pid}", emri=html.unescape(m.group(2)).strip(), kategoria=kat,
                                   cmimi=akt, cmimi_rregullt=rr, monedha="ALL", stok=None, sasia=None, kodi="",
                                   link=f"{baza}/index.php?route=product/product&product_id={pid}",
-                                  foto=_foto_kutie(blok, baza)))  # faqja s'e tregon stokun
+                                  foto=None))  # figurat e tyre bllokohen nga jashtë
             if te_reja == 0: break
             time.sleep(1)
     return dalja

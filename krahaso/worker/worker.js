@@ -108,8 +108,8 @@ nav.menu a.on{color:#fff;background:linear-gradient(135deg,var(--blu),#0e6fd6)}
 .kerko.mbi button:hover{filter:brightness(1.08)}
 .kerko.poshte{display:none}
 @media(max-width:860px){
-  .hero .i-gjere{display:none}
-  .hero .i-ngushte{display:block}
+  .hero .i-ngushte{display:none}
+  .kerko.mbi{display:none}
   form.kerko.poshte{display:flex}
 }
 /* Vetëm te ekrani i gjerë kutia e kërkimit rri brenda banerit, ndaj vetëm aty
@@ -417,6 +417,27 @@ const JS_FAQES = `
         // zbret te një rresht që s'duket, dhe duket sikur s'ndodh asgjë
         if(v[nr]&&v[nr].scrollIntoView) v[nr].scrollIntoView({block:'nearest'});
       } else if(e.key==='Enter' && nr>=0){ e.preventDefault(); v[nr].click(); }
+    });
+    function pershtat(){
+      var vv = window.visualViewport;
+      if(!vv || !kuti || kuti.hidden) return;
+      var r = kuti.getBoundingClientRect();
+      var hapsira = vv.height - r.top - 10;
+      kuti.style.maxHeight = Math.max(120, hapsira) + 'px';
+    }
+    if(window.visualViewport){
+      window.visualViewport.addEventListener('resize', pershtat);
+      window.visualViewport.addEventListener('scroll', pershtat);
+    }
+    var _vizato = vizato;
+    vizato = function(lista){ _vizato(lista); pershtat(); };
+    inp.addEventListener('focus', function(){
+      if(window.innerWidth > 860) return;
+      setTimeout(function(){
+        var r = inp.getBoundingClientRect();
+        window.scrollBy({ top: r.top - 70, behavior: 'smooth' });
+        setTimeout(pershtat, 400);
+      }, 250);
     });
     inp.addEventListener('blur', function(){ setTimeout(mbyll, 180); });
     inp.addEventListener('focus', function(){ if(inp.value.trim().length>1) inp.dispatchEvent(new Event('input')); });
@@ -924,7 +945,9 @@ ${djathtas}</div>`
 
 // Fotot shërbehen drejt nga dyqani — ne ruajmë vetëm adresën, jo figurën.
 // Kur dyqani s'e jep ose e bllokon, mbetet shkronja e parë e emrit.
+const HOSTE_PA_FOTO = /tonerandtoner\.al/i;
 const fotoja = (x, kl = "") => {
+  if (x && x.foto && HOSTE_PA_FOTO.test(x.foto)) x = { ...x, foto: null };
   const f = (x.foto || "").trim();
   const shkronja = esc((x.emri || "?").trim().charAt(0).toUpperCase());
   return `<span class="fig ${kl}" data-sh="${shkronja}">${f
