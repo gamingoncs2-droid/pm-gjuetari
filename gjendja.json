@@ -2433,6 +2433,7 @@
   "REF-04540-10-15-2026",
   "REF-04542-10-15-2026",
   "REF-04547-10-15-2026",
+  "REF-04548-10-15-2026",
   "REF-04550-10-15-2026",
   "REF-04551-10-15-2026",
   "REF-04552-10-15-2026",
@@ -3642,6 +3643,7 @@
   "REF-06884-10-30-2026",
   "REF-06886-10-30-2026",
   "REF-06890-10-30-2026",
+  "REF-06892-10-30-2026",
   "REF-06893-10-30-2026",
   "REF-06894-10-30-2026",
   "REF-06895-10-30-2026",
@@ -22816,7 +22818,8 @@
   "Operatori i Shperndarjes se Energjise Elektrike Group sh.a|2026": "2026-12-15",
   "Agjencia e Inovacionit dhe Ekselences|2026": "2026-12-15",
   "Drejtoria e Pergjithshme e Tatimeve|2026": "2026-12-15",
-  "Institucioni i Komisionereve Publik|2027": "2026-12-15"
+  "Institucioni i Komisionereve Publik|2027": "2026-12-15",
+  "Agjencia e Mbikqyrjes Policore|2027": "2026-12-21"
  },
  "tender_pare": [
   "REF-00001-09-16-2026",
@@ -25488,5 +25491,5 @@
   "REF-99945-09-16-2026",
   "REF-99981-09-16-2026"
  ],
- "tender_dita": "2026-12-20"
+ "tender_dita": "2026-12-21"
 }
