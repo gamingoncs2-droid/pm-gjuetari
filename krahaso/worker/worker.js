@@ -141,6 +141,7 @@ form.kerko.poshte{gap:8px;max-width:620px;background:#fff;border-radius:999px;
 
 /* ---- rrjeti i panelit ---- */
 .panel{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:16px;align-items:start;margin-top:18px}
+.panel.dy{grid-template-columns:minmax(0,1fr) 300px}
 .kuti{background:var(--karta);border:1px solid var(--vija);border-radius:var(--r);box-shadow:var(--hije)}
 .kuti .tit{display:flex;align-items:center;gap:9px;padding:14px 16px;border-bottom:1px solid var(--vija);
  font-weight:700;font-size:14.5px}
@@ -238,12 +239,13 @@ footer.fund .flamuri{margin-left:auto;display:inline-flex;align-items:center;gap
 
 @media(max-width:1180px){
   .panel{grid-template-columns:230px minmax(0,1fr)}
+  .panel.dy{grid-template-columns:minmax(0,1fr)}
   .panel aside.djathtas{grid-column:1/-1}
 }
 @media(max-width:860px){
   header.krye .vija{flex-wrap:wrap;row-gap:8px}
   nav.menu{order:3;width:100%;margin-left:0}
-  .panel{grid-template-columns:1fr}
+  .panel,.panel.dy{grid-template-columns:1fr}
   .panel aside.majtas{order:2}
   .panel .qender{order:1}
   .panel aside.djathtas{order:3}
@@ -624,7 +626,7 @@ function hero(q = "") {
     <img src="/media/hero-tel.webp" width="880" height="371" fetchpriority="high" decoding="async"
       alt="KRAHASO.AL — krahaso çmimet në Shqipëri.">
   </div>
-  <ul class="pikat i-ngushte">
+  <ul class="pikat i-ngushte" hidden>
     <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 11.5 3H20v8.5L11.5 20 3 11.5Z"/><circle cx="15.5" cy="7.5" r="1.3" fill="#fff" stroke="none"/></svg></i>Gjej ofertat më të mira</li>
     <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg></i>Kurse më shumë</li>
     <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 6.6 7 8 4-1.4 7-4 7-8V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></i>Bli me besim</li>
@@ -962,7 +964,7 @@ async function produkti(env, baza, slug) {
   ${p.barkodi ? `<span class="shen">EAN ${esc(p.barkodi)}</span>` : ""}
   ${liri ? `<span class="shen ok">Më i liri ${L(liri.cmimi)}</span>` : ""}
   ${liri && shtrenjte && shtrenjte.cmimi > liri.cmimi ? `<span class="shen">Kursen deri ${L(shtrenjte.cmimi - liri.cmimi)}</span>` : ""}</p>
-<div class="panel" style="grid-template-columns:minmax(0,1fr) 300px">
+<div class="panel dy">
   <div class="qender">
     <div class="kuti"><div class="tit">💰 Çmimet sipas dyqanit</div>
     <table><thead><tr><th>Çmimi</th><th>Dyqani</th><th>Gjendja</th><th></th></tr></thead><tbody>
