@@ -57,12 +57,40 @@ def lexo_gjendjen(shtegu):
     return e
 
 
+SKEMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                     "db", "skema.sql")
+RENDI_FSHIRJES = ["historia_cmimit", "pershtatshmeria", "kodi_i_barabarte", "oferta",
+                  "produkti", "dega", "biznesi", "marka", "kategoria", "permbledhje",
+                  "lajmerimi", "raportimi", "importi", "kerkimi"]
+
+
+def rindertimi():
+    """Urdhrat që rikrijojnë tabelat nga e para.
+
+    Përdoret kur s'ka gjendje: atëherë gjithçka ngarkohet sidoqoftë, dhe kjo
+    siguron që struktura të jetë ajo e skemës së sotme. ALTER TABLE mbi D1 nuk
+    kaloi (kolonat e reja nuk shtoheshin), ndaj rruga e sigurt është rikrijimi.
+    """
+    u = [(f"DROP TABLE IF EXISTS {t};", []) for t in RENDI_FSHIRJES]
+    teksti = io.open(SKEMA, encoding="utf-8").read()
+    # ndaj skemën në urdhra; rreshtat e komenteve hiqen
+    pa_komente = "\n".join(r for r in teksti.splitlines()
+                           if not r.strip().startswith("--"))
+    for urdher in pa_komente.split(";"):
+        urdher = urdher.strip()
+        if urdher:
+            u.append((urdher + ";", []))
+    return u
+
+
 def main():
     db = sqlite3.connect(BAZA)
     db.row_factory = sqlite3.Row
     vjeter = lexo_gjendjen(GJENDJA)
     punet = []                      # (sql, [rreshta gjendjeje])
     prekur, cmimi_ri = set(), {}
+    if not vjeter:
+        punet += rindertimi()
 
     for t in TABELAT:
         kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
