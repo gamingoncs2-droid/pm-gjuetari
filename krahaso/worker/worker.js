@@ -87,7 +87,7 @@ nav.menu a.on{color:#fff;background:linear-gradient(135deg,var(--blu),#0e6fd6)}
 /* ---- heroi ---- */
 .hero{position:relative;margin-top:16px}
 .vetem-lexuesve{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.baner{position:relative;border-radius:20px;line-height:0;
+.baner{position:relative;border-radius:20px;overflow:hidden;line-height:0;
   box-shadow:0 18px 50px rgba(0,0,0,.42)}
 .baner img{width:100%;height:auto;display:block;border-radius:20px}
 .hero .i-ngushte{display:none}
@@ -112,6 +112,9 @@ nav.menu a.on{color:#fff;background:linear-gradient(135deg,var(--blu),#0e6fd6)}
   .hero .i-ngushte{display:block}
   form.kerko.poshte{display:flex}
 }
+/* Vetëm te ekrani i gjerë kutia e kërkimit rri brenda banerit, ndaj vetëm aty
+   duhet që baneri të mos e presë listën e sugjerimeve. */
+@media(min-width:861px){ .baner{overflow:visible} }
 .hero p.nen{color:var(--tekst2);font-size:clamp(14px,1.6vw,17px);margin:0 0 20px;max-width:640px}
 form.kerko.poshte{gap:8px;max-width:620px;background:#fff;border-radius:999px;
   padding:6px 6px 6px 10px;box-shadow:0 14px 34px rgba(0,0,0,.34)}
