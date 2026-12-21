@@ -337,8 +337,9 @@ def woo(emri_dyqanit, baza):
     emrat_kat = {c["id"]: html.unescape(c["name"]) for c in kat}
     # Vetëm kategoritë e mëdha: me të gjitha, kërkesat shumëfishohen dhe dyqani
     # fillon të përgjigjet me 403. Të mëdhatë e mbulojnë pothuaj gjithë katalogun.
-    me_shume = sorted((c for c in kat if (c.get("count") or 0) > 0),
-                      key=lambda c: -(c.get("count") or 0))
+    me_shume = sorted((c for c in kat if (c.get("count") or 0) > 2),
+                      key=lambda c: -(c.get("count") or 0))[:120]
+    gjithsej_i_deklaruar = gjithsej_woo(baza, RR)
     ids = [""] + [c["id"] for c in me_shume]
     dalja, pare = [], set()
     for grup in ids:
@@ -374,10 +375,10 @@ def woo(emri_dyqanit, baza):
         # Kalimi i parë ("") shpesh i jep të gjitha. Ndalemi VETËM nëse dyqani e
         # thotë vetë totalin dhe e kemi arritur. Pa këtë kusht, dyqanet që s'e
         # thonë totalin ndaleshin aty dhe kategoritë s'lexoheshin kurrë.
-        if grup == "":
-            gjithsej = gjithsej_woo(baza, RR)
-            if gjithsej and len(pare) >= gjithsej:
-                break
+        # ndalemi sapo e kemi katalogun që deklaron vetë dyqani — pa pritur
+        # kategoritë e mbetura, që s'kanë ç'të shtojnë
+        if gjithsej_i_deklaruar and len(pare) >= gjithsej_i_deklaruar:
+            break
         if grup != "" and len(pare) == para:
             continue
     return dalja
@@ -424,7 +425,7 @@ def neptun_kategorite():
         if u not in gjetur:
             gjetur.append(u)
     print(f"  Neptun: {len(gjetur)} faqe kategorish")
-    return gjetur[:160]
+    return gjetur[:60]
 
 
 def neptun():
