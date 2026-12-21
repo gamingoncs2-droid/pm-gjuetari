@@ -48,18 +48,37 @@ def pipeline(urdhrat):
 
 
 def ndaj(teksti):
-    """Ndan një skedar SQL në urdhra. Vlerat mund të përmbajnë ';', ndaj
-    numërohen thonjëzat përpara se rreshti të pranohet si i mbyllur."""
-    urdhra, tani, brenda = [], [], False
-    for rresht in teksti.splitlines():
-        if not rresht.strip():
-            continue
-        tani.append(rresht)
-        brenda ^= (rresht.count("'") - rresht.count("''") * 2) % 2 == 1
-        if not brenda and rresht.rstrip().endswith(";"):
-            urdhra.append("\n".join(tani)); tani = []
-    if tani:
-        urdhra.append("\n".join(tani))
+    """Ndan SQL-në në urdhra, një nga një — Turso pranon vetëm një për kërkesë.
+    Shkon shkronjë për shkronjë: brenda thonjëzave pikëpresja s'është fund
+    urdhri, dhe komentet '--' hiqen që të mos ngjiten te urdhri pasues."""
+    urdhra, tani = [], []
+    i, n, ne_thonjeza = 0, len(teksti), False
+    while i < n:
+        c = teksti[i]
+        if ne_thonjeza:
+            tani.append(c)
+            if c == "'":
+                if i + 1 < n and teksti[i + 1] == "'":
+                    tani.append("'"); i += 1       # thonjëz e dyfishtë brenda tekstit
+                else:
+                    ne_thonjeza = False
+        elif c == "'":
+            ne_thonjeza = True; tani.append(c)
+        elif c == "-" and i + 1 < n and teksti[i + 1] == "-":
+            while i < n and teksti[i] != "\n":
+                i += 1
+            tani.append("\n")
+        elif c == ";":
+            u = "".join(tani).strip()
+            if u:
+                urdhra.append(u + ";")
+            tani = []
+        else:
+            tani.append(c)
+        i += 1
+    u = "".join(tani).strip()
+    if u:
+        urdhra.append(u)
     return urdhra
 
 
