@@ -130,10 +130,10 @@ form.kerko.poshte{gap:8px;max-width:620px;background:#fff;border-radius:999px;
 .premtimet b{color:var(--tekst);font-weight:600}
 
 /* ---- rripi i kategorive ---- */
-.rripi{display:flex;gap:10px;overflow:auto;padding:4px 2px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+.rripi{display:flex;gap:14px;overflow:auto;padding:4px 2px 12px;margin-top:26px;scrollbar-width:none;scroll-snap-type:x proximity}
 .rripi::-webkit-scrollbar{display:none}
-.kat{flex:0 0 auto;width:132px;scroll-snap-align:start;background:var(--karta);border:1px solid var(--vija);
- border-radius:var(--r);padding:14px 12px;text-align:center;transition:.15s}
+.kat{flex:0 0 auto;width:116px;scroll-snap-align:start;background:var(--karta);border:1px solid var(--vija);
+ border-radius:16px;padding:12px 10px;text-align:center;transition:.15s}
 .kat:hover{border-color:var(--blu);transform:translateY(-2px)}
 .kat .ik{font-size:24px;line-height:1}
 .kat .em{font-size:12.5px;font-weight:600;margin-top:8px;line-height:1.25}
