@@ -298,6 +298,23 @@ def specifikat(teksti):
     return s
 
 
+def gjurma_e_fotos(adresa):
+    """Shenja e figurës: emri i skedarit pa shtegun dhe pa parametrat.
+
+    Dy dyqane që shesin të njëjtin produkt shkarkojnë shpesh të njëjtën figurë
+    nga prodhuesi. Kur emri i skedarit përputhet, kjo është provë shumë më e
+    fortë se çdo ngjashmëri emri — dhe deri tani nuk përdorej fare.
+    """
+    if not adresa:
+        return None
+    emri = str(adresa).split("?")[0].rstrip("/").rsplit("/", 1)[-1].lower()
+    emri = re.sub(r"[-_]?\d{2,4}x\d{2,4}", "", emri)      # madhësitë: -600x600
+    emri = re.sub(r"[-_](thumb|small|large|medium|big)\b", "", emri)
+    emri = re.sub(r"\.(jpe?g|png|webp|gif|avif)$", "", emri)
+    emri = re.sub(r"[^a-z0-9]+", "", emri)
+    return emri if len(emri) >= 8 else None
+
+
 def varianti(fjalet):
     """Ngjyra/variantet — nuk e ndajnë familjen, por e ndajnë identitetin."""
     return sorted(x for x in fjalet if x in NGJYRAT)
@@ -309,7 +326,8 @@ class Produkt:
     __slots__ = ("nr", "dyqani", "emri", "kategoria", "cmimi", "kodi", "link",
                  "teksti", "fjalet", "marka", "barkodi", "kodet", "spec",
                  "matjet", "nr_matjeve", "variant", "celesi", "metoda", "siguria",
-                 "baza_id", "marka_id", "kategoria_id", "cmimi_max", "dyqane")
+                 "baza_id", "marka_id", "kategoria_id", "cmimi_max", "dyqane",
+                 "gjurma_fotos")
 
     def __init__(self, nr, p):
         self.nr = nr
@@ -342,6 +360,7 @@ class Produkt:
         self.kategoria_id = None
         self.cmimi_max = None
         self.dyqane = 0
+        self.gjurma_fotos = None
 
 
 class Bashkimi:
@@ -372,7 +391,7 @@ class Bashkimi:
         return g
 
 
-def shenje_dalluese(a, c):
+def shenje_dalluese(a, c, vetem_me_shkronja=False):
     """A ndajnë të dy një shenjë që vërtet identifikon një model?
 
     Pa këtë, fuzzy-ja bashkon çdo dy emra që ndajnë shumë fjalë: 'DESPAR
@@ -386,11 +405,19 @@ def shenje_dalluese(a, c):
         if (x in a.matjet or x in c.matjet or MATJE.match(x)
                 or x in a.nr_matjeve or x in c.nr_matjeve):
             continue
+        # Të njëjtat përjashtime si te kodi i modelit: 'AC750' është shpejtësi
+        # WiFi-je, '2R-460' lloj rrotulle, 'i5-8265U' procesor — secila e
+        # përbashkët për dhjetëra produkte të ndryshme.
+        if AFTESI.match(x) or PROCESOR.match(x):
+            continue
+        shkronjat = [y for y in re.split(r"[\d\W_]+", x) if y]
+        if shkronjat and all(y in FJALE_JO_KOD for y in shkronjat):
+            continue
         ka_shifer = any(ch.isdigit() for ch in x)
-        ka_shkronje = any(ch.isalpha() for ch in x)
-        if ka_shifer and ka_shkronje and len(x) >= 3:
+        sa_shkronja = sum(ch.isalpha() for ch in x)
+        if ka_shifer and sa_shkronja >= 2 and len(x) >= 3:
             return x
-        if x.isdigit() and len(x) >= 4:
+        if not vetem_me_shkronja and x.isdigit() and len(x) >= 4:
             return x
     return None
 
@@ -446,6 +473,32 @@ def grupo(produktet, prag_fuzzy=0.70):
                 familja.bashko(kryesori, x, "barkod-familje", 0.80)
                 stat["barkod-familje"] += 1
                 te_dyshimta.append((round(afersia, 2), kryesori, x))
+
+    # --- 1.5 e njëjta figurë ------------------------------------------------
+    # Dy dyqane që shesin të njëjtin produkt marrin po atë figurë nga prodhuesi.
+    # Kërkohet edhe përputhje e matjeve, që një figurë e përbashkët familjeje
+    # (p.sh. e njëjta pamje për të gjitha kapacitetet) të mos i bashkojë.
+    sipas_fotos = defaultdict(list)
+    for p in produktet:
+        if p.gjurma_fotos:
+            sipas_fotos[p.gjurma_fotos].append(p.nr)
+    for k, lista in sorted(sipas_fotos.items()):
+        if len(lista) < 2 or len(lista) > 12:
+            continue
+        kryesori = lista[0]
+        for x in lista[1:]:
+            a, c = produktet[kryesori], produktet[x]
+            if a.matjet != c.matjet or a.variant != c.variant:
+                continue
+            if a.marka and c.marka and a.marka != c.marka:
+                continue
+            # Figura e përbashkët NUK mjafton: dyqanet vënë një foto për gjithë
+            # familjen — e njëjta pamje për çdo madhësi etiketash dhe për çdo
+            # telekomandë. Duhet edhe një kod modeli i përbashkët, si te fuzzy.
+            if not shenje_dalluese(a, c, True) or ngjashmeria(a, c) < 0.85:
+                continue
+            if b.bashko(kryesori, x, "foto", 0.92):
+                stat["foto"] += 1
 
     # --- 2. markë + kod modeli ---------------------------------------------
     sa_kodi = defaultdict(int)
@@ -530,6 +583,36 @@ def grupo(produktet, prag_fuzzy=0.70):
                 stat["fuzzy"] += 1
                 te_dyshimta.append((round(n, 2), a.nr, c.nr))
 
+    # --- 5. vendimi mbi çiftet e dyshimta -----------------------------------
+    # Çiftet që fuzzy-ja i la pezull rishikohen me prova që ajo nuk i sheh:
+    # e njëjta figurë, ose çmime që përputhen. Dy dyqane që shesin produkte të
+    # ndryshme rrallë kanë çmim brenda 12% të njëri-tjetrit; kur kjo ndodh bashkë
+    # me markë e matje të njëjta, është i njëjti produkt.
+    mbeten = []
+    for n, a_nr, c_nr in te_dyshimta:
+        a, c = produktet[a_nr], produktet[c_nr]
+        if b.gjej(a_nr) == b.gjej(c_nr):
+            continue
+        if a.marka and c.marka and a.marka != c.marka:
+            mbeten.append((n, a_nr, c_nr)); continue
+        if a.matjet != c.matjet or a.variant != c.variant:
+            mbeten.append((n, a_nr, c_nr)); continue
+        e_njejta_foto = (a.gjurma_fotos and a.gjurma_fotos == c.gjurma_fotos)
+        afer_cmimi = False
+        if a.cmimi and c.cmimi:
+            m, M = min(a.cmimi, c.cmimi), max(a.cmimi, c.cmimi)
+            afer_cmimi = M <= m * 1.12
+        if e_njejta_foto and n >= 0.85 and shenje_dalluese(a, c, True):
+            if b.bashko(a_nr, c_nr, "foto+emer", 0.90):
+                stat["vendim-foto"] += 1
+            continue
+        if afer_cmimi and n >= 0.78 and shenje_dalluese(a, c):
+            if b.bashko(a_nr, c_nr, "cmim+kod", 0.85):
+                stat["vendim-cmimi"] += 1
+            continue
+        mbeten.append((n, a_nr, c_nr))
+    te_dyshimta = mbeten
+
     # çdo identitet i grupuar bën pjesë edhe te familja e vet
     for rrenja, lista in b.grupet().items():
         for x in lista[1:]:
@@ -589,7 +672,7 @@ def nga_baza(shtegu):
     db.row_factory = sqlite3.Row
     rreshtat = db.execute(
         "SELECT p.id, p.emri, p.modeli, p.barkodi, p.marka_id, p.kategoria_id, "
-        "       p.cmimi_min, p.cmimi_max, p.dyqane, m.emri AS marka_emri, "
+        "       p.cmimi_min, p.cmimi_max, p.dyqane, p.foto, m.emri AS marka_emri, "
         "       k.emri AS kategoria_emri "
         "FROM produkti p LEFT JOIN marka m ON m.id = p.marka_id "
         "LEFT JOIN kategoria k ON k.id = p.kategoria_id ORDER BY p.id").fetchall()
@@ -605,6 +688,7 @@ def nga_baza(shtegu):
         p.kategoria_id = rr["kategoria_id"]
         p.cmimi_max = rr["cmimi_max"]
         p.dyqane = rr["dyqane"] or 0
+        p.gjurma_fotos = gjurma_e_fotos(rr["foto"])
         if rr["barkodi"]:
             p.barkodi = rr["barkodi"]
         produktet.append(p)
