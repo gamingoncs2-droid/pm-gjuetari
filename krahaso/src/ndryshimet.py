@@ -12,7 +12,7 @@ sukses, ajo gjendje shkrihet te gjendja.tsv.gz. Nëse ngarkimi ndërpritet në m
 
 Përdorimi:  python3 src/ndryshimet.py krahaso.db gjendja.tsv.gz d1
 """
-import sqlite3, hashlib, gzip, io, os, sys
+import sqlite3, hashlib, gzip, io, os, re, sys
 
 BAZA = sys.argv[1] if len(sys.argv) > 1 else "krahaso.db"
 GJENDJA = sys.argv[2] if len(sys.argv) > 2 else "gjendja.tsv.gz"
@@ -71,8 +71,18 @@ def rindertimi():
     siguron që struktura të jetë ajo e skemës së sotme. ALTER TABLE mbi D1 nuk
     kaloi (kolonat e reja nuk shtoheshin), ndaj rruga e sigurt është rikrijimi.
     """
-    u = [(f"DROP TABLE IF EXISTS {t};", []) for t in RENDI_FSHIRJES]
     teksti = io.open(SKEMA, encoding="utf-8").read()
+    # Rendi i fshirjes merret nga vetë skema, së prapthi: fëmijët para prindërve.
+    # Kur mbetet qoftë edhe një tabelë që i referohet një tabele të fshirë,
+    # SQLite e ndal fshirjen tjetër me "no such table" — prandaj hiqen të gjitha.
+    ne_skeme = re.findall(
+        r"CREATE\s+(?:VIRTUAL\s+)?TABLE\s+(?:IF NOT EXISTS\s+)?(\w+)", teksti, re.I)
+    rendi = [t for t in reversed(ne_skeme) if t != "perdoruesi"]
+    for t in RENDI_FSHIRJES:          # emra të vjetër që s'janë më në skemë
+        if t not in rendi and t != "perdoruesi":
+            rendi.append(t)
+    u = [("PRAGMA foreign_keys = OFF;", [])]
+    u += [(f"DROP TABLE IF EXISTS {t};", []) for t in rendi]
     pa_komente = "\n".join(r for r in teksti.splitlines()
                            if not r.strip().startswith("--"))
     indekset = []
