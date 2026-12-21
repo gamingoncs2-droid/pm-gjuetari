@@ -337,8 +337,8 @@ def woo(emri_dyqanit, baza):
     emrat_kat = {c["id"]: html.unescape(c["name"]) for c in kat}
     # Vetëm kategoritë e mëdha: me të gjitha, kërkesat shumëfishohen dhe dyqani
     # fillon të përgjigjet me 403. Të mëdhatë e mbulojnë pothuaj gjithë katalogun.
-    me_shume = sorted((c for c in kat if (c.get("count") or 0) > 4),
-                      key=lambda c: -(c.get("count") or 0))[:35]
+    me_shume = sorted((c for c in kat if (c.get("count") or 0) > 0),
+                      key=lambda c: -(c.get("count") or 0))
     ids = [""] + [c["id"] for c in me_shume]
     dalja, pare = [], set()
     for grup in ids:
@@ -396,10 +396,40 @@ def gjithsej_woo(baza, RR):
 
 
 # ------------------------------------------------------------------ Neptun
+def neptun_kategorite():
+    """Gjen vetë faqet e kategorive te menuja e Neptun-it.
+
+    Faqja i mban kategoritë si adresa që mbarojnë me .nspx. Duke i lexuar nga
+    menuja, katalogu ndiqet vetë kur Neptun-i shton kategori të reja — ndryshe
+    nga shtatë adresat që ishin shkruar me dorë.
+    """
+    gjetur = []
+    for rrenja in ("https://www.neptun.al/", "https://www.neptun.al/sitemap.xml",
+                   "https://www.neptun.al/Kategorite.nspx"):
+        try:
+            h = merr(rrenja)
+        except Exception as e:
+            print("  Neptun menuja", rrenja, e)
+            continue
+        for u in re.findall(r'(?:href="|<loc>\s*)(?:https?://(?:www\.)?neptun\.al)?/?([\w\-%./]+\.nspx)', h, re.I):
+            u = u.lstrip("/")
+            if u.lower() in ("default.nspx", "login.nspx", "register.nspx", "cart.nspx",
+                             "kontakt.nspx", "search.nspx") or u in gjetur:
+                continue
+            gjetur.append(u)
+    # adresat e njohura mbeten si bazë, edhe po s'u hap menuja
+    for u in ("Printer1.nspx", "printer-multifunksional.nspx", "printer.nspx",
+              "Lavatrice.nspx", "Lavastovilje.nspx", "Tharese_Rrobash.nspx",
+              "Larese_Tharese.nspx"):
+        if u not in gjetur:
+            gjetur.append(u)
+    print(f"  Neptun: {len(gjetur)} faqe kategorish")
+    return gjetur[:160]
+
+
 def neptun():
     dalja = []
-    for faqja in ("Printer1.nspx", "printer-multifunksional.nspx", "printer.nspx",
-                  "Lavatrice.nspx", "Lavastovilje.nspx", "Tharese_Rrobash.nspx", "Larese_Tharese.nspx"):
+    for faqja in neptun_kategorite():
         h = None
         for u in (f"https://www.neptun.al/{faqja}", f"https://neptun.al/{faqja}", f"https://www.neptun.al/{faqja.lower()}"):
             try:
@@ -426,7 +456,7 @@ def neptun():
                               cmimi_rregullt=round(regular) if regular and actual and regular != actual else None,
                               monedha="ALL", stok=v("AvailableOnline") == "true", sasia=None, kodi=v("ProductCode"),
                               link=f"https://www.neptun.al/categories/{kat.group(2) if kat else 'printer'}/{purl}" if purl else ""))
-        time.sleep(2)
+        time.sleep(1.2)
     unik = {}
     for d in dalja:
         unik.setdefault(d["id"], d)
@@ -468,30 +498,86 @@ def officesolution():
 # ------------------------------------------------------------------ Globe (API e vetë faqes)
 def globe():
     dalja, pare = [], set()
-    _filtro = True
     tani = datetime.now(timezone.utc).isoformat()
+
+    def shto(x):
+        if x["id"] in pare:
+            return
+        pare.add(x["id"])
+        cm = float(x.get("price") or 0)
+        akt = cm
+        if x.get("salePrice") and 0 < float(x["salePrice"]) < akt:
+            akt = float(x["salePrice"])
+        if x.get("offerPrice") and (x.get("offerFrom") or "") <= tani <= (x.get("offerTo") or "9999") \
+                and 0 < float(x["offerPrice"]) < akt:
+            akt = float(x["offerPrice"])
+        kat = " / ".join(x.get("categories") or []) if isinstance(x.get("categories"), list) \
+            else str(x.get("category") or "")
+        st = x.get("stock")
+        dalja.append(dict(dyqani="Globe", id=f"Globe:{x['id']}",
+                          emri=str(x.get("name", "")).strip(), kategoria=kat,
+                          cmimi=round(akt), cmimi_rregullt=round(cm) if akt < cm else None,
+                          monedha="ALL",
+                          stok=(st or 0) > 0 if isinstance(st, (int, float)) else bool(st),
+                          sasia=st if isinstance(st, (int, float)) else None,
+                          kodi=x.get("sku") or "", link=f"https://globe.al/products/{x['id']}",
+                          foto=_foto(x.get("image"), x.get("images"), x.get("thumbnail"))))
+
+    # 1) i gjithë katalogu, faqe pas faqeje
+    for faqja in range(1, 80):
+        try:
+            lista = merr("https://globe.al/api/products?includeOutOfStock=true"
+                         f"&limit=1000&page={faqja}", json_=True)
+        except Exception as e:
+            print("  Globe faqja", faqja, e)
+            break
+        if not lista:
+            break
+        for x in lista:
+            shto(x)
+        if len(lista) < 1000:
+            break
+        time.sleep(1)
+
+    # 2) kategori më kategori — rrjetë sigurie po i doli faqosja ndonjë gjë
+    try:
+        kategorite = merr("https://globe.al/api/categories", json_=True)
+    except Exception:
+        kategorite = []
+    for k in (kategorite if isinstance(kategorite, list) else []):
+        kid = k.get("id")
+        if not kid:
+            continue
+        for faqja in range(1, 20):
+            try:
+                lista = merr("https://globe.al/api/products?includeOutOfStock=true"
+                             f"&categoryId={kid}&limit=1000&page={faqja}", json_=True)
+            except Exception:
+                break
+            if not lista:
+                break
+            for x in lista:
+                shto(x)
+            if len(lista) < 1000:
+                break
+            time.sleep(1)
+        time.sleep(0.6)
+
+    # 3) fjalët e kërkimit mbeten si shtresë e fundit, se disa produkte dalin
+    #    vetëm te kërkimi — tani pa filtër, se mungonin elektroshtëpiakët
     for q in ("printer", "printera", "multifunksional", "toner", "bojë", "boje", "ink", "cartridge", "kartuç", "skaner", "shirit", "drum",
               "HP", "Canon", "Epson", "Brother", "Xerox", "Kyocera", "Ricoh", "Pantum", "Lexmark", "Samsung",
               "laserjet", "deskjet", "smart tank", "ecotank", "pixma", "i-sensys", "TN-", "CF", "CE", "W1", "W2", "CRG", "GI-", "103", "664", "305", "652",
               "laptop", "kompjuter", "pc gaming", "all in one", "monitor", "ssd", "hard disk", "ram", "usb", "karte memorie", "kabllo hdmi", "kabllo", "adaptor", "hub", "kufje", "maus", "tastierë", "projektor", "router", "switch", "ups", "webcam", "mikrofon", "altoparlant", "karikues", "power bank", "tablet", "procesor", "karte grafike", "kamerë sigurie", "playstation"):
-        lista = merr(f"https://globe.al/api/products?includeOutOfStock=true&q={urllib.parse.quote(q)}", json_=True)
+        try:
+            lista = merr("https://globe.al/api/products?includeOutOfStock=true"
+                         f"&q={urllib.parse.quote(q)}", json_=True)
+        except Exception:
+            continue
         for x in lista:
-            if x["id"] in pare: continue
-            pare.add(x["id"])
-            if not IT_RX.search(str(x.get("name", ""))): continue
-            cm = float(x.get("price") or 0)
-            akt = cm
-            if x.get("salePrice") and 0 < float(x["salePrice"]) < akt: akt = float(x["salePrice"])
-            if x.get("offerPrice") and (x.get("offerFrom") or "") <= tani <= (x.get("offerTo") or "9999") and 0 < float(x["offerPrice"]) < akt:
-                akt = float(x["offerPrice"])
-            kat = " / ".join(x.get("categories") or []) if isinstance(x.get("categories"), list) else str(x.get("category") or "")
-            st = x.get("stock")
-            dalja.append(dict(dyqani="Globe", id=f"Globe:{x['id']}", emri=str(x.get("name", "")).strip(), kategoria=kat,
-                              cmimi=round(akt), cmimi_rregullt=round(cm) if akt < cm else None, monedha="ALL",
-                              stok=(st or 0) > 0 if isinstance(st, (int, float)) else bool(st), sasia=st if isinstance(st, (int, float)) else None,
-                              kodi=x.get("sku") or "", link=f"https://globe.al/products/{x['id']}",
-                              foto=_foto(x.get("image"), x.get("images"), x.get("thumbnail"))))
+            shto(x)
         time.sleep(1)
+    print(f"  Globe: {len(dalja)} produkte")
     return dalja
 
 
@@ -1263,7 +1349,7 @@ def main():
 
     # Neptun dhe Office Solution nuk lejojnë lidhje nga serverat e GitHub-it (404/403), ndaj nuk janë aktive.
     burimet = [(e, (lambda e=e, b=b: woo(e, b))) for e, b in WOO] + [
-        ("Globe", bashko(globe, lambda: gjenerik("Globe", "https://globe.al", maksimumi=6000, filtro=False))), ("GjirafaMall", gjirafamall), ("Toner & Toner", tonerandtoner),
+        ("Globe", bashko(globe, lambda: gjenerik("Globe", "https://globe.al", maksimumi=15000, filtro=False))), ("GjirafaMall", gjirafamall), ("Toner & Toner", tonerandtoner),
         ("Gjirafa50", gjirafa50), ("Planet Computers", planet),
         ("Digital Albania", lambda: shopify("Digital Albania", "https://digialbania.com")),
         ("Blingu", lambda: shopify("Blingu", "https://blingu.al", filtro=True)),
@@ -1311,9 +1397,10 @@ def main():
                                          lambda: shfletues_i_plote("Infosoft Office", "https://shop.infosoftoffice.al"))),
         ("Universal", provo_radhazi(lambda: gjenerik("Universal", "https://universal.al", maksimumi=500),
                                     lambda: shfletues_i_plote("Universal", "https://universal.al"))),
-        ("Megatek", provo_radhazi(lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500),
-                                  lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=500),
-                                 lambda: shfletues_i_plote("Megatek", "https://megatek.al"))),
+        ("Megatek", provo_radhazi(lambda: gjenerik("Megatek", "https://www.megateksa.com/sq", maksimumi=6000),
+                                  lambda: gjenerik("Megatek", "https://megateksa.com/sq", maksimumi=6000),
+                                  lambda: gjenerik("Megatek", "https://megatek.al", maksimumi=6000),
+                                  lambda: shfletues_i_plote("Megatek", "https://www.megateksa.com/sq"))),
         ("Printing Opportunity", provo_radhazi(lambda: gjenerik("Printing Opportunity", "https://www.printingopportunity.al", maksimumi=400),
                                                lambda: shfletues_i_plote("Printing Opportunity", "https://www.printingopportunity.al"))),
         ("Dyqan Taxi", provo_radhazi(lambda: gjenerik("Dyqan Taxi", "https://dyqan.taxi", maksimumi=6000),
