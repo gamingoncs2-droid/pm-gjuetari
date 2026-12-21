@@ -16,7 +16,10 @@ import json, os, sys, io, glob, gzip, urllib.request, urllib.error, time
 RRENJA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D1 = os.path.join(RRENJA, "d1")
 GJENDJA = os.path.join(RRENJA, "gjendja.tsv.gz")
+# Turso e jep adresën si libsql://… ; API-ja e tij flitet mbi https://
 URL = (os.environ.get("TURSO_URL") or "").strip().rstrip("/")
+if URL.startswith("libsql://"):
+    URL = "https://" + URL[len("libsql://"):]
 TOKEN = (os.environ.get("TURSO_TOKEN") or "").strip()
 PER_KERKESE = 40          # sa urdhra në një kërkesë
 
