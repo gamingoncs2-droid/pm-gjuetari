@@ -37,9 +37,17 @@ def pipeline(urdhrat):
     try:
         with urllib.request.urlopen(k, timeout=180) as p:
             d = json.loads(p.read())
-        for r in d.get("results", []):
+        for nr, r in enumerate(d.get("results", [])):
+            # gabimi mund të vijë si rezultat i tipit "error", ose brenda një
+            # përgjigjeje "ok" — kontrollohen të dyja, që asnjë të mos kalojë heshtur
+            gab = None
             if r.get("type") == "error":
-                return False, str(r.get("error", {}).get("message"))[:300]
+                gab = r.get("error", {}).get("message")
+            elif isinstance(r.get("response"), dict) and r["response"].get("type") == "error":
+                gab = r["response"].get("error", {}).get("message")
+            if gab:
+                cili = urdhrat[nr] if nr < len(urdhrat) else "?"
+                return False, f"urdhri {nr + 1} [{cili[:70].replace(chr(10), ' ')}] → {str(gab)[:200]}"
         return True, ""
     except urllib.error.HTTPError as e:
         return False, f"HTTP {e.code}: {e.read()[:260].decode('utf-8', 'replace')}"
