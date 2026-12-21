@@ -31,6 +31,7 @@ CELESAT = [
     ("kodi_i_barabarte", "produkti_id", "produkti", "id"),
     ("pershtatshmeria", "produkti_id", "produkti", "id"),
     ("oferta", "produkti_id", "produkti", "id"),
+    ("oferta", "biznesi_id", "biznesi", "id"),
     ("oferta", "dega_id", "dega", "id"),
     ("historia_cmimit", "oferta_id", "oferta", "id"),
     ("lajmerimi", "perdoruesi_id", "perdoruesi", "id"),
@@ -144,9 +145,9 @@ def main():
          "AND barkodi<>'' GROUP BY barkodi HAVING COUNT(*)>1)"),
         ("produkte me emër fiks të njëjtë",
          "SELECT COUNT(*) FROM (SELECT lower(emri) e FROM produkti GROUP BY e HAVING COUNT(*)>1)"),
-        ("oferta të dyfishta (e njëjta degë, e njëjta adresë)",
-         "SELECT COUNT(*) FROM (SELECT dega_id, shtegu FROM oferta WHERE shtegu IS NOT NULL "
-         "GROUP BY dega_id, shtegu HAVING COUNT(*)>1)"),
+        ("oferta të dyfishta (i njëjti biznes, i njëjti link)",
+         "SELECT COUNT(*) FROM (SELECT biznesi_id, linku FROM oferta WHERE linku IS NOT NULL "
+         "AND linku<>'' GROUP BY biznesi_id, linku HAVING COUNT(*)>1)"),
         ("i njëjti produkt dy herë te i njëjti dyqan",
          "SELECT COUNT(*) FROM (SELECT produkti_id, dega_id FROM oferta "
          "GROUP BY produkti_id, dega_id HAVING COUNT(*)>1)"),
@@ -169,7 +170,7 @@ def main():
     shkruaj()
     if numrat.get("historia_cmimit"):
         k, r = lidhja.pyet(
-            "SELECT COUNT(*), COUNT(DISTINCT oferta_id), MIN(lexuar), MAX(lexuar) "
+            "SELECT COUNT(*), COUNT(DISTINCT oferta_id), MIN(data), MAX(data) "
             "FROM historia_cmimit")
         sa, oferta_t, nga, deri = r[0]
         shkruaj(f"- {sa:,} pika për {oferta_t:,} oferta".replace(",", "."))
