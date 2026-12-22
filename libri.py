@@ -106,10 +106,14 @@ def ndertо():
     ws = wb.active
     ws.title = "Produktet"
     kokat(ws, ["Kodi", "Prodhuesi", "Makina", "Në sa tendera", "Sasi e kërkuar",
-               "Çmimi në treg (L)", "Dyqane që e kanë", "Kostoja jote (L)", "Diferenca (L)"],
-          [20, 12, 44, 13, 13, 16, 14, 14, 13])
+               "Tavani i shtetit (L)", "Çmimi në treg (L)", "Dyqane që e kanë",
+               "Kostoja jote (L)", "Fitimi ndaj tavanit (L)"],
+          [20, 12, 40, 13, 13, 16, 16, 13, 14, 16])
+    # sasia ruhet si "sasi|tavan"; për çdo kod marrim sasinë më të madhe të parë
+    # (tabela e llogaritjes shkruan 1, ajo e sasive shkruan numrin e vërtetë)
     q = """SELECT kodi, COUNT(DISTINCT cn) n, MAX(emri) emri,
-                  SUM(CASE WHEN sasia GLOB '[0-9]*' THEN CAST(sasia AS INTEGER) ELSE 0 END) sasia
+                  MAX(CAST(substr(sasia,1,instr(sasia||'|','|')-1) AS INTEGER)) sasia,
+                  MAX(CAST(substr(sasia,instr(sasia||'|','|')+1) AS INTEGER)) tavan
            FROM artikulli WHERE LENGTH(kodi) BETWEEN 4 AND 26
            GROUP BY UPPER(kodi) ORDER BY n DESC, kodi"""
     r_ = 2
@@ -130,15 +134,16 @@ def ndertо():
         ws.cell(row=r_, column=3, value=makina).font = TRUP
         ws.cell(row=r_, column=4, value=x["n"]).font = TRUP
         ws.cell(row=r_, column=5, value=x["sasia"] or None).font = TRUP
-        ws.cell(row=r_, column=6, value=mes).font = TRUP
-        ws.cell(row=r_, column=7, value=dyqane or None).font = TRUP
-        ws.cell(row=r_, column=8, value=kosto_l).font = TRUP
-        if mes and kosto_l:
-            ws.cell(row=r_, column=9, value=f"=F{r_}-H{r_}").font = TRUP
-        for col in (6, 8, 9):
+        ws.cell(row=r_, column=6, value=x["tavan"] or None).font = TRUP
+        ws.cell(row=r_, column=7, value=mes).font = TRUP
+        ws.cell(row=r_, column=8, value=dyqane or None).font = TRUP
+        ws.cell(row=r_, column=9, value=kosto_l).font = TRUP
+        if x["tavan"] and kosto_l:
+            ws.cell(row=r_, column=10, value=f"=F{r_}-I{r_}").font = TRUP
+        for col in (6, 7, 9, 10):
             ws.cell(row=r_, column=col).number_format = "#,##0"
         r_ += 1
-    ws.auto_filter.ref = f"A1:I{r_-1}"
+    ws.auto_filter.ref = f"A1:J{r_-1}"
 
     # ---------- 2. INSTITUCIONET ----------
     ws2 = wb.create_sheet("Institucionet")

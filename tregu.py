@@ -198,9 +198,45 @@ def nga_rreshtat(rreshtat):
     return out
 
 
+KOL_SASI = re.compile(r"sasi", re.I)
+KOL_CMIM = re.compile(r"çmim|cmim", re.I)
+KOL_NJESI = re.compile(r"njësi|njesi|unit", re.I)
+
+
+def kolona(krye, rx):
+    """Indeksi i kolonës sipas kokës së tabelës, jo sipas pozicionit."""
+    for i, c in enumerate(krye):
+        if rx.search(c or ""):
+            return i
+    return None
+
+
+def numri(x):
+    x = re.sub(r"[^\d]", "", (x or "").split("\n")[0])
+    return int(x) if x.isdigit() and 0 < int(x) <= 10 ** 7 else None
+
+
 def nga_tabela(rr):
-    rreshtat = [" | ".join(c for c in row if c) for row in rr]
-    return nga_rreshtat(rreshtat)
+    """Kodi gjendet nga forma e prodhuesit; sasia dhe çmimi nga koka e tabelës.
+    Rendi i kolonave ndryshon nga institucioni në institucion, prandaj pozicioni
+    fiks nuk vlen — por emri i kolonës po."""
+    if not rr:
+        return []
+    krye = rr[0]
+    i_sasi = kolona(krye, KOL_SASI)
+    i_cmim = kolona(krye, KOL_CMIM)
+    # kolona e njësisë nuk na duhet si vlerë, por na ndihmon kur koka mungon
+    out = []
+    for row in rr[1:] if (i_sasi is not None or i_cmim is not None) else rr:
+        teksti = " | ".join(c for c in row if c)
+        if len(teksti) < 6:
+            continue
+        sasi = numri(row[i_sasi]) if i_sasi is not None and i_sasi < len(row) else None
+        cm = numri(row[i_cmim]) if i_cmim is not None and i_cmim < len(row) else None
+        for kod, prodhuesi in kodet_ne(teksti):
+            out.append((kod[:60], (prodhuesi + " · " + teksti)[:200],
+                        f"{sasi or ''}|{cm or ''}"))
+    return out
 
 
 def nga_teksti(t):
