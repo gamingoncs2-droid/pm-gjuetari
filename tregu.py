@@ -38,6 +38,14 @@ KODET = {
     "50313100": "Riparim fotokopjesh",
     "50313200": "Mirëmbajtje fotokopjesh",
     "30232110": "Printera lazer",
+    # Shumica e tonerave blihen brenda tenderave të kancelarisë, jo me kodin e tonerit
+    "30192000": "Artikuj zyre",
+    "30197000": "Pajisje të vogla zyre",
+    "30199000": "Artikuj letre zyre",
+    "22852000": "Dosje dhe kancelari",
+    "30237000": "Pjesë e aksesorë kompjuterash",
+    "30237200": "Aksesorë kompjuterash",
+    "30121100": "Fotokopje",
 }
 
 
@@ -146,38 +154,101 @@ def nga_faqja(txt):
         }
 
 
-KRYE = re.compile(r"part\s*number|kod[ie]?\b|emërtimi|emertimi|përshkrim|pershkrim|artikull", re.I)
-SASIA = re.compile(r"sasi", re.I)
+# Kodet e vërteta të tonerave dhe pjesëve, sipas prodhuesit. Kjo mënyrë nuk
+# gabon si gjetja "me sy" e kolonës: data, dpi dhe numra llogarie nuk kalojnë.
+PRODHUESIT = {
+    "HP":       r"\b(?:C[EBF]|Q|W)\d{3,4}[A-Z]{0,2}\b",
+    "Brother":  r"\b(?:TN|DR)[- ]?\d{3,4}[A-Z]{0,3}\b",
+    "Samsung":  r"\b(?:MLT|CLT)[- ]?[DRCKMY]\d{3}[A-Z]?\b",
+    "Kyocera":  r"\b(?:TK|DK|MK)[- ]?\d{3,4}[A-Z]?\b",
+    "Xerox":    r"\b\d{3}[RSK]\d{4,5}\b|\b\d{3}K\d{5}\b|\b\d{2}[EK]\d{5}\b",
+    "Lexmark":  r"\b\d{2}[A-Z]\d[A-Z0-9]{3,4}\b|\b\d{2}[A-Z]\d{4}\b|\b\d{3}Z[A-Z]?\d?\b",
+    "Canon":    r"\bC-?EXV\s?\d{1,2}\b|\bNPG[- ]?\d{1,2}\b|\bGPR[- ]?\d{1,2}\b",
+    "OKI":      r"\b4[45]\d{6}\b|\b900\d{4}\b",
+    "Epson":    r"\bT\d{4}\b|\bC13T\d{5}\b",
+    "Ricoh":    r"\bSP\s?\d{3,4}[A-Z]{0,2}\b|\bMP\s?C?\d{3,4}\b",
+}
+NJOHUR = re.compile("|".join(f"(?P<{m}>{rx})" for m, rx in PRODHUESIT.items()), re.I)
+MALLI = re.compile(r"toner|bojr?[ëae]|fishek|kartrix|cartridge|drum|fuser|imaging|developer|kit|rul|ngjyr", re.I)
+RREME = re.compile(r"\bREF-|\bdpi\b|\bISO\b|\bnr\.|datë|lek[ëe]?\b", re.I)
+
+
+def kodet_ne(tekst):
+    """Kodet e njohura brenda një rreshti, bashkë me prodhuesin."""
+    if not tekst or RREME.search(tekst):
+        return []
+    out = []
+    for m in NJOHUR.finditer(tekst):
+        kod = " ".join(m.group(0).split()).upper().replace(" ", "")
+        prodhuesi = m.lastgroup
+        if (kod, prodhuesi) not in out:
+            out.append((kod, prodhuesi))
+    return out
+
+
+def nga_rreshtat(rreshtat):
+    """Nga çdo rresht teksti nxjerr kodet e njohura; rreshti bëhet përshkrimi."""
+    out = []
+    for r in rreshtat:
+        r = " ".join((r or "").split())
+        if len(r) < 6:
+            continue
+        for kod, prodhuesi in kodet_ne(r):
+            out.append((kod[:60], (prodhuesi + " · " + r)[:200], ""))
+    return out
+
+
+def nga_tabela(rr):
+    rreshtat = [" | ".join(c for c in row if c) for row in rr]
+    return nga_rreshtat(rreshtat)
+
+
+def nga_teksti(t):
+    return nga_rreshtat(t.split("\n"))
 
 
 def artikujt(rruga):
-    """Nxjerr rreshtat e artikujve nga tabelat e një dokumenti .docx."""
-    import docx
+    """Nxjerr artikujt nga .docx ose .pdf; te PDF-të e skanuara përdor OCR."""
+    e = rruga.lower()
     try:
-        doc = docx.Document(rruga)
+        if e.endswith((".docx", ".doc")):
+            import docx
+            doc = docx.Document(rruga)
+            out = []
+            for t in doc.tables:
+                out += nga_tabela([[c.text.strip() for c in row.cells] for row in t.rows])
+            if not out:
+                out = nga_teksti("\n".join(p.text for p in doc.paragraphs))
+            return out
+        if e.endswith(".pdf"):
+            import pdfplumber
+            out, teksti = [], ""
+            with pdfplumber.open(rruga) as pdf:
+                for f in pdf.pages[:60]:
+                    for tab in (f.extract_tables() or []):
+                        out += nga_tabela([[(c or "").strip() for c in r] for r in tab])
+                    teksti += (f.extract_text() or "") + "\n"
+            if not out:
+                out = nga_teksti(teksti)
+            if not out and len(teksti.strip()) < 200:      # faqe të skanuara
+                out = nga_teksti(ocr(rruga))
+            return out
     except Exception:
         return []
-    out = []
-    for t in doc.tables:
-        rr = [[c.text.strip() for c in row.cells] for row in t.rows]
-        if len(rr) < 3:
-            continue
-        krye = rr[0]
-        if not any(KRYE.search(x) for x in krye):
-            continue
-        ikod = next((i for i, x in enumerate(krye) if re.search(r"part\s*number|kod", x, re.I)), None)
-        iemri = next((i for i, x in enumerate(krye) if re.search(r"emërtimi|emertimi|përshkrim|pershkrim|artikull", x, re.I)), None)
-        isasi = next((i for i, x in enumerate(krye) if SASIA.search(x)), None)
-        for r in rr[1:]:
-            if len(set(r)) <= 1:          # rresht titulli brenda tabelës
-                continue
-            kod = r[ikod].strip() if ikod is not None and ikod < len(r) else ""
-            emri = r[iemri].strip() if iemri is not None and iemri < len(r) else ""
-            sasi = r[isasi].strip() if isasi is not None and isasi < len(r) else ""
-            if not kod and not emri:
-                continue
-            out.append((kod[:120], emri[:200], sasi[:20]))
-    return out
+    return []
+
+
+def ocr(rruga, faqe=12):
+    """Lexon me sy një PDF të skanuar."""
+    try:
+        import pytesseract
+        from pdf2image import convert_from_path
+        t = []
+        for img in convert_from_path(rruga, dpi=200, first_page=1, last_page=faqe):
+            t.append(pytesseract.image_to_string(img, lang="sqi+eng"))
+        return "\n".join(t)
+    except Exception:
+        return ""
 
 
 def baza():
@@ -217,7 +288,7 @@ def main():
                         t["fondi"], t["mbyllet"], kod, sot))
             n = 0
             for emri, adresa in t["dokumente"]:
-                if not emri.lower().endswith((".docx", ".doc")):
+                if not emri.lower().endswith((".docx", ".doc", ".pdf")):
                     continue
                 if not re.search(r"dst|specifik|preventiv|kriter|ftes|shtoj|formular", emri, re.I):
                     continue
