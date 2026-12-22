@@ -23,6 +23,8 @@ import requests
 
 BAZA = "https://www.app.gov.al"
 FAQJA = BAZA + "/njoftimi-i-kontrat%C3%ABs-s%C3%AB-shpallur/"
+ARKIVA = BAZA + "/arkiva/"
+FITUESI = BAZA + "/njoftimi-i-fituesit/"
 KOKA = {"User-Agent": "PM-Servis/1.0 (radar tenderash; kontakt: printertechn@gmail.com)"}
 BAZA_E_TE_DHENAVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tregu.db")
 
@@ -69,9 +71,9 @@ def kodet_e_app(s):
     return out
 
 
-def tenderat(s, cpv_id, max_faqe=30):
-    """Jep tenderat e hapur për një kod, faqe pas faqeje."""
-    g = s.get(FAQJA, timeout=90)
+def tenderat(s, cpv_id, max_faqe=400, faqja=FAQJA):
+    """Jep tenderat për një kod, faqe pas faqeje (njoftimet e hapura ose arkiva)."""
+    g = s.get(faqja, timeout=90)
     c = celesat(g.text)
     if not c:
         return
@@ -80,7 +82,7 @@ def tenderat(s, cpv_id, max_faqe=30):
              "ReferenceNumber": "", "DateFrom": "", "DateTo": "30.12.9999", "FundFrom": "",
              "FundTo": "", "CPV": str(cpv_id), "ContractTypeID": "", "ProcedureID": "",
              "__RequestVerificationToken": tok, "ufprt": uf}
-    p = s.post(FAQJA, files={k: (None, v) for k, v in fusha.items()}, timeout=120)
+    p = s.post(faqja, files={k: (None, v) for k, v in fusha.items()}, timeout=120)
     faqe = 1
     while True:
         for t in nga_faqja(p.text):
@@ -90,7 +92,7 @@ def tenderat(s, cpv_id, max_faqe=30):
         if not tjetra or faqe >= max_faqe:
             return
         time.sleep(1.2)
-        p = s.post(FAQJA, files={k: (None, v) for k, v in tjetra.items()}, timeout=120)
+        p = s.post(faqja, files={k: (None, v) for k, v in tjetra.items()}, timeout=120)
         faqe += 1
 
 
@@ -206,7 +208,10 @@ def main():
         if kod not in idte:
             continue
         print(f"\n=== {kod} — {KODET[kod]}")
-        for t in tenderat(s, idte[kod]):
+        burimet = [("hapur", FAQJA)] if os.environ.get("VETEM_HAPUR") else [("hapur", FAQJA), ("arkiv", ARKIVA)]
+        for etiketa, faqja_e in burimet:
+          print(f"  -- {etiketa}")
+          for t in tenderat(s, idte[kod], faqja=faqja_e):
             db.execute("INSERT OR REPLACE INTO tenderi VALUES(?,?,?,?,?,?,?,?)",
                        (t["cn"], t["referenca"], t["objekti"][:300], t["autoriteti"][:160],
                         t["fondi"], t["mbyllet"], kod, sot))
