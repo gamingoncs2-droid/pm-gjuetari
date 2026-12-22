@@ -9,6 +9,9 @@ on:
   schedule:
     - cron: "41 3 * * 1"   # një herë në javë, të hënën herët
 
+permissions:
+  contents: write
+
 concurrency:
   group: tregu
   cancel-in-progress: false
