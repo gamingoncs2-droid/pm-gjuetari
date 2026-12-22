@@ -1,0 +1,36 @@
+KËRKESË PËR OFERTË (RFQ)
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 22.12.2026
+
+Tender publik: Sherbime per mirembajtjen e pajisjeve te zyres
+Autoriteti: Drejtoria Vendore e ASHK-se Tirane Rurale 2
+Referenca: REF-13406-12-21-2026
+Afati i ofertës: 22.12.2026  (0 ditë)
+Fondi limit: 0 L
+
+ARTIKUJT
+  • Specifikimet nuk janë publike në të dhënat e APP-së.
+    Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
+
+KUFIRI YNË I ÇMIMIT
+  Oferta që planifikojmë: 286.471 L
+  Marzhi i synuar: 25%
+  Kosto maksimale e mallit në Tiranë (landed): 197.581 L
+
+  Çmimi maksimal i blerjes, sipas rrugës:
+    • Partner i prodhuesit / ekipi yt: deri në 197.581 L
+
+ÇFARË NA DUHET NGA JU
+  - tarifa e partnerit për këtë sistem, për vit dhe për ndërhyrje
+  - letër autorizimi ose certifikim nga prodhuesi
+  - koha e reagimit që garantoni (SLA)
+  - çfarë mbulon dhe çfarë nuk mbulon kontrata
+  - a duhet trajnim ose certifikim i teknikut tonë
+
+KANALE PËR T'U PYETUR (për verifikim, jo të konfirmuar)
+    - Partner i autorizuar i prodhuesit të sistemit (kërko çmim partneri dhe letër autorizimi)
+    - Distributori rajonal i prodhuesit për Ballkanin
+    - Ekipi yt — orët e punës, udhëtimet dhe koha e reagimit sipas SLA-së
+
+Pas përgjigjes, çmimet shkruhen te config/costs_ledger.csv.
+
+Lirim Beqo — P&M Servis
