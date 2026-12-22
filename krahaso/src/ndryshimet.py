@@ -47,6 +47,15 @@ def cit(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
+def perditeso(kolonat):
+    """Përditëson rreshtin pa e fshirë. 'INSERT OR REPLACE' e fshin të vjetrin
+    para se të vërë të riun, dhe fshirja e një dyqani merr me vete degët dhe
+    ofertat e tij (ON DELETE CASCADE). Derisa rreshtat e dyqaneve nuk preknin
+    njeri, kjo rrinte e fjetur; sot ora e leximit i prek çdo herë."""
+    return (" ON CONFLICT(id) DO UPDATE SET "
+            + ",".join(f"{k}=excluded.{k}" for k in kolonat if k != "id"))
+
+
 def gjurma(vlerat):
     k = "\x1f".join("" if v is None else str(v) for v in vlerat).encode("utf-8")
     return hashlib.blake2b(k, digest_size=6).hexdigest()
@@ -228,14 +237,15 @@ def main():
                 for i in range(0, len(ndryshuar), PER_URDHER):
                     grup = ndryshuar[i:i + PER_URDHER]
                     punet.append((
-                        f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) VALUES"
-                        + ",".join(x[1] for x in grup) + ";",
+                        f"INSERT INTO {t}({','.join(kolonat)}) VALUES"
+                        + ",".join(x[1] for x in grup) + perditeso(kolonat) + ";",
                         [f"+\t{t}\t{x[0]}\t{x[2]}" for x in grup]))
             else:
                 for oid_x, rreshti_x, g_x in ndryshuar:
                     punet.append((
-                        f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
-                        f"VALUES{rreshti_x};", [f"+\t{t}\t{oid_x}\t{g_x}"]))
+                        f"INSERT INTO {t}({','.join(kolonat)}) "
+                        f"VALUES{rreshti_x}{perditeso(kolonat)};",
+                        [f"+\t{t}\t{oid_x}\t{g_x}"]))
         for oid in v.keys() - tani - {"__kolonat__"}:
             punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
 
@@ -377,14 +387,15 @@ def main():
                 for i in range(0, len(ndryshuar), PER_URDHER):
                     grup = ndryshuar[i:i + PER_URDHER]
                     punet.append((
-                        f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) VALUES"
-                        + ",".join(x[1] for x in grup) + ";",
+                        f"INSERT INTO {t}({','.join(kolonat)}) VALUES"
+                        + ",".join(x[1] for x in grup) + perditeso(kolonat) + ";",
                         [f"+\t{t}\t{x[0]}\t{x[2]}" for x in grup]))
             else:
                 for oid_x, rreshti_x, g_x in ndryshuar:
                     punet.append((
-                        f"INSERT OR REPLACE INTO {t}({','.join(kolonat)}) "
-                        f"VALUES{rreshti_x};", [f"+\t{t}\t{oid_x}\t{g_x}"]))
+                        f"INSERT INTO {t}({','.join(kolonat)}) "
+                        f"VALUES{rreshti_x}{perditeso(kolonat)};",
+                        [f"+\t{t}\t{oid_x}\t{g_x}"]))
         for oid in v.keys() - tani - {"__kolonat__"}:
             punet.append((f"DELETE FROM {t} WHERE id={oid};", [f"-\t{t}\t{oid}\t"]))
 
