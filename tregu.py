@@ -225,8 +225,8 @@ def nga_rreshtat(rreshtat):
     return out
 
 
-KOL_SASI = re.compile(r"sasi", re.I)
-KOL_CMIM = re.compile(r"çmim|cmim", re.I)
+KOL_SASI = re.compile(r"sasi|cop[ëe]|quantity|nr\.?\s*i\s*cop", re.I)
+KOL_CMIM = re.compile(r"çmim|cmim|vler[ëa].*njësi|price", re.I)
 KOL_NJESI = re.compile(r"njësi|njesi|unit", re.I)
 
 
@@ -249,12 +249,17 @@ def nga_tabela(rr):
     fiks nuk vlen — por emri i kolonës po."""
     if not rr:
         return []
-    krye = rr[0]
-    i_sasi = kolona(krye, KOL_SASI)
-    i_cmim = kolona(krye, KOL_CMIM)
-    # kolona e njësisë nuk na duhet si vlerë, por na ndihmon kur koka mungon
+    # Koka rrallë rri në rreshtin e parë: mbi të ka tituj, logo, numra kontrate.
+    # Prandaj kërkohet te gjashtë rreshtat e parë, dhe të dhënat nisin pas saj.
+    i_krye, i_sasi, i_cmim = None, None, None
+    for n in range(min(6, len(rr))):
+        a = kolona(rr[n], KOL_SASI)
+        b = kolona(rr[n], KOL_CMIM)
+        if a is not None or b is not None:
+            i_krye, i_sasi, i_cmim = n, a, b
+            break
     out = []
-    for row in rr[1:] if (i_sasi is not None or i_cmim is not None) else rr:
+    for row in (rr[i_krye + 1:] if i_krye is not None else rr):
         teksti = " | ".join(c for c in row if c)
         if len(teksti) < 6:
             continue
