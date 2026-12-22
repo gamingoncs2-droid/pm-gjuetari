@@ -46,6 +46,33 @@ KODET = {
     "30237000": "Pjesë e aksesorë kompjuterash",
     "30237200": "Aksesorë kompjuterash",
     "30121100": "Fotokopje",
+    # Faqja jep rreth 60 tendera për çdo kod, prandaj sa më shumë kode, aq më
+    # shumë dokumente të vërteta — ky është i vetmi lever që e rrit mbulimin.
+    "30121200": "Pajisje fotokopjimi",
+    "30121300": "Pajisje riprodhimi",
+    "30120000": "Makineri fotokopjimi e printimi",
+    "30232100": "Printera e plloterë",
+    "30232130": "Printera me ngjyra",
+    "30232150": "Printera me bojë",
+    "30216110": "Skanerë kompjuteri",
+    "30232000": "Pajisje periferike",
+    "30124000": "Pjesë e aksesorë makinerish zyre",
+    "30124300": "Tamburë për makineri zyre",
+    "30124500": "Aksesorë skanerësh",
+    "30192300": "Shirita bojë",
+    "30192113": "Fishekë boje",
+    "30192320": "Shirita printeri",
+    "30237310": "Fonte për printera",
+    "30237320": "Disqe për ruajtje",
+    "50310000": "Mirëmbajtje pajisjesh zyre",
+    "50313000": "Mirëmbajtje e riparim riprodhuesish",
+    "50320000": "Riparim kompjuterash personalë",
+    "50323000": "Mirëmbajtje periferikësh",
+    "30197600": "Letër e përpunuar",
+    "30197630": "Letër printimi",
+    "30197643": "Letër fotokopjimi",
+    "22600000": "Bojëra shkrimi",
+    "30234000": "Media ruajtjeje",
 }
 
 

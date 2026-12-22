@@ -105,45 +105,36 @@ def ndertо():
     # ---------- 1. PRODUKTET ----------
     ws = wb.active
     ws.title = "Produktet"
-    kokat(ws, ["Kodi", "Prodhuesi", "Makina", "Në sa tendera", "Sasi e kërkuar",
-               "Tavani i shtetit (L)", "Çmimi në treg (L)", "Dyqane që e kanë",
-               "Kostoja jote (L)", "Fitimi ndaj tavanit (L)"],
-          [20, 12, 40, 13, 13, 16, 16, 13, 14, 16])
-    # sasia ruhet si "sasi|tavan"; për çdo kod marrim sasinë më të madhe të parë
-    # (tabela e llogaritjes shkruan 1, ajo e sasive shkruan numrin e vërtetë)
-    q = """SELECT kodi, COUNT(DISTINCT cn) n, MAX(emri) emri,
-                  MAX(CAST(substr(sasia,1,instr(sasia||'|','|')-1) AS INTEGER)) sasia,
-                  MAX(CAST(substr(sasia,instr(sasia||'|','|')+1) AS INTEGER)) tavan
-           FROM artikulli WHERE LENGTH(kodi) BETWEEN 4 AND 26
-           GROUP BY UPPER(kodi) ORDER BY n DESC, kodi"""
+    kokat(ws, ["Kodi", "Çfarë është", "Në sa tendera", "Copë të kërkuara",
+               "Tavani i shtetit (L)", "Fituesi, për copë (L)", "Dyqanet (L)",
+               "Kostoja jote (L)", "Fitimi për copë (L)"],
+          [18, 46, 13, 15, 17, 18, 13, 14, 15])
+    import per_cope
+    rreshtat = per_cope.llogarit()
     r_ = 2
-    for x in db.execute(q):
-        emri = x["emri"] or ""
-        prodh = emri.split("·")[0].strip()[:14] if "·" in emri else ""
-        makina = re.sub(r"\s+", " ", emri.split("·")[-1]).strip()[:60]
-        cm = []
-        for m in modelet(emri) | {past(x["kodi"])}:
-            cm += cm_treg.get(m, [])
-        cm.sort()
-        mes = cm[len(cm) // 2] if cm else None
-        dyqane = len({d for m in modelet(emri) for d in dyq_treg.get(m, set())})
-        kosto = KOSTOJA.get(past(x["kodi"]))
-        kosto_l = kosto * KURSI if kosto else None
-        ws.cell(row=r_, column=1, value=x["kodi"][:26]).font = TRUP
-        ws.cell(row=r_, column=2, value=prodh).font = TRUP
-        ws.cell(row=r_, column=3, value=makina).font = TRUP
-        ws.cell(row=r_, column=4, value=x["n"]).font = TRUP
-        ws.cell(row=r_, column=5, value=x["sasia"] or None).font = TRUP
-        ws.cell(row=r_, column=6, value=x["tavan"] or None).font = TRUP
-        ws.cell(row=r_, column=7, value=mes).font = TRUP
-        ws.cell(row=r_, column=8, value=dyqane or None).font = TRUP
-        ws.cell(row=r_, column=9, value=kosto_l).font = TRUP
-        if x["tavan"] and kosto_l:
-            ws.cell(row=r_, column=10, value=f"=F{r_}-I{r_}").font = TRUP
-        for col in (6, 7, 9, 10):
+    for x in rreshtat:
+        ws.cell(row=r_, column=1, value=x["kodi"]).font = TRUP
+        ws.cell(row=r_, column=2, value=re.sub(r"\s+", " ", x["emri"])[:90]).font = TRUP
+        ws.cell(row=r_, column=3, value=x["tendera"]).font = TRUP
+        ws.cell(row=r_, column=4, value=x["sasia"]).font = TRUP
+        ws.cell(row=r_, column=5, value=x["tavani"]).font = TRUP
+        ws.cell(row=r_, column=6, value=x["fituesi"]).font = TRUP
+        ws.cell(row=r_, column=7, value=x["tregu"]).font = TRUP
+        ws.cell(row=r_, column=8, value=x["kostoja"]).font = TRUP
+        if x["fituesi"] and x["kostoja"]:
+            ws.cell(row=r_, column=9, value=f"=F{r_}-H{r_}").font = TRUP
+        for col in (5, 6, 7, 8, 9):
             ws.cell(row=r_, column=col).number_format = "#,##0"
         r_ += 1
-    ws.auto_filter.ref = f"A1:J{r_-1}"
+    ws.auto_filter.ref = f"A1:I{r_-1}"
+    shenim = ws.cell(row=r_ + 1, column=1,
+                     value="Tavani: çmimi më i lartë për copë që shteti ka publikuar në dokumentet e tenderit. "
+                           "Fituesi për copë: tavani shumëzuar me zbritjen mesatare me të cilën fitohen këto "
+                           "tendera (46%) — përafrim, jo shifër zyrtare. Dyqanet: çmimi mesatar i gjetur te "
+                           "51 dyqane shqiptare. Kostoja jote: nga kuotat e furnitorëve, me kurs 1 USD = 100 L.")
+    shenim.font = Font(name="Arial", size=9, italic=True)
+    shenim.alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(start_row=r_ + 1, start_column=1, end_row=r_ + 3, end_column=9)
 
     # ---------- 2. INSTITUCIONET ----------
     ws2 = wb.create_sheet("Institucionet")

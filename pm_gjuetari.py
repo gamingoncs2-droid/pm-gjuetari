@@ -278,6 +278,13 @@ def radari_tenderave(cfg, gj):
     # Libri i çmimeve: sa e kërkon shteti, sa e ka tregu, sa të kushton ty
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import per_cope
+        shto("💰 ÇMIMI PËR COPË — shteti · fituesi · dyqanet · ti",
+             per_cope.rreshtat_per_telegram(8))
+    except Exception as e:
+        print("çmimet për copë s'u ndërtuan:", e)
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import cmimet
         shto("💰 ÇMIMET — kodet më të kërkuara", cmimet.rreshtat_per_telegram(6))
     except Exception as e:
