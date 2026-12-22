@@ -275,6 +275,14 @@ def radari_tenderave(cfg, gj):
     except Exception as e:
         print("kalendari s'u ndërtua:", e)
 
+    # Libri i çmimeve: sa e kërkon shteti, sa e ka tregu, sa të kushton ty
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import cmimet
+        shto("💰 ÇMIMET — kodet më të kërkuara", cmimet.rreshtat_per_telegram(6))
+    except Exception as e:
+        print("kalendari s'u ndërtua:", e)
+
     # --- gjithmonë: një rresht gjendjeje, që heshtja të mos ngatërrohet me prishje
     nga_kat = {}
     for r in hapur:
