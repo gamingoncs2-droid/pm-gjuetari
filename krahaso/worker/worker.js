@@ -841,7 +841,7 @@ async function ofertatE(env, pid) {
   // produkt i vërtetë — jo vetëm të atij listimi. Pa këtë, një telefon i shitur
   // nga tre dyqane me emra pak të ndryshëm dukej si tre faqe me nga një dyqan.
   const r = await env.DB.prepare(
-    `SELECT o.*, b.emri dyqani, b.slug dslug, d.qyteti FROM oferta o
+    `SELECT o.*, b.emri dyqani, b.slug dslug, b.lexuar_me lexuar_dyqani, d.qyteti FROM oferta o
      JOIN biznesi b ON b.id = o.biznesi_id LEFT JOIN dega d ON d.id = o.dega_id
      WHERE o.aktive = 1 AND (o.produkti_id = ? OR o.produkti_id IN (
        SELECT l2.produkti_id FROM lidhja_identitetit l2
@@ -888,7 +888,7 @@ function bllokuKrahasimit(p, of) {
 <div class="shirit"><span class="ok">✔ Më i liri: ${L(liri.cmimi)} te ${esc(liri.dyqani)}${
     lirieShitur ? ' <span class="shen">pa stok</span>' : ""}</span>
   ${me.length > 1 ? `<span>· kursen ${L(me[me.length - 1].cmimi - liri.cmimi)}</span>` : ""}
-  <span style="margin-left:auto">🕒 lexuar ${esc(String(liri.lexuar_me || liri.pare_me || "").slice(0, 16))}</span></div>`;
+  <span style="margin-left:auto">🕒 lexuar ${esc(String(liri.lexuar_dyqani || liri.lexuar_me || liri.pare_me || "").slice(0, 16))}</span></div>`;
 }
 
 // ---------------- faqet ----------------

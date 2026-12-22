@@ -28,6 +28,10 @@ TABELAT_PAS = ["oferta"]
 # Orët shkruhen rishtaz në çdo rindërtim. Po t'i numëronim si ndryshim,
 # çdo xhirim do të dukej sikur ndryshoi e gjithë baza.
 ORET = {"krijuar", "perditesuar", "pare_me"}
+# Ora kur u lexua dyqani ndryshon në çdo lexim. Po ta llogarisim brenda gjurmës
+# së ofertës, çdo ofertë del "e ndryshuar" sa herë dhe rishkruhen të 190 mijët.
+# Ajo orë mbahet te rreshti i dyqanit — 36 rreshta në vend të 190 mijëve.
+ORET_E_TABELES = {"oferta": {"lexuar_me"}}
 PER_COPE = 2000
 # Renditja brenda tabelës ka rëndësi: një kategori e nivelit 2 nuk futet dot
 # para prindit të saj. Me ID-të e qëndrueshme radha s'është më sipas krijimit.
@@ -147,7 +151,7 @@ def main():
 
     for t in TABELAT:
         kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
-        pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
+        pa_ore = [i for i, k in enumerate(kolonat) if k not in (ORET | ORET_E_TABELES.get(t, set()))]
         v, tani, ndryshuar = vjeter.get(t, {}), set(), []
         kolonat_tani = [x[1] for x in db.execute(f"PRAGMA table_info({t})")]
         shenja_e_kolonave = ",".join(kolonat_tani)
@@ -184,7 +188,13 @@ def main():
             oid = rr["id"]
             tani.add(oid)
             g = gjurma([vlerat[i] for i in pa_ore])
-            if v.get(oid) == g:
+            e_vjetra = v.get(oid)
+            # Te oferta, pas gjurmës mbahet edhe vetë çmimi, që historia të
+            # shkruhet vetëm kur çmimi lëviz — jo kur lëviz stoku. Krahasimi
+            # bëhet vetëm mbi gjurmën, ndaj gjendjet e vjetra pa çmim vlejnë.
+            if t == "oferta":
+                g = g + "|" + ("" if rr["cmimi"] is None else str(rr["cmimi"]))
+            if e_vjetra is not None and e_vjetra.split("|")[0] == g.split("|")[0]:
                 continue
             rreshti = f"({','.join(cit(x) for x in vlerat)})"
             if nga_fillimi:
@@ -201,7 +211,10 @@ def main():
             if t == "produkti":
                 prekur.add(oid)
             if t == "oferta" and rr["cmimi"]:
-                cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
+                pjeset = (e_vjetra or "").split("|")
+                cm_vjeter = pjeset[1] if len(pjeset) > 1 else None
+                if cm_vjeter != str(rr["cmimi"]):
+                    cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
         if nga_fillimi and grumbull.get(t) and grumbull[t][1]:
             punet.append(shkarko(t, grumbull))
 
@@ -287,7 +300,7 @@ def main():
 
     for t in TABELAT_PAS:
         kolonat = [r[1] for r in db.execute(f"PRAGMA table_info({t})")]
-        pa_ore = [i for i, k in enumerate(kolonat) if k not in ORET]
+        pa_ore = [i for i, k in enumerate(kolonat) if k not in (ORET | ORET_E_TABELES.get(t, set()))]
         v, tani, ndryshuar = vjeter.get(t, {}), set(), []
         kolonat_tani = [x[1] for x in db.execute(f"PRAGMA table_info({t})")]
         shenja_e_kolonave = ",".join(kolonat_tani)
@@ -324,7 +337,13 @@ def main():
             oid = rr["id"]
             tani.add(oid)
             g = gjurma([vlerat[i] for i in pa_ore])
-            if v.get(oid) == g:
+            e_vjetra = v.get(oid)
+            # Te oferta, pas gjurmës mbahet edhe vetë çmimi, që historia të
+            # shkruhet vetëm kur çmimi lëviz — jo kur lëviz stoku. Krahasimi
+            # bëhet vetëm mbi gjurmën, ndaj gjendjet e vjetra pa çmim vlejnë.
+            if t == "oferta":
+                g = g + "|" + ("" if rr["cmimi"] is None else str(rr["cmimi"]))
+            if e_vjetra is not None and e_vjetra.split("|")[0] == g.split("|")[0]:
                 continue
             rreshti = f"({','.join(cit(x) for x in vlerat)})"
             if nga_fillimi:
@@ -341,7 +360,10 @@ def main():
             if t == "produkti":
                 prekur.add(oid)
             if t == "oferta" and rr["cmimi"]:
-                cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
+                pjeset = (e_vjetra or "").split("|")
+                cm_vjeter = pjeset[1] if len(pjeset) > 1 else None
+                if cm_vjeter != str(rr["cmimi"]):
+                    cmimi_ri[oid] = (rr["cmimi"], rr["stoku"])
         if nga_fillimi and grumbull.get(t) and grumbull[t][1]:
             punet.append(shkarko(t, grumbull))
 

@@ -86,6 +86,8 @@ def main():
         db.execute("INSERT OR IGNORE INTO biznesi(id,emri,slug,lloji,faqja) VALUES(?,?,?,?,?)",
                    (bid, emri, slug(emri), "njoftime" if "MerrJep" in emri else "dyqan",
                     (p.get("link") or "").split("/")[2] if p.get("link","").startswith("http") else None))
+        # Ora e leximit mbahet këtu, jo te çdo ofertë: 36 rreshta në vend të 190 mijëve
+        db.execute("UPDATE biznesi SET lexuar_me=? WHERE id=?", (KOHA_E_LEXIMIT, bid))
         did = nr("d", bid, "Online")
         db.execute("INSERT OR IGNORE INTO dega(id,biznesi_id,emri,eshte_online) VALUES(?,?,?,?)",
                    (did, bid, "Online", online))

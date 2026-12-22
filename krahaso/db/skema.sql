@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS biznesi (
   instagram     TEXT,
   i_verifikuar  INTEGER NOT NULL DEFAULT 0,   -- 1 = biznesi e ka marrë vetë llogarinë
   shenim        TEXT,
+  lexuar_me     TEXT,                         -- hera e fundit që u lexua ky dyqan
+
   krijuar       TEXT NOT NULL DEFAULT (datetime('now')),
   perditesuar   TEXT NOT NULL DEFAULT (datetime('now'))
 );
