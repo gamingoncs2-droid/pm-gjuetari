@@ -258,6 +258,21 @@ def radari_tenderave(cfg, gj):
             afer.append(rresht_tenderi(r, f, ofro, f"\n     ⏳ {sa}" + para))
     shto("⏳ MBYLLEN BRENDA JAVËS", afer)
 
+    # Kush pritet ta rishpallë tenderin e vet javën e ardhshme. Një tender
+    # shpallet me 10–20 ditë afat; kush e di javën para, e ka mallin gati.
+    try:
+        import kalendari
+        p_ = kalendari.parashiko(kalendari.lexo(), dite=10)
+        rr_ = []
+        for x in p_[:8]:
+            z = f"{x['zbritja']}%" if x["zbritja"] is not None else "—"
+            rr_.append(f"📅 {x['pritet'].strftime('%d.%m')} · {x['a'][:42]}\n"
+                       f"    fondi {x['fondi']:,} L · zbritja zakonisht {z} · {x['here']} herë deri tani\n"
+                       f"    e mban: {x['fituesi'][:30] or '—'}")
+        shto("🔮 PRITEN TË SHPALLIN BRENDA 10 DITËSH", rr_)
+    except Exception as e:
+        print("kalendari s'u ndërtua:", e)
+
     # --- gjithmonë: një rresht gjendjeje, që heshtja të mos ngatërrohet me prishje
     nga_kat = {}
     for r in hapur:

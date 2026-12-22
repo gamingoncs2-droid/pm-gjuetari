@@ -211,6 +211,9 @@ def artikujt(rruga):
     """Nxjerr artikujt nga .docx ose .pdf; te PDF-të e skanuara përdor OCR."""
     e = rruga.lower()
     try:
+        if e.endswith(".doc") and not e.endswith(".docx"):
+            rruga = ne_docx(rruga) or rruga
+            e = rruga.lower()
         if e.endswith((".docx", ".doc")):
             import docx
             doc = docx.Document(rruga)
@@ -236,6 +239,23 @@ def artikujt(rruga):
     except Exception:
         return []
     return []
+
+
+def ne_docx(rruga):
+    """Word-i i vjetër (.doc) nuk lexohet drejtpërdrejt; e kthen në .docx."""
+    import subprocess
+    i_ri = rruga + "x"
+    if os.path.exists(i_ri):
+        return i_ri
+    try:
+        subprocess.run(["soffice", "--headless", "--convert-to", "docx",
+                        "--outdir", os.path.dirname(rruga) or ".", rruga],
+                       capture_output=True, timeout=120)
+        kandidat = os.path.join(os.path.dirname(rruga),
+                                os.path.splitext(os.path.basename(rruga))[0] + ".docx")
+        return kandidat if os.path.exists(kandidat) else None
+    except Exception:
+        return None
 
 
 def ocr(rruga, faqe=12):
