@@ -1,27 +1,32 @@
-# Kontroll i bazës — 21.12.2026 09:21 UTC
+# Kontroll i bazës — 22.12.2026 09:10 UTC
 
-## 1. Tabelat — 18 (plus 5 të brendshme të FTS-së)
+## 1. Tabelat — 21 (plus 5 të brendshme të FTS-së)
 
 | tabela | rreshta |
 |---|---:|
-| biznesi | 44 |
-| dega | 44 |
+| biznesi | 51 |
+| dega | 0 |
 | gjurma_fotos | 0 |
-| historia_cmimit | 62.947 |
+| historia_cmimit | 0 |
+| identiteti | 72,859 |
 | importi | 0 |
 | kategoria | 62 |
-| kerkimi | 59.748 |
-| kodi_i_barabarte | 523 |
+| kerkimi | 76,728 |
+| kodi_i_barabarte | 253 |
 | lajmerimi | 0 |
+| lidhja_identitetit | 64,248 |
 | marka | 42 |
-| oferta | 66.027 |
+| oferta | 0 |
 | perdoruesi | 0 |
-| permbledhje | 7 |
+| permbledhje | 9 |
 | pershtatshmeria | 0 |
 | postimi | 0 |
-| produkti | 59.748 |
+| produkti | 76,728 |
 | profili | 0 |
 | raportimi | 0 |
+| rishikimi | 1,784 |
+
+**PROBLEM:** tabela bosh që s'duhej të ishte: oferta
 
 ## 2. Provat e SQLite-it
 
@@ -34,30 +39,27 @@
 
 ## 4. Indekset
 
-- të 23 indekset e skemës janë te baza
+- të 28 indekset e skemës janë te baza
 
 ## 5. Dublikatat
 
 - produkte me të njëjtin slug: 0
 - produkte me të njëjtin barkod: 0
-- produkte me emër fiks të njëjtë: **356**
-- oferta të dyfishta (i njëjti biznes. i njëjti link): **353**
-- i njëjti produkt dy herë te i njëjti dyqan: **1.636**
+- produkte me emër fiks të njëjtë: **324**
+- oferta të dyfishta (i njëjti biznes, i njëjti link): 0
+- i njëjti produkt dy herë te i njëjti dyqan: 0
 
 > Dublikata këtu do të thotë rreshta identikë te e njëjta tabelë. I njëjti produkt me emra të ndryshëm nëpër dyqane nuk kapet kështu — atë e bën grupimi (identiteti kanonik).
 
 ## 6. Historia e çmimeve
 
-- 62.947 pika për 62.947 oferta
-- nga 2026-12-21 08:50:24 deri 2026-12-21 08:50:42
-- pika pa ofertë prapa: 0
-- oferta me 2+ pika (ku grafiku vizatohet): 0
+- **bosh** — grafiku s'ka ç'të tregojë
 
 ## 7. Çmimet te produkti ndaj ofertave
 
 - produkte me ofertë me çmim por pa `cmimi_min`: 0
 - produkte ku minimumi del më i madh se maksimumi: 0
-- produkte që dalin te faqja (kanë çmim): 56.935
+- produkte që dalin te faqja (kanë çmim): 73,612
 
 ---
-**Përfundimi: asnjë problem.**
+**Përfundimi: 2 probleme.**
