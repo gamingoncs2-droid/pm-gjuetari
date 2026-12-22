@@ -13,8 +13,12 @@ jobs:
     timeout-minutes: 200
     env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
     steps:
-      - name: Nis vëzhguesin e dyqaneve
-        run: gh workflow run dyqanet.yml
+      # Ora rinis veten çdo 3 orë, prandaj këtu nisej vëzhguesi 8 herë në ditë.
+      # Çdo nisje shkruan ~150 mijë rreshta te Turso dhe kuota falas është 10
+      # milionë në muaj. Tani vëzhguesin e nis ora e vet e dyqaneve, një herë
+      # në ditë; këtu mbeten vetëm tenderat dhe renditja.
+      - name: Vëzhguesi i dyqaneve niset nga ora e vet (një herë në ditë)
+        run: echo "nuk niset nga këtu — shih dyqanet.yml"
       - name: Nis radarin e tenderave dhe të renditjes në Google (mëngjes, 07-10 në Tiranë)
         run: |
           h=$(TZ=Europe/Tirane date +%H)

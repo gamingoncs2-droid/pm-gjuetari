@@ -1,7 +1,10 @@
 name: Vëzhguesi i dyqaneve
 on:
   schedule:
-    - cron: "23 5,8,11,14,17,20 * * *"   # 6 herë në ditë (ora e Tiranës: 06,09,12,15,18,21)
+    # Ishte 6 herë në ditë; çdo lexim shkruan ~150 mijë rreshta te Turso dhe
+    # kuota falas është 10 milionë në muaj — me 6 herë mbushej për dy ditë e
+    # bllokohej gjithë llogaria. Një herë në ditë derisa të pakësohen shkrimet.
+    - cron: "23 5 * * *"   # një herë në ditë (ora e Tiranës: 06:23)
   workflow_dispatch: {}
   push:
     paths: ["vezhguesi.py", "krahaso.py", "mungesat.py", ".github/workflows/dyqanet.yml"]
