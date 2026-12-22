@@ -261,6 +261,8 @@ def radari_tenderave(cfg, gj):
     # Kush pritet ta rishpallë tenderin e vet javën e ardhshme. Një tender
     # shpallet me 10–20 ditë afat; kush e di javën para, e ka mallin gati.
     try:
+        # python3 -I e heq dosjen e skriptit nga rruga e importeve
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import kalendari
         p_ = kalendari.parashiko(kalendari.lexo(), dite=10)
         rr_ = []
