@@ -1,4 +1,4 @@
-# Kontroll i bazës — 22.12.2026 09:10 UTC
+# Kontroll i bazës — 23.12.2026 08:56 UTC
 
 ## 1. Tabelat — 21 (plus 5 të brendshme të FTS-së)
 
@@ -21,7 +21,7 @@
 | permbledhje | 9 |
 | pershtatshmeria | 0 |
 | postimi | 0 |
-| produkti | 76,728 |
+| produkti | 76,729 |
 | profili | 0 |
 | raportimi | 0 |
 | rishikimi | 1,784 |
@@ -59,7 +59,7 @@
 
 - produkte me ofertë me çmim por pa `cmimi_min`: 0
 - produkte ku minimumi del më i madh se maksimumi: 0
-- produkte që dalin te faqja (kanë çmim): 73,612
+- produkte që dalin te faqja (kanë çmim): 73,614
 
 ---
 **Përfundimi: 2 probleme.**
