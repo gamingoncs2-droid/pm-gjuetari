@@ -185,15 +185,6 @@ def ndert(p: Procedura, bom: BOM, kufiri: Kufiri, sot: date | None = None,
         a("  by the evaluation committee and the goods stay with us.")
         a("")
 
-    a("KUFIRI YNË I ÇMIMIT")
-    a(f"  Oferta që planifikojmë: {_lek(kufiri.oferta)}")
-    a(f"  Marzhi i synuar: {kufiri.marzh_target*100:.0f}%")
-    a(f"  Kosto maksimale e mallit në Tiranë (landed): {_lek(kufiri.max_landed_cost)}")
-    a("")
-    a("  Çmimi maksimal i blerjes, sipas rrugës:")
-    for kid, vlera in kufiri.max_buy_price.items():
-        a(f"    • {TEKSTI_KANALIT.get(kid, kid)}: deri në {_lek(vlera)}")
-    a("")
 
     sherbim = kanale_lejuara == ("partner_oem_ose_ekip_brendshem",)
     a("ÇFARË NA DUHET NGA JU")
@@ -214,25 +205,30 @@ def ndert(p: Procedura, bom: BOM, kufiri: Kufiri, sot: date | None = None,
         a("Lirim Beqo — P&M Servis")
         return RFQ(referenca=p.referenca, autoriteti=p.autoriteti, objekti=p.objekti,
                    teksti="\n".join(rr))
-    for x in ("çmimi për njësi dhe totali",
-              "kodi juaj dhe kodi origjinal që zëvendëson",
-              "MOQ dhe sasia në stok tani",
-              "koha: ditë deri në nisje + ditë rrugë deri në Tiranë",
-              "garancia dhe kushtet e kthimit",
-              "a lëshoni faturë me TVSH / EUR.1 për origjinë BE"):
-        a(f"  - {x}")
+    rreshtat_duhet = [
+        ("çmimi për njësi dhe totali, FOB ose EXW — thuaj cilin",
+         "unit price and total, FOB or EXW — state which"),
+        ("kodi juaj dhe kodi origjinal që zëvendëson",
+         "your code and the OEM code it replaces"),
+        ("MOQ dhe sasia që e ke në stok tani",
+         "MOQ and the quantity you have in stock right now"),
+        ("ditë deri në nisje, plus ditë rrugë deri në Tiranë",
+         "days until dispatch, plus transit days to Tirana, Albania"),
+        ("garancia dhe kushtet e kthimit",
+         "warranty and return terms"),
+        ("pesha dhe vëllimi i ngarkesës, për llogarinë e transportit",
+         "shipment weight and volume, for the freight calculation"),
+    ]
+    for sq, _en in rreshtat_duhet:
+        a(f"  - {sq}")
+    a("")
+    a("WHAT WE NEED FROM YOU")
+    for _sq, en in rreshtat_duhet:
+        a(f"  - {en}")
     a("")
 
-    a("KANALE PËR T'U PYETUR (për verifikim, jo të konfirmuar)")
-    for kid, lista in KANALE_PER_VERIFIKIM.items():
-        if kanale_lejuara is not None and kid not in kanale_lejuara:
-            continue
-        a(f"  {TEKSTI_KANALIT.get(kid, kid)}:")
-        for x in lista:
-            a(f"    - {x}")
-    a("")
-    a("Pas përgjigjes, çmimet shkruhen te data/costs_ledger.csv dhe sistemi kalon")
-    a("vetë nga NEEDS_COST_INPUT te FUTU / KONTROLLO KOSTON / LËRE.")
+    a("Lirim Beqo — P&M Servis, Tiranë, Shqipëri")
+    a("printertechn@gmail.com · +355 69 773 0230")
 
     return RFQ(referenca=p.referenca, autoriteti=p.autoriteti, objekti=p.objekti,
                teksti="\n".join(rr))

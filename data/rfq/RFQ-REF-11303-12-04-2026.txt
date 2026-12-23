@@ -28,28 +28,21 @@ CONDITIONS THE GOODS MUST MEET (from the public tender documents)
   If you cannot meet any of these, say so now: our bid gets disqualified
   by the evaluation committee and the goods stay with us.
 
-KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 1.120.244 L
-  Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 795.924 L
-
-  Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 795.924 L
-
 ÇFARË NA DUHET NGA JU
-  - çmimi për njësi dhe totali
+  - çmimi për njësi dhe totali, FOB ose EXW — thuaj cilin
   - kodi juaj dhe kodi origjinal që zëvendëson
-  - MOQ dhe sasia në stok tani
-  - koha: ditë deri në nisje + ditë rrugë deri në Tiranë
+  - MOQ dhe sasia që e ke në stok tani
+  - ditë deri në nisje, plus ditë rrugë deri në Tiranë
   - garancia dhe kushtet e kthimit
-  - a lëshoni faturë me TVSH / EUR.1 për origjinë BE
+  - pesha dhe vëllimi i ngarkesës, për llogarinë e transportit
 
-KANALE PËR T'U PYETUR (për verifikim, jo të konfirmuar)
-  Shqipëri / shumicë lokale:
-    - Alba Toner — albatoner.al, 067 207 0664 (shumicë e pakicë, që prej 2003)
-    - Toner & Toner — tonerandtoner.al, 069 738 8305
-    - Euro Office — eurooffice.al
-    - A&A Albcanon — store.albcanon.com
+WHAT WE NEED FROM YOU
+  - unit price and total, FOB or EXW — state which
+  - your code and the OEM code it replaces
+  - MOQ and the quantity you have in stock right now
+  - days until dispatch, plus transit days to Tirana, Albania
+  - warranty and return terms
+  - shipment weight and volume, for the freight calculation
 
-Pas përgjigjes, çmimet shkruhen te data/costs_ledger.csv dhe sistemi kalon
-vetë nga NEEDS_COST_INPUT te FUTU / KONTROLLO KOSTON / LËRE.
+Lirim Beqo — P&M Servis, Tiranë, Shqipëri
+printertechn@gmail.com · +355 69 773 0230
