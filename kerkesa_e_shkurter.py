@@ -13,6 +13,7 @@ Furnitori merr kodin, markën, përshkrimin — dhe kushtet që kërkojnë tende
 """
 import io
 import os
+import re
 import sys
 import time
 
@@ -87,6 +88,10 @@ def zgjidh():
     out = [x for x in out
            if (x["tendera"] >= 2 or x["dyqane"] >= 3
                or DRUM.match(x["kodi"]) or (x["sasia"] or 0) >= 30)]
+    # Bojrat inkjet: institucionet blejnë lazer, prandaj nuk dalin te tenderat —
+    # po dyqani i shet çdo ditë. Hyjnë ato që i mbajnë 3+ dyqane.
+    out += bojrat_e_tregut({x["kodi"].upper() for x in out})
+
     # Kodet që i shton vetë, nga njohja e tregut (shtesa.json)
     import json as _json
     f = os.path.join(RRUGA, "shtesa.json")
@@ -102,6 +107,54 @@ def zgjidh():
                             "tendera": 0, "sasia": None, "dyqane": 0,
                             "treg": None, "kosto": None, "tavani": None})
     out.sort(key=lambda x: x["kodi"])
+    return out
+
+
+BOJE_RX = re.compile(r"boj[ëe]|ink|kartush|patron|refill|rimbushje|ecotank|"
+                     r"inktank|smart tank", re.I)
+KODI_BOJE = re.compile(
+    r"\b(C13T\d{5}|T\d{3,4}|PG-?\d{2,3}|CL-?\d{2,3}|CLI-?\d{2,3}[A-Z]{0,2}|"
+    r"PGI-?\d{2,3}[A-Z]{0,2}|LC\d{2,4}[A-Z]{0,2}|GI-?\d{2}|BT\d{4}|GT\d{2}|"
+    r"\d{3}XL|GC\d{2})\b", re.I)
+# "T480" del nga "Lenovo ThinkPad T480" — teksti i kompjuterave hidhet poshtë
+JO_BOJE = re.compile(r"thinkpad|laptop|notebook|lenovo|macbook|ideapad|"
+                     r"probook|elitebook|latitude|inspiron|vivobook", re.I)
+
+
+def bojrat_e_tregut(tashme, pragu=3):
+    """Bojrat që i mbajnë të paktën tre dyqane shqiptare."""
+    import json as _json
+    from collections import defaultdict
+    f = os.path.join(RRUGA, "docs", "produktet.json")
+    if not os.path.exists(f):
+        return []
+    d = _json.load(io.open(f, encoding="utf-8"))
+    lista = d["produktet"] if isinstance(d, dict) and "produktet" in d else d
+    MARKAT = ("HP", "Canon", "Epson", "Brother", "Lexmark", "Ricoh", "Samsung")
+    kat = defaultdict(lambda: {"dyqane": set(), "emri": "", "marka": ""})
+    for x in lista:
+        em = x.get("emri") or ""
+        if not BOJE_RX.search(em) or JO_BOJE.search(em):
+            continue
+        for k in {re.sub(r"[^A-Z0-9]", "", m.upper())
+                  for m in KODI_BOJE.findall(em)}:
+            e = kat[k]
+            e["dyqane"].add(x.get("dyqani", ""))
+            if not e["emri"]:
+                e["emri"] = re.sub(r"\s+", " ", em)[:80]
+            if not e["marka"]:
+                for m in MARKAT:
+                    if re.search(rf"\b{m}\b", em, re.I):
+                        e["marka"] = m
+                        break
+    out = []
+    for k, v in kat.items():
+        if k in tashme or len(v["dyqane"]) < pragu:
+            continue
+        out.append({"kodi": k, "emri": v["emri"], "tendera": 0, "sasia": None,
+                    "dyqane": len(v["dyqane"]), "treg": None, "kosto": None,
+                    "tavani": None, "pershkrim_i_dhene": "",
+                    "marka_e_dhene": v["marka"]})
     return out
 
 
