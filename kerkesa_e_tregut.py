@@ -140,8 +140,9 @@ def lista():
                          "sasia": None, "tavani": None, "fituesi": None,
                          "tregu": None, "kostoja": None,
                          "dyqane": len(v["dyqane"])})
-    zgjedhur.sort(key=lambda x: (-(x["sasia"] or 0), -x["tendera"],
-                                 -(x.get("dyqane") or 0), x["kodi"]))
+    # Rendi sipas kërkesës do ta tregonte prioritetin tonë që te rreshti i parë.
+    # Alfabetikisht: furnitori e gjen kodin shpejt dhe nuk mëson asgjë prej rendit.
+    zgjedhur.sort(key=lambda x: x["kodi"])
     return zgjedhur
 
 
@@ -188,8 +189,7 @@ def letra(rr):
     a("më poshtë është e gjithë kërkesa reale e tregut tonë, e nxjerrë nga dokumentet")
     a("e tenderave publike të tre viteve të fundit.")
     a("")
-    a(f"Janë {n} kode. Dy burime bashkë: ato që i kanë kërkuar tenderat (me sasinë")
-    a("e kërkuar) dhe ato që qarkullojnë në tregun shqiptar (me sa dyqane i mbajnë).")
+    a(f"Janë {n} kode — gjithë gama që na duhet për tregun tonë.")
     a("Na duhet çmimi për copë për secilin, që të kemi përgjigje gati sa herë del tenderi.")
     a("")
     a("Çmimet shkruaji te skedari Excel bashkëngjitur, te kolonat e verdha.")
@@ -221,13 +221,12 @@ def letra(rr):
     a("bid regularly in public-sector tenders. The list below is the real demand of")
     a("our market, taken from the public tender documents of the last three years.")
     a("")
-    a(f"There are {n} part numbers from two sources: items requested in past tenders")
-    a(f"(a combined {cope:,} pieces) and models currently sold on the Albanian market")
-    a("(with the number of shops carrying each). We need a unit price for each one,")
-    a("so that we can answer immediately whenever a tender is published.")
+    a(f"There are {n} part numbers — the full range we need for our market.")
+    a("We need a unit price for each one, so that we can answer immediately")
+    a("whenever a tender is published.")
     a("")
-    a("You do not have to quote all of them. Start with the rows that show a")
-    a("requested quantity — those are proven public-sector demand.")
+    a("Order quantities are confirmed per order, once prices are agreed. If a code")
+    a("is outside your range, leave the row empty.")
     a("")
     a("Please fill the attached Excel file — the yellow columns.")
     a("")
@@ -262,11 +261,12 @@ def fleta(rr):
     wb = Workbook()
     ws = wb.active
     ws.title = "Quotation"
-    titra = ["Part number", "Brand", "Description", "Qty requested",
-             "In how many tenders", "Sold in N Albanian shops",
+    # Sasia dhe numri i tenderave janë të dhënat TONA — po i pa furnitori, e di
+    # te cilat kode jemi të varur dhe aty e ngre çmimin. Nuk hyjnë këtu.
+    titra = ["Part number", "Brand", "Description",
              "Your unit price", "Currency", "FOB / EXW",
              "Your code", "MOQ", "Stock now", "Lead time (days)", "Notes"]
-    gjeresi = [18, 11, 44, 13, 13, 14, 14, 10, 11, 16, 8, 10, 14, 24]
+    gjeresi = [18, 12, 48, 14, 10, 11, 16, 8, 10, 14, 26]
     for i, (t, g) in enumerate(zip(titra, gjeresi), 1):
         c = ws.cell(row=1, column=i, value=t)
         c.font, c.fill = KRYE, NGJYRA
@@ -279,23 +279,19 @@ def fleta(rr):
         ws.cell(row=r_, column=1, value=x["kodi"]).font = TRUP
         ws.cell(row=r_, column=2, value=prodhuesi(x["emri"], x["kodi"])).font = TRUP
         ws.cell(row=r_, column=3, value=pershkrimi(x["emri"])).font = TRUP
-        ws.cell(row=r_, column=4, value=x["sasia"]).font = TRUP
-        ws.cell(row=r_, column=5, value=x["tendera"] or None).font = TRUP
-        ws.cell(row=r_, column=6, value=x.get("dyqane") or None).font = TRUP
-        for col in range(7, 15):          # kolonat që i mbush furnitori
+        for col in range(4, 12):          # kolonat që i mbush furnitori
             c = ws.cell(row=r_, column=col)
             c.fill, c.font = PLOTESO, TRUP
         r_ += 1
-    ws.auto_filter.ref = f"A1:N{r_-1}"
+    ws.auto_filter.ref = f"A1:K{r_-1}"
 
     sh = ws.cell(row=r_ + 1, column=1,
-                 value="Please fill the yellow columns. Quantities shown are what Albanian public "
-                       "institutions actually requested in past tenders — they are a guide to volume, "
-                       "not a firm order. Goods must be new and unopened, with the manufacturer part "
-                       "number stated and a 12-month written warranty.")
+                 value="Please fill the yellow columns. Goods must be new and unopened, with the "
+                       "manufacturer part number stated and a 12-month written warranty. Order "
+                       "quantities are confirmed per order, once prices are agreed.")
     sh.font = Font(name="Arial", size=9, italic=True)
     sh.alignment = Alignment(wrap_text=True, vertical="top")
-    ws.merge_cells(start_row=r_ + 1, start_column=1, end_row=r_ + 3, end_column=14)
+    ws.merge_cells(start_row=r_ + 1, start_column=1, end_row=r_ + 3, end_column=11)
     wb.save(XLSX)
 
 
