@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Lista e shkurtër për furnitorin — vetëm ato që ia vlejnë vërtet.
+
+Nga 2.717 kodet e tregut mbeten ato që analiza i nxori si më të kërkuara dhe
+më të shitura. Kriteret, secili mjafton vetë:
+    • është në planin e blerjes (kthimi më i lartë për lek të investuar)
+    • del në 5 a më shumë tendera
+    • e mbajnë 6 a më shumë dyqane
+    • del në 3+ tendera DHE e mbajnë 4+ dyqane
+
+Brenda nuk hyn asnjë shifër e jona: as çmim, as kosto, as sasi, as sa tendera.
+Furnitori merr kodin, markën, përshkrimin — dhe kushtet që kërkojnë tenderat.
+"""
+import io
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import analiza_stokut as an
+import kerkesa_e_tregut as kt
+
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.utils import get_column_letter
+
+RRUGA = os.path.dirname(os.path.abspath(__file__))
+TXT = os.path.join(RRUGA, "LISTA-FURNITORIT.txt")
+XLSX = os.path.join(RRUGA, "LISTA-FURNITORIT.xlsx")
+
+
+def zgjidh():
+    d = an.mbledh()
+    raporti, _ = an.raporti_i_kostos(d)
+    d = an.vlereso(d, raporti)
+    plan, _ = an.plani(d, 600_000)
+    ne_plan = {x["kodi"] for x in plan}
+    out = []
+    for x in d:
+        k = x["kodi"]
+        vlen = (k in ne_plan
+                or x["tendera"] >= 5
+                or x["dyqane"] >= 6
+                or (x["tendera"] >= 3 and x["dyqane"] >= 4))
+        if vlen:
+            out.append(x)
+    out.sort(key=lambda x: x["kodi"])
+    return out
+
+
+def letra(n):
+    sot = time.strftime("%d.%m.%Y")
+    L = []
+    a = L.append
+    a("KËRKESË PËR ÇMIME")
+    a("REQUEST FOR QUOTATION")
+    a(f"P&M Servis · Tiranë, Shqipëri · printertechn@gmail.com · +355 69 773 0230 · {sot}")
+    a("")
+    a("SHQIP")
+    a("")
+    a("Jemi kompani servisi dhe furnizimi me konsumabël printerash në Shqipëri dhe")
+    a("marrim pjesë rregullisht në tenderat e institucioneve publike.")
+    a("")
+    a(f"Lista bashkëngjitur ka {n} kode — ato që na duhen rregullisht.")
+    a("Na duhet çmimi për copë për secilin. Çmimet shkruaji te skedari Excel,")
+    a("te kolonat e verdha.")
+    a("")
+    a("KUSHTE QË MALLI DUHET T'I PLOTËSOJË")
+    a("Këto nuk i vendosim ne — i kërkon institucioni te dokumentet e tenderit, dhe")
+    a("oferta jonë skualifikohet nëse nuk plotësohen:")
+    a("  - Malli i RI dhe i PAHAPUR — jo i rimbushur, jo i ricikluar, jo i rinovuar")
+    a("  - Kodi i prodhuesit (part number) i shkruar qartë për çdo artikull")
+    a("  - Katalog ose fletë teknike për çdo artikull")
+    a("  - Garanci me shkrim, së paku 12 muaj nga dita e dorëzimit te klienti")
+    a("  - Data e prodhimit jo më e vjetër se 12 muaj")
+    a("  - Disa tendera kërkojnë ORIGJINAL me vulë origjinaliteti — na thuaj nëse")
+    a("    mund të sigurosh edhe origjinal, dhe me ç'çmim veç")
+    a("")
+    a("ÇFARË NA DUHET NGA JU")
+    a("  - çmimi për copë, FOB ose EXW — thuaj cilin")
+    a("  - kodi juaj dhe kodi origjinal që zëvendëson")
+    a("  - MOQ dhe sasia që e ke në stok tani")
+    a("  - ditë deri në nisje, plus ditë rrugë deri në Tiranë")
+    a("  - pesha dhe vëllimi, për llogarinë e transportit")
+    a("  - garancia dhe kushtet e kthimit")
+    a("")
+    a("=" * 72)
+    a("")
+    a("ENGLISH")
+    a("")
+    a("We are a printer service and consumables supply company in Albania and we")
+    a("bid regularly in public-sector tenders.")
+    a("")
+    a(f"The attached list has {n} part numbers — the ones we need on a regular basis.")
+    a("We need a unit price for each. Please fill the yellow columns in the Excel file.")
+    a("")
+    a("CONDITIONS THE GOODS MUST MEET")
+    a("These are not our conditions — the contracting authority requires them in the")
+    a("tender documents, and our bid is disqualified if they are not met:")
+    a("  - Goods NEW and UNOPENED — not refilled, not recycled, not remanufactured")
+    a("  - Manufacturer part number clearly stated for every item")
+    a("  - Catalogue or datasheet for every item")
+    a("  - Written warranty, at least 12 months from delivery to the end client")
+    a("  - Production date not older than 12 months")
+    a("  - Some tenders require GENUINE OEM with an originality seal — tell us")
+    a("    whether you can supply genuine as well, and at what separate price")
+    a("")
+    a("WHAT WE NEED FROM YOU")
+    a("  - unit price, FOB or EXW — state which")
+    a("  - your code and the OEM code it replaces")
+    a("  - MOQ and the quantity you have in stock right now")
+    a("  - days until dispatch, plus transit days to Tirana, Albania")
+    a("  - weight and volume, for the freight calculation")
+    a("  - warranty and return terms")
+    a("")
+    a("Order quantities are confirmed per order, once prices are agreed. If a code is")
+    a("outside your range, leave the row empty. If you cannot meet any of the")
+    a("conditions above, please say so now.")
+    a("")
+    a("Lirim Beqo — P&M Servis, Tirana, Albania")
+    a("printertechn@gmail.com · +355 69 773 0230")
+    return "\n".join(L)
+
+
+def fleta(rr):
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Quotation"
+    titra = ["Part number", "Brand", "Description",
+             "Your unit price", "Currency", "FOB / EXW", "Your code",
+             "MOQ", "Stock now", "Lead time (days)", "Notes"]
+    gj = [18, 12, 48, 14, 10, 11, 16, 8, 10, 14, 26]
+    for i, (t, g) in enumerate(zip(titra, gj), 1):
+        c = ws.cell(row=1, column=i, value=t)
+        c.font = Font(name="Arial", bold=True, color="FFFFFF", size=10)
+        c.fill = PatternFill("solid", fgColor="1F4E79")
+        c.alignment = Alignment(horizontal="center", wrap_text=True)
+        ws.column_dimensions[get_column_letter(i)].width = g
+    ws.freeze_panes = "A2"
+    TRUP = Font(name="Arial", size=10)
+    PLOTESO = PatternFill("solid", fgColor="FFF2CC")
+    r_ = 2
+    for x in rr:
+        marka = kt.prodhuesi(x["emri"], x["kodi"])
+        ws.cell(row=r_, column=1, value=x["kodi"]).font = TRUP
+        ws.cell(row=r_, column=2, value=marka).font = TRUP
+        ws.cell(row=r_, column=3,
+                value=kt.pershkrimi(x["emri"], x["kodi"], marka)).font = TRUP
+        for col in range(4, 12):
+            c = ws.cell(row=r_, column=col)
+            c.fill, c.font = PLOTESO, TRUP
+        r_ += 1
+    ws.auto_filter.ref = f"A1:K{r_-1}"
+    sh = ws.cell(row=r_ + 1, column=1,
+                 value="Please fill the yellow columns. Goods must be new and unopened, with the "
+                       "manufacturer part number stated and a 12-month written warranty. Order "
+                       "quantities are confirmed per order, once prices are agreed.")
+    sh.font = Font(name="Arial", size=9, italic=True)
+    sh.alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells(start_row=r_ + 1, start_column=1, end_row=r_ + 3, end_column=11)
+    wb.save(XLSX)
+
+
+def main():
+    rr = zgjidh()
+    io.open(TXT, "w", encoding="utf-8").write(letra(len(rr)))
+    fleta(rr)
+    print(f"{len(rr)} kode")
+    print(TXT)
+    print(XLSX)
+
+
+if __name__ == "__main__":
+    main()

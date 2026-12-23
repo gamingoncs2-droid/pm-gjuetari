@@ -256,6 +256,15 @@ def pershkrimi(emri, kodi="", marka=""):
                     makina, flags=re.I).strip()
     if marka:
         makina = re.sub(rf"^(?:{re.escape(marka)}\s+)+", "", makina, flags=re.I).strip()
+    # kodi vetë ngelet ndonjëherë brenda emrit të makinës — hiqet
+    makina = " ".join(w for w in makina.split()
+                      if not pastro_kodin(re.sub(r"[^A-Za-z0-9]", "", w)))
+    # copëza kodi që ngelet pas modelit: "AltaLink B8055 006"
+    makina = re.sub(r"\s+\d{1,4}$", "", makina).strip()
+    makina = re.sub(r"\s+[A-Z]?\d{0,2}$", lambda m: m.group(0)
+                    if re.search(r"\d{3}", m.group(0)) else "", makina).strip()
+    # emri i serisë i prerë përgjysmë nga teksti i burimit
+    makina = re.sub(r"^(Center|Link|Alfa|Runner|Jet)\b", "", makina).strip()
 
     pjeset = [lloji]
     if ngjyra:
