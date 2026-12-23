@@ -25,8 +25,8 @@ import tregu
 RRUGA = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(RRUGA, "roja.db")
 FITUESIT = tregu.BAZA + "/njoftimi-i-fituesit/"
-TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
-CHAT = os.environ.get("TELEGRAM_CHAT", "")
+TOKEN = os.environ.get("TG_TOKEN") or os.environ.get("TELEGRAM_TOKEN", "")
+CHAT = os.environ.get("TG_CHAT") or os.environ.get("TELEGRAM_CHAT", "")
 
 SKEMA = """
 CREATE TABLE IF NOT EXISTS gjurma (
@@ -55,7 +55,7 @@ def baza():
 
 def gjurme(d):
     çelësi = "|".join(str(d.get(k) or "") for k in
-                      ("fondi", "mbyllet", "pezulluar", "dokumente", "fituesi", "vlera"))
+                      ("fondi", "mbyllet", "pezulluar", "doksha", "fituesi", "vlera"))
     return hashlib.sha1(çelësi.encode("utf-8")).hexdigest()[:16]
 
 
@@ -97,7 +97,7 @@ def nga_faqja(txt, me_fitues=False):
         cn = m.group(1)
         j = txt.find('id="mainData_' + cn + '"')
         koka = re.sub(r"<[^>]+>", " ", txt[j:j + 9000]) if j >= 0 else ""
-        doks = set(re.findall(r"documentId=([0-9a-fA-F-]{10,})", c[:14000]))
+        doks = sorted(set(re.findall(r"documentId=([0-9a-fA-F-]{10,})", c[:14000])))
         f0 = fushat(koka)
         d = {
             "cn": cn,
@@ -108,6 +108,7 @@ def nga_faqja(txt, me_fitues=False):
             "mbyllet": f0.get("Data e mbylljes", ""),
             "pezulluar": f0.get("Pezulluar", ""),
             "dokumente": len(doks),
+            "doksha": hashlib.sha1("|".join(doks).encode()).hexdigest()[:12],
         }
         if me_fitues:
             f_ = fushat(koka)
@@ -215,8 +216,9 @@ def main():
                 cfare.append(f'afati: {v[1]} → {d.get("mbyllet")}')
             if (v[2] or "") != (d.get("pezulluar") or ""):
                 cfare.append(f'pezullimi: {v[2]} → {d.get("pezulluar")}')
-            if (v[3] or 0) != (d.get("dokumente") or 0):
-                cfare.append(f'dokumente: {v[3]} → {d.get("dokumente")}')
+            # vetëm shtimi i dokumenteve është lajm (sqarime, shtojca, ndryshime)
+            if (d.get("dokumente") or 0) > (v[3] or 0):
+                cfare.append(f'dokument i ri: {v[3]} → {d.get("dokumente")}')
             if (v[4] or "") != (d.get("fituesi") or "") and d.get("fituesi"):
                 cfare.append(f'<b>fituesi: {d.get("fituesi")}</b>')
             if (v[5] or "") != (d.get("vlera") or "") and d.get("vlera"):
