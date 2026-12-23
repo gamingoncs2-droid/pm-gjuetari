@@ -74,6 +74,11 @@ def zgjidh():
             continue
         if vlen:
             out.append(x)
+    # "Q2612AO" dhe "Q2612AC" janë mbetje nga "Q2612A ose Q2612A C" — po t'i
+    # heqim shkronjën e fundit dalin te një kod që e kemi tashmë, pra hiqen.
+    kodet = {x["kodi"].upper() for x in out}
+    out = [x for x in out
+           if not (len(x["kodi"]) >= 7 and x["kodi"][:-1].upper() in kodet)]
     out.sort(key=lambda x: x["kodi"])
     return out
 
