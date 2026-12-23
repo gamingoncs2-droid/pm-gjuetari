@@ -87,6 +87,20 @@ def zgjidh():
     out = [x for x in out
            if (x["tendera"] >= 2 or x["dyqane"] >= 3
                or DRUM.match(x["kodi"]) or (x["sasia"] or 0) >= 30)]
+    # Kodet që i shton vetë, nga njohja e tregut (shtesa.json)
+    import json as _json
+    f = os.path.join(RRUGA, "shtesa.json")
+    if os.path.exists(f):
+        pare_k = {x["kodi"].upper() for x in out}
+        for z in _json.load(io.open(f, encoding="utf-8")).get("kodet", []):
+            k = (z.get("kodi") or "").strip()
+            if k and k.upper() not in pare_k:
+                pare_k.add(k.upper())
+                out.append({"kodi": k, "emri": z.get("pershkrimi", ""),
+                            "marka_e_dhene": z.get("marka", ""),
+                            "pershkrim_i_dhene": z.get("pershkrimi", ""),
+                            "tendera": 0, "sasia": None, "dyqane": 0,
+                            "treg": None, "kosto": None, "tavani": None})
     out.sort(key=lambda x: x["kodi"])
     return out
 
@@ -195,11 +209,12 @@ def fleta(rr, teksti_i_letres=""):
     PLOTESO = PatternFill("solid", fgColor="FFF2CC")
     r_ = 2
     for x in rr:
-        marka = kt.prodhuesi(x["emri"], x["kodi"])
+        marka = x.get("marka_e_dhene") or kt.prodhuesi(x["emri"], x["kodi"])
+        pershkrim = (x.get("pershkrim_i_dhene")
+                     or kt.pershkrimi(x["emri"], x["kodi"], marka))
         ws.cell(row=r_, column=1, value=x["kodi"]).font = TRUP
         ws.cell(row=r_, column=2, value=marka).font = TRUP
-        ws.cell(row=r_, column=3,
-                value=kt.pershkrimi(x["emri"], x["kodi"], marka)).font = TRUP
+        ws.cell(row=r_, column=3, value=pershkrim).font = TRUP
         for col in range(4, 12):
             c = ws.cell(row=r_, column=col)
             c.fill, c.font = PLOTESO, TRUP

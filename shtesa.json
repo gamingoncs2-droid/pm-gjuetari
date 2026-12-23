@@ -1,0 +1,21 @@
+{
+  "_shenim": "Kodet që i shton ti nga njohja e tregut — ato që nuk dalin te tenderat as te dyqanet online. Shtoji këtu dhe hyjnë vetë te lista e furnitorit.",
+  "kodet": [
+    {"kodi": "79L1HC0", "marka": "Lexmark", "pershkrimi": "Toner cartridge · cyan · for Lexmark · CX950/CX950de/CX950se", "burimi": "inktechnologies — 46.900 faqe"},
+    {"kodi": "79L1HM0", "marka": "Lexmark", "pershkrimi": "Toner cartridge · magenta · for Lexmark · CX950/CX950de/CX950se", "burimi": "inktechnologies — 46.900 faqe"},
+    {"kodi": "79L1HY0", "marka": "Lexmark", "pershkrimi": "Toner cartridge · yellow · for Lexmark · CX950/CX950de/CX950se", "burimi": "inktechnologies — 46.900 faqe"},
+    {"kodi": "77L0ZV0", "marka": "Lexmark", "pershkrimi": "Imaging unit · cyan magenta yellow · for Lexmark · CX950/951/961/962/963/833", "burimi": "Staples — 250.000 faqe"},
+
+    {"kodi": "C950X2KG", "marka": "Lexmark", "pershkrimi": "Toner cartridge · black · for Lexmark · C950", "burimi": "udhëzuesi i Lexmark"},
+    {"kodi": "C950X2CG", "marka": "Lexmark", "pershkrimi": "Toner cartridge · cyan · for Lexmark · C950", "burimi": "udhëzuesi i Lexmark"},
+    {"kodi": "C950X2MG", "marka": "Lexmark", "pershkrimi": "Toner cartridge · magenta · for Lexmark · C950", "burimi": "udhëzuesi i Lexmark"},
+    {"kodi": "C950X2YG", "marka": "Lexmark", "pershkrimi": "Toner cartridge · yellow · for Lexmark · C950", "burimi": "udhëzuesi i Lexmark"},
+    {"kodi": "C950X71G", "marka": "Lexmark", "pershkrimi": "Photoconductor unit · for Lexmark · C950/X950/X952/X954", "burimi": "udhëzuesi i Lexmark"},
+    {"kodi": "C950X76G", "marka": "Lexmark", "pershkrimi": "Waste toner bottle · for Lexmark · C950/X950", "burimi": "udhëzuesi i Lexmark"},
+
+    {"kodi": "X950X2KG", "marka": "Lexmark", "pershkrimi": "Toner cartridge · black · for Lexmark · X950/X952/X954", "burimi": "udhëzuesi i Lexmark"},
+    {"kodi": "X950X2CG", "marka": "Lexmark", "pershkrimi": "Toner cartridge · cyan · for Lexmark · X950/X952/X954", "burimi": "udhëzuesi i Lexmark"},
+    {"kodi": "X950X2MG", "marka": "Lexmark", "pershkrimi": "Toner cartridge · magenta · for Lexmark · X950/X952/X954", "burimi": "udhëzuesi i Lexmark"},
+    {"kodi": "X950X2YG", "marka": "Lexmark", "pershkrimi": "Toner cartridge · yellow · for Lexmark · X950/X952/X954", "burimi": "udhëzuesi i Lexmark"}
+  ]
+}
