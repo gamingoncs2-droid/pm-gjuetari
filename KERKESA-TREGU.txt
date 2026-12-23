@@ -9,7 +9,8 @@ marrim pjesë rregullisht në tenderat e institucioneve publike. Lista që vjen
 më poshtë është e gjithë kërkesa reale e tregut tonë, e nxjerrë nga dokumentet
 e tenderave publike të tre viteve të fundit.
 
-Janë 649 kode. Sasitë janë ato që janë kërkuar vërtet në tendera.
+Janë 2716 kode. Dy burime bashkë: ato që i kanë kërkuar tenderat (me sasinë
+e kërkuar) dhe ato që qarkullojnë në tregun shqiptar (me sa dyqane i mbajnë).
 Na duhet çmimi për copë për secilin, që të kemi përgjigje gati sa herë del tenderi.
 
 Çmimet shkruaji te skedari Excel bashkëngjitur, te kolonat e verdha.
@@ -41,9 +42,13 @@ We are a printer service and consumables supply company in Albania and we
 bid regularly in public-sector tenders. The list below is the real demand of
 our market, taken from the public tender documents of the last three years.
 
-There are 649 part numbers, with a combined 8,672 pieces already requested
-in past tenders. We need a unit price for each one, so that we can answer
-immediately whenever a tender is published.
+There are 2716 part numbers from two sources: items requested in past tenders
+(a combined 8,672 pieces) and models currently sold on the Albanian market
+(with the number of shops carrying each). We need a unit price for each one,
+so that we can answer immediately whenever a tender is published.
+
+You do not have to quote all of them. Start with the rows that show a
+requested quantity — those are proven public-sector demand.
 
 Please fill the attached Excel file — the yellow columns.
 

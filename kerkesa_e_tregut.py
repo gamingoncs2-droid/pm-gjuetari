@@ -70,8 +70,44 @@ def pastro_kodin(k):
     return k
 
 
+KONSUM = re.compile(r"toner|bojr?[ëae]|cartridge|kartrix|fishek|drum|tambur|"
+                    r"ink\b|refill|developer|fuser", re.I)
+KODI_NE_KATALOG = re.compile(
+    r"\b(C[EBF]\d{3}[A-Z]{0,2}|Q\d{4}[A-Z]|W\d{4}[A-Z]|TN-?\d{3,4}[A-Z]{0,3}|"
+    r"DR-?\d{3,4}[A-Z]{0,3}|MLT-?[DRC]\d{3}[A-Z]?|CLT-?[KCMY]\d{3}[A-Z]?|"
+    r"TK-?\d{3,4}[A-Z]?|DK-?\d{3,4}|\d{3}R\d{5}|\d{2}[A-Z]\d[A-Z0-9]{4}|"
+    r"C-?EXV\s?\d{1,2}|NPG-?\d{1,2}|GPR-?\d{1,2}|4[45]\d{6}|T\d{4}|C13T\d{5}|"
+    r"CRG-?\d{3}[A-Z]?|B\d{6})\b", re.I)
+
+
+def nga_katalogu():
+    """Çdo model konsumabli që e shet vërtet tregu shqiptar, nga 51 dyqane."""
+    import json
+    from collections import defaultdict
+    f = os.path.join(RRUGA, "docs", "produktet.json")
+    if not os.path.exists(f):
+        return {}
+    d = json.load(io.open(f, encoding="utf-8"))
+    lista_p = d["produktet"] if isinstance(d, dict) and "produktet" in d else d
+    out = defaultdict(lambda: {"dyqane": set(), "emri": ""})
+    for x in lista_p:
+        em = x.get("emri") or ""
+        if not KONSUM.search(em):
+            continue
+        for k in {m.upper().replace(" ", "") for m in KODI_NE_KATALOG.findall(em)}:
+            e = out[k]
+            e["dyqane"].add(x.get("dyqani", ""))
+            if not e["emri"]:
+                e["emri"] = re.sub(r"\s+", " ", em)[:90]
+    return out
+
+
 def lista():
-    """Kodet që ia vlen t'i kërkosh çmim: ato me sasi, ose në dy a më shumë tendera."""
+    """Kodet për çmim: ato që kërkojnë tenderat PLUS ato që shet tregu.
+
+    Vetëm kërkesat e tenderave nuk mjaftojnë — furnitori duhet të na japë çmim
+    edhe për modelet që qarkullojnë në treg, se tenderi i nesërm mund t'i kërkojë.
+    """
     rr = per_cope.llogarit()
     zgjedhur, pare = [], set()
     for x in rr:
@@ -89,7 +125,23 @@ def lista():
             y = dict(x)
             y["kodi"] = k
             zgjedhur.append(y)
-    zgjedhur.sort(key=lambda x: (-(x["sasia"] or 0), -x["tendera"], x["kodi"]))
+    # tani shtohen modelet e tregut që s'kanë dalë ende në asnjë tender
+    katalogu = nga_katalogu()
+    for k, v in katalogu.items():
+        kk = pastro_kodin(k)
+        if not kk or kk in pare:
+            if kk in pare:
+                for y in zgjedhur:
+                    if y["kodi"] == kk:
+                        y["dyqane"] = len(v["dyqane"])
+            continue
+        pare.add(kk)
+        zgjedhur.append({"kodi": kk, "emri": v["emri"], "tendera": 0,
+                         "sasia": None, "tavani": None, "fituesi": None,
+                         "tregu": None, "kostoja": None,
+                         "dyqane": len(v["dyqane"])})
+    zgjedhur.sort(key=lambda x: (-(x["sasia"] or 0), -x["tendera"],
+                                 -(x.get("dyqane") or 0), x["kodi"]))
     return zgjedhur
 
 
@@ -136,7 +188,8 @@ def letra(rr):
     a("më poshtë është e gjithë kërkesa reale e tregut tonë, e nxjerrë nga dokumentet")
     a("e tenderave publike të tre viteve të fundit.")
     a("")
-    a(f"Janë {n} kode. Sasitë janë ato që janë kërkuar vërtet në tendera.")
+    a(f"Janë {n} kode. Dy burime bashkë: ato që i kanë kërkuar tenderat (me sasinë")
+    a("e kërkuar) dhe ato që qarkullojnë në tregun shqiptar (me sa dyqane i mbajnë).")
     a("Na duhet çmimi për copë për secilin, që të kemi përgjigje gati sa herë del tenderi.")
     a("")
     a("Çmimet shkruaji te skedari Excel bashkëngjitur, te kolonat e verdha.")
@@ -168,9 +221,13 @@ def letra(rr):
     a("bid regularly in public-sector tenders. The list below is the real demand of")
     a("our market, taken from the public tender documents of the last three years.")
     a("")
-    a(f"There are {n} part numbers, with a combined {cope:,} pieces already requested")
-    a("in past tenders. We need a unit price for each one, so that we can answer")
-    a("immediately whenever a tender is published.")
+    a(f"There are {n} part numbers from two sources: items requested in past tenders")
+    a(f"(a combined {cope:,} pieces) and models currently sold on the Albanian market")
+    a("(with the number of shops carrying each). We need a unit price for each one,")
+    a("so that we can answer immediately whenever a tender is published.")
+    a("")
+    a("You do not have to quote all of them. Start with the rows that show a")
+    a("requested quantity — those are proven public-sector demand.")
     a("")
     a("Please fill the attached Excel file — the yellow columns.")
     a("")
@@ -206,9 +263,10 @@ def fleta(rr):
     ws = wb.active
     ws.title = "Quotation"
     titra = ["Part number", "Brand", "Description", "Qty requested",
-             "In how many tenders", "Your unit price", "Currency", "FOB / EXW",
+             "In how many tenders", "Sold in N Albanian shops",
+             "Your unit price", "Currency", "FOB / EXW",
              "Your code", "MOQ", "Stock now", "Lead time (days)", "Notes"]
-    gjeresi = [18, 11, 46, 13, 13, 14, 10, 11, 16, 8, 10, 14, 26]
+    gjeresi = [18, 11, 44, 13, 13, 14, 14, 10, 11, 16, 8, 10, 14, 24]
     for i, (t, g) in enumerate(zip(titra, gjeresi), 1):
         c = ws.cell(row=1, column=i, value=t)
         c.font, c.fill = KRYE, NGJYRA
@@ -222,12 +280,13 @@ def fleta(rr):
         ws.cell(row=r_, column=2, value=prodhuesi(x["emri"], x["kodi"])).font = TRUP
         ws.cell(row=r_, column=3, value=pershkrimi(x["emri"])).font = TRUP
         ws.cell(row=r_, column=4, value=x["sasia"]).font = TRUP
-        ws.cell(row=r_, column=5, value=x["tendera"]).font = TRUP
-        for col in range(6, 14):          # kolonat që i mbush furnitori
+        ws.cell(row=r_, column=5, value=x["tendera"] or None).font = TRUP
+        ws.cell(row=r_, column=6, value=x.get("dyqane") or None).font = TRUP
+        for col in range(7, 15):          # kolonat që i mbush furnitori
             c = ws.cell(row=r_, column=col)
             c.fill, c.font = PLOTESO, TRUP
         r_ += 1
-    ws.auto_filter.ref = f"A1:M{r_-1}"
+    ws.auto_filter.ref = f"A1:N{r_-1}"
 
     sh = ws.cell(row=r_ + 1, column=1,
                  value="Please fill the yellow columns. Quantities shown are what Albanian public "
@@ -236,7 +295,7 @@ def fleta(rr):
                        "number stated and a 12-month written warranty.")
     sh.font = Font(name="Arial", size=9, italic=True)
     sh.alignment = Alignment(wrap_text=True, vertical="top")
-    ws.merge_cells(start_row=r_ + 1, start_column=1, end_row=r_ + 3, end_column=13)
+    ws.merge_cells(start_row=r_ + 1, start_column=1, end_row=r_ + 3, end_column=14)
     wb.save(XLSX)
 
 
