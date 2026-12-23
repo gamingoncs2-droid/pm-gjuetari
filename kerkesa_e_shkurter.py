@@ -96,8 +96,8 @@ def letra(n):
     a("Jemi kompani servisi dhe furnizimi me konsumabël printerash në Shqipëri dhe")
     a("marrim pjesë rregullisht në tenderat e institucioneve publike.")
     a("")
-    a(f"Lista bashkëngjitur ka {n} kode — ato që na duhen rregullisht.")
-    a("Na duhet çmimi për copë për secilin. Çmimet shkruaji te skedari Excel,")
+    a(f"Te fleta «Quotation» e këtij skedari ka {n} kode — ato që na duhen")
+    a("rregullisht. Na duhet çmimi për copë për secilin. Çmimet shkruaji aty,")
     a("te kolonat e verdha.")
     a("")
     a("KUSHTE QË MALLI DUHET T'I PLOTËSOJË")
@@ -126,8 +126,9 @@ def letra(n):
     a("We are a printer service and consumables supply company in Albania and we")
     a("bid regularly in public-sector tenders.")
     a("")
-    a(f"The attached list has {n} part numbers — the ones we need on a regular basis.")
-    a("We need a unit price for each. Please fill the yellow columns in the Excel file.")
+    a(f"The «Quotation» tab of this file lists {n} part numbers — the ones we need")
+    a("on a regular basis. We need a unit price for each. Please fill the yellow")
+    a("columns on that tab.")
     a("")
     a("CONDITIONS THE GOODS MUST MEET")
     a("These are not our conditions — the contracting authority requires them in the")
@@ -196,13 +197,13 @@ def fleta(rr, teksti_i_letres=""):
             c.fill, c.font = PLOTESO, TRUP
         r_ += 1
     ws.auto_filter.ref = f"A1:K{r_-1}"
-    sh = ws.cell(row=r_ + 1, column=1,
+    sh = ws.cell(row=r_ + 2, column=1,
                  value="Please fill the yellow columns. Goods must be new and unopened, with the "
                        "manufacturer part number stated and a 12-month written warranty. Order "
                        "quantities are confirmed per order, once prices are agreed.")
     sh.font = Font(name="Arial", size=9, italic=True)
     sh.alignment = Alignment(wrap_text=True, vertical="top")
-    ws.merge_cells(start_row=r_ + 1, start_column=1, end_row=r_ + 3, end_column=11)
+    ws.merge_cells(start_row=r_ + 2, start_column=1, end_row=r_ + 4, end_column=11)
     wb.save(XLSX)
 
 
