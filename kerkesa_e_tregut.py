@@ -229,11 +229,25 @@ def pershkrimi(emri, kodi="", marka=""):
     t = MBETURINA.sub(" ", t)
     t = re.sub(r"\s{2,}", " ", t).strip(" ,;:-·")
 
-    lloji = "Toner cartridge"
-    for rx, emri_l in LLOJI:
-        if re.search(rx, t, re.I):
+    # Lloji njihet para së gjithash nga forma e kodit: DR-3400 është dram edhe
+    # kur teksti i tenderit e quan toner.
+    KODI_LLOJI = [(r"^(DR|DK)-?\d", "Drum unit"),
+                  (r"^(013R|101R)\d", "Drum unit"),
+                  (r"^\d{2}[A-Z]?0?Z", "Drum unit"),
+                  (r"^MK-?\d", "Maintenance kit"),
+                  (r"^(WT|008R)\d", "Waste toner box"),
+                  (r"^(BU|064)\d", "Transfer belt")]
+    lloji = ""
+    for rx, emri_l in KODI_LLOJI:
+        if re.match(rx, (kodi or "").upper()):
             lloji = emri_l
             break
+    if not lloji:
+        lloji = "Toner cartridge"
+        for rx, emri_l in LLOJI:
+            if re.search(rx, t, re.I):
+                lloji = emri_l
+                break
     ngjyra = ""
     for rx, emri_n in NGJYRA_RX:
         if re.search(rx, t, re.I):

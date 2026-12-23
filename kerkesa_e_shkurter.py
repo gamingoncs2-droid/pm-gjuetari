@@ -35,13 +35,24 @@ def zgjidh():
     d = an.vlereso(d, raporti)
     plan, _ = an.plani(d, 600_000)
     ne_plan = {x["kodi"] for x in plan}
+    import re as _re
+    # Dramet dhe njësitë e imazhit: asnjë dyqan shqiptar nuk i mban, prandaj
+    # bien jashtë çdo kriteri që mbështetet te gjerësia e tregut. Pikërisht
+    # andaj hyjnë veç: aty s'ka konkurrencë vendore.
+    DRUM = _re.compile(r"^(DR|DK)-?\d|^(013R|101R|008R)\d|^\d{2}[A-Z]?0?Z|"
+                       r"drum|tambur|imaging", _re.I)
     out = []
     for x in d:
         k = x["kodi"]
+        eshte_dram = bool(DRUM.match(k) or DRUM.search(x["emri"] or ""))
         vlen = (k in ne_plan
                 or x["tendera"] >= 5
                 or x["dyqane"] >= 6
-                or (x["tendera"] >= 3 and x["dyqane"] >= 4))
+                or (x["tendera"] >= 3 and x["dyqane"] >= 4)
+                or (eshte_dram and x["tendera"] >= 2))
+        # kode të ngjitura me fjalë ("500ZDRUMUNIT") nuk i dërgohen furnitorit
+        if len(k) > 12 and _re.search(r"(DRUM|UNIT|TONER|BLACK|OSE)$", k, _re.I):
+            continue
         if vlen:
             out.append(x)
     out.sort(key=lambda x: x["kodi"])
@@ -122,10 +133,20 @@ def letra(n):
     return "\n".join(L)
 
 
-def fleta(rr):
+def fleta(rr, teksti_i_letres=""):
     wb = Workbook()
-    ws = wb.active
-    ws.title = "Quotation"
+    # Letra hyn brenda si fletë e parë — një skedar i vetëm, jo dy.
+    wl = wb.active
+    wl.title = "Letra"
+    wl.column_dimensions["A"].width = 100
+    i = 1
+    for rresht in (teksti_i_letres or "").split("\n"):
+        c = wl.cell(row=i, column=1, value=rresht)
+        c.font = Font(name="Arial", size=10,
+                      bold=rresht.isupper() and len(rresht) > 3)
+        c.alignment = Alignment(vertical="top")
+        i += 1
+    ws = wb.create_sheet("Quotation")
     titra = ["Part number", "Brand", "Description",
              "Your unit price", "Currency", "FOB / EXW", "Your code",
              "MOQ", "Stock now", "Lead time (days)", "Notes"]
@@ -163,10 +184,13 @@ def fleta(rr):
 
 def main():
     rr = zgjidh()
-    io.open(TXT, "w", encoding="utf-8").write(letra(len(rr)))
-    fleta(rr)
-    print(f"{len(rr)} kode")
-    print(TXT)
+    teksti = letra(len(rr))
+    io.open(TXT, "w", encoding="utf-8").write(teksti)
+    fleta(rr, teksti)
+    import re as _re
+    DRUM = _re.compile(r"^(DR|DK)-?\d|^(013R|101R|008R)\d|^\d{2}[A-Z]?0?Z", _re.I)
+    nd = sum(1 for x in rr if DRUM.match(x["kodi"]))
+    print(f"{len(rr)} kode · prej tyre {nd} drame e njësi imazhi")
     print(XLSX)
 
 
