@@ -109,32 +109,39 @@ def ndertо():
     ws = wb.active
     ws.title = "Produktet"
     kokat(ws, ["Kodi", "Çfarë është", "Në sa tendera", "Copë të kërkuara",
-               "Tavani i shtetit (L)", "Fituesi, për copë (L)", "Dyqanet (L)",
-               "Kostoja jote (L)", "Fitimi për copë (L)"],
-          [18, 46, 13, 15, 17, 18, 13, 14, 15])
+               "Tavani i shtetit (L)", "Dyqane që e kanë", "Më lirë (L)",
+               "Mesatarja (L)", "Më shtrenjtë (L)"],
+          [18, 44, 13, 15, 17, 14, 13, 14, 15])
     import per_cope
+    cm_treg, dyq_treg = tregu_i_dyqaneve()
     rreshtat = per_cope.llogarit()
     r_ = 2
     for x in rreshtat:
+        cm = []
+        modelet_e = per_cope.modelet(x["emri"]) | {x["kodi"]}
+        for m in modelet_e:
+            cm += cm_treg.get(m, [])
+        cm = sorted(cm)
+        dyqane = len({d for m in modelet_e for d in dyq_treg.get(m, set())})
         ws.cell(row=r_, column=1, value=x["kodi"]).font = TRUP
         ws.cell(row=r_, column=2, value=re.sub(r"\s+", " ", x["emri"])[:90]).font = TRUP
         ws.cell(row=r_, column=3, value=x["tendera"]).font = TRUP
         ws.cell(row=r_, column=4, value=x["sasia"]).font = TRUP
         ws.cell(row=r_, column=5, value=x["tavani"]).font = TRUP
-        ws.cell(row=r_, column=6, value=x["fituesi"]).font = TRUP
-        ws.cell(row=r_, column=7, value=x["tregu"]).font = TRUP
-        ws.cell(row=r_, column=8, value=x["kostoja"]).font = TRUP
-        if x["fituesi"] and x["kostoja"]:
-            ws.cell(row=r_, column=9, value=f"=F{r_}-H{r_}").font = TRUP
-        for col in (5, 6, 7, 8, 9):
+        ws.cell(row=r_, column=6, value=dyqane or None).font = TRUP
+        if cm:
+            ws.cell(row=r_, column=7, value=round(cm[0])).font = TRUP
+            ws.cell(row=r_, column=8, value=round(cm[len(cm) // 2])).font = TRUP
+            ws.cell(row=r_, column=9, value=round(cm[-1])).font = TRUP
+        for col in (5, 7, 8, 9):
             ws.cell(row=r_, column=col).number_format = "#,##0"
         r_ += 1
     ws.auto_filter.ref = f"A1:I{r_-1}"
     shenim = ws.cell(row=r_ + 1, column=1,
-                     value="Tavani: çmimi më i lartë për copë që shteti ka publikuar në dokumentet e tenderit. "
-                           "Fituesi për copë: tavani shumëzuar me zbritjen mesatare me të cilën fitohen këto "
-                           "tendera (46%) — përafrim, jo shifër zyrtare. Dyqanet: çmimi mesatar i gjetur te "
-                           "51 dyqane shqiptare. Kostoja jote: nga kuotat e furnitorëve, me kurs 1 USD = 100 L.")
+                     value="Stoku i tregut: çmimet janë nga 51 dyqane shqiptare, të mbledhura nga faqet e tyre. "
+                           "«Më lirë» është oferta më e ulët e gjetur, «Mesatarja» ajo e mesit — përdore këtë të dytën, "
+                           "sepse më e lira ndonjëherë është model i përafërt. Tavani i shtetit vihet vetëm aty ku "
+                           "institucioni e ka publikuar çmimin për njësi në dokumentin e tenderit.")
     shenim.font = Font(name="Arial", size=9, italic=True)
     shenim.alignment = Alignment(wrap_text=True, vertical="top")
     ws.merge_cells(start_row=r_ + 1, start_column=1, end_row=r_ + 3, end_column=9)
@@ -229,6 +236,74 @@ def ndertо():
         ws5.cell(row=r_, column=4).number_format = "#,##0"
         r_ += 1
     ws5.auto_filter.ref = f"A1:E{r_-1}"
+
+    # ---------- 6. ÇMIMET FITUESE ----------
+    ws5b = wb.create_sheet("Çmimet fituese")
+    kokat(ws5b, ["Referenca", "Institucioni", "Objekti", "Fondi (L)",
+                 "Fituesi", "Fitoi me (L)", "Zbritja", "Oferta", "Mbyllur më"],
+          [21, 38, 44, 15, 30, 15, 10, 9, 12])
+    FUSHA2 = re.compile(r"toner|bojra|boj[ëe]|fotokopj|printim|printer|skanim|kancelari|"
+                        r"pjes[ëe] k[ëe]mbimi|materiale zyre|kartridg", re.I)
+    rr5 = []
+    for x in reg.values():
+        if not FUSHA2.search(x.get("Objekti_i_prokurimit") or ""):
+            continue
+        f, v = nr(x.get("Fondi_limit")), nr(x.get("Vlera_e_fituesit"))
+        if not v:
+            continue
+        rr5.append((x, f, v))
+    rr5.sort(key=lambda t: -t[2])
+    r_ = 2
+    for x, f, v in rr5:
+        ws5b.cell(row=r_, column=1, value=x.get("Numri_i_references")).font = TRUP
+        ws5b.cell(row=r_, column=2, value=(x.get("Autoriteti_kontraktues") or "")[:58]).font = TRUP
+        ws5b.cell(row=r_, column=3, value=(x.get("Objekti_i_prokurimit") or "")[:70]).font = TRUP
+        ws5b.cell(row=r_, column=4, value=f or None).font = TRUP
+        ws5b.cell(row=r_, column=5, value=(x.get("Fituesi") or "")[:40]).font = TRUP
+        ws5b.cell(row=r_, column=6, value=v).font = TRUP
+        if f and 0 < v <= f:
+            ws5b.cell(row=r_, column=7, value=f"=1-F{r_}/D{r_}").font = TRUP
+            ws5b.cell(row=r_, column=7).number_format = "0%"
+        ws5b.cell(row=r_, column=8,
+                  value=int(x.get("Numri_i_ofertave_te_dorezuara") or 0) or None).font = TRUP
+        ws5b.cell(row=r_, column=9, value=(x.get("Data_e_mbylljes") or "")[:10]).font = TRUP
+        for col in (4, 6):
+            ws5b.cell(row=r_, column=col).number_format = "#,##0"
+        r_ += 1
+    ws5b.auto_filter.ref = f"A1:I{r_-1}"
+
+    # ---------- 7. OFERTAT E GARUESVE ----------
+    try:
+        ws6 = wb.create_sheet("Ofertat e garuesve")
+        kokat(ws6, ["Referenca", "Institucioni", "Objekti", "Fondi (L)",
+                    "Ofertuesi", "Çmimi i ofruar (L)", "Skualifikuar"],
+              [22, 40, 44, 16, 34, 18, 13])
+        r_ = 2
+        for g in db.execute("""SELECT referenca, autoriteti, objekti, fondi, ofertuesi,
+                                      vlera, skualifikuar FROM gara
+                               ORDER BY referenca, vlera"""):
+            ws6.cell(row=r_, column=1, value=g["referenca"]).font = TRUP
+            ws6.cell(row=r_, column=2, value=(g["autoriteti"] or "")[:60]).font = TRUP
+            ws6.cell(row=r_, column=3, value=(g["objekti"] or "")[:70]).font = TRUP
+            ws6.cell(row=r_, column=4, value=nr(g["fondi"]) or None).font = TRUP
+            ws6.cell(row=r_, column=5, value=(g["ofertuesi"] or "")[:44]).font = TRUP
+            ws6.cell(row=r_, column=6, value=g["vlera"] or None).font = TRUP
+            ws6.cell(row=r_, column=7,
+                     value=("po" if g["skualifikuar"] else "")).font = TRUP
+            for col in (4, 6):
+                ws6.cell(row=r_, column=col).number_format = "#,##0"
+            r_ += 1
+        ws6.auto_filter.ref = f"A1:G{r_-1}"
+        if r_ > 2:
+            sh = ws6.cell(row=r_ + 1, column=1,
+                          value="Këto janë çmimet që kanë futur vërtet garuesit, marrë nga procesverbalet "
+                                "e vlerësimit që institucioni publikon bashkë me njoftimin e fituesit. "
+                                "Rreshti pa çmim do të thotë se ai operator nuk paraqiti ofertë të vlefshme.")
+            sh.font = Font(name="Arial", size=9, italic=True)
+            sh.alignment = Alignment(wrap_text=True, vertical="top")
+            ws6.merge_cells(start_row=r_ + 1, start_column=1, end_row=r_ + 2, end_column=7)
+    except Exception as e:
+        print("fleta e ofertave s'u ndërtua:", e)
 
     wb.save(DALJA)
     return DALJA

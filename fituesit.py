@@ -133,9 +133,18 @@ def gara(t):
     ofertuesit = []
     emri_tani, nipt_tani = None, None
     skual, ne_skual = [], False
+    # Fjala "skualifikuar" del edhe te titujt dhe te shtojcat; po u mor ashtu,
+    # del sikur janë skualifikuar të gjithë. Prandaj kërkohet titull i qartë,
+    # dhe çdo titull fituesi e mbyll atë seksion.
+    HYRJE_SKUAL = re.compile(r"(operator|ofertues|subjekt)[^.]{0,60}skualifikuar|"
+                             r"skualifikohet|t[ëe]\s+skualifikuar", re.I)
+    DALJE_SKUAL = re.compile(r"shpallet?\s+fitues|ofert[ëa]\s+fituese|"
+                             r"klasifikim[^.]{0,30}p[ëe]rfundimtar", re.I)
     for i, r in enumerate(rreshtat):
-        if re.search(r"skualifikuar", r, re.I):
+        if HYRJE_SKUAL.search(r):
             ne_skual = True
+        elif DALJE_SKUAL.search(r):
+            ne_skual = False
         m = SHOQERIA.match(r)
         if m and not re.search(r"vlera e ofruar", r, re.I):
             emri = " ".join(m.group(1).split()).upper()
@@ -172,7 +181,7 @@ def baza():
     CREATE TABLE IF NOT EXISTS gara(
       cn TEXT, referenca TEXT, autoriteti TEXT, objekti TEXT, fondi TEXT,
       ofertuesi TEXT, nipt TEXT, vlera INTEGER, skualifikuar INTEGER DEFAULT 0,
-      UNIQUE(cn, ofertuesi));
+      UNIQUE(referenca, ofertuesi));
     CREATE INDEX IF NOT EXISTS idx_ofertuesi ON gara(ofertuesi);
     """)
     return db
