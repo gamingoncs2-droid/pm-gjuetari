@@ -64,7 +64,10 @@ def zgjidh():
                 or x["tendera"] >= 5
                 or x["dyqane"] >= 6
                 or (x["tendera"] >= 3 and x["dyqane"] >= 4)
-                or (eshte_dram and x["tendera"] >= 2)
+                # Dramet hyjnë edhe kur dalin një herë të vetme: nuk i mban
+                # asnjë dyqan këtu, pra çdo kërkesë e tyre është shitje e sigurt
+                # për atë që i ka.
+                or eshte_dram
                 # sasia e madhe vlen vetë: 144 copë në tre tendera janë para,
                 # edhe pa qenë kod që del shpesh
                 or x["sasia"] >= 30)
