@@ -41,6 +41,21 @@ def zgjidh():
     # andaj hyjnë veç: aty s'ka konkurrencë vendore.
     DRUM = _re.compile(r"^(DR|DK)-?\d|^(013R|101R|008R)\d|^\d{2}[A-Z]?0?Z|"
                        r"drum|tambur|imaging", _re.I)
+    # Kodet e ngjitura nga nxjerrja ndahen, që pjesët e tyre të mos humbasin
+    d2 = []
+    for x in d:
+        for k2 in kt.ndaj_kodet(x["kodi"]):
+            k2 = kt.pastro_kodin(k2)
+            if k2:
+                d2.append({**x, "kodi": k2})
+    pare_k = set()
+    d = []
+    for x in d2:
+        if x["kodi"] in pare_k:
+            continue
+        pare_k.add(x["kodi"])
+        d.append(x)
+
     out = []
     for x in d:
         k = x["kodi"]
@@ -49,7 +64,10 @@ def zgjidh():
                 or x["tendera"] >= 5
                 or x["dyqane"] >= 6
                 or (x["tendera"] >= 3 and x["dyqane"] >= 4)
-                or (eshte_dram and x["tendera"] >= 2))
+                or (eshte_dram and x["tendera"] >= 2)
+                # sasia e madhe vlen vetë: 144 copë në tre tendera janë para,
+                # edhe pa qenë kod që del shpesh
+                or x["sasia"] >= 30)
         # kode të ngjitura me fjalë ("500ZDRUMUNIT") nuk i dërgohen furnitorit
         if len(k) > 10 and _re.search(r"(DRUM|UNIT|TONER|BLACK|OSE|EKUIVALENT)",
                                      k, _re.I):
