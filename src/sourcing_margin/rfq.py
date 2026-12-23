@@ -60,8 +60,72 @@ def _lek(v: float) -> str:
     return f"{v:,.0f} L".replace(",", ".")
 
 
+# Çdo kriter i tenderit përkthehet në një kusht që malli ose furnitori duhet
+# ta plotësojë. Pa këtë, furnitori dërgon mall që skualifikohet te komisioni.
+KUSHTET_NGA_KRITERET = {
+    "origjinale ose ekuivalente": [
+        ("Kompatibël lejohet, por malli duhet i RI dhe i PAHAPUR — jo i rimbushur, "
+         "jo i ricikluar, jo i rinovuar",
+         "Compatible accepted, but goods must be NEW and UNOPENED — not refilled, "
+         "not recycled, not remanufactured"),
+    ],
+    "VETËM ORIGJINALE": [
+        ("Vetëm ORIGJINAL i prodhuesit, me vulë origjinaliteti në paketim",
+         "Genuine OEM only, with manufacturer originality seal on the packaging"),
+        ("Na duhet dëshmi origjine: faturë ose letër nga prodhuesi/distributori zyrtar",
+         "Proof of origin required: invoice or letter from the manufacturer or "
+         "its authorised distributor"),
+    ],
+    "Katalogë ose përshkrime teknike": [
+        ("Katalog ose fletë teknike për çdo artikull, me kodin e prodhuesit",
+         "Catalogue or datasheet for every item, showing the manufacturer part number"),
+    ],
+    "Deklaratë garancie": [
+        ("Garanci me shkrim, së paku 12 muaj, që nis nga dita e dorëzimit te klienti",
+         "Written warranty, at least 12 months, starting from delivery to the end client"),
+    ],
+    "Mostra të mallit": [
+        ("Mostra para afatit — thuaj sa ditë duhen dhe sa kushton dërgesa e tyre",
+         "Samples before the deadline — state how many days and the shipping cost"),
+    ],
+    "Autorizim nga prodhuesi": [
+        ("Letër autorizimi nga prodhuesi, me emrin tonë (P&M Servis) brenda",
+         "Manufacturer authorisation letter naming us (P&M Servis)"),
+    ],
+}
+
+KUSHTET_GJITHMONE = [
+    ("Kodi i prodhuesit (part number) për çdo artikull — komisioni e kërkon "
+     "shprehimisht në ofertë",
+     "Manufacturer part number for every item — the evaluation committee "
+     "requires it in the bid"),
+    ("Data e prodhimit jo më e vjetër se 12 muaj, dhe paketim i pahapur",
+     "Production date not older than 12 months, packaging unopened"),
+]
+
+
+def kushtet_per_furnitorin(kriteret: list[str] | None, malli: str = "") -> list[tuple]:
+    """Nga kriteret e tenderit nxjerr kushtet që i themi furnitorit."""
+    out = []
+    pare = set()
+    for celes, rreshtat_e in KUSHTET_NGA_KRITERET.items():
+        gjendet = (malli == celes) or any(celes in (k or "") for k in (kriteret or []))
+        if not gjendet:
+            continue
+        for sq, en in rreshtat_e:
+            if sq not in pare:
+                pare.add(sq)
+                out.append((sq, en))
+    for sq, en in KUSHTET_GJITHMONE:
+        if sq not in pare:
+            pare.add(sq)
+            out.append((sq, en))
+    return out
+
+
 def ndert(p: Procedura, bom: BOM, kufiri: Kufiri, sot: date | None = None,
-          kanale_lejuara: tuple[str, ...] | None = None) -> RFQ:
+          kanale_lejuara: tuple[str, ...] | None = None,
+          artikujt: list | None = None, kriteret: list | None = None) -> RFQ:
     sot = sot or date.today()
     rr: list[str] = []
     a = rr.append
@@ -78,6 +142,11 @@ def ndert(p: Procedura, bom: BOM, kufiri: Kufiri, sot: date | None = None,
     a("")
 
     a("ARTIKUJT")
+    # Lista e vërtetë vjen nga dokumentet publike të tenderit
+    if artikujt:
+        for x in artikujt[:30]:
+            a(f"  • {x}")
+        a("")
     kodet = sorted({z.kodi for z in bom.zerat if z.lloji == "kod pjese" and z.kodi})
     markat = sorted({z.marka for z in bom.zerat if z.lloji == "markë e përmendur" and z.marka})
     sasia = next((z.sasia for z in bom.zerat if z.lloji == "sasi" and z.sasia), None)
@@ -87,7 +156,7 @@ def ndert(p: Procedura, bom: BOM, kufiri: Kufiri, sot: date | None = None,
     elif markat:
         a(f"  • Konsumabël / pajisje {', '.join(markat)} — modelet nuk janë publike")
         a("    (specifikimet ndodhen në dokumentet e tenderit, brenda bid.app.gov.al)")
-    else:
+    elif not artikujt:
         a("  • Specifikimet nuk janë publike në të dhënat e APP-së.")
         a("    Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.")
     if bom.kerkon_origjinal:
@@ -99,6 +168,22 @@ def ndert(p: Procedura, bom: BOM, kufiri: Kufiri, sot: date | None = None,
     if bom.ka_sla:
         a("  ! Kërkohet SLA / kohë reagimi")
     a("")
+
+    kushtet = kushtet_per_furnitorin(kriteret)
+    if kushtet:
+        a("KUSHTE QË MALLI DUHET T'I PLOTËSOJË (nga dokumentet e tenderit)")
+        for sq, _en in kushtet:
+            a(f"  - {sq}")
+        a("")
+        a("CONDITIONS THE GOODS MUST MEET (from the public tender documents)")
+        for _sq, en in kushtet:
+            a(f"  - {en}")
+        a("")
+        a("  Nëse ndonjë nga këto nuk mund ta plotësosh, thuaje që tani: oferta jonë")
+        a("  skualifikohet te komisioni dhe malli mbetet në dorë.")
+        a("  If you cannot meet any of these, say so now: our bid gets disqualified")
+        a("  by the evaluation committee and the goods stay with us.")
+        a("")
 
     a("KUFIRI YNË I ÇMIMIT")
     a(f"  Oferta që planifikojmë: {_lek(kufiri.oferta)}")

@@ -1,0 +1,51 @@
+KËRKESË PËR OFERTË (RFQ)
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 23.12.2026
+
+Tender publik: Mirembajtje e Platformës GIS
+Autoriteti: Operatori i Shperndarjes se Energjise Elektrike Group sh.a
+Referenca: REF-13514-12-21-2026
+Afati i ofertës: 21.01.2027  (29 ditë)
+Fondi limit: 59.900.000 L
+
+ARTIKUJT
+  • Specifikimet nuk janë publike në të dhënat e APP-së.
+    Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
+
+KUSHTE QË MALLI DUHET T'I PLOTËSOJË (nga dokumentet e tenderit)
+  - Kompatibël lejohet, por malli duhet i RI dhe i PAHAPUR — jo i rimbushur, jo i ricikluar, jo i rinovuar
+  - Kodi i prodhuesit (part number) për çdo artikull — komisioni e kërkon shprehimisht në ofertë
+  - Data e prodhimit jo më e vjetër se 12 muaj, dhe paketim i pahapur
+
+CONDITIONS THE GOODS MUST MEET (from the public tender documents)
+  - Compatible accepted, but goods must be NEW and UNOPENED — not refilled, not recycled, not remanufactured
+  - Manufacturer part number for every item — the evaluation committee requires it in the bid
+  - Production date not older than 12 months, packaging unopened
+
+  Nëse ndonjë nga këto nuk mund ta plotësosh, thuaje që tani: oferta jonë
+  skualifikohet te komisioni dhe malli mbetet në dorë.
+  If you cannot meet any of these, say so now: our bid gets disqualified
+  by the evaluation committee and the goods stay with us.
+
+KUFIRI YNË I ÇMIMIT
+  Oferta që planifikojmë: 52.498.078 L
+  Marzhi i synuar: 25%
+  Kosto maksimale e mallit në Tiranë (landed): 37.666.346 L
+
+  Çmimi maksimal i blerjes, sipas rrugës:
+    • Partner i prodhuesit / ekipi yt: deri në 37.666.346 L
+
+ÇFARË NA DUHET NGA JU
+  - tarifa e partnerit për këtë sistem, për vit dhe për ndërhyrje
+  - letër autorizimi ose certifikim nga prodhuesi
+  - koha e reagimit që garantoni (SLA)
+  - çfarë mbulon dhe çfarë nuk mbulon kontrata
+  - a duhet trajnim ose certifikim i teknikut tonë
+
+KANALE PËR T'U PYETUR (për verifikim, jo të konfirmuar)
+    - Partner i autorizuar i prodhuesit të sistemit (kërko çmim partneri dhe letër autorizimi)
+    - Distributori rajonal i prodhuesit për Ballkanin
+    - Ekipi yt — orët e punës, udhëtimet dhe koha e reagimit sipas SLA-së
+
+Pas përgjigjes, çmimet shkruhen te config/costs_ledger.csv.
+
+Lirim Beqo — P&M Servis

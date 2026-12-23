@@ -1,23 +1,65 @@
 KËRKESË PËR OFERTË (RFQ)
-P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 22.12.2026
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 23.12.2026
 
 Tender publik: Blerje materiale kancelarie
 Autoriteti: Bashkia Shkoder
 Referenca: REF-06759-10-29-2026
-Afati i ofertës: 23.12.2026  (1 ditë)
+Afati i ofertës: 23.12.2026  (0 ditë)
 Fondi limit: 6.224.900 L
 
 ARTIKUJT
-  • Specifikimet nuk janë publike në të dhënat e APP-së.
-    Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
+  • TK-475 · 25 copë
+  • 006R01818 · e zezë · 20 copë
+  • TN-118 · 11 copë
+  • TK-6115 · 10 copë
+  • 77L20K0 · e zezë · 9 copë
+  • 77L20C0 · cyan · 9 copë
+  • 77L20M0 · magenta · 9 copë
+  • 77L20Y0 · e verdhë · 9 copë
+  • 006R01731 · 8 copë
+  • 013R00687 · 7 copë
+  • MLT-D104S · e zezë · 6 copë
+  • 106R02778 · e zezë · 6 copë
+  • TK-4105 · 4 copë
+  • TN-328K · e zezë · 3 copë
+  • CF283A · 3 copë
+  • 76C0HK0 · e zezë · 3 copë
+  • 76C0HC0 · cyan · 3 copë
+  • 76C0HM0 · magenta · 3 copë
+  • 76C0HY0 · e verdhë · 3 copë
+  • 77L0Z10 · e zezë · 3 copë
+  • 77L0Z50 · 3 copë
+  • TN-512K · e zezë · 2 copë
+  • TN-512C · cyan · 2 copë
+  • TN-328C · cyan · 1 copë
+  • TN-328M · magenta · 1 copë
+  • TN-328Y · e verdhë · 1 copë
+  • 013R00662 · 1 copë
+  • 76C0PK0 · e zezë · 1 copë
+  • MK-4105 · 1 copë
+  • 41X2090 · 1 copë
+
+
+KUSHTE QË MALLI DUHET T'I PLOTËSOJË (nga dokumentet e tenderit)
+  - Kodi i prodhuesit (part number) për çdo artikull — komisioni e kërkon shprehimisht në ofertë
+  - Data e prodhimit jo më e vjetër se 12 muaj, dhe paketim i pahapur
+
+CONDITIONS THE GOODS MUST MEET (from the public tender documents)
+  - Manufacturer part number for every item — the evaluation committee requires it in the bid
+  - Production date not older than 12 months, packaging unopened
+
+  Nëse ndonjë nga këto nuk mund ta plotësosh, thuaje që tani: oferta jonë
+  skualifikohet te komisioni dhe malli mbetet në dorë.
+  If you cannot meet any of these, say so now: our bid gets disqualified
+  by the evaluation committee and the goods stay with us.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 3.720.397 L
+  Oferta që planifikojmë: 3.720.624 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 2.661.879 L
+  Kosto maksimale e mallit në Tiranë (landed): 2.662.042 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 2.661.879 L
+    • Shqipëri / shumicë lokale: deri në 2.662.042 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali

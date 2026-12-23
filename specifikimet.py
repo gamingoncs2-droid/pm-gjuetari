@@ -287,7 +287,7 @@ def permbledhur(artikujt, n=10):
     return out, len(sipas)
 
 
-def rreshtat_e_tenderit(artikujt, n=12):
+def rreshtat_e_tenderit(artikujt, n=12, per_furnitorin=False):
     """Rreshtat që shkojnë në Telegram: çfarë kërkohet, sa, me ç'kod dhe ç'çmim."""
     import per_cope
     cm_treg = per_cope.tregu_i_dyqaneve()
@@ -296,6 +296,12 @@ def rreshtat_e_tenderit(artikujt, n=12):
 
     # 1) rreshtat që kanë kodin e gatshëm
     rr, _ = permbledhur([a for a in artikujt if a.get("lloji") != "makinë"], n)
+    if per_furnitorin:
+        # Furnitori nuk e sheh as koston tonë, as çmimin e tregut tonë —
+        # ai ka nevojë vetëm për kodin dhe sasinë.
+        rr = [" · ".join(x for x in r.split(" · ")
+                         if not x.startswith(("ti ", "dyqanet ", "tavani ")))
+              for r in rr]
     out += rr
 
     # 2) rreshtat që japin makinën — përkthehen në konsumabël
@@ -313,6 +319,8 @@ def rreshtat_e_tenderit(artikujt, n=12):
             pj.append(a["ngjyra"])
         if a.get("sasia"):
             pj.append(f"{a['sasia']} copë")
+        if per_furnitorin and len(pj) and k:
+            pass
         if k:
             kodet = k.get("toner") or []
             if "drum" in (a.get("emri") or "").lower() and k.get("drum"):
@@ -325,7 +333,7 @@ def rreshtat_e_tenderit(artikujt, n=12):
                 c = per_cope.mesorja(cm_treg.get(pastro(kod), []))
                 if c:
                     cm.append(f"{round(c):,}".replace(",", ".") + " L")
-            if cm:
+            if cm and not per_furnitorin:
                 pj.append("dyqanet " + " / ".join(cm))
         else:
             pa_kod.append(a["makina"])

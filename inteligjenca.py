@@ -172,25 +172,32 @@ def main() -> int:
             dite_deri_mbyllja=dite, kanale_lejuara=kanale,
             arsyet_e_kanaleve=arsyet_kanal, porta=porta)
 
-        # RFQ vetem per ato qe kalojne portat dhe kane kuptim per ne
-        rruga = ""
-        vlen = (p.kategoria in (RENDI[0], RENDI[1], RENDI[2])
-                or p.fondi >= float(cfg.get("pragjet_e_vendimit", {}).get("fond_minimal_lek", 0)) * 5)
-        if vlen and rez.vendimi not in ("LËRE", "AUTO_SKIP") and dite is not None and dite >= 0:
-            rruga = rfq_mod.ruaj(rfq_mod.ndert(p, b, rez.kufiri, sot, kanale_lejuara=kanale), RFQ_DOSJA)
-
-        # çfarë kërkohet vërtet — nga dokumentet publike të tenderit
         artikujt_e_tenderit, kriteret_e_tenderit, bllokuese = [], [], 0
+        artikujt_per_furnitorin = []
         if dite is not None and -3 <= dite <= 30:
             try:
                 zerat, kriteret_e_tenderit, bllokuese = spec_mod.per_referencen(
                     seanca_app, p.referenca, db=spec_db)
                 artikujt_e_tenderit, pa_kod = spec_mod.rreshtat_e_tenderit(zerat)
+                # versioni për furnitorin: pa koston tonë dhe pa çmimin e tregut
+                artikujt_per_furnitorin, _ = spec_mod.rreshtat_e_tenderit(
+                    zerat, n=30, per_furnitorin=True)
                 if pa_kod:
                     print(f"   makina pa kod: {', '.join(pa_kod)}")
             except Exception as e:
                 print(f"   artikujt e {p.referenca}: {e}")
 
+        # RFQ vetem per ato qe kalojne portat dhe kane kuptim per ne
+        rruga = ""
+        vlen = (p.kategoria in (RENDI[0], RENDI[1], RENDI[2])
+                or p.fondi >= float(cfg.get("pragjet_e_vendimit", {}).get("fond_minimal_lek", 0)) * 5)
+        if vlen and rez.vendimi not in ("LËRE", "AUTO_SKIP") and dite is not None and dite >= 0:
+            rruga = rfq_mod.ruaj(
+                rfq_mod.ndert(p, b, rez.kufiri, sot, kanale_lejuara=kanale,
+                              artikujt=artikujt_per_furnitorin,
+                              kriteret=kriteret_e_tenderit), RFQ_DOSJA)
+
+        # çfarë kërkohet vërtet — nga dokumentet publike të tenderit
         teksti_bllokut = rap.bllok_tenderi(p, oferta, rezultat=rez, vl=vl, bom=b,
                                            dite=dite, grafi=grafi, rfq=rruga,
                                            te_perjashtuar=te_perjashtuar,

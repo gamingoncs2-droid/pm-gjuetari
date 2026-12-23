@@ -1,23 +1,71 @@
 KËRKESË PËR OFERTË (RFQ)
-P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 22.12.2026
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 23.12.2026
 
 Tender publik: “BLERJE PJESE KËMBIMI DHE TONERA PËR PRINTERA, MARRËVESHJE KUADËR, 24 MUAJ”
 Autoriteti: Kuvendi
 Referenca: REF-06256-10-27-2026
-Afati i ofertës: 28.12.2026  (6 ditë)
+Afati i ofertës: 28.12.2026  (5 ditë)
 Fondi limit: 6.244.433 L
 
 ARTIKUJT
-  • Specifikimet nuk janë publike në të dhënat e APP-së.
-    Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
+  • 51B0HA0 · 88 copë
+  • 51B2H00 · 88 copë
+  • 51B1000 · 75 copë
+  • 51B2000 · 75 copë
+  • 51B00A0 · 71 copë
+  • MLT-R116 · e zezë · 41 copë
+  • 500ZA · e zezë · 35 copë
+  • 50F0ZA0 · e zezë · 35 copë
+  • MLT-D116L · 30 copë
+  • TN3512 · 20 copë
+  • 9004079 · 18 copë
+  • TN-2421 · 16 copë
+  • TK-5240K · e zezë · 11 copë
+  • TK-5242K · e zezë · 11 copë
+  • TK-5240C · cyan · 11 copë
+  • TK-5242C · cyan · 11 copë
+  • TK-5240M · magenta · 11 copë
+  • TK-5242M · magenta · 11 copë
+  • TK-5240Y · e verdhë · 11 copë
+  • TK-5242Y · e verdhë · 11 copë
+  • 113R00712 · 8 copë
+  • TK-1114 · 8 copë
+  • 700Z5 · e zezë · 8 copë
+  • 70C0Z50 · e zezë · 8 copë
+  • 45807111 · 5 copë
+  • 71B0H10 · e zezë · 4 copë
+  • 71B2HK0 · e zezë · 4 copë
+  • 71B0H20 · cyan · 4 copë
+  • 71B2HC0 · cyan · 4 copë
+  • 71B0H30 · magenta · 4 copë
+
+
+KUSHTE QË MALLI DUHET T'I PLOTËSOJË (nga dokumentet e tenderit)
+  - Kompatibël lejohet, por malli duhet i RI dhe i PAHAPUR — jo i rimbushur, jo i ricikluar, jo i rinovuar
+  - Katalog ose fletë teknike për çdo artikull, me kodin e prodhuesit
+  - Garanci me shkrim, së paku 12 muaj, që nis nga dita e dorëzimit te klienti
+  - Kodi i prodhuesit (part number) për çdo artikull — komisioni e kërkon shprehimisht në ofertë
+  - Data e prodhimit jo më e vjetër se 12 muaj, dhe paketim i pahapur
+
+CONDITIONS THE GOODS MUST MEET (from the public tender documents)
+  - Compatible accepted, but goods must be NEW and UNOPENED — not refilled, not recycled, not remanufactured
+  - Catalogue or datasheet for every item, showing the manufacturer part number
+  - Written warranty, at least 12 months, starting from delivery to the end client
+  - Manufacturer part number for every item — the evaluation committee requires it in the bid
+  - Production date not older than 12 months, packaging unopened
+
+  Nëse ndonjë nga këto nuk mund ta plotësosh, thuaje që tani: oferta jonë
+  skualifikohet te komisioni dhe malli mbetet në dorë.
+  If you cannot meet any of these, say so now: our bid gets disqualified
+  by the evaluation committee and the goods stay with us.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 3.355.039 L
+  Oferta që planifikojmë: 3.355.267 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 2.399.686 L
+  Kosto maksimale e mallit në Tiranë (landed): 2.399.850 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 2.399.686 L
+    • Shqipëri / shumicë lokale: deri në 2.399.850 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali

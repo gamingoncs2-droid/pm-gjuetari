@@ -1,23 +1,69 @@
 KËRKESË PËR OFERTË (RFQ)
-P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 22.12.2026
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 23.12.2026
 
 Tender publik: “Blerje tonera dhe drum”
 Autoriteti: Identitek Sh.a
 Referenca: REF-06583-10-28-2026
-Afati i ofertës: 24.12.2026  (2 ditë)
+Afati i ofertës: 24.12.2026  (1 ditë)
 Fondi limit: 4.682.733 L
 
 ARTIKUJT
-  • Specifikimet nuk janë publike në të dhënat e APP-së.
-    Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
+  • CF230X · e zezë · 1395 copë
+  • CF232A · e zezë · 300 copë
+  • 106R02773 · e zezë · 220 copë
+  • CF283A · e zezë · 24 copë
+  • CF283X · e zezë · 24 copë
+  • 006R01457 · e zezë · 20 copë
+  • 006R01461 · e zezë · 20 copë
+  • 006R01460 · cyan · 10 copë
+  • 006R01464 · cyan · 10 copë
+  • 006R01459 · magenta · 10 copë
+  • 006R01463 · magenta · 10 copë
+  • 006R01458 · e verdhë · 10 copë
+  • 006R01462 · e verdhë · 10 copë
+  • CF350A · e zezë · 5 copë
+  • CB540A · e zezë · 4 copë
+  • CF351A · 2 copë
+  • CF352A · 2 copë
+  • CF353A · 2 copë
+  • CF547A · 2 copë
+  • 51B00A0 · e zezë · 2 copë
+  • 51B2000 · e zezë · 2 copë
+  • 50F2000 · e zezë · 2 copë
+  • 50F2H00 · e zezë · 2 copë
+  • 50F2H0E · e zezë · 2 copë
+  • CB541A · cyan · 2 copë
+  • CB542A · e verdhë · 2 copë
+  • CB543A · magenta · 2 copë
+  • 013R00688 · 2 copë
+  • PHASER 3020OSE · 220 copë · → kodi s'është në tabelë ende
+  • WORKCENTRE 7125 · 20 copë · → kodi s'është në tabelë ende
+
+
+KUSHTE QË MALLI DUHET T'I PLOTËSOJË (nga dokumentet e tenderit)
+  - Kompatibël lejohet, por malli duhet i RI dhe i PAHAPUR — jo i rimbushur, jo i ricikluar, jo i rinovuar
+  - Katalog ose fletë teknike për çdo artikull, me kodin e prodhuesit
+  - Kodi i prodhuesit (part number) për çdo artikull — komisioni e kërkon shprehimisht në ofertë
+  - Data e prodhimit jo më e vjetër se 12 muaj, dhe paketim i pahapur
+
+CONDITIONS THE GOODS MUST MEET (from the public tender documents)
+  - Compatible accepted, but goods must be NEW and UNOPENED — not refilled, not recycled, not remanufactured
+  - Catalogue or datasheet for every item, showing the manufacturer part number
+  - Manufacturer part number for every item — the evaluation committee requires it in the bid
+  - Production date not older than 12 months, packaging unopened
+
+  Nëse ndonjë nga këto nuk mund ta plotësosh, thuaje që tani: oferta jonë
+  skualifikohet te komisioni dhe malli mbetet në dorë.
+  If you cannot meet any of these, say so now: our bid gets disqualified
+  by the evaluation committee and the goods stay with us.
 
 KUFIRI YNË I ÇMIMIT
-  Oferta që planifikojmë: 2.735.232 L
+  Oferta që planifikojmë: 2.735.488 L
   Marzhi i synuar: 25%
-  Kosto maksimale e mallit në Tiranë (landed): 1.954.893 L
+  Kosto maksimale e mallit në Tiranë (landed): 1.955.076 L
 
   Çmimi maksimal i blerjes, sipas rrugës:
-    • Shqipëri / shumicë lokale: deri në 1.954.893 L
+    • Shqipëri / shumicë lokale: deri në 1.955.076 L
 
 ÇFARË NA DUHET NGA JU
   - çmimi për njësi dhe totali

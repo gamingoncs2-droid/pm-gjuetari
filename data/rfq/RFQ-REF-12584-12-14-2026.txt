@@ -1,15 +1,36 @@
 KËRKESË PËR OFERTË (RFQ)
-P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 22.12.2026
+P&M Servis · Tiranë · printertechn@gmail.com · +355 69 773 0230 · 23.12.2026
 
 Tender publik: Programe dhe Software Inxhinjerikë për nevoja të OST sh.a.
 Autoriteti: Operatori i Sistemit te Transmetimit OST
 Referenca: REF-12584-12-14-2026
-Afati i ofertës: 08.01.2027  (17 ditë)
+Afati i ofertës: 08.01.2027  (16 ditë)
 Fondi limit: 9.000.000 L
 
 ARTIKUJT
   • Specifikimet nuk janë publike në të dhënat e APP-së.
     Na duhet lista e artikujve nga dokumentet e tenderit para porosisë.
+
+KUSHTE QË MALLI DUHET T'I PLOTËSOJË (nga dokumentet e tenderit)
+  - Kompatibël lejohet, por malli duhet i RI dhe i PAHAPUR — jo i rimbushur, jo i ricikluar, jo i rinovuar
+  - Katalog ose fletë teknike për çdo artikull, me kodin e prodhuesit
+  - Garanci me shkrim, së paku 12 muaj, që nis nga dita e dorëzimit te klienti
+  - Letër autorizimi nga prodhuesi, me emrin tonë (P&M Servis) brenda
+  - Kodi i prodhuesit (part number) për çdo artikull — komisioni e kërkon shprehimisht në ofertë
+  - Data e prodhimit jo më e vjetër se 12 muaj, dhe paketim i pahapur
+
+CONDITIONS THE GOODS MUST MEET (from the public tender documents)
+  - Compatible accepted, but goods must be NEW and UNOPENED — not refilled, not recycled, not remanufactured
+  - Catalogue or datasheet for every item, showing the manufacturer part number
+  - Written warranty, at least 12 months, starting from delivery to the end client
+  - Manufacturer authorisation letter naming us (P&M Servis)
+  - Manufacturer part number for every item — the evaluation committee requires it in the bid
+  - Production date not older than 12 months, packaging unopened
+
+  Nëse ndonjë nga këto nuk mund ta plotësosh, thuaje që tani: oferta jonë
+  skualifikohet te komisioni dhe malli mbetet në dorë.
+  If you cannot meet any of these, say so now: our bid gets disqualified
+  by the evaluation committee and the goods stay with us.
 
 KUFIRI YNË I ÇMIMIT
   Oferta që planifikojmë: 8.117.159 L
