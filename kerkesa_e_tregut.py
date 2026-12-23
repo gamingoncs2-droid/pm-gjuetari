@@ -244,8 +244,15 @@ def pershkrimi(emri, kodi="", marka=""):
             break
     if not lloji:
         lloji = "Toner cartridge"
+        # Në shqip "bojë" do të thotë edhe toner, prandaj teksti nuk mjafton:
+        # kodet lazer mbeten toner edhe kur rreshti thotë "bojë".
+        LAZER = re.compile(r"^(TN|DR|TK|DK|MK|MLT|CLT|C[EBF]\d|Q\d|W\d|"
+                           r"\d{3}R\d|\d{2}[A-Z]\d|4[45]\d{6}|B\d{6}|CRG)", re.I)
+        eshte_lazer = bool(LAZER.match((kodi or "").upper()))
         for rx, emri_l in LLOJI:
             if re.search(rx, t, re.I):
+                if emri_l == "Ink cartridge" and eshte_lazer:
+                    continue
                 lloji = emri_l
                 break
     ngjyra = ""
