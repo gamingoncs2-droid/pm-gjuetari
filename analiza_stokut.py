@@ -27,10 +27,34 @@ RRUGA = os.path.dirname(os.path.abspath(__file__))
 VITE = 3  # të dhënat mbulojnë tre vjet tenderash
 
 
+def teksti_i_dyqaneve():
+    """Çdo produkt i dyqaneve si tekst i pastruar, që kodi të gjendet brenda tij.
+
+    Nxjerrja e kodeve nga emrat e produkteve humbiste shumë: "Drum Lexmark 500Z
+    (50F0Z00)" nuk kapej nga asnjë model. Kërkimi i drejtpërdrejtë i kodit tonë
+    brenda tekstit nuk e ka atë problem.
+    """
+    import json
+    f = os.path.join(RRUGA, "docs", "produktet.json")
+    if not os.path.exists(f):
+        return []
+    d = json.load(io.open(f, encoding="utf-8"))
+    lista = d["produktet"] if isinstance(d, dict) and "produktet" in d else d
+    out = []
+    for x in lista:
+        em = (x.get("emri") or "")
+        if not kt.KONSUM.search(em):
+            continue
+        out.append((re.sub(r"[^A-Z0-9]", "", em.upper()),
+                    x.get("dyqani", ""), x.get("cmimi")))
+    return out
+
+
 def mbledh():
     rr = per_cope.llogarit()
     katalogu = kt.nga_katalogu()
     cmimet = per_cope.tregu_i_dyqaneve()
+    produktet = teksti_i_dyqaneve()
     out = []
     for x in rr:
         k = kt.pastro_kodin(x["kodi"])
@@ -39,6 +63,17 @@ def mbledh():
         import re as _re
         ck = _re.sub(r"[^A-Z0-9]", "", k.upper())
         e = katalogu.get(ck, {})
+        # kërkimi i drejtpërdrejtë i kodit brenda tekstit të produktit
+        if len(ck) >= 5:
+            dy, cm_drejt = set(), []
+            for t, dyqani, cmimi in produktet:
+                if ck in t:
+                    dy.add(dyqani)
+                    if cmimi:
+                        cm_drejt.append(float(cmimi))
+            if len(dy) > len(e.get("dyqane", set())):
+                e = {"dyqane": dy, "komp": cm_drejt, "cdo": cm_drejt,
+                     "orig": [], "emri": e.get("emri", "")}
         dyqane = len(e.get("dyqane", set()))
         treg, lloji_cmimit, i_ulet, me_lire, me_shtrenjte, n_cm = (
             kt.cmimi_i_tregut(e) if e else (None, "", None, None, None, 0))

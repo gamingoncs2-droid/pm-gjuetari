@@ -7,7 +7,7 @@ SHQIP
 Jemi kompani servisi dhe furnizimi me konsumabël printerash në Shqipëri dhe
 marrim pjesë rregullisht në tenderat e institucioneve publike.
 
-Te fleta «Quotation» e këtij skedari ka 248 kode — ato që na duhen
+Te fleta «Quotation» e këtij skedari ka 259 kode — ato që na duhen
 rregullisht. Na duhet çmimi për copë për secilin. Çmimet shkruaji aty,
 te kolonat e verdha.
 
@@ -37,7 +37,7 @@ ENGLISH
 We are a printer service and consumables supply company in Albania and we
 bid regularly in public-sector tenders.
 
-The «Quotation» tab of this file lists 248 part numbers — the ones we need
+The «Quotation» tab of this file lists 259 part numbers — the ones we need
 on a regular basis. We need a unit price for each. Please fill the yellow
 columns on that tab.
 

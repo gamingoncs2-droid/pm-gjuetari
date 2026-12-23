@@ -75,7 +75,7 @@ KONSUM = re.compile(r"toner|bojr?[ëae]|cartridge|kartrix|fishek|drum|tambur|"
 KODI_NE_KATALOG = re.compile(
     r"\b(C[EBF]\d{3}[A-Z]{0,2}|Q\d{4}[A-Z]|W\d{4}[A-Z]|TN-?\d{3,4}[A-Z]{0,3}|"
     r"DR-?\d{3,4}[A-Z]{0,3}|MLT-?[DRC]\d{3}[A-Z]?|CLT-?[KCMY]\d{3}[A-Z]?|"
-    r"TK-?\d{3,4}[A-Z]?|DK-?\d{3,4}|\d{3}R\d{5}|\d{2}[A-Z]\d[A-Z0-9]{4}|"
+    r"TK-?\d{3,4}[A-Z]?|DK-?\d{3,4}|\d{3}R\d{5}|\d{2}[A-Z]\d[A-Z0-9]{2,4}|"
     r"C-?EXV\s?\d{1,2}|NPG-?\d{1,2}|GPR-?\d{1,2}|4[45]\d{6}|T\d{4}|C13T\d{5}|"
     r"CRG-?\d{3}[A-Z]?|B\d{6})\b", re.I)
 
