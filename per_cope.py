@@ -115,6 +115,14 @@ def llogarit():
         pjeset = (a["sasia"] or "").split("|")
         sa = int(pjeset[0]) if pjeset and pjeset[0].isdigit() else 0
         tv = int(pjeset[1]) if len(pjeset) > 1 and pjeset[1].isdigit() else 0
+        # Filtra: kolona e gabuar jep "tavan" 1 ose 66 lekë për një drum.
+        # Asnjë toner apo pjesë këmbimi nuk kushton nën 300 lekë për copë.
+        if not (300 <= tv <= 2_000_000):
+            tv = 0
+        if tv and sa and tv == sa:          # e njëjta qelizë lexuar dy herë
+            tv = 0
+        if not (1 <= sa <= 20_000):
+            sa = 0
         emri_i.setdefault(kodi, a["emri"] or "")
         tendera[kodi].add(a["referenca"])
         if sa:
