@@ -165,11 +165,74 @@ def prodhuesi(emri, kodi=""):
     return ""
 
 
-def pershkrimi(emri):
+LLOJI = [(r"\bdrum|tambur\b", "Drum unit"), (r"\bfuser\b", "Fuser unit"),
+         (r"\bdeveloper\b", "Developer"), (r"\bbelt|rrip\b", "Transfer belt"),
+         (r"\bwaste|mbetje\b", "Waste toner box"),
+         (r"\bstaple|telash|kapse\b", "Staple cartridge"),
+         (r"\bmaintenance|mir[ëe]mbajtje kit\b", "Maintenance kit"),
+         (r"\bink|bojr?[ëae]\b", "Ink cartridge")]
+NGJYRA_RX = [(r"\bcyan\b", "cyan"), (r"\bmagenta|margenta\b", "magenta"),
+             (r"\byellow|verdh\b", "yellow"), (r"\bblack|\bi?\s?zi\b|\bzez\b", "black")]
+MAKINA_RX = re.compile(
+    r"\b((?:LaserJet|OfficeJet|DeskJet|VersaLink|AltaLink|WorkCentre|Phaser|TaskAlfa|"
+    r"ECOSYS|imageRUNNER|Bizhub|Aficio|Pantum|Lexmark\s)[A-Za-z0-9\- ]{2,18})", re.I)
+MBETURINA = re.compile(
+    r"\d+\s*(faqe|pages|gr|fije|copë|cope)\b|\bpako\b[^,;]*|\bA4\b|"
+    r"\bose ekuivalent\b|\bor equivalent\b|\bkompatib\w*\b|\bcompatible\b|"
+    r"\bvalue pack\b|\+\s*\d+", re.I)
+
+
+def pershkrimi(emri, kodi="", marka=""):
+    """Përshkrim i shkurtër e i pastër — jo teksti i plotë i rreshtit të tenderit.
+
+    Teksti i papërpunuar sillte pako me letër, printera dhe numra faqesh brenda
+    një flete kuotimi për tonera. Mbahet vetëm: lloji, ngjyra dhe makina.
+    """
     t = re.sub(r"^\s*[A-Za-z]+\s*·\s*", "", emri or "")
-    t = re.sub(r"^\s*\d+\s*\|\s*", "", t)
+    t = re.sub(r"^\s*\d+\s*[|.]\s*", "", t)
     t = re.sub(r"\s*\|\s*", " ", t)
-    return re.sub(r"\s+", " ", t).strip()[:90]
+    t = MBETURINA.sub(" ", t)
+    t = re.sub(r"\s{2,}", " ", t).strip(" ,;:-·")
+
+    lloji = "Toner cartridge"
+    for rx, emri_l in LLOJI:
+        if re.search(rx, t, re.I):
+            lloji = emri_l
+            break
+    ngjyra = ""
+    for rx, emri_n in NGJYRA_RX:
+        if re.search(rx, t, re.I):
+            ngjyra = emri_n
+            break
+    m = MAKINA_RX.search(t)
+    makina = " ".join(m.group(1).split())[:26] if m else ""
+    if not makina:
+        # modeli i makinës pa emër serie: "HL-L6250DN", "TAS Kalfa 6002"
+        for g in re.findall(r"\b([A-Z]{1,5}-?[A-Z]?\s?\d{3,4}[A-Z]{0,3})\b", t, re.I):
+            gg = " ".join(g.split())
+            if pastro_kodin(gg.upper().replace(" ", "")) == kodi.upper():
+                continue
+            if re.match(r"^\d", gg):
+                continue
+            makina = gg[:26]
+            break
+    # pastrohet nga ngjyra dhe nga marka e përsëritur
+    makina = re.sub(r"\s+(zez[ëe]?|black|cyan|magenta|yellow|verdh[ëe]?|bk)$", "",
+                    makina, flags=re.I).strip()
+    if marka:
+        makina = re.sub(rf"^(?:{re.escape(marka)}\s+)+", "", makina, flags=re.I).strip()
+
+    pjeset = [lloji]
+    if ngjyra:
+        pjeset.append(ngjyra)
+    if marka and marka.lower() not in lloji.lower():
+        pjeset.append(f"for {marka}")
+    if makina and (not marka or marka.lower() not in makina.lower()):
+        pjeset.append(makina)
+    elif makina:
+        pjeset.append(makina)
+    out = " · ".join(pjeset)
+    return out[:70] if len(out) > 12 else f"{lloji} {kodi}"[:70]
 
 
 def letra(rr):
@@ -278,7 +341,9 @@ def fleta(rr):
     for x in rr:
         ws.cell(row=r_, column=1, value=x["kodi"]).font = TRUP
         ws.cell(row=r_, column=2, value=prodhuesi(x["emri"], x["kodi"])).font = TRUP
-        ws.cell(row=r_, column=3, value=pershkrimi(x["emri"])).font = TRUP
+        mk = prodhuesi(x["emri"], x["kodi"])
+        ws.cell(row=r_, column=3,
+                value=pershkrimi(x["emri"], x["kodi"], mk)).font = TRUP
         for col in range(4, 12):          # kolonat që i mbush furnitori
             c = ws.cell(row=r_, column=col)
             c.fill, c.font = PLOTESO, TRUP
