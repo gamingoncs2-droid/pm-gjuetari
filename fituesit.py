@@ -181,15 +181,29 @@ def baza():
 def main():
     s = seanca()
     db = baza()
-    lendet = sys.argv[1:] or ["tonera", "toner", "fotokopje", "printer", "printim", "pjese kembimi"]
+    # Kërkimi sipas fjalës gjen pak; sipas kodit CPV gjen gjithë kategorinë.
+    sipas_kodit = not sys.argv[1:] or sys.argv[1] == "cpv"
+    lendet = [x for x in sys.argv[1:] if x != "cpv"]
     os.makedirs("fit", exist_ok=True)
     gjet = 0
-    for lenda in lendet:
-        print(f"\n=== {lenda}")
-        for faqja in kerko(s, lenda=lenda):
+    kerkimet = [("lenda", x) for x in lendet]
+    if sipas_kodit:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import tregu
+        kodet = tregu.kodet_e_app(s)
+        print(f"{len(kodet)} kode CPV")
+        kerkimet += [("cpv", v) for v in kodet.values()]
+
+    for lloji, vlera in kerkimet:
+        print(f"\n=== {lloji} {vlera}")
+        rrjedha = (kerko(s, cpv_id=vlera, max_faqe=8) if lloji == "cpv"
+                   else kerko(s, lenda=vlera, max_faqe=8))
+        for faqja in rrjedha:
             for t in dokumentet(faqja):
                 doks = [(e, a) for e, a in t["dokumente"]
-                        if re.search(r"fitues|klasifik", e, re.I) and e.lower().endswith((".doc", ".docx", ".pdf"))]
+                        if re.search(r"fitues|klasifik|vler[ëe]sim|procesverbal|raport",
+                                     e, re.I)
+                        and e.lower().endswith((".doc", ".docx", ".pdf"))]
                 for emri, adresa in doks[:2]:
                     rruga = os.path.join("fit", re.sub(r"[^A-Za-z0-9._-]", "_", t["cn"] + "_" + emri)[:90])
                     try:

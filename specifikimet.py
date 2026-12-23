@@ -29,7 +29,9 @@ SKEMA = """
 CREATE TABLE IF NOT EXISTS lexuar (
   referenca TEXT PRIMARY KEY,
   artikujt  TEXT,
-  lexuar_me TEXT
+  lexuar_me TEXT,
+  kriteret  TEXT,
+  bllokuese INTEGER
 );
 """
 
@@ -93,7 +95,7 @@ def nga_dokumentet(s, referenca, faqja=None, max_dok=3):
         if not gjetur:
             continue
 
-        out, n = [], 0
+        out, n, teksti = [], 0, []
         for t in gjetur:
             for emri, adresa in t.get("dokumente", []):
                 if not emri.lower().endswith((".docx", ".doc", ".pdf")):
@@ -121,15 +123,17 @@ def nga_dokumentet(s, referenca, faqja=None, max_dok=3):
                                     "tavani": tv if tv and 300 <= tv <= 2000000 else None,
                                     "ngjyra": ngjyra(em)})
                     out += makinat_e_dokumentit(rr)
+                    import kriteret as kr_mod
+                    teksti.append(kr_mod.teksti_i_dokumentit(rr))
                 except Exception as e:
                     print(f"   dok {emri[:28]}: {e}")
                 finally:
                     if os.path.exists(rr):
                         os.remove(rr)
                 time.sleep(0.5)
-        if out:
-            return out
-    return []
+        if out or teksti:
+            return out, "\n".join(teksti)
+    return [], ""
 
 
 def makinat_e_dokumentit(rruga):
@@ -172,23 +176,32 @@ def per_referencen(s, referenca, db=None, rifresko=False):
     vet = db is None
     db = db or baza()
     if not rifresko:
-        v = db.execute("SELECT artikujt FROM lexuar WHERE referenca=?",
-                       (referenca,)).fetchone()
+        v = db.execute("SELECT artikujt, kriteret, bllokuese FROM lexuar "
+                       "WHERE referenca=?", (referenca,)).fetchone()
         if v:
             try:
-                return json.loads(v[0])
+                return (json.loads(v[0]), json.loads(v[1] or "[]"), v[2] or 0)
             except Exception:
                 pass
-    a = nga_dokumentet(s, referenca)
-    db.execute("INSERT INTO lexuar (referenca, artikujt, lexuar_me) VALUES (?,?,?) "
+    a, teksti = nga_dokumentet(s, referenca)
+    import kriteret as kr_mod
+    try:
+        rr_kr, bllokuese = kr_mod.rreshtat(teksti) if teksti else ([], 0)
+    except Exception as e:
+        print(f"   kriteret e {referenca}: {e}")
+        rr_kr, bllokuese = [], 0
+    db.execute("INSERT INTO lexuar (referenca, artikujt, lexuar_me, kriteret, bllokuese) "
+               "VALUES (?,?,?,?,?) "
                "ON CONFLICT(referenca) DO UPDATE SET artikujt=excluded.artikujt, "
-               "lexuar_me=excluded.lexuar_me",
+               "lexuar_me=excluded.lexuar_me, kriteret=excluded.kriteret, "
+               "bllokuese=excluded.bllokuese",
                (referenca, json.dumps(a, ensure_ascii=False),
-                time.strftime("%Y-%m-%d %H:%M")))
+                time.strftime("%Y-%m-%d %H:%M"),
+                json.dumps(rr_kr, ensure_ascii=False), bllokuese))
     db.commit()
     if vet:
         db.close()
-    return a
+    return a, rr_kr, bllokuese
 
 
 def harta_e_makinave():
@@ -326,7 +339,7 @@ def rreshtat_e_tenderit(artikujt, n=12):
 if __name__ == "__main__":
     ref = sys.argv[1] if len(sys.argv) > 1 else "REF-13451-12-21-2026"
     s = tregu.seanca()
-    a = nga_dokumentet(s, ref)
+    a, _t = nga_dokumentet(s, ref)
     print(f"{ref}: {len(a)} rreshta nga dokumentet")
     rr, sa = permbledhur(a)
     print(f"kode të veçanta: {sa}")

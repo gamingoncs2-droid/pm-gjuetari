@@ -180,11 +180,12 @@ def main() -> int:
             rruga = rfq_mod.ruaj(rfq_mod.ndert(p, b, rez.kufiri, sot, kanale_lejuara=kanale), RFQ_DOSJA)
 
         # çfarë kërkohet vërtet — nga dokumentet publike të tenderit
-        artikujt_e_tenderit = []
+        artikujt_e_tenderit, kriteret_e_tenderit, bllokuese = [], [], 0
         if dite is not None and -3 <= dite <= 30:
             try:
-                artikujt_e_tenderit, pa_kod = spec_mod.rreshtat_e_tenderit(
-                    spec_mod.per_referencen(seanca_app, p.referenca, db=spec_db))
+                zerat, kriteret_e_tenderit, bllokuese = spec_mod.per_referencen(
+                    seanca_app, p.referenca, db=spec_db)
+                artikujt_e_tenderit, pa_kod = spec_mod.rreshtat_e_tenderit(zerat)
                 if pa_kod:
                     print(f"   makina pa kod: {', '.join(pa_kod)}")
             except Exception as e:
@@ -193,7 +194,9 @@ def main() -> int:
         teksti_bllokut = rap.bllok_tenderi(p, oferta, rezultat=rez, vl=vl, bom=b,
                                            dite=dite, grafi=grafi, rfq=rruga,
                                            te_perjashtuar=te_perjashtuar,
-                                           artikujt=artikujt_e_tenderit)
+                                           artikujt=artikujt_e_tenderit,
+                                           kriteret=kriteret_e_tenderit,
+                                           bllokuese=bllokuese)
 
         # nje tender shkon ne NJE grup te vetem, sipas asaj qe duhet bere
         if rez.vendimi == "AUTO_SKIP":

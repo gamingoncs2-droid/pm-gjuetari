@@ -1,0 +1,26 @@
+{
+  "_shenim": "Çfarë ke dhe çfarë s'ke — kjo vendos nëse një tender ia vlen. Ndryshoje kur të ndryshojë gjendja; radari e lexon çdo mëngjes.",
+  "emri": "P&M Servis",
+  "ka": {
+    "iso_9001": false,
+    "iso_14001": false,
+    "iso_45001": false,
+    "iso_27001": false,
+    "diplome_universitare": false,
+    "certifikata_microsoft": true,
+    "mct_microsoft": false,
+    "autorizim_prodhuesi": false,
+    "staf_i_certifikuar": true,
+    "mund_te_jape_katalogje": true,
+    "mund_te_jape_garanci_12muaj": true,
+    "mund_te_jape_mostra": true,
+    "mund_te_jape_sigurim_oferte": true
+  },
+  "pervoja": {
+    "furnizime_publike_te_deshmuara_lek": 0,
+    "sherbim_publik_i_deshmuar_lek": 0,
+    "shenim": "Vendos këtu vlerën e kontratave të ngjashme që i ke të vërtetuara me fatura ose vërtetime. Pa këtë, kriteri i përvojës del 'për t'u kontrolluar'."
+  },
+  "xhiro_vjetore_lek": 0,
+  "punonjes": 0
+}

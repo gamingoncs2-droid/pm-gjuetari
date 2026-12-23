@@ -154,7 +154,8 @@ def dergo_telegram(tekst: str, token: str | None = None, chat: str | None = None
 # ====================================================================== blloqet
 def bllok_tenderi(p, oferta, rezultat=None, vl=None, bom=None, dite: int | None = None,
                   grafi=None, rfq: str = "", te_perjashtuar: dict | None = None,
-                  artikujt: list | None = None) -> str:
+                  artikujt: list | None = None, kriteret: list | None = None,
+                  bllokuese: int = 0) -> str:
     """Nje tender si flete e rregullt: fusha te emertuara, radhe fikse."""
     objekti = p.objekti.strip().strip(THONJEZA).strip(" .,;:").strip(THONJEZA)
     r: list[str] = [p.kategoria or "TENDER", objekti[:100], ""]
@@ -166,6 +167,18 @@ def bllok_tenderi(p, oferta, rezultat=None, vl=None, bom=None, dite: int | None 
         r.append("▸ ÇFARË KËRKOJNË")
         for x in artikujt[:12]:
             r.append(f"   {x}")
+        r.append("")
+
+    # ------------------------------------------------- 0.5 kriteret e hyrjes
+    if kriteret:
+        koka = "▸ KRITERET"
+        if bllokuese:
+            koka += f"  —  {bllokuese} QË S'I PLOTËSON"
+        r.append(koka)
+        for x in kriteret[:10]:
+            r.append(f"   {x}")
+        if bllokuese:
+            r.append("   ⛔ Mos u fut pa e zgjidhur këtë — oferta skualifikohet")
         r.append("")
 
     # ---------------------------------------------------------- 1. kush e kujt
