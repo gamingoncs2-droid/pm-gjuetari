@@ -80,8 +80,18 @@ KODI_NE_KATALOG = re.compile(
     r"CRG-?\d{3}[A-Z]?|B\d{6})\b", re.I)
 
 
+ORIGJINAL_RX = re.compile(r"origjinal|orgjinal|\bOEM\b|genuine", re.I)
+KOMPATIBIL_RX = re.compile(r"kompatib|compatib|ekuivalent|everyday|accura|"
+                           r"tb print|di toner|freecolor|vecchio", re.I)
+
+
 def nga_katalogu():
-    """Çdo model konsumabli që e shet vërtet tregu shqiptar, nga 51 dyqane."""
+    """Çdo model konsumabli që e shet vërtet tregu shqiptar, nga 51 dyqane.
+
+    Çmimet ndahen: origjinali dhe kompatibili nuk janë i njëjti treg — origjinali
+    i Brother TN-423 shitet 23.190 L dhe kompatibili 910 L. Mesatarja mbi të dyja
+    bashkë nuk do të thoshte asgjë.
+    """
     import json
     from collections import defaultdict
     f = os.path.join(RRUGA, "docs", "produktet.json")
@@ -89,17 +99,42 @@ def nga_katalogu():
         return {}
     d = json.load(io.open(f, encoding="utf-8"))
     lista_p = d["produktet"] if isinstance(d, dict) and "produktet" in d else d
-    out = defaultdict(lambda: {"dyqane": set(), "emri": ""})
+    out = defaultdict(lambda: {"dyqane": set(), "emri": "",
+                               "orig": [], "komp": [], "cdo": []})
     for x in lista_p:
         em = x.get("emri") or ""
         if not KONSUM.search(em):
             continue
-        for k in {m.upper().replace(" ", "") for m in KODI_NE_KATALOG.findall(em)}:
+        cm = x.get("cmimi")
+        lloji = ("orig" if ORIGJINAL_RX.search(em) and not KOMPATIBIL_RX.search(em)
+                 else "komp" if KOMPATIBIL_RX.search(em) else "cdo")
+        for k in {re.sub(r"[^A-Z0-9]", "", m.upper())
+                  for m in KODI_NE_KATALOG.findall(em)}:
             e = out[k]
             e["dyqane"].add(x.get("dyqani", ""))
+            if cm:
+                e[lloji].append(float(cm))
             if not e["emri"]:
                 e["emri"] = re.sub(r"\s+", " ", em)[:90]
     return out
+
+
+def cmimi_i_tregut(e):
+    """Çmimi me të cilin konkurron ti: kompatibili, kur ka; ndryshe i përzieri.
+
+    Mesorja e shkurtuar — hiqen 10% në të dy skajet, që një çmim pakoje a gabim
+    të mos e tërheqë shifrën.
+    """
+    for celes in ("komp", "cdo", "orig"):
+        v = sorted(e.get(celes) or [])
+        if len(v) >= 3:
+            n = max(1, len(v) // 10)
+            v = v[n:len(v) - n] or v
+        if v:
+            # kthehet edhe skaji i poshtëm: planifikohet me atë, jo me mesoren
+            i25 = max(0, int(len(v) * 0.25) - 1) if len(v) >= 4 else 0
+            return v[len(v) // 2], celes, v[i25], v[0], v[-1], len(v)
+    return None, "", None, None, None, 0
 
 
 def lista():
