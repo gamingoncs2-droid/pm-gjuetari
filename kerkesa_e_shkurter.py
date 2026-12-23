@@ -82,6 +82,11 @@ def zgjidh():
     kodet = {x["kodi"].upper() for x in out}
     out = [x for x in out
            if not (len(x["kodi"]) >= 7 and x["kodi"][:-1].upper() in kodet)]
+    # Grupi D — dalin rrallë dhe nuk i gjej te dyqanet: nuk i kërkohet çmim
+    # furnitorit për mall që vetë nuk e besoj.
+    out = [x for x in out
+           if (x["tendera"] >= 2 or x["dyqane"] >= 3
+               or DRUM.match(x["kodi"]) or (x["sasia"] or 0) >= 30)]
     out.sort(key=lambda x: x["kodi"])
     return out
 
