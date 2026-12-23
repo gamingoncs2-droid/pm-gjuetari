@@ -275,6 +275,31 @@ def nga_teksti(t):
     return nga_rreshtat(t.split("\n"))
 
 
+def tabelat(rruga):
+    """Tabelat e papërpunuara të dokumentit — që t'i lexojë dhe kush kërkon makina."""
+    e = rruga.lower()
+    try:
+        if e.endswith(".doc") and not e.endswith(".docx"):
+            rruga = ne_docx(rruga) or rruga
+            e = rruga.lower()
+        if e.endswith((".docx", ".doc")):
+            import docx
+            doc = docx.Document(rruga)
+            return [[[c.text.strip() for c in row.cells] for row in t.rows]
+                    for t in doc.tables]
+        if e.endswith(".pdf"):
+            import pdfplumber
+            out = []
+            with pdfplumber.open(rruga) as pdf:
+                for f in pdf.pages[:60]:
+                    for tab in (f.extract_tables() or []):
+                        out.append([[(c or "").strip() for c in r] for r in tab])
+            return out
+    except Exception as ex:
+        print("   tabelat:", ex)
+    return []
+
+
 def artikujt(rruga):
     """Nxjerr artikujt nga .docx ose .pdf; te PDF-të e skanuara përdor OCR."""
     e = rruga.lower()

@@ -153,10 +153,20 @@ def dergo_telegram(tekst: str, token: str | None = None, chat: str | None = None
 
 # ====================================================================== blloqet
 def bllok_tenderi(p, oferta, rezultat=None, vl=None, bom=None, dite: int | None = None,
-                  grafi=None, rfq: str = "", te_perjashtuar: dict | None = None) -> str:
+                  grafi=None, rfq: str = "", te_perjashtuar: dict | None = None,
+                  artikujt: list | None = None) -> str:
     """Nje tender si flete e rregullt: fusha te emertuara, radhe fikse."""
     objekti = p.objekti.strip().strip(THONJEZA).strip(" .,;:").strip(THONJEZA)
     r: list[str] = [p.kategoria or "TENDER", objekti[:100], ""]
+
+    # --------------------------------------------------- 0. çfarë kërkojnë
+    # Dokumentet e tenderit janë publike (jo brenda bid.app.gov.al siç mbahej
+    # më parë), prandaj kodet dhe sasitë vijnë nga vetë ftesa për ofertë.
+    if artikujt:
+        r.append("▸ ÇFARË KËRKOJNË")
+        for x in artikujt[:12]:
+            r.append(f"   {x}")
+        r.append("")
 
     # ---------------------------------------------------------- 1. kush e kujt
     r.append(f"👤 Autoriteti: {p.autoriteti.strip()}")
@@ -258,7 +268,9 @@ def bllok_tenderi(p, oferta, rezultat=None, vl=None, bom=None, dite: int | None 
     if bom is not None and bom.klasa == "RESTRICTED_SPEC":
         shenime.append("   🚩 Kërkesat duken të qepura për një furnitor të caktuar")
     if bom is not None and bom.klasa == "AMBIGUOUS_SPEC":
-        shenime.append("   ℹ️ Specifikimet s'janë publike — shihi te bid.app.gov.al")
+        if not artikujt:
+            shenime.append("   ℹ️ Specifikimet s'u lexuan dot nga dokumentet — "
+                           "shihi te app.gov.al")
     for a2 in (getattr(rezultat, "arsyet", []) or [])[:2]:
         shenime.append(f"   · {a2}")
     if rfq:

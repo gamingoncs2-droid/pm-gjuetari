@@ -1,0 +1,520 @@
+{
+ "_shenim": "Makina -> konsumabli qe i hyn. Secili rresht i verifikuar nga faqja e prodhuesit ose nga shitesit zyrtare. Celesi shkruhet pa hapesira dhe pa viza, me shkronja te medha.",
+ "VERSALINKB7025": {
+  "toner": [
+   "106R03393",
+   "106R03394"
+  ],
+  "drum": [
+   "101R00582"
+  ],
+  "faqe": "15.500 / 31.000",
+  "burimi": "shop.xerox.com"
+ },
+ "VERSALINKB7030": {
+  "toner": [
+   "106R03393",
+   "106R03394"
+  ],
+  "drum": [
+   "101R00582"
+  ],
+  "faqe": "15.500 / 31.000",
+  "burimi": "shop.xerox.com"
+ },
+ "VERSALINKB7035": {
+  "toner": [
+   "106R03393",
+   "106R03394"
+  ],
+  "drum": [
+   "101R00582"
+  ],
+  "faqe": "15.500 / 31.000",
+  "burimi": "shop.xerox.com"
+ },
+ "VERSALINKB7125": {
+  "toner": [
+   "006R01818"
+  ],
+  "drum": [],
+  "faqe": "34.300",
+  "burimi": "shi.com"
+ },
+ "VERSALINKB7130": {
+  "toner": [
+   "006R01818"
+  ],
+  "drum": [],
+  "faqe": "34.300",
+  "burimi": "shi.com"
+ },
+ "VERSALINKB7135": {
+  "toner": [
+   "006R01818"
+  ],
+  "drum": [],
+  "faqe": "34.300",
+  "burimi": "shi.com"
+ },
+ "VERSALINKC7020": {
+  "toner": [
+   "106R03737"
+  ],
+  "drum": [],
+  "faqe": "23.600 e zeza",
+  "burimi": "office.xerox.com"
+ },
+ "VERSALINKC7025": {
+  "toner": [
+   "106R03737"
+  ],
+  "drum": [],
+  "faqe": "23.600 e zeza",
+  "burimi": "office.xerox.com"
+ },
+ "VERSALINKC7030": {
+  "toner": [
+   "106R03737"
+  ],
+  "drum": [],
+  "faqe": "23.600 e zeza",
+  "burimi": "office.xerox.com"
+ },
+ "VERSALINKC7120": {
+  "toner": [
+   "006R01824"
+  ],
+  "drum": [],
+  "faqe": "shumë e lartë, e zeza",
+  "burimi": "xerox.com"
+ },
+ "VERSALINKC7125": {
+  "toner": [
+   "006R01824"
+  ],
+  "drum": [],
+  "faqe": "shumë e lartë, e zeza",
+  "burimi": "xerox.com"
+ },
+ "VERSALINKC7130": {
+  "toner": [
+   "006R01824"
+  ],
+  "drum": [],
+  "faqe": "shumë e lartë, e zeza",
+  "burimi": "xerox.com"
+ },
+ "VERSALINKC400": {
+  "toner": [
+   "106R03508",
+   "106R03532"
+  ],
+  "drum": [
+   "101R00554"
+  ],
+  "faqe": "standard / e lartë",
+  "burimi": "katalogu i dyqaneve"
+ },
+ "VERSALINKC405": {
+  "toner": [
+   "106R03508",
+   "106R03532"
+  ],
+  "drum": [
+   "101R00554"
+  ],
+  "faqe": "standard / e lartë",
+  "burimi": "katalogu i dyqaneve"
+ },
+ "WORKCENTRE5325": {
+  "toner": [
+   "006R01159"
+  ],
+  "drum": [
+   "013R00591"
+  ],
+  "faqe": "30.000",
+  "burimi": "shop.xerox.com"
+ },
+ "WORKCENTRE5330": {
+  "toner": [
+   "006R01159"
+  ],
+  "drum": [
+   "013R00591"
+  ],
+  "faqe": "30.000",
+  "burimi": "shop.xerox.com"
+ },
+ "WORKCENTRE5335": {
+  "toner": [
+   "006R01159"
+  ],
+  "drum": [
+   "013R00591"
+  ],
+  "faqe": "30.000",
+  "burimi": "shop.xerox.com"
+ },
+ "WORKCENTRE5945": {
+  "toner": [
+   "006R01605"
+  ],
+  "drum": [],
+  "faqe": "50.000",
+  "burimi": "shop.xerox.com"
+ },
+ "WORKCENTRE5955": {
+  "toner": [
+   "006R01605"
+  ],
+  "drum": [],
+  "faqe": "50.000",
+  "burimi": "shop.xerox.com"
+ },
+ "ALTALINKB8045": {
+  "toner": [
+   "006R01605"
+  ],
+  "drum": [],
+  "faqe": "50.000",
+  "burimi": "shop.xerox.com"
+ },
+ "ALTALINKB8055": {
+  "toner": [
+   "006R01605"
+  ],
+  "drum": [],
+  "faqe": "50.000",
+  "burimi": "shop.xerox.com"
+ },
+ "ALTALINKB8065": {
+  "toner": [
+   "006R01605"
+  ],
+  "drum": [],
+  "faqe": "50.000",
+  "burimi": "shop.xerox.com"
+ },
+ "ALTALINKB8075": {
+  "toner": [
+   "006R01605"
+  ],
+  "drum": [],
+  "faqe": "50.000",
+  "burimi": "shop.xerox.com"
+ },
+ "ALTALINKB8090": {
+  "toner": [
+   "006R01605"
+  ],
+  "drum": [],
+  "faqe": "50.000",
+  "burimi": "shop.xerox.com"
+ },
+ "ALTALINKB8145": {
+  "toner": [
+   "006R01772"
+  ],
+  "drum": [],
+  "faqe": "52.000",
+  "burimi": "xerox.com"
+ },
+ "ALTALINKB8155": {
+  "toner": [
+   "006R01772"
+  ],
+  "drum": [],
+  "faqe": "52.000",
+  "burimi": "xerox.com"
+ },
+ "ALTALINKB8170": {
+  "toner": [
+   "006R01772"
+  ],
+  "drum": [],
+  "faqe": "52.000",
+  "burimi": "xerox.com"
+ },
+ "ALTALINKC8030": {
+  "toner": [
+   "006R01697"
+  ],
+  "drum": [],
+  "faqe": "26.000 e zeza",
+  "burimi": "shop.xerox.com"
+ },
+ "ALTALINKC8035": {
+  "toner": [
+   "006R01697"
+  ],
+  "drum": [],
+  "faqe": "26.000 e zeza",
+  "burimi": "shop.xerox.com"
+ },
+ "ALTALINKC8045": {
+  "toner": [
+   "006R01697"
+  ],
+  "drum": [],
+  "faqe": "26.000 e zeza",
+  "burimi": "shop.xerox.com"
+ },
+ "ALTALINKC8055": {
+  "toner": [
+   "006R01697"
+  ],
+  "drum": [],
+  "faqe": "26.000 e zeza",
+  "burimi": "shop.xerox.com"
+ },
+ "ALTALINKC8070": {
+  "toner": [
+   "006R01697"
+  ],
+  "drum": [],
+  "faqe": "26.000 e zeza",
+  "burimi": "shop.xerox.com"
+ },
+ "DCPL8410CDW": {
+  "toner": [
+   "TN-421",
+   "TN-423"
+  ],
+  "drum": [
+   "DR-421CL"
+  ],
+  "faqe": "TN-423: 4.000 për ngjyrë",
+  "burimi": "brother.co.uk"
+ },
+ "HLL8260CDW": {
+  "toner": [
+   "TN-421",
+   "TN-423"
+  ],
+  "drum": [
+   "DR-421CL",
+   "DR-431CL"
+  ],
+  "faqe": "TN-423: 4.000 për ngjyrë",
+  "burimi": "brother.co.uk"
+ },
+ "HLL8360CDW": {
+  "toner": [
+   "TN-421",
+   "TN-423"
+  ],
+  "drum": [
+   "DR-421CL",
+   "DR-431CL"
+  ],
+  "faqe": "TN-423: 4.000 për ngjyrë",
+  "burimi": "ldlc / newegg"
+ },
+ "MFCL8610CDW": {
+  "toner": [
+   "TN-421",
+   "TN-423"
+  ],
+  "drum": [
+   "DR-431CL"
+  ],
+  "faqe": "TN-423: 4.000 për ngjyrë",
+  "burimi": "newegg"
+ },
+ "MFCL8900CDW": {
+  "toner": [
+   "TN-421",
+   "TN-423"
+  ],
+  "drum": [
+   "DR-431CL"
+  ],
+  "faqe": "TN-423: 4.000 për ngjyrë",
+  "burimi": "newegg"
+ },
+ "ECOSYSP6130CDN": {
+  "toner": [
+   "TK-5140K",
+   "TK-5140C",
+   "TK-5140M",
+   "TK-5140Y"
+  ],
+  "drum": [
+   "DK-5140"
+  ],
+  "faqe": "e zeza 7.000 · ngjyrat 5.000",
+  "burimi": "cartridgesave / precisionroller"
+ },
+ "ECOSYSM6530CDN": {
+  "toner": [
+   "TK-5140K",
+   "TK-5140C",
+   "TK-5140M",
+   "TK-5140Y"
+  ],
+  "drum": [
+   "DK-5140"
+  ],
+  "faqe": "e zeza 7.000 · ngjyrat 5.000",
+  "burimi": "newegg"
+ },
+ "ECOSYSM6030CDN": {
+  "toner": [
+   "TK-5140K",
+   "TK-5140C",
+   "TK-5140M",
+   "TK-5140Y"
+  ],
+  "drum": [
+   "DK-5140"
+  ],
+  "faqe": "e zeza 7.000 · ngjyrat 5.000",
+  "burimi": "newegg"
+ },
+ "C230": {
+  "toner": [
+   "006R04383",
+   "006R04384",
+   "006R04385",
+   "006R04386"
+  ],
+  "toner_i_larte": [
+   "006R04391",
+   "006R04392",
+   "006R04393",
+   "006R04394"
+  ],
+  "drum": [],
+  "faqe": "1.500 standard · 3.000/2.500 i lartë",
+  "burimi": "shop.xerox.com"
+ },
+ "C235": {
+  "toner": [
+   "006R04383",
+   "006R04384",
+   "006R04385",
+   "006R04386"
+  ],
+  "toner_i_larte": [
+   "006R04391",
+   "006R04392",
+   "006R04393",
+   "006R04394"
+  ],
+  "drum": [],
+  "faqe": "1.500 standard · 3.000/2.500 i lartë",
+  "burimi": "shop.xerox.com"
+ },
+ "DCPL2512D": {
+  "toner": [
+   "TN-2410",
+   "TN-2420"
+  ],
+  "drum": [
+   "DR-2400"
+  ],
+  "faqe": "1.200 / 3.000",
+  "burimi": "support.brother.com"
+ },
+ "DCPL2532DW": {
+  "toner": [
+   "TN-2410",
+   "TN-2420"
+  ],
+  "drum": [
+   "DR-2400"
+  ],
+  "faqe": "1.200 / 3.000",
+  "burimi": "support.brother.com"
+ },
+ "DCPL2537DW": {
+  "toner": [
+   "TN-2410",
+   "TN-2420"
+  ],
+  "drum": [
+   "DR-2400"
+  ],
+  "faqe": "1.200 / 3.000",
+  "burimi": "support.brother.com"
+ },
+ "DCPL2552DN": {
+  "toner": [
+   "TN-2410",
+   "TN-2420"
+  ],
+  "drum": [
+   "DR-2400"
+  ],
+  "faqe": "1.200 / 3.000",
+  "burimi": "support.brother.com"
+ },
+ "DCPL2550DN": {
+  "toner": [
+   "TN-2410",
+   "TN-2420"
+  ],
+  "drum": [
+   "DR-2400"
+  ],
+  "faqe": "1.200 / 3.000",
+  "burimi": "support.brother.com"
+ },
+ "MFCL2712DN": {
+  "toner": [
+   "TN-2410",
+   "TN-2420"
+  ],
+  "drum": [
+   "DR-2400"
+  ],
+  "faqe": "1.200 / 3.000",
+  "burimi": "support.brother.com"
+ },
+ "MFCL2732DW": {
+  "toner": [
+   "TN-2410",
+   "TN-2420"
+  ],
+  "drum": [
+   "DR-2400"
+  ],
+  "faqe": "1.200 / 3.000",
+  "burimi": "support.brother.com"
+ },
+ "MFCL2752DW": {
+  "toner": [
+   "TN-2410",
+   "TN-2420"
+  ],
+  "drum": [
+   "DR-2400"
+  ],
+  "faqe": "1.200 / 3.000",
+  "burimi": "support.brother.com"
+ },
+ "HLL5100DN": {
+  "toner": [
+   "TN-3430",
+   "TN-3480"
+  ],
+  "drum": [
+   "DR-3400"
+  ],
+  "faqe": "3.000 / 8.000",
+  "burimi": "katalogu i prodhuesit"
+ },
+ "HLL8250CDN": {
+  "toner": [
+   "TN-321",
+   "TN-326"
+  ],
+  "drum": [
+   "DR-321CL"
+  ],
+  "faqe": "2.500 / 4.000",
+  "burimi": "katalogu i prodhuesit"
+ }
+}

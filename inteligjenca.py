@@ -19,6 +19,10 @@ from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import specifikimet as spec_mod  # noqa: E402  (dokumentet publike të tenderit)
+import tregu as tregu_mod  # noqa: E402
+
 from src.bom_parser import bom as bom_mod
 from src.classify import rules as rregullat
 from src.delta.tracker import Fotografi, krahaso, si_json
@@ -144,6 +148,10 @@ def main() -> int:
     te_rinj_ref = {n.referenca for n in ndryshimet if n.lloji == "E_RE"}
     rendi = {k: i for i, k in enumerate(RENDI)}
 
+    # një seancë e vetme drejt app.gov.al për gjithë raportin
+    seanca_app = tregu_mod.seanca()
+    spec_db = spec_mod.baza()
+
     for p in te_hapura:
         dite = (p.mbyllja - sot).days if p.mbyllja else None
         vl = vleresimet[p.referenca]
@@ -171,8 +179,21 @@ def main() -> int:
         if vlen and rez.vendimi not in ("LËRE", "AUTO_SKIP") and dite is not None and dite >= 0:
             rruga = rfq_mod.ruaj(rfq_mod.ndert(p, b, rez.kufiri, sot, kanale_lejuara=kanale), RFQ_DOSJA)
 
+        # çfarë kërkohet vërtet — nga dokumentet publike të tenderit
+        artikujt_e_tenderit = []
+        if dite is not None and -3 <= dite <= 30:
+            try:
+                artikujt_e_tenderit, pa_kod = spec_mod.rreshtat_e_tenderit(
+                    spec_mod.per_referencen(seanca_app, p.referenca, db=spec_db))
+                if pa_kod:
+                    print(f"   makina pa kod: {', '.join(pa_kod)}")
+            except Exception as e:
+                print(f"   artikujt e {p.referenca}: {e}")
+
         teksti_bllokut = rap.bllok_tenderi(p, oferta, rezultat=rez, vl=vl, bom=b,
-                                           dite=dite, grafi=grafi, rfq=rruga, te_perjashtuar=te_perjashtuar)
+                                           dite=dite, grafi=grafi, rfq=rruga,
+                                           te_perjashtuar=te_perjashtuar,
+                                           artikujt=artikujt_e_tenderit)
 
         # nje tender shkon ne NJE grup te vetem, sipas asaj qe duhet bere
         if rez.vendimi == "AUTO_SKIP":
@@ -207,7 +228,8 @@ def main() -> int:
                  for k in ("OPEN_SPEC", "RESTRICTED_SPEC", "AMBIGUOUS_SPEC")},
         "mungesa": [
             "çmimet e ofertuesve të tjerë — APP-ja nuk i publikon fare",
-            "specifikimet e tenderit — vetëm brenda bid.app.gov.al, me llogari",
+            "specifikimet e disa tenderave — dokumenti ose mungon, ose është "
+            "skanim pa tabelë të lexueshme",
             "vendimet e KPP-së — faqja e tyre nuk hapet nga serveri im",
         ],
     }
