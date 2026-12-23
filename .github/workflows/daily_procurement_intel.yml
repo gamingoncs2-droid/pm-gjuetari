@@ -23,6 +23,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Paketat
+        run: pip install --quiet requests python-docx pdfplumber
+
       - name: Analizo dhe raporto
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
