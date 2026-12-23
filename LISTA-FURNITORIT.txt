@@ -7,7 +7,7 @@ SHQIP
 Jemi kompani servisi dhe furnizimi me konsumabël printerash në Shqipëri dhe
 marrim pjesë rregullisht në tenderat e institucioneve publike.
 
-Lista bashkëngjitur ka 196 kode — ato që na duhen rregullisht.
+Lista bashkëngjitur ka 195 kode — ato që na duhen rregullisht.
 Na duhet çmimi për copë për secilin. Çmimet shkruaji te skedari Excel,
 te kolonat e verdha.
 
@@ -37,7 +37,7 @@ ENGLISH
 We are a printer service and consumables supply company in Albania and we
 bid regularly in public-sector tenders.
 
-The attached list has 196 part numbers — the ones we need on a regular basis.
+The attached list has 195 part numbers — the ones we need on a regular basis.
 We need a unit price for each. Please fill the yellow columns in the Excel file.
 
 CONDITIONS THE GOODS MUST MEET

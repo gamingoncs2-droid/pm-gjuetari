@@ -51,7 +51,8 @@ def zgjidh():
                 or (x["tendera"] >= 3 and x["dyqane"] >= 4)
                 or (eshte_dram and x["tendera"] >= 2))
         # kode të ngjitura me fjalë ("500ZDRUMUNIT") nuk i dërgohen furnitorit
-        if len(k) > 12 and _re.search(r"(DRUM|UNIT|TONER|BLACK|OSE)$", k, _re.I):
+        if len(k) > 10 and _re.search(r"(DRUM|UNIT|TONER|BLACK|OSE|EKUIVALENT)",
+                                     k, _re.I):
             continue
         if vlen:
             out.append(x)
