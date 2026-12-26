@@ -38,19 +38,29 @@ RRENJA = "faqja"
 
 # Nga keto fjale nisemi per te pyetur Google-in se si i shkruajne njerezit.
 FARAT = [
-    "servis printerash",
-    "riparim printeri",
+    "servis printerash tirane",
+    "riparim printeri tirane",
     "toner printeri",
     "boje printeri",
     "kartuce printeri",
-    "fotokopje",
-    "servis laptopi",
-    "riparim laptopi",
-    "servis kompjuteri",
+    "fotokopje tirane",
+    "servis laptopi tirane",
+    "riparim laptopi tirane",
+    "servis kompjuteri tirane",
     "printer nuk",
-    "instalim kamerash",
+    "instalim kamerash tirane",
     "mirembajtje printerash",
 ]
+
+# Qytete jashte tregut tone — sugjerimet me to nuk na hyjne ne pune.
+JASHTE_TREGUT = {
+    "skopje", "bitola", "tetovo", "ohrid", "prilep", "kumanovo", "veles",
+    "strumica", "stip", "kavadarci", "aerodrom", "kisela", "voda",
+    "prishtine", "prishtina", "gjilan", "ferizaj", "peje", "gjakove",
+    "mitrovice", "drenas", "dragodan", "fushe", "kosove", "kosovo",
+    "beograd", "zagreb", "osijek", "sarajevo", "podgorica", "athina",
+    "surabaya", "jakarta", "bandung", "terdekat", "jogja", "malang",
+}
 
 # Nje sugjerim e mbajme vetem nese flet per punen tone — ndryshe hyn
 # "toner and moisturizer" e gjera te tilla.
@@ -178,7 +188,7 @@ def sugjerimet(fjala: str) -> list[str]:
 def e_jona(fraza: str) -> bool:
     """A flet kjo frazë për punën tonë?"""
     fjalet = [pa_theks(w) for w in re.findall(r"[a-zçë]+", fraza.lower())]
-    if any(w in JO_TONAT for w in fjalet):
+    if any(w in JO_TONAT or w in JASHTE_TREGUT for w in fjalet):
         return False
     return any(w in TONAT for w in fjalet)
 
