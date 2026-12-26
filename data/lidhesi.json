@@ -1,0 +1,387 @@
+{
+ "shtyrjet": [
+  {
+   "data": "2026-12-26",
+   "tema": "servis kompjuterash",
+   "poz": 5.2,
+   "faqja": "/servis-kompjuterash-tirane/"
+  },
+  {
+   "data": "2026-12-26",
+   "tema": "servis printerash",
+   "poz": 7.2,
+   "faqja": "/servis-printerash-tirane/"
+  },
+  {
+   "data": "2026-12-26",
+   "tema": "instalim kamerash",
+   "poz": 6.9,
+   "faqja": "/instalim-kamerash-tirane/"
+  }
+ ],
+ "te_bera": [
+  [
+   "instalim kamerash",
+   "faqja/cmimet/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/dixhitalizim-arkivash/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/instalim-programesh-inxhinierike/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/kamera-sigurie-me-wifi/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/mirembajtje-it-per-zyra/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/ndihme-nga-larg/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/programim-software/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/pyetje-te-shpeshta/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/riparim-laptopesh-tirane/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/rreth-nesh/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/rrjeta-dhe-internet-zyre/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/servis-kompjuterash-tirane/index.html"
+  ],
+  [
+   "instalim kamerash",
+   "faqja/sherbimet/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/cmimet/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/dixhitalizim-arkivash/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/instalim-programesh-inxhinierike/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/kamera-sigurie-me-wifi/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/mirembajtje-it-per-zyra/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/ndihme-nga-larg/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/programim-software/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/pyetje-te-shpeshta/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/riparim-laptopesh-tirane/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/rreth-nesh/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/rrjeta-dhe-internet-zyre/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/servis-kompjuterash-tirane/index.html"
+  ],
+  [
+   "montim kamerash",
+   "faqja/sherbimet/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/cmimet/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/kontrata-mirembajtje-printerash/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/printera-etiketash-dhe-kartash/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/riparim-skaneri-tirane/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/rreth-nesh/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/servis-fotokopje-tirane/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/servis-printerash-termike-tirane/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/servis-printerash-tirane/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/sherbimet/index.html"
+  ],
+  [
+   "printera te perdorur",
+   "faqja/toner-dhe-konsumabel-tirane/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/dixhitalizim-arkivash/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/instalim-kamerash-tirane/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/instalim-programesh-inxhinierike/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/mirembajtje-it-per-zyra/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/montim-kompjuteri/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/ndihme-nga-larg/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/programim-software/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/pyetje-te-shpeshta/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/riparim-laptopesh-tirane/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/riparim-monitori-tirane/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/rreth-nesh/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/rrjeta-dhe-internet-zyre/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/sherbimet/index.html"
+  ],
+  [
+   "servis kompjuterash",
+   "faqja/upgrade-ssd-ram/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/dixhitalizim-arkivash/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/instalim-kamerash-tirane/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/instalim-programesh-inxhinierike/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/mirembajtje-it-per-zyra/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/montim-kompjuteri/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/ndihme-nga-larg/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/programim-software/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/pyetje-te-shpeshta/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/riparim-laptopesh-tirane/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/riparim-monitori-tirane/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/rreth-nesh/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/rrjeta-dhe-internet-zyre/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/sherbimet/index.html"
+  ],
+  [
+   "servis kompjuterash tirane",
+   "faqja/upgrade-ssd-ram/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/dixhitalizim-arkivash/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/instalim-kamerash-tirane/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/instalim-programesh-inxhinierike/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/mirembajtje-it-per-zyra/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/ndihme-nga-larg/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/programim-software/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/pyetje-te-shpeshta/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/rreth-nesh/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/rrjeta-dhe-internet-zyre/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/servis-kompjuterash-tirane/index.html"
+  ],
+  [
+   "servis laptopi",
+   "faqja/sherbimet/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/bllokim-letre-printeri/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/cmimet/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/fotokopja-del-e-erret-ose-e-zbehte/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/kontrata-mirembajtje-printerash/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/letra-nuk-merret-nga-tabaka/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/ngjyrat-dalin-gabim/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/printeri-ben-zhurme/index.html"
+  ]
+ ],
+ "sa_lidhje": {
+  "/servis-kompjuterash-tirane/": 3,
+  "/servis-printerash-tirane/": 3,
+  "/instalim-kamerash-tirane/": 2,
+  "/servis-ne-gjithe-shqiperine/": 2
+ },
+ "heren_e_fundit": "2026-12-26"
+}
