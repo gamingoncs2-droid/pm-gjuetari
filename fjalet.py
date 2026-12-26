@@ -64,6 +64,15 @@ TONAT = {
     "lexmark", "sharp", "konica", "minolta", "oki", "pantum",
 }
 
+# "toner" do te thote edhe krem fytyre — keto fjale e nxjerrin frazen jashte.
+JO_TONAT = {
+    "moisturizer", "serum", "skin", "face", "hair", "cream", "aha", "bha",
+    "niacinamide", "acne", "rose", "micellar", "cleanser", "lotion", "spray",
+    "lyrics", "song", "music", "movie", "film", "gif", "meme", "game",
+    "recipe", "hotel", "aruba", "language", "meaning", "translate", "wiki",
+    "muscle", "tone", "toning", "workout", "body",
+}
+
 SHKRONJAT = "abcdefghijklmnoprstuvz"   # alfabeti shqip, pa ato qe s'nisin fjale
 
 NDALESA = set(
@@ -168,7 +177,10 @@ def sugjerimet(fjala: str) -> list[str]:
 
 def e_jona(fraza: str) -> bool:
     """A flet kjo frazë për punën tonë?"""
-    return any(pa_theks(w) in TONAT for w in re.findall(r"[a-zçë]+", fraza.lower()))
+    fjalet = [pa_theks(w) for w in re.findall(r"[a-zçë]+", fraza.lower())]
+    if any(w in JO_TONAT for w in fjalet):
+        return False
+    return any(w in TONAT for w in fjalet)
 
 
 def korrja() -> dict[str, list[str]]:
