@@ -221,19 +221,28 @@ function raportiMujor_(titulli, trupi) {
 // ─────────────────────── 2. raporti javor nga Google ─────────────────────────
 
 function sc_(trupi) {
-  var adresa = 'https://searchconsole.googleapis.com/webmasters/v3/sites/' +
-    encodeURIComponent(FAQJA) + '/searchAnalytics/query';
-  var p = UrlFetchApp.fetch(adresa, {
-    method: 'post',
-    contentType: 'application/json',
-    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
-    payload: JSON.stringify(trupi),
-    muteHttpExceptions: true
-  });
-  if (p.getResponseCode() !== 200) {
-    throw new Error('Search Console ' + p.getResponseCode() + ': ' + p.getContentText().substring(0, 250));
+  // Projekti i fshehur i Apps Script-it nuk e lejon searchconsole.googleapis.com,
+  // po adresa e vjeter www.googleapis.com punon. E provojme ate te paren.
+  var adresat = [
+    'https://www.googleapis.com/webmasters/v3/sites/',
+    'https://searchconsole.googleapis.com/webmasters/v3/sites/'
+  ];
+  var i_fundit = '';
+  for (var i = 0; i < adresat.length; i++) {
+    var p = UrlFetchApp.fetch(
+      adresat[i] + encodeURIComponent(FAQJA) + '/searchAnalytics/query',
+      {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+        payload: JSON.stringify(trupi),
+        muteHttpExceptions: true
+      }
+    );
+    if (p.getResponseCode() === 200) return JSON.parse(p.getContentText()).rows || [];
+    i_fundit = 'Search Console ' + p.getResponseCode() + ': ' + p.getContentText().substring(0, 250);
   }
-  return JSON.parse(p.getContentText()).rows || [];
+  throw new Error(i_fundit);
 }
 
 function dita_(sa) {
