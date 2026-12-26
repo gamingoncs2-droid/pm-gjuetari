@@ -32,7 +32,7 @@ FAQET = [
     "/",
     "/servis-printerash-tirane/",
     "/riparim-laptopesh-tirane/",
-    "/riparim-fotokopjesh-tirane/",
+    "/servis-fotokopje-tirane/",
     "/kontrata-mirembajtje-printerash/",
     "/toner-dhe-konsumabel-tirane/",
     "/kodet-e-gabimit/",
