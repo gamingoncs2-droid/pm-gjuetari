@@ -1,0 +1,49 @@
+name: Mësuesi (harta e fjalëve)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # e hënë, 08:41 — pas Gjuetarit të fjalëve, që të ketë të dhënat e freskëta
+    - cron: "41 7 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mesuesi
+  cancel-in-progress: false
+
+jobs:
+  meso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Paketat
+        run: pip install --quiet -r requirements-radari.txt
+
+      - name: Lidh çdo fjalë me faqen e saj
+        env:
+          GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
+          TG_TOKEN:    ${{ secrets.TG_TOKEN }}
+          TG_CHAT:     ${{ secrets.TG_CHAT }}
+          GSC_SITE:    ${{ vars.GSC_SITE }}
+        run: python3 mesuesi.py
+
+      - name: Ruaj hartën dhe radhën
+        run: |
+          git config user.name  "pm-gjuetari"
+          git config user.email "pm-gjuetari@users.noreply.github.com"
+          git add data/radha-e-faqeve.json data/harta-e-fjaleve.json
+          git diff --cached --quiet && echo "asgjë e re" && exit 0
+          git commit -m "Mësuesi: harta e fjalëve dhe radha e faqeve [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
