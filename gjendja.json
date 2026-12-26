@@ -7597,6 +7597,8 @@
   "REF-13691-12-22-2026",
   "REF-13692-12-22-2026",
   "REF-13693-12-22-2026",
+  "REF-13695-12-23-2026",
+  "REF-13696-12-23-2026",
   "REF-13698-12-23-2026",
   "REF-13699-12-23-2026",
   "REF-13702-12-23-2026",
@@ -7628,6 +7630,7 @@
   "REF-13763-12-23-2026",
   "REF-13764-12-23-2026",
   "REF-13766-12-23-2026",
+  "REF-13767-12-23-2026",
   "REF-13768-12-23-2026",
   "REF-13772-12-23-2026",
   "REF-13774-12-23-2026",
@@ -23277,7 +23280,10 @@
   "Drejtoria e Pergjithshme e Tatimeve|2026": "2026-12-15",
   "Institucioni i Komisionereve Publik|2027": "2026-12-15",
   "Agjencia e Mbikqyrjes Policore|2027": "2026-12-21",
-  "Ndermarrja e Sherbimeve Publike Fier|2027": "2026-12-23"
+  "Ndermarrja e Sherbimeve Publike Fier|2027": "2026-12-23",
+  "Inspektori i Larte i Drejtesise|2027": "2026-12-26",
+  "Drejtoria e Arkivit Qendror te Sigurimeve Shoqerore|2027": "2026-12-26",
+  "Inspektorati Larte Deklarimit dhe Kontrollit Pasurive|2027": "2026-12-26"
  },
  "tender_pare": [
   "REF-00001-09-16-2026",
@@ -26011,5 +26017,5 @@
   "REF-99945-09-16-2026",
   "REF-99981-09-16-2026"
  ],
- "tender_dita": "2026-12-25"
+ "tender_dita": "2026-12-26"
 }
