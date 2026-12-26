@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       prove_e_thate:
-        description: 'Prove e thate (tregon, s\'ngarkon)'
+        description: "Prove e thate — tregon, nuk ngarkon"
         type: boolean
         default: true
   push:
