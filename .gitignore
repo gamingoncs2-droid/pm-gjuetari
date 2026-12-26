@@ -4,3 +4,10 @@ app_20*.csv
 data/vendime/*.pdf
 krahaso/*.db
 dok/
+
+# Kostot tona — kurrë në repo publike
+PLANI-I-BLERJES.xlsx
+kuotat_*.json
+BLERJA-E-PARE.xlsx
+POROSIA.xlsx
+KRAHASIMI-I-BURIMEVE.xlsx
