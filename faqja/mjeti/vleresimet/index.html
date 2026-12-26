@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kërko vlerësim — P&amp;M Servis</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4169F5">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root{
+    --page:#f6f7f9; --surface:#fff; --surface-2:#eef0f4; --hairline:#dfe3ea;
+    --txt:#11161f; --txt-2:#5b6472; --brand:#4169F5; --wa:#22a45d; --warn:#b8541a;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --page:#0e1116; --surface:#161b23; --surface-2:#1e242e; --hairline:#2a313c;
+      --txt:#eef1f6; --txt-2:#9aa4b2; --brand:#6d8dff; --wa:#35c47b; --warn:#e2954f;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--page); color:var(--txt);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:20px 48px;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+  h1{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.01em}
+  .nen{color:var(--txt-2);font-size:.92rem;margin:0 0 22px}
+  .kuti{background:var(--surface);border:1px solid var(--hairline);border-radius:14px;padding:16px;margin-bottom:16px}
+  label{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--txt-2);margin-bottom:6px}
+  input{
+    width:100%;padding:14px;font-size:1.05rem;border:1px solid var(--hairline);
+    border-radius:10px;background:var(--surface-2);color:var(--txt);
+  }
+  input:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .rresht{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  button,.btn{
+    flex:1 1 150px;min-width:0;padding:15px 16px;font-size:1rem;font-weight:600;
+    border:0;border-radius:10px;cursor:pointer;text-align:center;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .wa{background:var(--wa);color:#fff}
+  .kopjo{background:var(--surface-2);color:var(--txt);border:1px solid var(--hairline)}
+  .wa[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .mesazhi{
+    margin-top:14px;padding:13px;background:var(--surface-2);border-radius:10px;
+    font-size:.9rem;color:var(--txt-2);white-space:pre-wrap;word-break:break-word;
+  }
+  h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--txt-2);margin:0 0 12px}
+  .numra{display:flex;gap:10px;margin-bottom:14px}
+  .numer{flex:1;background:var(--surface-2);border-radius:10px;padding:12px;text-align:center}
+  .numer b{display:block;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+  .numer span{font-size:.74rem;color:var(--txt-2)}
+  ul{list-style:none;margin:0;padding:0}
+  li{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--hairline);font-size:.93rem}
+  li:first-child{border-top:0}
+  li .kush{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  li .kur{color:var(--txt-2);font-size:.8rem;white-space:nowrap}
+  li .perserit{background:none;border:1px solid var(--hairline);color:var(--txt-2);
+    border-radius:8px;padding:6px 10px;font-size:.78rem;flex:0 0 auto;cursor:pointer}
+  li.vonuar .kur{color:var(--warn);font-weight:600}
+  .bosh{color:var(--txt-2);font-size:.9rem}
+  .fund{margin-top:26px;font-size:.8rem;color:var(--txt-2);text-align:center;line-height:1.7}
+  .fund a{color:var(--brand)}
+  .njoftim{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));
+    background:var(--txt);color:var(--page);padding:11px 18px;border-radius:999px;font-size:.88rem;
+    opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;
+  }
+  .njoftim.duket{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Kërko vlerësim</h1>
+  <p class="nen">Pas çdo pune. Zgjat dhjetë sekonda dhe është e vetmja gjë që na ngjit në hartën e Google.</p>
+
+  <div class="kuti">
+    <label for="emri">Emri i klientit (nuk është i detyrueshëm)</label>
+    <input id="emri" type="text" autocomplete="off" placeholder="Arbeni" enterkeyhint="next">
+
+    <div style="height:14px"></div>
+
+    <label for="tel">Numri i telefonit</label>
+    <input id="tel" type="tel" inputmode="numeric" autocomplete="off"
+           placeholder="069 123 4567" enterkeyhint="send">
+
+    <div class="rresht">
+      <a id="wa" class="btn wa" aria-disabled="true" target="_blank" rel="noopener">Dërgo në WhatsApp</a>
+      <button id="kopjo" class="kopjo" type="button">Kopjo mesazhin</button>
+    </div>
+
+    <div class="mesazhi" id="pamja"></div>
+  </div>
+
+  <div class="kuti">
+    <h2>Kujt i kemi kërkuar</h2>
+    <div class="numra">
+      <div class="numer"><b id="nMuaj">0</b><span>këtë muaj</span></div>
+      <div class="numer"><b id="nJave">0</b><span>këtë javë</span></div>
+      <div class="numer"><b id="nSot">0</b><span>sot</span></div>
+    </div>
+    <ul id="lista"></ul>
+    <p class="bosh" id="bosh">Ende asnjë. Nis me klientin e parë sot.</p>
+  </div>
+
+  <p class="fund">
+    Lidhja e vlerësimit:<br>
+    <a href="https://g.page/r/CeKGIYg3OeukEBM/review" target="_blank" rel="noopener">g.page/r/CeKGIYg3OeukEBM/review</a><br>
+    <button class="kopjo" style="flex:0;margin-top:10px;padding:9px 14px;font-size:.84rem" id="kopjoLidhjen" type="button">Kopjo vetëm lidhjen</button>
+  </p>
+
+</div>
+
+<div class="njoftim" id="njoftim"></div>
+
+<script>
+(function(){
+  var LIDHJA = 'https://g.page/r/CeKGIYg3OeukEBM/review';
+  var ÇELËSI = 'pm_vleresimet_v1';
+
+  var emri = document.getElementById('emri');
+  var tel = document.getElementById('tel');
+  var wa = document.getElementById('wa');
+  var pamja = document.getElementById('pamja');
+  var lista = document.getElementById('lista');
+  var bosh = document.getElementById('bosh');
+  var njoftim = document.getElementById('njoftim');
+
+  function thuaj(teksti){
+    njoftim.textContent = teksti;
+    njoftim.classList.add('duket');
+    clearTimeout(thuaj.ora);
+    thuaj.ora = setTimeout(function(){ njoftim.classList.remove('duket'); }, 1800);
+  }
+
+  // 069 123 4567 -> 355691234567 ; pranon edhe +355..., 00355..., 6xxxxxxxx
+  function nderkombetar(hyrja){
+    var sh = (hyrja || '').replace(/\D/g, '');
+    if (!sh) return '';
+    if (sh.indexOf('00355') === 0) sh = sh.slice(5);
+    else if (sh.indexOf('355') === 0) sh = sh.slice(3);
+    if (sh.charAt(0) === '0') sh = sh.slice(1);
+    if (sh.length !== 9 || sh.charAt(0) !== '6') return '';   // celular shqiptar
+    return '355' + sh;
+  }
+
+  function mesazhi(){
+    var em = (emri.value || '').trim().split(/\s+/)[0];
+    return (em ? 'Përshëndetje ' + em + '! ' : 'Përshëndetje! ') +
+      'Faleminderit që zgjodhët P&M Servis. Nëse mbetët i kënaqur me punën, ' +
+      'na lini një vlerësim te Google — zgjat 20 sekonda:\n' + LIDHJA;
+  }
+
+  function rifresko(){
+    var teksti = mesazhi();
+    pamja.textContent = teksti;
+    var numri = nderkombetar(tel.value);
+    if (numri){
+      wa.href = 'https://wa.me/' + numri + '?text=' + encodeURIComponent(teksti);
+      wa.setAttribute('aria-disabled', 'false');
+    } else {
+      wa.removeAttribute('href');
+      wa.setAttribute('aria-disabled', 'true');
+    }
+  }
+
+  function lexo(){
+    try { return JSON.parse(localStorage.getItem(ÇELËSI) || '[]'); }
+    catch(e){ return []; }
+  }
+  function ruaj(te_dhenat){
+    try { localStorage.setItem(ÇELËSI, JSON.stringify(te_dhenat.slice(-300))); }
+    catch(e){ /* dritare private — lista rron vetem sa eshte hapur faqja */ }
+  }
+
+  function kurTha(ms){
+    var dite = Math.floor((Date.now() - ms) / 86400000);
+    if (dite <= 0) return 'sot';
+    if (dite === 1) return 'dje';
+    if (dite < 7) return dite + ' ditë më parë';
+    if (dite < 30) return Math.floor(dite/7) + ' javë më parë';
+    return new Date(ms).toLocaleDateString('sq-AL');
+  }
+
+  function vizato(){
+    var te_dhenat = lexo().slice().reverse();
+    lista.innerHTML = '';
+    bosh.style.display = te_dhenat.length ? 'none' : '';
+
+    var tani = Date.now(), sot = 0, jave = 0, muaj = 0;
+    lexo().forEach(function(x){
+      var d = (tani - x.kur) / 86400000;
+      if (d < 1) sot++;
+      if (d < 7) jave++;
+      if (d < 30) muaj++;
+    });
+    document.getElementById('nSot').textContent = sot;
+    document.getElementById('nJave').textContent = jave;
+    document.getElementById('nMuaj').textContent = muaj;
+
+    te_dhenat.slice(0, 40).forEach(function(x){
+      var dite = (tani - x.kur) / 86400000;
+      var li = document.createElement('li');
+      if (dite >= 3 && dite < 14) li.className = 'vonuar';
+
+      var kush = document.createElement('span');
+      kush.className = 'kush';
+      kush.textContent = x.emri ? x.emri + ' · ' + x.tel : x.tel;
+
+      var kur = document.createElement('span');
+      kur.className = 'kur';
+      kur.textContent = kurTha(x.kur);
+
+      var perserit = document.createElement('button');
+      perserit.className = 'perserit';
+      perserit.type = 'button';
+      perserit.textContent = 'kujto';
+      perserit.addEventListener('click', function(){
+        emri.value = x.emri || '';
+        tel.value = x.tel;
+        rifresko();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        thuaj('U vendos — shtyp Dërgo');
+      });
+
+      li.appendChild(kush); li.appendChild(kur); li.appendChild(perserit);
+      lista.appendChild(li);
+    });
+  }
+
+  function shenoje(){
+    var numri = nderkombetar(tel.value);
+    if (!numri) return;
+    var te_dhenat = lexo();
+    var i_fundit = null;
+    for (var j = te_dhenat.length - 1; j >= 0; j--){
+      if (te_dhenat[j].tel === tel.value.trim()) { i_fundit = te_dhenat[j]; break; }
+    }
+    // mos e shkruaj dy here brenda nje ore
+    if (i_fundit && Date.now() - i_fundit.kur < 3600000) return;
+    te_dhenat.push({ emri: (emri.value || '').trim(), tel: tel.value.trim(), kur: Date.now() });
+    ruaj(te_dhenat);
+    vizato();
+  }
+
+  function kopjo(teksti, cfare){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(teksti).then(
+        function(){ thuaj(cfare + ' u kopjua'); },
+        function(){ zgjidhe(teksti); }
+      );
+    } else { zgjidhe(teksti); }
+  }
+  function zgjidhe(teksti){
+    var z = document.createElement('textarea');
+    z.value = teksti;
+    z.style.position = 'fixed'; z.style.opacity = '0';
+    document.body.appendChild(z); z.select();
+    try { document.execCommand('copy'); thuaj('U kopjua'); }
+    catch(e){ thuaj('Zgjidhe me dorë dhe kopjoje'); }
+    document.body.removeChild(z);
+  }
+
+  emri.addEventListener('input', rifresko);
+  tel.addEventListener('input', rifresko);
+  tel.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && wa.getAttribute('aria-disabled') === 'false') wa.click();
+  });
+  wa.addEventListener('click', function(){
+    shenoje();
+    setTimeout(function(){ emri.value = ''; tel.value = ''; rifresko(); }, 600);
+  });
+  document.getElementById('kopjo').addEventListener('click', function(){
+    kopjo(mesazhi(), 'Mesazhi');
+    shenoje();
+  });
+  document.getElementById('kopjoLidhjen').addEventListener('click', function(){
+    kopjo(LIDHJA, 'Lidhja');
+  });
+
+  rifresko();
+  vizato();
+})();
+</script>
+</body>
+</html>
