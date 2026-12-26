@@ -14,9 +14,11 @@ on:
         description: "Prove e thate — tregon, nuk ngarkon"
         type: boolean
         default: true
-  push:
-    branches: [main, master]
-    paths: ['faqja/**']
+  # Ngarkimi automatik ne cdo ndryshim te faqja/ ndizet pasi te kaloje
+  # prova e thate e pare. Deri atehere nisja behet vetem me dore.
+  # push:
+  #   branches: [main, master]
+  #   paths: ['faqja/**']
 
 concurrency:
   group: faqja
@@ -88,3 +90,5 @@ jobs:
             && echo "  diagnoza: E RE" || echo "  diagnoza: ende e vjeter"
           curl -sS "https://teknoservis.al/llogaritesi-i-kostos/" | grep -q '__LK__' \
             && echo "  llogaritesi: E RE" || echo "  llogaritesi: ende i vjeter"
+          curl -sS "https://teknoservis.al/" | grep -q '08:30 – 20:30' \
+            && echo "  orari: 20:30 (i ndrequr)" || echo "  orari: ende 20:00"
