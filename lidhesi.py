@@ -246,7 +246,10 @@ def main() -> int:
         shtyrja["matur"] = True
 
     # ─── kandidatet e kesaj nate ───
-    kandidatet = []
+    # Nje teme -> nje faqe e vetme. Google mund te nxjerre disa faqe per te
+    # njejten fjale; marrim ate me te forten, qe e njejta fjale te mos coje
+    # te dy vende te ndryshme.
+    me_e_mira: dict[str, tuple] = {}
     for r in rreshtat:
         tema, faqja = r["keys"][0], r["keys"][1]
         if not (POZ_MIN < r["position"] <= POZ_MAX):
@@ -255,8 +258,10 @@ def main() -> int:
             continue
         if len(fjale_kuptimplota(tema)) < 1:
             continue
-        kandidatet.append((tema, faqja, r["position"], r["impressions"]))
-    kandidatet.sort(key=lambda x: -x[3])
+        e_vjetra = me_e_mira.get(tema)
+        if e_vjetra is None or r["impressions"] > e_vjetra[3]:
+            me_e_mira[tema] = (tema, faqja, r["position"], r["impressions"])
+    kandidatet = sorted(me_e_mira.values(), key=lambda x: -x[3])
 
     faqet = faqet_e_sajtit()
     permbajtja: dict[str, str] = {}
