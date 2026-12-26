@@ -40,17 +40,29 @@ RRENJA = "faqja"
 FARAT = [
     "servis printerash",
     "riparim printeri",
-    "toner",
+    "toner printeri",
     "boje printeri",
-    "kartuce",
+    "kartuce printeri",
     "fotokopje",
     "servis laptopi",
     "riparim laptopi",
     "servis kompjuteri",
-    "printer",
+    "printer nuk",
     "instalim kamerash",
     "mirembajtje printerash",
 ]
+
+# Nje sugjerim e mbajme vetem nese flet per punen tone — ndryshe hyn
+# "toner and moisturizer" e gjera te tilla.
+TONAT = {
+    "printer", "printeri", "printerash", "printera", "printim", "printimi",
+    "toner", "tonera", "toneri", "boje", "bojra", "kartuce", "kartuca",
+    "fotokopje", "fotokopja", "fotokopjeve", "kopje", "skaner", "skanim",
+    "laptop", "laptopi", "laptopash", "kompjuter", "kompjuteri", "kompjuterash",
+    "servis", "riparim", "riparime", "mirembajtje", "kamera", "kamerash",
+    "hp", "canon", "epson", "brother", "xerox", "kyocera", "ricoh", "samsung",
+    "lexmark", "sharp", "konica", "minolta", "oki", "pantum",
+}
 
 SHKRONJAT = "abcdefghijklmnoprstuvz"   # alfabeti shqip, pa ato qe s'nisin fjale
 
@@ -148,9 +160,15 @@ def sugjerimet(fjala: str) -> list[str]:
         kerkesa = urllib.request.Request(adresa, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(kerkesa, timeout=15) as p:
             te_dhenat = json.loads(p.read().decode("utf-8", "replace"))
-        return [s.strip().lower() for s in te_dhenat[1] if isinstance(s, str)]
+        gjetur = [s.strip().lower() for s in te_dhenat[1] if isinstance(s, str)]
+        return [s for s in gjetur if e_jona(s)]
     except Exception:
         return []
+
+
+def e_jona(fraza: str) -> bool:
+    """A flet kjo frazë për punën tonë?"""
+    return any(pa_theks(w) in TONAT for w in re.findall(r"[a-zçë]+", fraza.lower()))
 
 
 def korrja() -> dict[str, list[str]]:
