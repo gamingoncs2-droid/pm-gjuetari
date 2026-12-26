@@ -11,3 +11,10 @@ kuotat_*.json
 BLERJA-E-PARE.xlsx
 POROSIA.xlsx
 KRAHASIMI-I-BURIMEVE.xlsx
+
+# Kostot, marzhet dhe profili i firmes — rrine te GitHub Secrets, jo ne depo publike.
+# Nxirren ne disk nga fshehtesirat.py vetem brenda makines se GitHub Actions.
+profili.json
+config/config_costs.json
+config/costs_ledger.csv
+LISTA-FURNITORIT.*
