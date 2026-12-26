@@ -1,0 +1,90 @@
+# Ngarkon faqen te hostingu me FTP — pa cPanel, pa ZIP.
+#
+# Fjalekalimin e FTP-se e vendos Lirimi te Settings -> Secrets and variables ->
+# Actions. Nuk kalon nga askund tjeter, dhe GitHub-i e mban te enkriptuar.
+#
+# Here e pare: nise me doren, me "Prove e thate" = true. Ajo vetem tregon
+# cfare do ngarkonte, pa prekur asgje. Kur del e rregullt, nise me false.
+name: Faqja te hostingu
+
+on:
+  workflow_dispatch:
+    inputs:
+      prove_e_thate:
+        description: 'Prove e thate (tregon, s\'ngarkon)'
+        type: boolean
+        default: true
+  push:
+    branches: [main, master]
+    paths: ['faqja/**']
+
+concurrency:
+  group: faqja
+  cancel-in-progress: false
+
+jobs:
+  ngarko:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: A jane vendosur celesat
+        run: |
+          mungon=0
+          for e in FTP_SERVER FTP_USER FTP_PASSWORD; do
+            if [ -z "${!e}" ]; then echo "mungon: $e"; mungon=1; fi
+          done
+          if [ "$mungon" = "1" ]; then
+            echo ""
+            echo "Vendosi te Settings -> Secrets and variables -> Actions:"
+            echo "  FTP_SERVER   adresa e serverit (p.sh. ftp.teknoservis.al)"
+            echo "  FTP_USER     perdoruesi i FTP-se"
+            echo "  FTP_PASSWORD fjalekalimi"
+            echo "  FTP_DIR      opsionale, parazgjedhja: /public_html/"
+            exit 1
+          fi
+          echo "celesat jane te vendosur"
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+
+      - name: Sa faqe po shkojne
+        run: |
+          echo "faqe:     $(find faqja -name index.html | wc -l)"
+          echo "skedare:  $(find faqja -type f | wc -l)"
+          echo "madhesia: $(du -sh faqja | cut -f1)"
+
+      - name: Ngarko me FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./faqja/
+          server-dir: ${{ secrets.FTP_DIR || '/public_html/' }}
+          dangerous-clean-slate: false
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.prove_e_thate || false }}
+          # keto nuk preken te serveri
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.DS_Store
+            **/.htaccess
+            **/cgi-bin/**
+            **/error_log
+
+      - name: Kontroll pas ngarkimit
+        if: ${{ github.event_name == 'push' || inputs.prove_e_thate == false }}
+        run: |
+          sleep 20
+          for u in / /diagnoza/ /llogaritesi-i-kostos/ /servis-hp-tirane/; do
+            k=$(curl -sS -o /dev/null -w '%{http_code}' "https://teknoservis.al$u" || echo 000)
+            echo "  $u -> $k"
+          done
+          echo "--- a doli puna e re:"
+          curl -sS "https://teknoservis.al/diagnoza/" | grep -q 'dg-input' \
+            && echo "  diagnoza: E RE" || echo "  diagnoza: ende e vjeter"
+          curl -sS "https://teknoservis.al/llogaritesi-i-kostos/" | grep -q '__LK__' \
+            && echo "  llogaritesi: E RE" || echo "  llogaritesi: ende i vjeter"

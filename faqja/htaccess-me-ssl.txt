@@ -1,0 +1,7 @@
+NUK NEVOJITET.
+
+Te cPanel → Domains, zgjidh teknoservis.al dhe shtyp
+"Enable Force HTTPS Redirect". Kjo e bën punën vetë,
+pasi AutoSSL të jetë aktivizuar.
+
+Mos shto rregulla HTTPS te .htaccess — përplasen me atë të cPanel-it.

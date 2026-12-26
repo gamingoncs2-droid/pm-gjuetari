@@ -1,0 +1,23 @@
+{
+ "name": "P&M Servis",
+ "short_name": "P&M Servis",
+ "description": "Servis printerash, fotokopjesh dhe laptopësh në Tiranë.",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#4169F5",
+ "lang": "sq",
+ "icons": [
+  {
+   "src": "/logo.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

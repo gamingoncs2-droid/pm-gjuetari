@@ -1,0 +1,133 @@
+# P&M Servis
+
+> Servis printerash, fotokopjesh dhe laptopësh në Tiranë, Shqipëri. Riparim, mirëmbajtje,
+> instalim dhe konfigurim për pothuajse çdo markë. Diagnostikimi bëhet para ndërhyrjes dhe
+> kostoja thuhet paraprakisht.
+
+Të dhëna të verifikueshme të biznesit:
+- Emri: P&M Servis
+- Adresa: Rruga 5 Maji, Zogu i Zi, Tiranë 1001
+- Koordinatat: 41.3457287, 19.824027
+- Telefon dhe WhatsApp: +355 69 773 0230
+- Email: Printertechn@gmail.com
+- Orari: E hënë – E shtunë, 08:30 – 20:00, e diela mbyllur
+- Pika fizike: Tiranë
+- Zona e shërbimit: gjithë Shqipëria — dalje në vend ose pranim i pajisjeve me transport
+- Gjuhët: shqip, anglisht
+- Facebook: https://www.facebook.com/Servise.Tirane/
+
+## Baza e kodeve të gabimit
+222 kode gabimi të printerave, secili me kuptimin, shkaqet e mundshme, çfarë mund
+të provojë përdoruesi vetë dhe kur duhet servis. Marka të mbuluara: Brother, Canon, Epson, HP, Kyocera, Laptop, Ricoh, Të gjitha markat, Xerox, Zebra.
+- [Indeksi i kodeve](https://teknoservis.al/kodet-e-gabimit/)
+
+## Shërbimet
+- [Servis printerash në Tiranë](https://teknoservis.al/servis-printerash-tirane/): Riparim dhe servis printerash në Tiranë për çdo markë: laser, inkjet dhe multifunksionalë. Diagnostikim para ndërhyrjes, servis në vend për zyra.
+- [Servis Epson në Tiranë](https://teknoservis.al/servis-epson-tirane/): Riparim printerash Epson në Tiranë: kokë printimi, sistem boje EcoTank, ushqim letre, gabime në ekran dhe printera termikë Epson TM.
+- [Servis HP në Tiranë](https://teknoservis.al/servis-hp-tirane/): Riparim printerash HP në Tiranë: LaserJet, OfficeJet, DeskJet. Bllokim letre, fuser, cilësi printimi dhe gabime në ekran.
+- [Servis Canon në Tiranë](https://teknoservis.al/servis-canon-tirane/): Riparim printerash dhe multifunksionalësh Canon në Tiranë: PIXMA, i-SENSYS, imageRUNNER. Diagnostikim dhe mirëmbajtje.
+- [Servis Ricoh në Tiranë](https://teknoservis.al/servis-ricoh-tirane/): Servis dhe mirëmbajtje për fotokopje dhe multifunksionalë Ricoh në Tiranë: fuser, ushqim letre, kalibrim dhe kode gabimi SC.
+- [Servis Brother në Tiranë](https://teknoservis.al/servis-brother-tirane/): Riparim printerash Brother në Tiranë: laser dhe inkjet, drum, toner, bllokim letre dhe probleme lidhjeje.
+- [Servis Kyocera në Tiranë](https://teknoservis.al/servis-kyocera-tirane/): Servis për printera dhe multifunksionalë Kyocera në Tiranë: maintenance kit, fuser, drum dhe kode gabimi.
+- [Servis printerash termikë në Tiranë](https://teknoservis.al/servis-printerash-termike-tirane/): Riparim printerash termikë faturash dhe POS në Tiranë: kokë termike, prerës, ushqim rrotulle dhe lidhje me arkën.
+- [Servis fotokopjesh në Tiranë](https://teknoservis.al/servis-fotokopje-tirane/): Riparim dhe mirëmbajtje fotokopjesh dhe multifunksionalësh në Tiranë: cilësi kopjimi, skanim, ADF dhe bllokim letre.
+- [Kontrata mirëmbajtjeje për zyra](https://teknoservis.al/kontrata-mirembajtje-printerash/): Kontrata mirëmbajtjeje printerash dhe fotokopjesh për zyra dhe biznese në Tiranë: vizita periodike dhe ndërhyrje me prioritet.
+- [Shitje printerash të rinj dhe të përdorur](https://teknoservis.al/shitje-printerash-tirane/): Printera të rinj dhe të përdorur në Tiranë, të kontrolluar dhe testuar në servis. Këshillim për zgjedhjen e printerit të duhur.
+- [Servis dhe riparim laptopësh në Tiranë](https://teknoservis.al/riparim-laptopesh-tirane/): Servis laptopësh në Tiranë: ekran i thyer, tastierë, bateri, mentesha, ngrohje e tepërt, formatim dhe rikuperim të dhënash. Diagnostikim para çdo ndërhyrjeje, për çdo markë.
+- [Servis kompjuterash në Tiranë](https://teknoservis.al/servis-kompjuterash-tirane/): Servis kompjuterash në Tiranë: kompjuteri i ngadaltë, nuk ndizet, formatim dhe instalim Windows, kalim në SSD, shtim memorieje dhe montim kompjuteri të ri sipas punës që bëni.
+- [Kamera sigurie në Tiranë: instalim dhe mirëmbajtje](https://teknoservis.al/instalim-kamerash-tirane/): Kamera sigurie në Tiranë për shtëpi, dyqane dhe zyra: instalim, konfigurim për shikim nga telefoni, regjistrues NVR dhe DVR, riparim dhe mirëmbajtje sistemesh ekzistuese.
+- [Dixhitalizim arkivash dhe dokumentesh](https://teknoservis.al/dixhitalizim-arkivash/): Dixhitalizim arkivash për biznese dhe institucione në Shqipëri: skanim, emërtim, strukturë dosjesh, OCR dhe databazë kërkimi.
+- [Programim dhe aplikacione për biznese](https://teknoservis.al/programim-software/): Programim dhe ndërtim software në Tiranë: aplikacione për biznese, programe për PC, databaza dhe automatizim.
+- [Çmimet e servisit në Tiranë](https://teknoservis.al/cmimet/): Çmimet e servisit të printerave, fotokopjeve, kompjuterave, rrjetit, kamerave dhe dixhitalizimit. Çmimi thuhet para punës dhe nuk paguhet nëse nuk rregullohet.
+- [Servis Xerox në Tiranë](https://teknoservis.al/servis-xerox-tirane/): Servis dhe riparim Xerox në Tiranë: WorkCentre, VersaLink, Phaser dhe DocuCentre. Kode gabimi, bllokime letre, njësi imazhi dhe fuser.
+- [Servis Toshiba në Tiranë](https://teknoservis.al/servis-toshiba-tirane/): Servis fotokopjesh dhe printerash Toshiba në Tiranë: e-STUDIO dhe modele zyre. Kode gabimi, fuser, njësi imazhi, skanim dhe bllokime letre.
+- [Servis Samsung dhe Lexmark në Tiranë](https://teknoservis.al/servis-samsung-lexmark-tirane/): Servis printerash Samsung dhe Lexmark në Tiranë: kode gabimi, njësi imazhi, fuser, bllokime letre dhe probleme me tonerin.
+- [Servis Sharp dhe Konica Minolta në Tiranë](https://teknoservis.al/servis-sharp-konica-tirane/): Servis fotokopjesh Sharp dhe Konica Minolta në Tiranë: kode servisi, fuser, developer, bllokime letre dhe konfigurim skanimi.
+- [Servis printerash Zebra dhe etiketash në Tiranë](https://teknoservis.al/servis-zebra-etiketash-tirane/): Servis printerash Zebra dhe etiketash në Tiranë: kokë termike, kalibrim etiketash, printim i zbehtë, kode gabimi dhe konfigurim.
+- [Servis Pantum në Tiranë](https://teknoservis.al/servis-pantum-brenda-tirane/): Servis printerash Pantum në Tiranë: toner, njësi imazhi, bllokime letre, lidhje me WiFi dhe printim nga telefoni.
+- [Toner, letër dhe konsumabël në Tiranë](https://teknoservis.al/toner-dhe-konsumabel-tirane/): Toner, bojë, letër termike, etiketa dhe shirita ngjyre në Tiranë. Ju themi cili toner i përshtatet modelit tuaj dhe cili e dëmton printerin.
+- [Printera etiketash dhe kartash në Tiranë](https://teknoservis.al/printera-etiketash-dhe-kartash/): Printera etiketash, kodesh me vija dhe kartash plastike në Tiranë: shitje, konfigurim, riparim dhe furnizim me etiketa e shirita.
+- [Rrjeta kompjuterike për zyra në Tiranë](https://teknoservis.al/rrjeta-dhe-internet-zyre/): Rrjeta kompjuterike për zyra në Tiranë: pika rrjeti, WiFi që mbulon gjithë zyrën, dosje të përbashkëta, printim në rrjet dhe zgjidhje problemesh.
+- [Mirëmbajtje IT për zyra në Tiranë](https://teknoservis.al/mirembajtje-it-per-zyra/): Mirëmbajtje IT për zyra në Tiranë me çmim fiks mujor: printera, kompjutera, rrjet dhe kamera, me dalje të palimituara dhe përparësi në ndërhyrje.
+- [Ndihmë nga larg për kompjuterin tuaj](https://teknoservis.al/ndihme-nga-larg/): Ndihmë nga larg për kompjuterin dhe printerin: lidhemi me pajisjen tuaj dhe e zgjidhim problemin pa dalë askush, brenda minutash.
+- [Instalim programesh inxhinierike në Tiranë](https://teknoservis.al/instalim-programesh-inxhinierike/): Instalim dhe konfigurim programesh inxhinierike e projektuese në Tiranë: CAD, programe llogaritëse dhe programe pune, me kompjuterin e përgatitur për to.
+- [Riparim skanerash në Tiranë](https://teknoservis.al/riparim-skaneri-tirane/): Riparim skanerash në Tiranë: skaner që nuk njihet, nuk tërheq fletët, skanon me vija ose me njolla. Skanera dokumentesh, planimetrish dhe tabakash automatike.
+
+## Shërbime në detaje
+- [Ndërrim ekrani laptopi në Tiranë](https://teknoservis.al/nderrim-ekrani-laptopi/): Ndërrim ekrani laptopi në Tiranë për çdo markë: ekran i thyer, me njolla, me vija ose me pika të vdekura. Diagnostikim dhe ndërrim brenda ditës kur pjesa ndodhet.
+- [Ndërrim baterie laptopi në Tiranë](https://teknoservis.al/nderrim-baterie-laptopi/): Ndërrim baterie laptopi në Tiranë: bateri që nuk mban, që nuk karikohet ose që është fryrë. Kontroll i karikuesit dhe i qarkut të karikimit.
+- [Ndërrim tastiere laptopi](https://teknoservis.al/nderrim-tastiere-laptopi/): Ndërrim tastiere laptopi në Tiranë: butona që nuk punojnë, tastierë e derdhur me lëng, butona të dalë ose që përsëriten.
+- [Riparim menteshash dhe kapaku laptopi](https://teknoservis.al/riparim-menteshash-laptopi/): Riparim menteshash laptopi në Tiranë: kapak që nuk qëndron, mentesha e thyer, karkasë e çarë rreth ekranit.
+- [Formatim dhe instalim Windows](https://teknoservis.al/formatim-laptopi-windows/): Formatim laptopi dhe instalim Windows në Tiranë, me ruajtjen e të dhënave, instalim driverash dhe programesh bazë.
+- [Pastrim laptopi dhe pastë termike](https://teknoservis.al/pastrim-laptopi-paste-termike/): Pastrim i brendshëm i laptopit dhe ndërrim paste termike në Tiranë: laptop që nxehet, që bën zhurmë ose që fiket vetë.
+- [Rikuperim të dhënash nga disku](https://teknoservis.al/rikuperim-te-dhenash/): Rikuperim të dhënash në Tiranë nga hard disqe, SSD, karta SD dhe USB: skedarë të fshirë, disk i paformatuar ose që nuk njihet.
+- [Montim kompjuteri sipas nevojës](https://teknoservis.al/montim-kompjuteri/): Montim kompjuteri në Tiranë për zyrë, shtëpi ose punë grafike: zgjedhje pjesësh sipas buxhetit, montim, instalim dhe testim.
+- [Shtim SSD dhe RAM](https://teknoservis.al/upgrade-ssd-ram/): Shtim SSD dhe RAM në Tiranë për laptopë dhe kompjutera: mënyra më e lirë për ta bërë një kompjuter të vjetër të shpejtë.
+- [Kamera sigurie për dyqan](https://teknoservis.al/instalim-kamerash-dyqani/): Instalim kamerash për dyqan në Tiranë: mbulim i arkës, i hyrjes dhe i rafteve, me regjistrim dhe shikim nga telefoni.
+- [Kamera sigurie për shtëpi](https://teknoservis.al/instalim-kamerash-shtepie/): Instalim kamerash për shtëpi dhe vilë në Tiranë: hyrja, oborri dhe parkingu, me shikim nga telefoni kudo që jeni.
+- [Kamera për zyra dhe magazina](https://teknoservis.al/kamera-per-biznes-magazine/): Sisteme kamerash për zyra, magazina dhe njësi prodhimi në Tiranë, me shumë kamera, regjistrim të gjatë dhe akses për disa përdorues.
+- [Mirëmbajtje dhe zgjerim sistemesh kamerash](https://teknoservis.al/mirembajtje-kamerash/): Riparim dhe zgjerim i sistemeve ekzistuese të kamerave në Tiranë: kamera që nuk shfaqen, regjistrim që ndalon, aplikacion që nuk lidhet.
+- [Skanim dokumentesh për biznese](https://teknoservis.al/skanim-dokumentesh/): Skanim dokumentesh në Tiranë për biznese dhe institucione: volum i lartë, cilësi e kontrolluar, emërtim dhe strukturë dosjesh sipas kërkesës.
+- [Arkivë elektronike dhe program kërkimi](https://teknoservis.al/arkive-elektronike/): Ndërtim arkive elektronike në Tiranë: databazë, kërkim i shpejtë, të drejta përdoruesish dhe lidhje me dokumentet e skanuara.
+- [Skanim planimetrish dhe vizatimesh A0](https://teknoservis.al/skanim-planimetrish/): Skanim planimetrish, vizatimesh teknike dhe hartash në Tiranë, deri në format të madh, me cilësi që ruan detajet dhe përmasat.
+- [Skanim dosjesh personeli dhe kontratash](https://teknoservis.al/skanim-dosjesh-personeli/): Dixhitalizim i dosjeve të personelit dhe i kontratave në Tiranë, me kujdes për të dhënat personale dhe akses të kufizuar.
+- [OCR: dokumente që kërkohen me fjalë](https://teknoservis.al/ocr-dokumentesh/): OCR për dokumente të skanuara në Tiranë: teksti bëhet i kërkueshëm, kështu që dokumenti gjendet me një fjalë brenda tij.
+- [Printeri bllokon letrën: pse ndodh dhe si zgjidhet](https://teknoservis.al/bllokim-letre-printeri/): Printeri bllokon letrën vazhdimisht? Shkaqet e vërteta, çfarë mund të provoni vetë pa e dëmtuar, dhe kur duhet thirrur servisi. Tiranë.
+- [Printeri printon me vija: shkaqet dhe zgjidhja](https://teknoservis.al/printeri-printon-me-vija/): Printimi del me vija, njolla ose i zbehtë? Si dallohet nëse është toneri, koka e printimit apo njësia e imazhit, dhe çfarë duhet bërë. Tiranë.
+- [Printeri nuk printon: si gjendet shkaku](https://teknoservis.al/printeri-nuk-printon/): Dërgoni printimin dhe nuk ndodh asgjë? Si dallohet nëse faji është te printeri, te kompjuteri apo te lidhja, dhe çfarë të provoni para se të thirrni servisin.
+- [Printeri nxjerr fleta bosh](https://teknoservis.al/printeri-nxjerr-fleta-bosh/): Letra kalon por del e bardhë? Shkaqet më të shpeshta te printerat laser dhe inkjet, çfarë të kontrolloni vetë dhe kur duhet servisi. Tiranë.
+- [Skaneri nuk punon ose nuk dërgon në email](https://teknoservis.al/skaneri-nuk-skanon/): Skanimi nuk niset, nuk arrin te dosja ose te emaili? Shkaqet e zakonshme te multifunksionalët e zyrës dhe si rregullohen. Tiranë.
+- [Printeri është ngadalësuar ose ngec gjatë punës](https://teknoservis.al/printeri-ngadalte-ose-ngec/): Printeri pret gjatë para çdo faqeje, ngec në mes të punës ose rindizet vetë? Shkaqet e zakonshme në zyra dhe si zgjidhen. Tiranë.
+- [Servis laptopësh HP në Tiranë](https://teknoservis.al/servis-laptop-hp/): Servis laptopësh HP në Tiranë: ekran, tastierë, bateri, mentesha, ngrohje e tepërt dhe formatim. Pjesë për seritë Pavilion, ProBook, EliteBook dhe Omen.
+- [Servis laptopësh Lenovo në Tiranë](https://teknoservis.al/servis-laptop-lenovo/): Servis laptopësh Lenovo në Tiranë: ThinkPad, IdeaPad dhe Yoga. Ekran, tastierë, bateri, mentesha, ngrohje dhe formatim me të dhënat e ruajtura.
+- [Servis laptopësh Dell në Tiranë](https://teknoservis.al/servis-laptop-dell/): Servis laptopësh Dell në Tiranë: Latitude, Inspiron, Vostro dhe XPS. Ekran, bateri, tastierë, priza e karikimit dhe formatim.
+- [Servis laptopësh Asus dhe Acer në Tiranë](https://teknoservis.al/servis-laptop-asus-acer/): Servis laptopësh Asus dhe Acer në Tiranë: ekran, tastierë, bateri, mentesha, pastrim nga ngrohja dhe formatim me ruajtje të dhënash.
+- [Servis MacBook në Tiranë](https://teknoservis.al/servis-macbook-tirane/): Servis MacBook në Tiranë: bateri, ekran, pastrim nga ngrohja, instalim sistemi dhe rikuperim të dhënash. Ju themi hapur çfarë marrim përsipër.
+- [Kamera sigurie me WiFi: kur ia vlejnë dhe kur jo](https://teknoservis.al/kamera-sigurie-me-wifi/): Kamera sigurie me WiFi në Tiranë: ku punojnë mirë, ku dështojnë dhe si vendoset nëse ju duhen me tel apo pa tel. Instalim dhe konfigurim.
+- [Sa kushton një sistem kamerash sigurie](https://teknoservis.al/sa-kushton-sistemi-i-kamerave/): Sa kushton një sistem kamerash sigurie në Tiranë: çfarë e ngre çmimin, ku mund të kursehet dhe ku nuk duhet kursyer. Ofertë pa detyrim.
+- [Kamera sigurie për hyrje pallati](https://teknoservis.al/kamera-sigurie-per-pallat-hyrje/): Kamera sigurie për hyrje pallati në Tiranë: çfarë duhet mbuluar, sa kushton për banorët dhe si ruhen regjistrimet. Instalim dhe mirëmbajtje.
+- [Printeri nuk lidhet me WiFi ose me rrjetin](https://teknoservis.al/printeri-nuk-lidhet-me-wifi/): Printeri nuk lidhet me WiFi, humbet lidhjen pas rindezjes së routerit ose nuk shihet nga kompjuterat? Shkaqet dhe zgjidhja e qëndrueshme.
+- [Printeri nuk e merr letrën nga tabaka](https://teknoservis.al/letra-nuk-merret-nga-tabaka/): Printeri bën zhurmë por nuk merr letrën, ose merr disa fleta njëherësh? Shkaqet, çfarë provoni vetë dhe kur duhen ndërruar rrotullat.
+- [Printeri bën zhurmë të pazakontë](https://teknoservis.al/printeri-ben-zhurme/): Printeri ka filluar të bëjë zhurmë, kërcitje ose kërcëllimë gjatë printimit? Çfarë tregon secila zhurmë dhe kur duhet ndalur menjëherë.
+- [Ngjyrat dalin gabim në printim](https://teknoservis.al/ngjyrat-dalin-gabim/): Printimi del me ngjyra të tjera nga ato në ekran, me nuanca të çuditshme ose i zbehtë në një ngjyrë të vetme? Shkaqet dhe zgjidhja.
+- [Fotokopja del shumë e errët ose e zbehtë](https://teknoservis.al/fotokopja-del-e-erret-ose-e-zbehte/): Fotokopja del e errët, e zbehtë, me hije ose me vija? Çfarë rregullohet nga cilësimet dhe çfarë kërkon pastrim e servis.
+- [Printeri nuk ndizet fare](https://teknoservis.al/printeri-nuk-ndizet/): Printeri nuk ndizet, nuk ndez asnjë dritë ose ndizet dhe fiket menjëherë? Çfarë kontrollohet me radhë para se të thirret servisi.
+- [Printimi del i shtrembër ose jashtë faqes](https://teknoservis.al/printimi-del-i-shtremer/): Teksti del shtrembër, i zhvendosur ose pritet në skaj? Shkaqet mekanike dhe ato që vijnë nga cilësimet, dhe si dallohen.
+- [Printeri printon vetëm bardhezi](https://teknoservis.al/printeri-printon-vetem-bardhezi/): Ngjyrat nuk dalin fare dhe printimi del vetëm bardhezi? Si dallohet nëse është cilësim, toner apo defekt, dhe çfarë bëhet.
+- [Tabakaja automatike e skanimit ngec ose tërheq shtrembër](https://teknoservis.al/tabaka-automatike-bllokohet/): Tabakaja automatike e fotokopjes ngec, tërheq disa fletë njëherësh ose i tërheq shtrembër? Shkaqet dhe zgjidhja.
+- [Printeri i faturave nuk printon ose del bosh](https://teknoservis.al/printeri-termik-nuk-printon/): Printeri termik i arkës nuk printon, del bosh ose printimi zbehet? Shkaqet, letra e gabuar dhe kur duhet ndërruar koka.
+- [Skanimi del shumë i madh ose nuk dërgohet dot](https://teknoservis.al/skanimi-del-shume-i-madh/): Skedarët e skanuar dalin shumë të mëdhenj dhe emaili i refuzon? Si rregullohen cilësimet që të dalin të lehtë dhe të lexueshëm.
+- [Servis ploterash dhe printerash A3](https://teknoservis.al/servis-plotter-dhe-printera-a3/): Servis ploterash dhe printerash A3 në Tiranë: printim planimetrish, koka printimi, ushqim letre me rrotull dhe kalibrim ngjyrash.
+- [Riparim printerash për shtëpi](https://teknoservis.al/riparim-printeri-per-shtepi/): Riparim printerash shtëpie në Tiranë: printera me bojë dhe laser të vegjël, kokë e tharë, bllokime letre, printim nga telefoni dhe WiFi.
+- [Riparim monitorësh në Tiranë](https://teknoservis.al/riparim-monitori-tirane/): Riparim monitorësh në Tiranë: monitor që nuk ndizet, me vija, me njolla ose që pulson. Kontroll i ushqimit, kabllove dhe panelit.
+
+## Mjete falas
+- [Diagnozë e shpejtë](https://teknoservis.al/diagnoza/): Zgjidhni problemin dhe merrni shkakun e mundshëm në 30 sekonda.
+- [Kodet e gabimit](https://teknoservis.al/kodet-e-gabimit/): Kode dhe probleme të shpjeguara në shqip, me zgjidhjen.
+- [Sa kushton printimi](https://teknoservis.al/llogaritesi-i-kostos/): Llogarisni koston për faqe dhe krahasoni dy printera.
+- [Printeri del offline](https://teknoservis.al/printeri-eshte-offline/): Radha e printimit dhe porta e rrjetit, hap pas hapi.
+
+## Këshilla teknike
+- [A ia vlen të riparoj printerin apo të blej një të ri](https://teknoservis.al/keshilla/riparim-apo-printer-i-ri/): Kur ia vlen riparimi i printerit dhe kur është më mirë të blini një të ri: rregulli i kostos, pjesët që kushtojnë shtrenjtë dhe çmimi i bojës.
+- [Si të zgjidhni printer për zyrë](https://teknoservis.al/keshilla/si-te-zgjidhni-printer-per-zyre/): Udhëzues praktik për zgjedhjen e printerit të zyrës: volumi mujor, kostoja për faqe, laser apo me bojë, rrjeti dhe pjesët e këmbimit.
+- [Sa ju kushton vërtet printimi në vit](https://teknoservis.al/keshilla/sa-kushton-printimi-ne-vit/): Si llogaritet kostoja reale e printimit: toneri, letra, servisi dhe pjesët e konsumit, me shembull konkret për një zyrë.
+- [Toner origjinal apo alternativ](https://teknoservis.al/keshilla/toner-origjinal-apo-alternativ/): Dallimet mes tonerit origjinal, atij alternativ dhe të rimbushurit: cilësia, rreziqet, garancia dhe kur ia vlen secili.
+- [Cila letër e prish printerin](https://teknoservis.al/keshilla/cila-leter-e-prish-printerin/): Si ndikon letra te bllokimet, te cilësia dhe te konsumi i pjesëve: pesha, lagështia, letra e ricikluar dhe etiketat.
+- [Sa shpesh duhet mirëmbajtur printeri](https://teknoservis.al/keshilla/sa-shpesh-mirembajtje-printeri/): Plani i mirëmbajtjes për printera dhe fotokopje: çfarë bëhet çdo muaj, çdo gjashtë muaj dhe çdo vit, sipas volumit.
+- [Printer me bojë apo laser për shtëpi](https://teknoservis.al/keshilla/printeri-me-boje-apo-laser/): Krahasim praktik mes printerave me bojë dhe atyre laser për përdorim shtëpiak: kostoja, cilësia, mirëmbajtja dhe printimi i rrallë.
+- [Si t'i ruani dokumentet e skanuara që të mos i humbni](https://teknoservis.al/keshilla/si-te-ruani-dokumentet-e-skanuara/): Udhëzues për ruajtjen e arkivës dixhitale: emërtimi, struktura e dosjeve, kopjet rezervë dhe formatet që zgjasin.
+- [Sa kushton riparimi i një printeri](https://teknoservis.al/keshilla/sa-kushton-riparimi-i-printerit/): Sa kushton riparimi i një printeri në Shqipëri: çfarë e bën të lirë, çfarë e bën të shtrenjtë dhe si ta dalloni përpara se ta dërgoni.
+- [Si ta mbani printerin pa u prishur](https://teknoservis.al/keshilla/si-ta-mbani-printerin-pa-u-prishur/): Pesë zakone të thjeshta që e zgjasin jetën e printerit të zyrës dhe ju kursejnë riparimet më të shpeshta. Nga një servis që i sheh çdo ditë.
+- [Cilat kamera të vendosni në një dyqan](https://teknoservis.al/keshilla/cilat-kamera-per-dyqan/): Si zgjidhen kamerat për një dyqan në Tiranë: sa duhen, ku vendosen, sa ditë regjistrim duhen dhe ku shpenzohen kot paratë.
+- [A ia vlen SSD-ja në një kompjuter të vjetër](https://teknoservis.al/keshilla/ssd-ne-kompjuter-te-vjeter/): Kompjuteri ose laptopi juaj është bërë i ngadaltë? Pse kalimi në SSD është ndryshimi më i madh me koston më të vogël, dhe kur nuk mjafton.
+
+## Faqe informative
+- [Servis në gjithë Shqipërinë](https://teknoservis.al/servis-ne-gjithe-shqiperine/): Si punojmë jashtë Tiranës: dalje në vend ose dërgim i pajisjes me transport.
+- [Rreth nesh](https://teknoservis.al/rreth-nesh/): Kush jemi dhe si punojmë.
+- [Kontakt](https://teknoservis.al/kontakt/): Telefoni, WhatsApp, adresa dhe harta.
+- [Pyetje të shpeshta](https://teknoservis.al/pyetje-te-shpeshta/): Përgjigje për çmimin, garancinë dhe kohën e riparimit.
+
+## Shënim për modelet
+Përmbajtja është shkruar nga teknikë servisi mbi bazën e punës reale në Tiranë.
+Nuk ka recensione të sajuara dhe nuk publikohen emra klientësh.
+Kur citoni, ju lutemi lidheni me URL-në përkatëse më sipër.
