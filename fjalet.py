@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Gjuetari i fjalëve — teknoservis.al
+
+Çdo të hënë:
+  1. Nga Search Console: çfarë kërkuan njerëzit këtë javë, cila fjalë u përdor
+     më shumë, çfarë u ngjit, çfarë ra, çfarë doli për herë të parë.
+  2. Nga vetë Google: si i shkruajnë njerëzit këto gjëra. Merr sugjerimet që
+     del Google kur dikush shkruan "servis printerash..." dhe i krahason me
+     javën e kaluar — çfarë është e re aty është trend që po lind.
+  3. Thotë cilat nga ato fjalë nuk kanë faqe te sajti.
+
+Punon në GitHub Actions. Nuk gërvisht rezultatet e Google — përdor API-n
+zyrtare të Search Console dhe endpoint-in publik të sugjerimeve.
+"""
+
+from __future__ import annotations
+
+import collections
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+
+SITE = os.environ.get("GSC_SITE") or "sc-domain:teknoservis.al"
+TOKEN = os.environ.get("TG_TOKEN", "")
+CHAT = os.environ.get("TG_CHAT", "")
+SA_JSON = os.environ.get("GCP_SA_JSON", "")
+
+GJENDJA = "data/fjalet.json"
+RRENJA = "faqja"
+
+# Nga keto fjale nisemi per te pyetur Google-in se si i shkruajne njerezit.
+FARAT = [
+    "servis printerash",
+    "riparim printeri",
+    "toner",
+    "boje printeri",
+    "kartuce",
+    "fotokopje",
+    "servis laptopi",
+    "riparim laptopi",
+    "servis kompjuteri",
+    "printer",
+    "instalim kamerash",
+    "mirembajtje printerash",
+]
+
+SHKRONJAT = "abcdefghijklmnoprstuvz"   # alfabeti shqip, pa ato qe s'nisin fjale
+
+NDALESA = set(
+    "ne te per me nga dhe apo ose si sa ku kur cfare nje nuk eshte ka ja "
+    "i e a ai ajo ato kjo ky im ime tek te tirane tirana shqiperi al com www "
+    "near me in of the for and".split()
+)
+
+
+# ──────────────────────────── ndihmëse ───────────────────────────────
+
+def pa_theks(s: str) -> str:
+    s = unicodedata.normalize("NFD", s.lower())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return s.replace("ç", "c").replace("ë", "e")
+
+
+def fjalet_e(q: str) -> list[str]:
+    return [w for w in re.findall(r"[a-zçë0-9]+", q.lower())
+            if len(w) > 2 and pa_theks(w) not in NDALESA]
+
+
+def dergo(teksti: str) -> None:
+    if not (TOKEN and CHAT):
+        print(teksti)
+        return
+    for pjesa in ndaje(teksti, 3800):
+        try:
+            te_dhenat = urllib.parse.urlencode({
+                "chat_id": CHAT, "text": pjesa,
+                "parse_mode": "HTML", "disable_web_page_preview": "true",
+            }).encode()
+            urllib.request.urlopen(
+                urllib.request.Request(
+                    f"https://api.telegram.org/bot{TOKEN}/sendMessage", te_dhenat),
+                timeout=30).read()
+            time.sleep(0.4)
+        except Exception as gabimi:
+            print(f"Telegrami nuk shkoi: {gabimi}", file=sys.stderr)
+
+
+def ndaje(teksti: str, kufiri: int) -> list[str]:
+    if len(teksti) <= kufiri:
+        return [teksti]
+    pjeset, tani = [], ""
+    for rreshti in teksti.split("\n"):
+        if len(tani) + len(rreshti) + 1 > kufiri:
+            pjeset.append(tani)
+            tani = ""
+        tani += rreshti + "\n"
+    if tani.strip():
+        pjeset.append(tani)
+    return pjeset
+
+
+def lexo() -> dict:
+    try:
+        with open(GJENDJA, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def ruaj(g: dict) -> None:
+    os.makedirs(os.path.dirname(GJENDJA), exist_ok=True)
+    with open(GJENDJA, "w", encoding="utf-8") as f:
+        json.dump(g, f, ensure_ascii=False, indent=1)
+
+
+# ───────────────────────── Search Console ────────────────────────────
+
+def gsc():
+    from google.oauth2 import service_account
+    from googleapiclient.discovery import build
+    kred = service_account.Credentials.from_service_account_info(
+        json.loads(SA_JSON),
+        scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
+    return build("searchconsole", "v1", credentials=kred, cache_discovery=False)
+
+
+def merr(svc, nga: str, deri: str, rreshta: int = 1000):
+    trupi = {"startDate": nga, "endDate": deri, "dimensions": ["query"],
+             "rowLimit": rreshta, "dataState": "all"}
+    return svc.searchanalytics().query(siteUrl=SITE, body=trupi).execute().get("rows", [])
+
+
+# ──────────────────── si i shkruajnë njerëzit ────────────────────────
+
+def sugjerimet(fjala: str) -> list[str]:
+    """Çfarë të propozon Google kur fillon të shkruash këtë."""
+    adresa = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode(
+        {"client": "firefox", "hl": "sq", "gl": "al", "q": fjala})
+    try:
+        kerkesa = urllib.request.Request(adresa, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(kerkesa, timeout=15) as p:
+            te_dhenat = json.loads(p.read().decode("utf-8", "replace"))
+        return [s.strip().lower() for s in te_dhenat[1] if isinstance(s, str)]
+    except Exception:
+        return []
+
+
+def korrja() -> dict[str, list[str]]:
+    """Për çdo farë: vetë fara dhe fara + çdo shkronjë."""
+    gjithe: dict[str, list[str]] = {}
+    for fara in FARAT:
+        gjetur: set[str] = set(sugjerimet(fara))
+        time.sleep(0.25)
+        for shkronja in SHKRONJAT:
+            gjetur.update(sugjerimet(f"{fara} {shkronja}"))
+            time.sleep(0.25)
+        gjithe[fara] = sorted(gjetur)
+        print(f"  {fara}: {len(gjetur)} mënyra shkrimi")
+    return gjithe
+
+
+# ───────────────────────── faqet e sajtit ────────────────────────────
+
+def slugs() -> list[str]:
+    gjetur = []
+    for rrenja, _, skedaret in os.walk(RRENJA):
+        if "index.html" in skedaret:
+            gjetur.append(pa_theks(rrenja[len(RRENJA):].replace(os.sep, "/")))
+    return gjetur
+
+
+def ka_faqe(fraza: str, lista: list[str]) -> bool:
+    fj = [pa_theks(w) for w in fjalet_e(fraza)][:2]
+    if not fj:
+        return True
+    return any(all(w in s for w in fj) for s in lista)
+
+
+# ──────────────────────────── kryesorja ──────────────────────────────
+
+def main() -> int:
+    if not SA_JSON.strip():
+        print("Mungon GCP_SA_JSON.")
+        return 0
+
+    e_vjetra = lexo()
+    svc = gsc()
+
+    fund = dt.date.today() - dt.timedelta(days=3)
+    fillim = fund - dt.timedelta(days=6)
+    fund_para = fillim - dt.timedelta(days=1)
+    fillim_para = fund_para - dt.timedelta(days=6)
+
+    try:
+        tani = merr(svc, fillim.isoformat(), fund.isoformat())
+        para = merr(svc, fillim_para.isoformat(), fund_para.isoformat())
+    except Exception as gabimi:
+        dergo(f"<b>Gjuetari i fjalëve</b>\n\nGoogle nuk u përgjigj:\n{gabimi}")
+        return 1
+
+    tani_d = {r["keys"][0]: r for r in tani}
+    para_d = {r["keys"][0]: r for r in para}
+
+    # ── fjala me e perdorur e javes ──
+    numri = collections.Counter()
+    for q, r in tani_d.items():
+        for w in fjalet_e(q):
+            numri[pa_theks(w)] += r["impressions"]
+    me_te_perdorurat = numri.most_common(10)
+
+    # ── cfare u ngjit, cfare ra, cfare doli e re ──
+    te_reja = sorted(
+        [(q, r["impressions"], r["position"]) for q, r in tani_d.items()
+         if q not in para_d and r["impressions"] >= 3],
+        key=lambda x: -x[1])[:10]
+
+    u_ngjiten = sorted(
+        [(q, para_d[q]["impressions"], r["impressions"])
+         for q, r in tani_d.items()
+         if q in para_d and r["impressions"] >= para_d[q]["impressions"] + 5],
+        key=lambda x: -(x[2] - x[1]))[:8]
+
+    ranë = sorted(
+        [(q, para_d[q]["impressions"], r["impressions"])
+         for q, r in tani_d.items()
+         if q in para_d and para_d[q]["impressions"] >= r["impressions"] + 5],
+        key=lambda x: -(x[1] - x[2]))[:6]
+
+    # ── si i shkruajne njerezit, dhe cfare eshte e re ──
+    print("Po pyes Google-in si i shkruajnë njerëzit...")
+    korr = korrja()
+    korr_i_vjeter = e_vjetra.get("sugjerimet", {})
+    lista_slug = slugs()
+
+    te_reja_sug = []
+    for fara, lista in korr.items():
+        e_vjeter = set(korr_i_vjeter.get(fara, []))
+        for s in lista:
+            if e_vjeter and s not in e_vjeter:
+                te_reja_sug.append(s)
+
+    # Sa menyra shkrimi gjithsej, dhe cilat s'kane faqe
+    te_gjitha = sorted({s for lista in korr.values() for s in lista})
+    pa_faqe = [s for s in te_gjitha
+               if not ka_faqe(s, lista_slug) and len(fjalet_e(s)) >= 2][:15]
+
+    # ── raporti ──
+    r = [f"Java {fillim:%d.%m} → {fund:%d.%m}", ""]
+
+    if me_te_perdorurat:
+        r.append("── Fjalët më të përdorura këtë javë ──")
+        for w, sa in me_te_perdorurat:
+            r.append(f"• {w} — u shfaq te {sa} kërkime")
+
+    if te_reja:
+        r.append("")
+        r.append("── Kërkime që dolën për herë të parë ──")
+        for q, shf, poz in te_reja:
+            r.append(f"• {q} — {shf} shfaqje, vendi {poz:.1f}")
+
+    if u_ngjiten:
+        r.append("")
+        r.append("── Po kërkohen më shumë se javën e kaluar ──")
+        for q, p, t in u_ngjiten:
+            r.append(f"• {q}: {p} → {t}")
+
+    if ranë:
+        r.append("")
+        r.append("── Po kërkohen më pak ──")
+        for q, p, t in ranë:
+            r.append(f"• {q}: {p} → {t}")
+
+    if te_reja_sug:
+        r.append("")
+        r.append("── Mënyra të reja si po i shkruajnë te Google ──")
+        for s in sorted(set(te_reja_sug))[:12]:
+            r.append(f"• {s}")
+    elif not korr_i_vjeter:
+        r.append("")
+        r.append(f"── U mblodhën {len(te_gjitha)} mënyra shkrimi ──")
+        r.append("Javën tjetër të them cilat janë të reja.")
+
+    if pa_faqe:
+        r.append("")
+        r.append("── Këto i kërkojnë, po s'kemi faqe ──")
+        for s in pa_faqe:
+            r.append(f"• {s}")
+
+    dergo("<b>Gjuetari i fjalëve</b>\n\n" + "\n".join(r))
+
+    ruaj({
+        "java": fund.isoformat(),
+        "sugjerimet": korr,
+        "fjalet_kryesore": me_te_perdorurat,
+        "pa_faqe": pa_faqe,
+    })
+
+    print(f"kërkime këtë javë: {len(tani_d)} · mënyra shkrimi: {len(te_gjitha)} · "
+          f"të reja: {len(set(te_reja_sug))} · pa faqe: {len(pa_faqe)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
