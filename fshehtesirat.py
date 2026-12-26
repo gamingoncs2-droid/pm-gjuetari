@@ -18,6 +18,7 @@ HARTA = {
     "PROFILI_JSON": "profili.json",
     "COSTS_JSON": os.path.join("config", "config_costs.json"),
     "COSTS_LEDGER": os.path.join("config", "costs_ledger.csv"),
+    "THRESHOLDS_JSON": os.path.join("config", "thresholds.json"),
 }
 
 RRENJA = os.path.dirname(os.path.abspath(__file__))

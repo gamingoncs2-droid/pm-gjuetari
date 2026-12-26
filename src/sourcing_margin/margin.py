@@ -95,7 +95,7 @@ def nis_ledger(rruga: str) -> None:
         w = csv.writer(f, delimiter=";")
         w.writerow(LEDGER_KOKA)
         w.writerow(["REF-00000-00-00-2026", "shembull: Toner Xerox 3020", "106R02773", "50",
-                    "import_kine", "5.00", "usd", "Ninestar", "2026-12-20", "VERIFIED",
+                    "import_kine", "0.00", "usd", "FURNITORI", "2026-01-01", "VERIFIED",
                     "fshije kete rresht pasi te fusesh te tuat"])
 
 

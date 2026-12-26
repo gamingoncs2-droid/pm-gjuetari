@@ -18,3 +18,7 @@ profili.json
 config/config_costs.json
 config/costs_ledger.csv
 LISTA-FURNITORIT.*
+
+# RFQ-te mbajne furnitoret dhe kuotat tona — jo ne depo publike.
+data/rfq/
+config/thresholds.json

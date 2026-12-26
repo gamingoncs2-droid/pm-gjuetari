@@ -1,0 +1,82 @@
+name: Inventari i Cloudflare (D1 + Workers)
+on:
+  workflow_dispatch: {}
+
+# Vetem lexim: liston bazat D1, Worker-at dhe lidhjet e tyre, shkarkon
+# kodin e Worker-ave qe perdorin D1 dhe nxjerr te dhenat e secilit D1 ne SQL.
+# Asgje nuk fshihet dhe asgje nuk ndryshohet ne Cloudflare.
+jobs:
+  inventari:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Nxirr inventarin
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          mkdir -p dalja/kodi dalja/te_dhenat
+          api() { curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/$1"; }
+
+          api "d1/database?per_page=100" > dalja/d1.json
+          api "workers/scripts" > dalja/workers.json
+
+          python3 - <<'PY'
+          import json, io, os
+          d1 = json.load(io.open('dalja/d1.json'))
+          wk = json.load(io.open('dalja/workers.json'))
+          rreshta = ['# Inventari', '', '## Bazat D1', '']
+          baza = d1.get('result') or []
+          for b in baza:
+              mb = (b.get('file_size') or 0) / 1048576
+              rreshta.append(f"- {b['name']}  —  {mb:.1f} MB  —  {b['uuid']}")
+          rreshta += ['', f'Gjithsej: {len(baza)} baza', '', '## Worker-at', '']
+          for w in (wk.get('result') or []):
+              rreshta.append(f"- {w['id']}  (ndryshuar {str(w.get('modified_on'))[:10]})")
+          io.open('dalja/inventari.md','w').write('\n'.join(rreshta)+'\n')
+          io.open('dalja/emrat.txt','w').write('\n'.join(w['id'] for w in (wk.get('result') or []))+'\n')
+          io.open('dalja/bazat.txt','w').write('\n'.join(b['name'] for b in baza)+'\n')
+          print('\n'.join(rreshta))
+          PY
+
+      - name: Shkarko kodin dhe lidhjet e Worker-ave
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          baza="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/scripts"
+          while read -r w; do
+            [ -z "$w" ] && continue
+            mkdir -p "dalja/kodi/$w"
+            curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+              "$baza/$w/bindings" > "dalja/kodi/$w/lidhjet.json" || true
+            curl -sS -H "Authorization: Bearer $CF_TOKEN" \
+              "$baza/$w/content" -o "dalja/kodi/$w/worker.txt" || true
+            echo "$w -> $(wc -c < "dalja/kodi/$w/worker.txt") bajt"
+          done < dalja/emrat.txt
+          echo "--- lidhjet D1 te gjetura:"
+          grep -l "d1" dalja/kodi/*/lidhjet.json 2>/dev/null || echo "(asnje)"
+
+      - name: Nxirr te dhenat e secilit D1
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          while read -r b; do
+            [ -z "$b" ] && continue
+            echo "=== $b"
+            npx --yes wrangler@latest d1 export "$b" --remote \
+              --output "dalja/te_dhenat/$b.sql" 2>&1 | tail -3 || true
+            ls -l "dalja/te_dhenat/$b.sql" 2>/dev/null || echo "  (nuk u nxor)"
+          done < dalja/bazat.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inventari
+          path: dalja
+          retention-days: 3

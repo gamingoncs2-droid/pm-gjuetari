@@ -31,6 +31,7 @@ jobs:
           PROFILI_JSON: ${{ secrets.PROFILI_JSON }}
           COSTS_JSON: ${{ secrets.COSTS_JSON }}
           COSTS_LEDGER: ${{ secrets.COSTS_LEDGER }}
+          THRESHOLDS_JSON: ${{ secrets.THRESHOLDS_JSON }}
         run: python3 fshehtesirat.py
 
       - name: Analizo dhe raporto
@@ -48,7 +49,7 @@ jobs:
           git config user.name "pm-gjuetari"
           git config user.email "pm-gjuetari@users.noreply.github.com"
           git add data/delta_snapshot.json data/delta_i_sotem.json data/tenderat_e_hapur.csv \
-                  data/inteligjenca_state.json data/rfq 2>/dev/null || true
+                  data/inteligjenca_state.json 2>/dev/null || true
           # costs_ledger.csv rri te Secrets, jo ne depo publike.
           git commit -qm "Inteligjenca $(date +%d.%m.%Y-%H:%M)" || echo "Asgjë e re"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
@@ -60,5 +61,4 @@ jobs:
           path: |
             data/delta_i_sotem.json
             data/tenderat_e_hapur.csv
-            data/rfq
           retention-days: 30

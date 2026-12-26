@@ -34,7 +34,7 @@ KANALE_PER_VERIFIKIM: dict[str, tuple[str, ...]] = {
         "Katun Europe, Static Control Europe — distributorë pjesësh servisi",
     ),
     "import_kine": (
-        "Ninestar / G&G — FOB Zhuhai (kuota ekzistuese: NT-PX3020C $5.00, NT-FXB7025C $17.70)",
+        "Ninestar / G&G — FOB Zhuhai",
         "Aster Graphics, Hanp, Colortek — alternativa për krahasim çmimi",
     ),
 }
