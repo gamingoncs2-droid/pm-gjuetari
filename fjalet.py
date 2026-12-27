@@ -193,18 +193,43 @@ def e_jona(fraza: str) -> bool:
     return any(w in TONAT for w in fjalet)
 
 
-def korrja() -> dict[str, list[str]]:
-    """Për çdo farë: vetë fara dhe fara + çdo shkronjë."""
-    gjithe: dict[str, list[str]] = {}
+def korrja() -> dict[str, dict[str, int]]:
+    """Për çdo farë: çdo mënyrë shkrimi dhe në ç'vend e nxjerr Google.
+
+    Vendi ka rëndësi: Google i rendit sugjerimet sipas sa kërkohen. Nëse një
+    frazë ngjitet nga vendi 7 në vendin 2, kërkesa për të po rritet. Kjo është
+    e vetmja matje falas që kemi — Trends i bllokon serverat.
+    """
+    gjithe: dict[str, dict[str, int]] = {}
     for fara in FARAT:
-        gjetur: set[str] = set(sugjerimet(fara))
+        vendet: dict[str, int] = {}
+
+        def shto(lista: list[str]) -> None:
+            for vendi, s in enumerate(lista, 1):
+                # mbaj vendin më të mirë ku e kemi parë
+                if s not in vendet or vendi < vendet[s]:
+                    vendet[s] = vendi
+
+        shto(sugjerimet(fara))
         time.sleep(0.25)
         for shkronja in SHKRONJAT:
-            gjetur.update(sugjerimet(f"{fara} {shkronja}"))
+            shto(sugjerimet(f"{fara} {shkronja}"))
             time.sleep(0.25)
-        gjithe[fara] = sorted(gjetur)
-        print(f"  {fara}: {len(gjetur)} mënyra shkrimi")
+        gjithe[fara] = vendet
+        print(f"  {fara}: {len(vendet)} mënyra shkrimi")
     return gjithe
+
+
+def vendet_e_vjetra(ruajtur) -> dict[str, dict[str, int]]:
+    """Lexon gjendjen e javës së kaluar, edhe kur ishte ruajtur si listë."""
+    dalja: dict[str, dict[str, int]] = {}
+    for fara, vlera in (ruajtur or {}).items():
+        if isinstance(vlera, dict):
+            dalja[fara] = {k: int(v) for k, v in vlera.items()}
+        elif isinstance(vlera, list):
+            # formati i vjetër: e dinim që ishte aty, po jo në ç'vend
+            dalja[fara] = {s: 0 for s in vlera}
+    return dalja
 
 
 # ───────────────────────── faqet e sajtit ────────────────────────────
@@ -277,18 +302,32 @@ def main() -> int:
     # ── si i shkruajne njerezit, dhe cfare eshte e re ──
     print("Po pyes Google-in si i shkruajnë njerëzit...")
     korr = korrja()
-    korr_i_vjeter = e_vjetra.get("sugjerimet", {})
+    korr_i_vjeter = vendet_e_vjetra(e_vjetra.get("sugjerimet", {}))
     lista_slug = slugs()
 
     te_reja_sug = []
-    for fara, lista in korr.items():
-        e_vjeter = set(korr_i_vjeter.get(fara, []))
-        for s in lista:
-            if e_vjeter and s not in e_vjeter:
+    u_ngjit_sug: list[tuple[str, int, int]] = []
+    ra_sug: list[tuple[str, int, int]] = []
+    for fara, vendet in korr.items():
+        e_vjeter = korr_i_vjeter.get(fara, {})
+        for s, vendi in vendet.items():
+            if not e_vjeter:
+                continue
+            if s not in e_vjeter:
                 te_reja_sug.append(s)
+                continue
+            para = e_vjeter[s]
+            if para <= 0:          # formati i vjetër nuk e mbante vendin
+                continue
+            if para - vendi >= 2:
+                u_ngjit_sug.append((s, para, vendi))
+            elif vendi - para >= 3:
+                ra_sug.append((s, para, vendi))
+    u_ngjit_sug.sort(key=lambda x: -(x[1] - x[2]))
+    ra_sug.sort(key=lambda x: -(x[2] - x[1]))
 
     # Sa menyra shkrimi gjithsej, dhe cilat s'kane faqe
-    te_gjitha = sorted({s for lista in korr.values() for s in lista})
+    te_gjitha = sorted({s for vendet in korr.values() for s in vendet})
     pa_faqe = [s for s in te_gjitha
                if not ka_faqe(s, lista_slug) and len(fjalet_e(s)) >= 2][:15]
 
@@ -317,6 +356,18 @@ def main() -> int:
         r.append("── Po kërkohen më pak ──")
         for q, p, t in ranë:
             r.append(f"• {q}: {p} → {t}")
+
+    if u_ngjit_sug:
+        r.append("")
+        r.append("── Po i kërkojnë më shumë (ngjitën te sugjerimet e Google) ──")
+        for s, para, tani_v in u_ngjit_sug[:8]:
+            r.append(f"• {s}: vendi {para} → {tani_v}")
+
+    if ra_sug:
+        r.append("")
+        r.append("── Po i kërkojnë më pak ──")
+        for s, para, tani_v in ra_sug[:5]:
+            r.append(f"• {s}: vendi {para} → {tani_v}")
 
     if te_reja_sug:
         r.append("")
