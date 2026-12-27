@@ -154,6 +154,728 @@
    "pozicioni": 1.0
   }
  ],
+ "sipas_faqes": [
+  {
+   "faqja": "/",
+   "shfaqje": 567,
+   "klikime": 25,
+   "pozicioni": 4.0
+  },
+  {
+   "faqja": "/riparim-laptopesh-tirane/",
+   "shfaqje": 332,
+   "klikime": 19,
+   "pozicioni": 5.9
+  },
+  {
+   "faqja": "/en/laptop-repair-tirana/",
+   "shfaqje": 272,
+   "klikime": 0,
+   "pozicioni": 11.7
+  },
+  {
+   "faqja": "/instalim-kamerash-tirane/",
+   "shfaqje": 256,
+   "klikime": 7,
+   "pozicioni": 6.9
+  },
+  {
+   "faqja": "/servis-kompjuterash-tirane/",
+   "shfaqje": 238,
+   "klikime": 3,
+   "pozicioni": 7.4
+  },
+  {
+   "faqja": "/servis-printerash-tirane/",
+   "shfaqje": 162,
+   "klikime": 13,
+   "pozicioni": 5.8
+  },
+  {
+   "faqja": "/en/",
+   "shfaqje": 151,
+   "klikime": 1,
+   "pozicioni": 15.6
+  },
+  {
+   "faqja": "/servis-fotokopje-tirane/",
+   "shfaqje": 104,
+   "klikime": 3,
+   "pozicioni": 6.1
+  },
+  {
+   "faqja": "/shitje-printerash-tirane/",
+   "shfaqje": 69,
+   "klikime": 10,
+   "pozicioni": 8.1
+  },
+  {
+   "faqja": "/en/security-cameras-tirana/",
+   "shfaqje": 62,
+   "klikime": 1,
+   "pozicioni": 9.6
+  },
+  {
+   "faqja": "/kodet-e-gabimit/laptopi-nuk-ndizet/",
+   "shfaqje": 51,
+   "klikime": 1,
+   "pozicioni": 3.9
+  },
+  {
+   "faqja": "/servis-sharp-konica-tirane/",
+   "shfaqje": 51,
+   "klikime": 0,
+   "pozicioni": 3.3
+  },
+  {
+   "faqja": "/instalim-kamerash-dyqani/",
+   "shfaqje": 50,
+   "klikime": 1,
+   "pozicioni": 8.3
+  },
+  {
+   "faqja": "/en/document-scanning-tirana/",
+   "shfaqje": 48,
+   "klikime": 0,
+   "pozicioni": 10.7
+  },
+  {
+   "faqja": "/printeri-nuk-printon/",
+   "shfaqje": 40,
+   "klikime": 1,
+   "pozicioni": 4.6
+  },
+  {
+   "faqja": "/cmimet/",
+   "shfaqje": 38,
+   "klikime": 1,
+   "pozicioni": 5.6
+  },
+  {
+   "faqja": "/kontakt/",
+   "shfaqje": 37,
+   "klikime": 0,
+   "pozicioni": 9.6
+  },
+  {
+   "faqja": "/en/it-support-tirana/",
+   "shfaqje": 35,
+   "klikime": 0,
+   "pozicioni": 30.1
+  },
+  {
+   "faqja": "/en/copier-service-tirana/",
+   "shfaqje": 33,
+   "klikime": 0,
+   "pozicioni": 10.6
+  },
+  {
+   "faqja": "/servis-ne-gjithe-shqiperine/",
+   "shfaqje": 33,
+   "klikime": 0,
+   "pozicioni": 8.2
+  },
+  {
+   "faqja": "/servis-canon-tirane/",
+   "shfaqje": 32,
+   "klikime": 2,
+   "pozicioni": 4.8
+  },
+  {
+   "faqja": "/servis-toshiba-tirane/",
+   "shfaqje": 27,
+   "klikime": 4,
+   "pozicioni": 4.0
+  },
+  {
+   "faqja": "/kamera-sigurie-me-wifi/",
+   "shfaqje": 27,
+   "klikime": 0,
+   "pozicioni": 32.6
+  },
+  {
+   "faqja": "/nderrim-ekrani-laptopi/",
+   "shfaqje": 27,
+   "klikime": 0,
+   "pozicioni": 9.6
+  },
+  {
+   "faqja": "/llogaritesi-i-kostos/",
+   "shfaqje": 26,
+   "klikime": 0,
+   "pozicioni": 5.3
+  },
+  {
+   "faqja": "/printeri-eshte-offline/",
+   "shfaqje": 25,
+   "klikime": 0,
+   "pozicioni": 5.5
+  },
+  {
+   "faqja": "/servis-ricoh-tirane/",
+   "shfaqje": 24,
+   "klikime": 3,
+   "pozicioni": 5.5
+  },
+  {
+   "faqja": "/riparim-skaneri-tirane/",
+   "shfaqje": 23,
+   "klikime": 0,
+   "pozicioni": 6.7
+  },
+  {
+   "faqja": "/servis-printerash-termike-tirane/",
+   "shfaqje": 22,
+   "klikime": 1,
+   "pozicioni": 8.4
+  },
+  {
+   "faqja": "/kodet-e-gabimit/",
+   "shfaqje": 22,
+   "klikime": 0,
+   "pozicioni": 5.8
+  },
+  {
+   "faqja": "/servis-hp-tirane/",
+   "shfaqje": 21,
+   "klikime": 5,
+   "pozicioni": 5.8
+  },
+  {
+   "faqja": "/riparim-printeri-per-shtepi/",
+   "shfaqje": 20,
+   "klikime": 1,
+   "pozicioni": 13.1
+  },
+  {
+   "faqja": "/nderrim-baterie-laptopi/",
+   "shfaqje": 18,
+   "klikime": 2,
+   "pozicioni": 5.7
+  },
+  {
+   "faqja": "/dixhitalizim-arkivash/",
+   "shfaqje": 18,
+   "klikime": 1,
+   "pozicioni": 5.6
+  },
+  {
+   "faqja": "/servis-brother-tirane/",
+   "shfaqje": 17,
+   "klikime": 0,
+   "pozicioni": 5.1
+  },
+  {
+   "faqja": "/toner-dhe-konsumabel-tirane/",
+   "shfaqje": 16,
+   "klikime": 0,
+   "pozicioni": 14.8
+  },
+  {
+   "faqja": "/servis-laptop-lenovo/",
+   "shfaqje": 14,
+   "klikime": 2,
+   "pozicioni": 4.0
+  },
+  {
+   "faqja": "/instalim-programesh-inxhinierike/",
+   "shfaqje": 14,
+   "klikime": 1,
+   "pozicioni": 5.0
+  },
+  {
+   "faqja": "/bllokim-letre-printeri/",
+   "shfaqje": 14,
+   "klikime": 0,
+   "pozicioni": 3.9
+  },
+  {
+   "faqja": "/pastrim-laptopi-paste-termike/",
+   "shfaqje": 13,
+   "klikime": 3,
+   "pozicioni": 9.4
+  },
+  {
+   "faqja": "/servis-epson-tirane/",
+   "shfaqje": 13,
+   "klikime": 1,
+   "pozicioni": 12.0
+  },
+  {
+   "faqja": "/keshilla/",
+   "shfaqje": 13,
+   "klikime": 0,
+   "pozicioni": 8.8
+  },
+  {
+   "faqja": "/keshilla/si-te-ruani-dokumentet-e-skanuara/",
+   "shfaqje": 13,
+   "klikime": 0,
+   "pozicioni": 6.2
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printeri-nuk-printon-me-ngjyra/",
+   "shfaqje": 13,
+   "klikime": 0,
+   "pozicioni": 3.5
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-lsu-error/",
+   "shfaqje": 13,
+   "klikime": 0,
+   "pozicioni": 16.8
+  },
+  {
+   "faqja": "/keshilla/riparim-apo-printer-i-ri/",
+   "shfaqje": 12,
+   "klikime": 0,
+   "pozicioni": 5.8
+  },
+  {
+   "faqja": "/keshilla/sa-kushton-printimi-ne-vit/",
+   "shfaqje": 12,
+   "klikime": 0,
+   "pozicioni": 5.7
+  },
+  {
+   "faqja": "/kodet-e-gabimit/toneri-bosh-por-ka-toner/",
+   "shfaqje": 12,
+   "klikime": 0,
+   "pozicioni": 5.0
+  },
+  {
+   "faqja": "/servis-laptop-hp/",
+   "shfaqje": 11,
+   "klikime": 1,
+   "pozicioni": 5.3
+  },
+  {
+   "faqja": "/printeri-printon-me-vija/",
+   "shfaqje": 11,
+   "klikime": 0,
+   "pozicioni": 3.2
+  },
+  {
+   "faqja": "/sherbimet/",
+   "shfaqje": 11,
+   "klikime": 0,
+   "pozicioni": 15.1
+  },
+  {
+   "faqja": "/printeri-nuk-lidhet-me-wifi/",
+   "shfaqje": 10,
+   "klikime": 2,
+   "pozicioni": 4.7
+  },
+  {
+   "faqja": "/servis-zebra-etiketash-tirane/",
+   "shfaqje": 10,
+   "klikime": 2,
+   "pozicioni": 7.2
+  },
+  {
+   "faqja": "/servis-laptop-asus-acer/",
+   "shfaqje": 10,
+   "klikime": 1,
+   "pozicioni": 14.0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printeri-ben-zhurme/",
+   "shfaqje": 10,
+   "klikime": 0,
+   "pozicioni": 4.0
+  },
+  {
+   "faqja": "/kamera-sigurie-per-pallat-hyrje/",
+   "shfaqje": 9,
+   "klikime": 1,
+   "pozicioni": 5.6
+  },
+  {
+   "faqja": "/instalim-printerash-konfigurime-tirane/",
+   "shfaqje": 9,
+   "klikime": 0,
+   "pozicioni": 9.8
+  },
+  {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "shfaqje": 9,
+   "klikime": 0,
+   "pozicioni": 11.2
+  },
+  {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "shfaqje": 9,
+   "klikime": 0,
+   "pozicioni": 4.8
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printimi-ngec-ne-pritje/",
+   "shfaqje": 9,
+   "klikime": 0,
+   "pozicioni": 6.0
+  },
+  {
+   "faqja": "/rreth-nesh/",
+   "shfaqje": 8,
+   "klikime": 0,
+   "pozicioni": 18.4
+  },
+  {
+   "faqja": "/servis-xerox-tirane/",
+   "shfaqje": 7,
+   "klikime": 4,
+   "pozicioni": 2.6
+  },
+  {
+   "faqja": "/rikuperim-te-dhenash/",
+   "shfaqje": 7,
+   "klikime": 1,
+   "pozicioni": 7.6
+  },
+  {
+   "faqja": "/diagnoza/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 9.1
+  },
+  {
+   "faqja": "/instalim-kamerash-shtepie/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 21.9
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-98-xx/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 17.4
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kompjuteri-nuk-e-gjen-printerin/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 4.4
+  },
+  {
+   "faqja": "/kodet-e-gabimit/laptopi-mbinxehet/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 4.1
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-head-element-bad/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 20.3
+  },
+  {
+   "faqja": "/servis-samsung-lexmark-tirane/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 8.1
+  },
+  {
+   "faqja": "/servis-plotter-dhe-printera-a3/",
+   "shfaqje": 6,
+   "klikime": 2,
+   "pozicioni": 1.3
+  },
+  {
+   "faqja": "/servis-laptop-dell/",
+   "shfaqje": 6,
+   "klikime": 1,
+   "pozicioni": 4.5
+  },
+  {
+   "faqja": "/en/document-digitisation-albania/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 13.2
+  },
+  {
+   "faqja": "/formatim-laptopi-windows/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 16.0
+  },
+  {
+   "faqja": "/keshilla/si-ta-mbani-printerin-pa-u-prishur/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 4.0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/bateria-nuk-mban/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 4.2
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ekrani-i-zi-laptop/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 6.8
+  },
+  {
+   "faqja": "/kodet-e-gabimit/laptopi-nuk-lidhet-me-wifi/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 4.7
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-faqe-e-zeze/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 8.0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-defragmenting/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 34.0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-head-open/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 19.0
+  },
+  {
+   "faqja": "/ngjyrat-dalin-gabim/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 4.8
+  },
+  {
+   "faqja": "/ocr-dokumentesh/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 6.8
+  },
+  {
+   "faqja": "/servis-macbook-tirane/",
+   "shfaqje": 5,
+   "klikime": 1,
+   "pozicioni": 2.2
+  },
+  {
+   "faqja": "/it/",
+   "shfaqje": 5,
+   "klikime": 0,
+   "pozicioni": 18.6
+  },
+  {
+   "faqja": "/keshilla/cilat-kamera-per-dyqan/",
+   "shfaqje": 5,
+   "klikime": 0,
+   "pozicioni": 16.6
+  },
+  {
+   "faqja": "/keshilla/sa-shpesh-mirembajtje-printeri/",
+   "shfaqje": 5,
+   "klikime": 0,
+   "pozicioni": 5.6
+  },
+  {
+   "faqja": "/keshilla/toner-origjinal-apo-alternativ/",
+   "shfaqje": 5,
+   "klikime": 0,
+   "pozicioni": 4.4
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kostoja-per-faqe/",
+   "shfaqje": 5,
+   "klikime": 0,
+   "pozicioni": 12.0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printeri-nxjerr-faqe-bosh/",
+   "shfaqje": 5,
+   "klikime": 0,
+   "pozicioni": 4.6
+  },
+  {
+   "faqja": "/programim-software/",
+   "shfaqje": 5,
+   "klikime": 0,
+   "pozicioni": 45.8
+  },
+  {
+   "faqja": "/keshilla/sa-kushton-riparimi-i-printerit/",
+   "shfaqje": 4,
+   "klikime": 1,
+   "pozicioni": 5.2
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-supplies-pulson-kuq/",
+   "shfaqje": 4,
+   "klikime": 1,
+   "pozicioni": 9.2
+  },
+  {
+   "faqja": "/nderrim-tastiere-laptopi/",
+   "shfaqje": 4,
+   "klikime": 1,
+   "pozicioni": 2.0
+  },
+  {
+   "faqja": "/dixhitalizim-arkivash-projekte/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 4.5
+  },
+  {
+   "faqja": "/fotokopja-del-e-erret-ose-e-zbehte/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 2.8
+  },
+  {
+   "faqja": "/kamera-per-biznes-magazine/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 10.5
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-replace-drum/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 4.2
+  },
+  {
+   "faqja": "/kodet-e-gabimit/instalim-printeri-termik/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 6.8
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kopjet-dalin-te-erreta/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 5.2
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc543/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 12.2
+  },
+  {
+   "faqja": "/kodet-e-gabimit/skanimi-ne-email-nuk-punon/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 12.0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/toneri-fshihet-me-gisht/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 5.5
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-low-heat/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 54.2
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-b4-010-105/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 19.0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-thermistor-fault/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 16.0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-celesi-erresires/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 10.8
+  },
+  {
+   "faqja": "/printeri-termik-nuk-printon/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 7.5
+  },
+  {
+   "faqja": "/pyetje-te-shpeshta/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 3.8
+  },
+  {
+   "faqja": "/servis-pantum-brenda-tirane/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 8.2
+  },
+  {
+   "faqja": "/upgrade-ssd-ram/",
+   "shfaqje": 4,
+   "klikime": 0,
+   "pozicioni": 7.2
+  },
+  {
+   "faqja": "/keshilla/cila-leter-e-prish-printerin/",
+   "shfaqje": 3,
+   "klikime": 0,
+   "pozicioni": 3.7
+  },
+  {
+   "faqja": "/keshilla/ssd-ne-kompjuter-te-vjeter/",
+   "shfaqje": 3,
+   "klikime": 0,
+   "pozicioni": 4.3
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-unable-to-print-35/",
+   "shfaqje": 3,
+   "klikime": 0,
+   "pozicioni": 14.0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printeri-merr-dy-flete/",
+   "shfaqje": 3,
+   "klikime": 0,
+   "pozicioni": 2.7
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printim-me-sfond-gri/",
+   "shfaqje": 3,
+   "klikime": 0,
+   "pozicioni": 8.7
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-open-fuser/",
+   "shfaqje": 3,
+   "klikime": 0,
+   "pozicioni": 15.0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-b4-091-300/",
+   "shfaqje": 3,
+   "klikime": 0,
+   "pozicioni": 6.3
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-ribbon-out/",
+   "shfaqje": 3,
+   "klikime": 0,
+   "pozicioni": 36.0
+  },
+  {
+   "faqja": "/mirembajtje-kamerash/",
+   "shfaqje": 3,
+   "klikime": 0,
+   "pozicioni": 4.7
+  }
+ ],
  "me_disa_faqe": {
   "fotokopje near me": [
    "/",
