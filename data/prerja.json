@@ -1,5 +1,5 @@
 {
- "perditesuar": "2026-12-27T13:48:03+00:00",
+ "perditesuar": "2026-12-27T18:19:38+00:00",
  "periudha": [
   "2026-09-26",
   "2026-12-24"
@@ -306,7 +306,7 @@
   {
    "faqja": "/kodet-e-gabimit/",
    "shfaqje": 22,
-   "fjale": 3725
+   "fjale": 3727
   },
   {
    "faqja": "/servis-brother-tirane/",
@@ -546,7 +546,7 @@
   {
    "faqja": "/kodet-e-gabimit/ricoh-sc543/",
    "shfaqje": 4,
-   "fjale": 326
+   "fjale": 391
   },
   {
    "faqja": "/kodet-e-gabimit/toneri-fshihet-me-gisht/",
@@ -1329,10 +1329,6 @@
    "fjale": 335
   },
   {
-   "faqja": "/kodet-e-gabimit/ricoh-sc544/",
-   "fjale": 336
-  },
-  {
    "faqja": "/kodet-e-gabimit/zebra-zd-kapercen/",
    "fjale": 336
   },
@@ -1557,6 +1553,10 @@
    "fjale": 405
   },
   {
+   "faqja": "/kodet-e-gabimit/ricoh-sc544/",
+   "fjale": 406
+  },
+  {
    "faqja": "/kodet-e-gabimit/etiketat-dalin-te-zbehta/",
    "fjale": 406
   },
@@ -1631,6 +1631,113 @@
   {
    "faqja": "/toner-brother-kyocera-ricoh-tirane/",
    "fjale": 3417
+  }
+ ],
+ "te_humbura": [
+  {
+   "faqja": "/instalim-printerash-konfigurime-tirane/",
+   "shfaqje": 9,
+   "klikime": 0
+  },
+  {
+   "faqja": "/it/",
+   "shfaqje": 5,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kostoja-per-faqe/",
+   "shfaqje": 5,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/instalim-printeri-termik/",
+   "shfaqje": 4,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-b4-010-105/",
+   "shfaqje": 4,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-b4-091-300/",
+   "shfaqje": 3,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/instalim-printeri-etiketave/",
+   "shfaqje": 2,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kyocera-jetegjatesia/",
+   "shfaqje": 2,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/sharp-l4/",
+   "shfaqje": 2,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-005-121/",
+   "shfaqje": 2,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-016-401/",
+   "shfaqje": 2,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox/",
+   "shfaqje": 2,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother/",
+   "shfaqje": 1,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon/",
+   "shfaqje": 1,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/laptop/",
+   "shfaqje": 1,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/libri-i-adresave/",
+   "shfaqje": 1,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-012-291/",
+   "shfaqje": 1,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-b4-010-398/",
+   "shfaqje": 1,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-b4-062-360/",
+   "shfaqje": 1,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-b4-077-119/",
+   "shfaqje": 1,
+   "klikime": 0
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-b4-091-401/",
+   "shfaqje": 1,
+   "klikime": 0
   }
  ],
  "binjake": [
