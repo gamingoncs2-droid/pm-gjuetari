@@ -39,6 +39,7 @@ TOKEN = os.environ.get("TG_TOKEN", "")
 CHAT = os.environ.get("TG_CHAT", "")
 
 HARTA = "data/harta-e-fjaleve.json"
+FJALET = "data/fjalet.json"      # ç'po ngjitet te sugjerimet e Google
 DALJA = "data/propozimet.json"
 RRENJA = "faqja"
 
@@ -130,6 +131,22 @@ def main() -> int:
         print("S'ka hartë fjalësh — nis mësuesin një herë.")
         return 0
 
+    # Fjalët që po ngjiten te sugjerimet e Google: kërkesa për to po rritet.
+    # Këto duhen para të tjerave — puna aty jep më shumë se puna te një frazë
+    # që po bie. Nëse skedari mungon, thjesht s'kemi këtë shenjë sot.
+    ne_ngjitje = {}
+    try:
+        with open(FJALET, encoding="utf-8") as fh:
+            sug = json.load(fh).get("sugjerimet", {}) or {}
+        for fraza, v in sug.items():
+            if not isinstance(v, dict):
+                continue
+            tani, more = v.get("vendi"), v.get("vendi_i_meparshem")
+            if isinstance(tani, int) and isinstance(more, int) and more - tani >= 2:
+                ne_ngjitje[fraza.lower()] = more - tani
+    except Exception:
+        pass
+
     gjetjet = []
     for fraza, v in harta.items():
         if v.get("burimi") != "google":
@@ -139,16 +156,23 @@ def main() -> int:
             continue
         lloji, cfare = klasifiko(fraza, faqja)
         gjetjet.append({"fraza": fraza, "faqja": faqja, "vendi": vendi,
-                        "shfaqje": shfaqje, "lloji": lloji, "cfare": cfare})
+                        "shfaqje": shfaqje, "lloji": lloji, "cfare": cfare,
+                        "ngjitje": ne_ngjitje.get(fraza.lower(), 0)})
 
     if not gjetjet:
         print("Asnjë frazë te vendet 4–15 me kërkesë të matur.")
         return 0
 
-    gjetjet.sort(key=lambda g: -g["shfaqje"])
+    # Së pari ato që po ngjiten, pastaj sipas sa veta i shohin.
+    gjetjet.sort(key=lambda g: (-g["ngjitje"], -g["shfaqje"]))
     radha = ["MUNGON FJALA", "FAQJA E GABUAR", "FAQJA S'EKZISTON", "E KA FJALËN", "FRAZË ANGLEZE"]
 
+    sa_ngjiten = sum(1 for g in gjetjet if g["ngjitje"])
     r = [f"{len(gjetjet)} fraza ku Google na nxjerr te vendet 4–15.", ""]
+    if sa_ngjiten:
+        r.append(f"↑ {sa_ngjiten} prej tyre po kërkohen më shumë se javën e kaluar.")
+        r.append("Ato dalin të parat: aty puna jep më shumë.")
+        r.append("")
     for lloji in radha:
         te_tilla = [g for g in gjetjet if g["lloji"] == lloji]
         if not te_tilla:
