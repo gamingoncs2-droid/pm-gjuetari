@@ -180,6 +180,16 @@ def main() -> int:
         else:
             te_heshtura.append(rreshti)
 
+    # Adresa qe Google ende i nxjerr po qe s'ekzistojne me: keto vendosin
+    # cilat faqe te hequra ia vlen te kthehen. Pa shfaqje, kthimi s'ka kuptim.
+    te_humbura = []
+    for shtegu, g in nga_google.items():
+        if shtegu in faqet or any(shtegu.startswith(p) for p in PERJASHTO):
+            continue
+        if g.get("shfaqje", 0) > 0:
+            te_humbura.append((shtegu, g["shfaqje"], g.get("klikime", 0)))
+    te_humbura.sort(key=lambda x: -x[1])
+
     te_forta.sort(key=lambda x: -x[2])
     te_gjalla.sort(key=lambda x: -x[1])
     te_heshtura.sort(key=lambda x: x[3])          # më të hollat të parat
@@ -213,6 +223,13 @@ def main() -> int:
         for shtegu, shf, klik, fj in te_heshtura[:15]:
             r.append(f"• {fj} fjalë — {shtegu}")
 
+    if te_humbura:
+        r.append("")
+        r.append(f"── Adresa që s'ekzistojnë më, po Google ende i nxjerr ({len(te_humbura)}) ──")
+        r.append("Vetëm këto ia vlen të kthehen — të tjerat s'i kërkon njeri:")
+        for shtegu, shf, klik in te_humbura[:12]:
+            r.append(f"• {shf} shfaqje, {klik} klikime — {shtegu}")
+
     if dyshet:
         r.append("")
         r.append(f"── Faqe binjake ({len(dyshet)} tema të ndara më dysh) ──")
@@ -244,12 +261,14 @@ def main() -> int:
             "te_forta": [{"faqja": a, "shfaqje": b, "klikime": c, "fjale": d} for a, b, c, d in te_forta],
             "te_gjalla": [{"faqja": a, "shfaqje": b, "fjale": d} for a, b, c, d in te_gjalla],
             "te_heshtura": [{"faqja": a, "fjale": d} for a, b, c, d in te_heshtura],
+            "te_humbura": [{"faqja": a, "shfaqje": b, "klikime": c} for a, b, c in te_humbura],
             "binjake": [{"tema": t, "faqet": l} for t, l in dyshet],
             "familje": [{"tema": t, "faqet": l} for t, l in familjet],
         }, f, ensure_ascii=False, indent=1)
 
     print(f"të forta: {len(te_forta)} · të gjalla: {len(te_gjalla)} · "
-          f"të heshtura: {len(te_heshtura)} · binjake: {len(dyshet)} · familje: {len(familjet)}")
+          f"të heshtura: {len(te_heshtura)} · të humbura: {len(te_humbura)} · "
+          f"binjake: {len(dyshet)} · familje: {len(familjet)}")
     return 0
 
 
