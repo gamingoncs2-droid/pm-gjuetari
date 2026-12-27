@@ -214,12 +214,76 @@ def sugjerimet(fjala: str) -> list[str] | None:
     return None
 
 
+# ─────────────── A është kjo frazë nga tregu ynë? ───────────────
+# Thirrja i thotë Google-it "shqip, Shqipëri", po fara në anglisht
+# ("printer toner") e tërheq indeksin botëror: na kthehet "printer toner
+# geelong" (Australi) dhe "gst rate" (Indi). Prandaj nuk mjafton të pyesim;
+# duhet parë vetë fraza.
+#
+# Rregulli: një frazë angleze e pastër, pa asnjë shenjë shqipe, pa vend
+# shqiptar dhe pa model pajisjeje, nuk është e jona — përveç kur Search
+# Console e ka parë vërtet. Ajo është e dhënë e tregut tonë, jo hamendje,
+# dhe mbi të filtri mëson vetë javë pas jave.
+
+SHENJA_SHQIPE = {
+    "printeri", "printerash", "printera", "printimi", "printim",
+    "toneri", "tonera", "boje", "bojra", "bojë", "kartuce", "kartuca",
+    "fotokopje", "fotokopja", "fotokopjeve", "kopje", "kopja",
+    "skaneri", "skanim", "skanimi", "laptopi", "laptopash",
+    "kompjuteri", "kompjuterash", "kompjutera", "servis", "servisi",
+    "riparim", "riparimi", "riparime", "mirembajtje", "kamerash", "kamera",
+    "letra", "letre", "ngjyra", "ngjyrat", "shqip", "shqiperi", "cmimi",
+    "cmim", "blej", "shitje", "perdorur", "zyra", "zyre", "nuk", "sdo",
+}
+VENDET_TONA = {
+    "tirane", "tirana", "durres", "vlore", "shkoder", "elbasan", "fier",
+    "korce", "berat", "lushnje", "kavaje", "kamez", "sarande", "pogradec",
+    "gjirokaster", "lezhe", "kukes", "peshkopi", "kruje", "shqiperi",
+}
+
+def _model_pajisjeje(fraza: str) -> bool:
+    """p.sh. 'xerox 3025', 'l3210', 'dcp l2540dw' — kerkese per nje model."""
+    return bool(re.search(r"[a-z]{1,4}[- ]?\d{3,4}[a-z]{0,3}\b", fraza.lower()))
+
+def _te_vertetat_nga_console() -> set:
+    """Fraza qe Search Console i ka pare vertet. Keto s'i gjykojme me."""
+    out = set()
+    for shtegu in ("data/afer_majes.json", "data/fjalet_console.json"):
+        try:
+            with open(shtegu, encoding="utf-8") as fh:
+                d = json.load(fh)
+        except Exception:
+            continue
+        for celesi in ("ne_faqen_e_pare_pa_klikime", "ne_prag", "tashme_lart"):
+            for x in d.get(celesi, []) or []:
+                k = (x.get("kerkimi") or "").strip().lower()
+                if k:
+                    out.add(k)
+    return out
+
+_PROVUARA = None
+
+def nga_tregu_yne(fraza: str) -> bool:
+    global _PROVUARA
+    if _PROVUARA is None:
+        _PROVUARA = _te_vertetat_nga_console()
+    f = fraza.lower().strip()
+    if f in _PROVUARA:
+        return True
+    fjalet = [pa_theks(w) for w in re.findall(r"[a-zçë]+", f)]
+    if any(w in SHENJA_SHQIPE or w in VENDET_TONA for w in fjalet):
+        return True
+    return _model_pajisjeje(f)
+
+
 def e_jona(fraza: str) -> bool:
     """A flet kjo frazë për punën tonë?"""
     fjalet = [pa_theks(w) for w in re.findall(r"[a-zçë]+", fraza.lower())]
     if any(w in JO_TONAT or w in JASHTE_TREGUT for w in fjalet):
         return False
-    return any(w in TONAT for w in fjalet)
+    if not any(w in TONAT for w in fjalet):
+        return False
+    return nga_tregu_yne(fraza)
 
 
 def korrja() -> dict[str, dict[str, int]]:
