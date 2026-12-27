@@ -23,14 +23,55 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Krijo tabelën te Turso
+      # Kur një çelës ngjitet te GitHub, shpesh merr me vete një rresht bosh
+      # ose një hapësirë në fund. Ajo hapësirë futet në kokën "Authorization"
+      # të kërkesës, dhe koka HTTP nuk i pranon rreshtat bosh — prandaj
+      # wrangler-i bie me "Headers.set". Nuk është faj i lejeve të token-it.
+      # Këtu i heqim hapësirat dhe matim sa u shkurtua, pa e treguar çelësin.
+      - name: Pastro çelësat nga hapësirat
         env:
-          TURSO_URL: ${{ secrets.TURSO_URL }}
-          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+          RAW_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RAW_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RAW_TURSO_URL: ${{ secrets.TURSO_URL }}
+          RAW_TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
         run: |
-          if [ -z "$TURSO_URL" ]; then echo "Pa TURSO_URL — kalohet."; exit 0; fi
-          curl -sS -X POST "$TURSO_URL/v2/pipeline" \
-            -H "Authorization: Bearer $TURSO_TOKEN" \
+          pastro() { printf '%s' "$1" | tr -d '[:space:]'; }
+          T="$(pastro "$RAW_TOKEN")"
+          A="$(pastro "$RAW_ACCOUNT")"
+          U="$(pastro "$RAW_TURSO_URL")"
+          K="$(pastro "$RAW_TURSO_TOKEN")"
+
+          # Regjistroji si të fshehtë edhe në formën e pastruar, që të mos
+          # dalin kurrë në regjistër nëse ndryshojnë nga origjinali.
+          for v in "$T" "$A" "$U" "$K"; do
+            [ -n "$v" ] && echo "::add-mask::$v"
+          done
+
+          raporto() {
+            emri="$1"; para="$2"; pas="$3"
+            if [ "$para" != "$pas" ]; then
+              echo "  $emri: $para → $pas shenja — kishte hapësira, u hoqën"
+            else
+              echo "  $emri: $para shenja — i pastër"
+            fi
+          }
+          raporto "CLOUDFLARE_API_TOKEN " "${#RAW_TOKEN}"       "${#T}"
+          raporto "CLOUDFLARE_ACCOUNT_ID" "${#RAW_ACCOUNT}"     "${#A}"
+          raporto "TURSO_URL            " "${#RAW_TURSO_URL}"   "${#U}"
+          raporto "TURSO_TOKEN          " "${#RAW_TURSO_TOKEN}" "${#K}"
+
+          {
+            echo "CF_TOKEN=$T"
+            echo "CF_ACCOUNT=$A"
+            echo "TU_URL=$U"
+            echo "TU_TOKEN=$K"
+          } >> "$GITHUB_ENV"
+
+      - name: Krijo tabelën te Turso
+        run: |
+          if [ -z "$TU_URL" ]; then echo "Pa TURSO_URL — kalohet."; exit 0; fi
+          curl -sS -X POST "$TU_URL/v2/pipeline" \
+            -H "Authorization: Bearer $TU_TOKEN" \
             -H "Content-Type: application/json" \
             --data '{"requests":[{"type":"execute","stmt":{"sql":"CREATE TABLE IF NOT EXISTS klikimet (id INTEGER PRIMARY KEY AUTOINCREMENT, ngjarja TEXT NOT NULL, faqja TEXT NOT NULL, vendi TEXT, koha TEXT NOT NULL)"}},{"type":"execute","stmt":{"sql":"CREATE INDEX IF NOT EXISTS idx_klikimet_koha ON klikimet(koha)"}},{"type":"close"}]}' \
             | head -c 300
@@ -39,18 +80,18 @@ jobs:
       - name: Ngarko Worker-in
         if: env.KA_CF == 'po'
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ env.CF_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ env.CF_ACCOUNT }}
         run: npx --yes wrangler@latest deploy
 
       - name: Vendos çelësat te Worker-i
         if: env.KA_CF == 'po'
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ env.CF_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ env.CF_ACCOUNT }}
         run: |
-          printf '%s' "${{ secrets.TURSO_URL }}"   | npx --yes wrangler@latest secret put TURSO_URL
-          printf '%s' "${{ secrets.TURSO_TOKEN }}" | npx --yes wrangler@latest secret put TURSO_TOKEN
+          printf '%s' "$TU_URL"   | npx --yes wrangler@latest secret put TURSO_URL
+          printf '%s' "$TU_TOKEN" | npx --yes wrangler@latest secret put TURSO_TOKEN
 
       - name: Pa çelës
         if: env.KA_CF != 'po'
