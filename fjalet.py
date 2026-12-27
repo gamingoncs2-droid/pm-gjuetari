@@ -171,18 +171,36 @@ def merr(svc, nga: str, deri: str, rreshta: int = 1000):
 
 # ──────────────────── si i shkruajnë njerëzit ────────────────────────
 
-def sugjerimet(fjala: str) -> list[str]:
-    """Çfarë të propozon Google kur fillon të shkruash këtë."""
+_HESHTJE_RRESHT = 0
+
+
+def sugjerimet(fjala: str) -> list[str] | None:
+    """Çfarë të propozon Google kur fillon të shkruash këtë.
+
+    Kthen None kur Google nuk u përgjigj fare (na ndaloi ose ra lidhja).
+    None dhe listë bosh nuk janë e njëjta gjë: bosh do të thotë 'pyeta dhe
+    s'ka asgjë', None do të thotë 'nuk e dimë'. Ngatërrimi i tyre prodhon
+    trende të rreme javën tjetër.
+    """
+    global _HESHTJE_RRESHT
     adresa = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode(
         {"client": "firefox", "hl": "sq", "gl": "al", "q": fjala})
-    try:
-        kerkesa = urllib.request.Request(adresa, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(kerkesa, timeout=15) as p:
-            te_dhenat = json.loads(p.read().decode("utf-8", "replace"))
-        gjetur = [s.strip().lower() for s in te_dhenat[1] if isinstance(s, str)]
-        return [s for s in gjetur if e_jona(s)]
-    except Exception:
-        return []
+    # Nese Google na ka ndaluar fare, mos humb kohe duke provuar perseri:
+    # 276 pyetje x 9 sekonda pritje e kalojne afatin e punes.
+    prova_max = 1 if _HESHTJE_RRESHT >= 12 else 3
+    for prova in range(prova_max):
+        try:
+            kerkesa = urllib.request.Request(adresa, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(kerkesa, timeout=15) as p:
+                te_dhenat = json.loads(p.read().decode("utf-8", "replace"))
+            gjetur = [s.strip().lower() for s in te_dhenat[1] if isinstance(s, str)]
+            _HESHTJE_RRESHT = 0
+            return [s for s in gjetur if e_jona(s)]
+        except Exception:
+            if prova < prova_max - 1:
+                time.sleep(3 * (prova + 1))
+    _HESHTJE_RRESHT += 1
+    return None
 
 
 def e_jona(fraza: str) -> bool:
@@ -204,19 +222,32 @@ def korrja() -> dict[str, dict[str, int]]:
     for fara in FARAT:
         vendet: dict[str, int] = {}
 
-        def shto(lista: list[str]) -> None:
+        pergjigje, heshtje = 0, 0
+
+        def shto(lista: list[str] | None) -> None:
+            nonlocal pergjigje, heshtje
+            if lista is None:
+                heshtje += 1
+                return
+            pergjigje += 1
             for vendi, s in enumerate(lista, 1):
                 # mbaj vendin më të mirë ku e kemi parë
                 if s not in vendet or vendi < vendet[s]:
                     vendet[s] = vendi
 
         shto(sugjerimet(fara))
-        time.sleep(0.25)
+        time.sleep(0.8)
         for shkronja in SHKRONJAT:
             shto(sugjerimet(f"{fara} {shkronja}"))
-            time.sleep(0.25)
-        gjithe[fara] = vendet
-        print(f"  {fara}: {len(vendet)} mënyra shkrimi")
+            time.sleep(0.8)
+
+        # Nese me shume se gjysma e pyetjeve mbeten pa pergjigje, kjo fare
+        # nuk u mat — mos e ruaj, qe te mos duket se frazat u zhduken.
+        if heshtje > pergjigje:
+            print(f"  {fara}: Google s'u përgjigj ({heshtje} nga {heshtje + pergjigje}) — lihet siç ishte")
+        else:
+            gjithe[fara] = vendet
+            print(f"  {fara}: {len(vendet)} mënyra shkrimi")
     return gjithe
 
 
@@ -387,9 +418,14 @@ def main() -> int:
 
     dergo("<b>Gjuetari i fjalëve</b>\n\n" + "\n".join(r))
 
+    # Farat qe s'u maten kete jave mbajne vendet e javes se kaluar, qe baza
+    # te mos humbase dhe javen tjeter te mos duken te gjitha si "te reja".
+    per_ruajtje = dict(korr_i_vjeter)
+    per_ruajtje.update(korr)
+
     ruaj({
         "java": fund.isoformat(),
-        "sugjerimet": korr,
+        "sugjerimet": per_ruajtje,
         "fjalet_kryesore": me_te_perdorurat,
         "pa_faqe": pa_faqe,
     })
