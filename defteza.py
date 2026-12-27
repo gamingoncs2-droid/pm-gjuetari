@@ -68,7 +68,9 @@ def mat_faqen(svc, shtegu: str, nga: str, deri: str) -> dict:
 # ──────────────────────── çfarë ndryshoi ─────────────────────────────
 
 MAX_PER_COMMIT = 20       # mbi kaq faqe, commit-i eshte mekanik, jo ndryshim fjalesh
-MAX_NE_DITE = 12          # sa ndryshime shenojme ne nje dite
+MAX_NE_DITE = 40          # sa ndryshime shenojme ne nje dite
+# 40 sepse nje dite pune e vetme mund te prekë 20-30 faqe; me 12 gjysma
+# e ndryshimeve do mbetej pa u matur dhe s'do e dinim kurre a benin pune.
 
 
 def faqet_e_ndryshuara() -> list[str]:
@@ -86,7 +88,7 @@ def faqet_e_ndryshuara() -> list[str]:
     except Exception:
         return []
 
-    gjetur: set[str] = set()
+    gjetur: dict[str, set[str]] = {}
     for h in hashet:
         try:
             skedaret = subprocess.run(
@@ -104,10 +106,35 @@ def faqet_e_ndryshuara() -> list[str]:
                 continue
             faqet.append(shtegu or "/")
         if 0 < len(faqet) <= MAX_PER_COMMIT:
-            gjetur.update(faqet)
+            for shtegu in faqet:
+                gjetur.setdefault(shtegu, set()).add(cfare_ndryshoi(h, shtegu))
         elif len(faqet) > MAX_PER_COMMIT:
             print(f"  kalohet commit-i mekanik {h[:8]}: {len(faqet)} faqe njëherësh")
-    return sorted(gjetur)[:MAX_NE_DITE]
+    return {k: "+".join(sorted(v)) for k, v in sorted(gjetur.items())[:MAX_NE_DITE]}
+
+
+def cfare_ndryshoi(commit: str, shtegu: str) -> str:
+    """Titull, lidhje apo përmbajtje?
+
+    Pa këtë, pas 21 ditësh dimë vetëm se faqja lëvizi, jo pse. Dhe atëherë
+    s'dimë çfarë të përsërisim.
+    """
+    skedari = f"{RRENJA}{shtegu}index.html"
+    try:
+        diff = subprocess.run(["git", "show", commit, "--", skedari],
+                              capture_output=True, text=True, timeout=60).stdout
+    except Exception:
+        return "?"
+    shtuar = [r for r in diff.splitlines() if r.startswith("+") and not r.startswith("+++")]
+    hequr = [r for r in diff.splitlines() if r.startswith("-") and not r.startswith("---")]
+    teksti = "\n".join(shtuar + hequr)
+    if "<title>" in teksti or 'name="description"' in teksti:
+        return "titulli"
+    nga_shtuar = sum(r.count("<a ") for r in shtuar)
+    nga_hequr = sum(r.count("<a ") for r in hequr)
+    if nga_shtuar != nga_hequr:
+        return "lidhje"
+    return "permbajtje"
 
 
 # ──────────────────────────── Telegram ───────────────────────────────
@@ -156,7 +183,7 @@ def main() -> int:
     # ── 1. shëno ndryshimet e reja ──
     tashme = {h["faqja"] for h in hyrjet if h.get("gjendja") == "pritje"}
     te_reja = []
-    for shtegu in faqet_e_ndryshuara():
+    for shtegu, lloji in faqet_e_ndryshuara().items():
         if shtegu in tashme:
             continue                      # e kemi tashmë në pritje
         deri = sot - dt.timedelta(days=3)
@@ -169,10 +196,11 @@ def main() -> int:
         hyrjet.append({
             "faqja": shtegu,
             "ndryshuar": sot.isoformat(),
+            "lloji": lloji,
             "para": para,
             "gjendja": "pritje",
         })
-        te_reja.append((shtegu, para))
+        te_reja.append((shtegu, para, lloji))
 
     # ── 2. gjyko ato që u mbushën 21 ditë ──
     gjykuar = []
@@ -218,19 +246,29 @@ def main() -> int:
                 nga_t = f"{vp}" if vp is not None else "s'dilte"
                 ne_t = f"{vd}" if vd is not None else "s'del"
                 shf = h["pas"].get("shfaqje", 0) - h["para"].get("shfaqje", 0)
-                r.append(f"• {h['verdikti'].upper()} — {h['faqja']}")
+                r.append(f"• {h['verdikti'].upper()} [{h.get('lloji','?')}] — {h['faqja']}")
                 r.append(f"   vendi {nga_t} → {ne_t} · shfaqje {shf:+d}")
             ngjitur = sum(1 for h in gjykuar if h["verdikti"] in ("u ngjit", "doli për herë të parë"))
             r.append("")
             r.append(f"{ngjitur} nga {len(gjykuar)} ndryshime bënë punë.")
+            sipas: dict[str, list[int]] = {}
+            for h in gjykuar:
+                c = sipas.setdefault(h.get("lloji", "?"), [0, 0])
+                c[1] += 1
+                if h["verdikti"] in ("u ngjit", "doli për herë të parë"):
+                    c[0] += 1
+            if len(sipas) > 1:
+                r.append("Sipas llojit të ndryshimit:")
+                for lloji, (mire, gjithsej) in sorted(sipas.items(), key=lambda x: -x[1][1]):
+                    r.append(f"  {lloji}: {mire} nga {gjithsej}")
 
         if te_reja:
             r.append("")
             r.append("── U shënuan sot, gjykohen pas 21 ditësh ──")
-            for shtegu, para in te_reja:
+            for shtegu, para, lloji in te_reja:
                 v = para.get("vendi")
                 nisja = v if v is not None else "s'del"
-                r.append(f"• {shtegu} — nisemi nga vendi {nisja}")
+                r.append(f"• {shtegu} [{lloji}] — nisemi nga vendi {nisja}")
 
         dergo("<b>Dëftesa e ndryshimeve</b>\n\n" + "\n".join(r))
 
