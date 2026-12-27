@@ -75,6 +75,18 @@ def main() -> int:
     nga = (sot - datetime.timedelta(days=DITE + 3)).isoformat()
 
     svc = klienti()
+
+    # Nje pamje per faqe: a eshte problemi pozicioni apo fjalia qe shkruajme?
+    sipas_faqes = []
+    for r in merr(svc, nga, deri, ["page"]):
+        sipas_faqes.append((
+            shteg(r["keys"][0]),
+            int(r.get("impressions", 0)),
+            int(r.get("clicks", 0)),
+            float(r.get("position", 0)),
+        ))
+    sipas_faqes.sort(key=lambda x: -x[1])
+
     rreshtat = merr(svc, nga, deri, ["query", "page"])
     print(f"rreshta nga Search Console: {len(rreshtat)}")
 
@@ -140,6 +152,20 @@ def main() -> int:
             for f in faqet:
                 r.append(f"       {f}")
 
+    r.append("")
+    r.append("── Faqet me shumë shfaqje po pa klikime ──")
+    r.append("Pozicioni tregon ç'duhet ndrequr: nën 10 faji është fjalia jonë;")
+    r.append("mbi 15 faji është renditja, dhe fjalia s'e ndryshon dot.")
+    r.append("")
+    for shtegu, shf, klik, poz in sipas_faqes[:30]:
+        if klik == 0 and shf >= 10:
+            faji = "fjalia jonë" if poz <= 10 else ("kufi" if poz <= 15 else "renditja")
+            r.append(f"  {shf:4} panë · 0 klikuan · poz {poz:5.1f} → {faji:12} {shtegu}")
+    r.append("")
+    r.append("── 12 faqet me më shumë shfaqje ──")
+    for shtegu, shf, klik, poz in sipas_faqes[:12]:
+        r.append(f"  {shf:4} panë · {klik:3} klikuan · poz {poz:5.1f}  {shtegu}")
+
     teksti = "\n".join(r)
     print(teksti)
 
@@ -156,6 +182,9 @@ def main() -> int:
             "tashme_lart": [
                 {"kerkimi": a, "faqja": b, "shfaqje": c, "klikime": d, "pozicioni": round(e, 1)}
                 for a, b, c, d, e in tashme_lart[:60]],
+            "sipas_faqes": [
+                {"faqja": a, "shfaqje": b, "klikime": c, "pozicioni": round(d, 1)}
+                for a, b, c, d in sipas_faqes[:120]],
             "me_disa_faqe": vetevrasje,
         }, f, ensure_ascii=False, indent=1)
 
