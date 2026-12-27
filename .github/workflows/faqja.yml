@@ -57,12 +57,33 @@ jobs:
           echo "skedare:  $(find faqja -type f | wc -l)"
           echo "madhesia: $(du -sh faqja | cut -f1)"
 
+      # Kur çelësi ngjitet te GitHub, shpesh merr me vete një rresht bosh ose
+      # një hapësirë në fund. Serveri i FTP-së e refuzon hyrjen pa e thënë pse.
+      # Këtu i heqim dhe themi sa u shkurtua, pa e treguar vetë fjalëkalimin.
+      - name: Pastro çelësat e FTP-së nga hapësirat
+        env:
+          RAW_SERVER: ${{ secrets.FTP_SERVER }}
+          RAW_USER: ${{ secrets.FTP_USER }}
+          RAW_PASS: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          pastro() { printf '%s' "$1" | tr -d '[:space:]'; }
+          S="$(pastro "$RAW_SERVER")"; U="$(pastro "$RAW_USER")"; P="$(pastro "$RAW_PASS")"
+          for v in "$S" "$U" "$P"; do [ -n "$v" ] && echo "::add-mask::$v"; done
+          raporto() {
+            if [ "$2" != "$3" ]; then echo "  $1: $2 → $3 shenja — kishte hapësira, u hoqën"
+            else echo "  $1: $2 shenja — i pastër"; fi
+          }
+          raporto "FTP_SERVER  " "${#RAW_SERVER}" "${#S}"
+          raporto "FTP_USER    " "${#RAW_USER}"   "${#U}"
+          raporto "FTP_PASSWORD" "${#RAW_PASS}"   "${#P}"
+          { echo "FTP_S=$S"; echo "FTP_U=$U"; echo "FTP_P=$P"; } >> "$GITHUB_ENV"
+
       - name: Ngarko me FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USER }}
-          password: ${{ secrets.FTP_PASSWORD }}
+          server: ${{ env.FTP_S }}
+          username: ${{ env.FTP_U }}
+          password: ${{ env.FTP_P }}
           local-dir: ./faqja/
           server-dir: ${{ secrets.FTP_DIR || '/public_html/' }}
           dangerous-clean-slate: false
