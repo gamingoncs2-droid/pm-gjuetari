@@ -11,6 +11,9 @@ jobs:
   ngarko:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # 'secrets' nuk lejohet brenda 'if:' — kalohet si env dhe testohet ai.
+    env:
+      KA_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'po' || 'jo' }}
     defaults:
       run:
         working-directory: matesi-worker
@@ -34,7 +37,7 @@ jobs:
           echo
 
       - name: Vendos çelësat te Worker-i
-        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        if: env.KA_CF == 'po'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
@@ -42,11 +45,11 @@ jobs:
           printf '%s' "${{ secrets.TURSO_TOKEN }}" | npx --yes wrangler@latest secret put TURSO_TOKEN
 
       - name: Ngarko Worker-in
-        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        if: env.KA_CF == 'po'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx --yes wrangler@latest deploy
 
       - name: Pa çelës
-        if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' }}
+        if: env.KA_CF != 'po'
         run: echo "CLOUDFLARE_API_TOKEN nuk është vendosur — Worker-i duhet ngarkuar me dorë."

@@ -6,6 +6,9 @@ on:
 jobs:
   ngarko:
     runs-on: ubuntu-latest
+    # 'secrets' nuk lejohet brenda 'if:' — kalohet si env dhe testohet ai.
+    env:
+      KA_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'po' || 'jo' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,12 +17,12 @@ jobs:
       - name: Kontrollo sintaksën
         run: node --check pyet-worker/worker.js
       - name: Ngarko te Cloudflare
-        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        if: env.KA_CF == 'po'
         working-directory: pyet-worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@latest deploy
       - name: Pa çelës
-        if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' }}
+        if: env.KA_CF != 'po'
         run: echo "CLOUDFLARE_API_TOKEN nuk është vendosur — Worker-i duhet ngarkuar me dorë."
