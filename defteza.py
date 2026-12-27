@@ -68,13 +68,14 @@ def mat_faqen(svc, shtegu: str, nga: str, deri: str) -> dict:
 # ──────────────────────── çfarë ndryshoi ─────────────────────────────
 
 MAX_PER_COMMIT = 20       # mbi kaq faqe, commit-i eshte mekanik, jo ndryshim fjalesh
-MAX_NE_DITE = 40
+MAX_NE_DITE = 40          # sa ndryshime shenojme ne nje dite
+# 40 sepse nje dite pune e vetme mund te prekë 20-30 faqe; me 12 gjysma
+# e ndryshimeve do mbetej pa u matur dhe s'do e dinim kurre a benin pune.
+
 # Mbi kaq faqe të prekura në një commit të vetëm, s'është punë faqeje — është
 # menyja ose fundi i faqes, i njëjti kudo. Këto nuk maten: do të mbytnin
 # ndryshimet e vërteta të tekstit dhe do të mbushnin ditarin kot.
-BOILERPLATE_MBI = 50          # sa ndryshime shenojme ne nje dite
-# 40 sepse nje dite pune e vetme mund te prekë 20-30 faqe; me 12 gjysma
-# e ndryshimeve do mbetej pa u matur dhe s'do e dinim kurre a benin pune.
+BOILERPLATE_MBI = 50
 
 
 def faqet_e_ndryshuara() -> list[str]:
