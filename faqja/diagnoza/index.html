@@ -177,6 +177,16 @@ Përgjigjemi brenda orarit të punës
      emri:'mirëmbajtje'}
   ];
 
+  // Kur dikush shkruan nje model qe s'e kemi (p.sh. "L3150"), mos e ler bosh:
+  // marken e riparojme, prandaj çoje te faqja e asaj marke.
+  var FAQJA_E_MARKES = {
+    xerox:'/servis-xerox-tirane/', hp:'/servis-hp-tirane/', canon:'/servis-canon-tirane/',
+    epson:'/servis-epson-tirane/', brother:'/servis-brother-tirane/', ricoh:'/servis-ricoh-tirane/',
+    kyocera:'/servis-kyocera-tirane/', samsung:'/servis-samsung-lexmark-tirane/',
+    lexmark:'/servis-samsung-lexmark-tirane/', zebra:'/servis-zebra-etiketash-tirane/',
+    konica:'/servis-sharp-konica-tirane/', sharp:'/servis-sharp-konica-tirane/',
+    toshiba:'/servis-toshiba-tirane/', pantum:'/servis-pantum-brenda-tirane/'
+  };
   var MARKAT = ['xerox','hp','canon','epson','brother','ricoh','kyocera','samsung',
                 'lexmark','oki','zebra','konica','sharp','toshiba','panasonic','dell'];
   // fjale qe tregojne se kerkon nje SHERBIM, jo zgjidhjen e nje defekti
@@ -378,9 +388,14 @@ Përgjigjemi brenda orarit të punës
         ? '<p class="dg-bosh">Duket si <b>' + a.grupe[0].emri + '</b>, por s\'kemi faqe ' +
           'për atë model. Shkruani markën dhe modelin në <a href="https://wa.me/355697730230">' +
           'WhatsApp</a> — jua themi ne.</p>'
-        : '<p class="dg-bosh">S\'gjetëm asgjë me ato fjalë. Provoni markën e printerit, ' +
-          'kodin e tonerit, ose çfarë ndodh — p.sh. <b>letra ngec</b> ose <b>Xerox vija</b>. ' +
-          'Ose <a href="' + wa + '">na shkruani në WhatsApp</a>.</p>';
+        : (a.marka && FAQJA_E_MARKES[a.marka])
+          ? '<p class="dg-bosh">Nuk kemi faqe pikërisht për atë model, por <b>' +
+            a.marka.toUpperCase() + '</b> e riparojmë. Shikoni <a href="' +
+            FAQJA_E_MARKES[a.marka] + '">servisin ' + a.marka.toUpperCase() +
+            '</a>, ose <a href="' + wa + '">na shkruani modelin në WhatsApp</a> — jua themi ne.</p>'
+          : '<p class="dg-bosh">S\'gjetëm asgjë me ato fjalë. Provoni markën e printerit, ' +
+            'kodin e tonerit, ose çfarë ndodh — p.sh. <b>letra ngec</b> ose <b>Xerox vija</b>. ' +
+            'Ose <a href="' + wa + '">na shkruani në WhatsApp</a>.</p>';
       return;
     }
     var nga = {g:[], f:[], k:[], p:[]}, out = '';
