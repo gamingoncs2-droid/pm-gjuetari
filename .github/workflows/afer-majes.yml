@@ -1,0 +1,34 @@
+name: Afër majës (ku jemi një hap larg)
+
+on:
+  schedule:
+    - cron: "51 7 * * 1"      # të hënave, 08:51 në Tiranë
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: {group: afer-majes, cancel-in-progress: false}
+
+jobs:
+  raporti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Instalo
+        run: pip install -r requirements-radari.txt
+      - name: Nxirr raportin
+        env:
+          GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
+          GSC_SITE:    ${{ vars.GSC_SITE }}
+        run: python afer_majes.py
+      - name: Ruaje
+        run: |
+          git config user.name pm-gjuetari
+          git config user.email pm-gjuetari@users.noreply.github.com
+          git add data/afer_majes.json AFER-MAJES.txt
+          git commit -m "Afër majës $(date +%F) [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done
