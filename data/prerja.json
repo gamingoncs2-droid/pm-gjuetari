@@ -1,0 +1,1945 @@
+{
+ "perditesuar": "2026-12-27T13:48:03+00:00",
+ "periudha": [
+  "2026-09-26",
+  "2026-12-24"
+ ],
+ "gjithsej": 350,
+ "te_forta": [
+  {
+   "faqja": "/",
+   "shfaqje": 567,
+   "klikime": 25,
+   "fjale": 1400
+  },
+  {
+   "faqja": "/riparim-laptopesh-tirane/",
+   "shfaqje": 332,
+   "klikime": 19,
+   "fjale": 1138
+  },
+  {
+   "faqja": "/servis-printerash-tirane/",
+   "shfaqje": 162,
+   "klikime": 13,
+   "fjale": 734
+  },
+  {
+   "faqja": "/shitje-printerash-tirane/",
+   "shfaqje": 69,
+   "klikime": 10,
+   "fjale": 259
+  },
+  {
+   "faqja": "/instalim-kamerash-tirane/",
+   "shfaqje": 256,
+   "klikime": 7,
+   "fjale": 1012
+  },
+  {
+   "faqja": "/servis-hp-tirane/",
+   "shfaqje": 21,
+   "klikime": 5,
+   "fjale": 420
+  },
+  {
+   "faqja": "/servis-xerox-tirane/",
+   "shfaqje": 7,
+   "klikime": 4,
+   "fjale": 674
+  },
+  {
+   "faqja": "/servis-toshiba-tirane/",
+   "shfaqje": 27,
+   "klikime": 4,
+   "fjale": 405
+  },
+  {
+   "faqja": "/servis-ricoh-tirane/",
+   "shfaqje": 24,
+   "klikime": 3,
+   "fjale": 319
+  },
+  {
+   "faqja": "/servis-kompjuterash-tirane/",
+   "shfaqje": 238,
+   "klikime": 3,
+   "fjale": 732
+  },
+  {
+   "faqja": "/pastrim-laptopi-paste-termike/",
+   "shfaqje": 13,
+   "klikime": 3,
+   "fjale": 334
+  },
+  {
+   "faqja": "/servis-fotokopje-tirane/",
+   "shfaqje": 104,
+   "klikime": 3,
+   "fjale": 366
+  },
+  {
+   "faqja": "/servis-plotter-dhe-printera-a3/",
+   "shfaqje": 6,
+   "klikime": 2,
+   "fjale": 485
+  },
+  {
+   "faqja": "/servis-zebra-etiketash-tirane/",
+   "shfaqje": 10,
+   "klikime": 2,
+   "fjale": 471
+  },
+  {
+   "faqja": "/servis-laptop-lenovo/",
+   "shfaqje": 14,
+   "klikime": 2,
+   "fjale": 482
+  },
+  {
+   "faqja": "/printeri-nuk-lidhet-me-wifi/",
+   "shfaqje": 10,
+   "klikime": 2,
+   "fjale": 586
+  },
+  {
+   "faqja": "/nderrim-baterie-laptopi/",
+   "shfaqje": 18,
+   "klikime": 2,
+   "fjale": 338
+  },
+  {
+   "faqja": "/servis-canon-tirane/",
+   "shfaqje": 32,
+   "klikime": 2,
+   "fjale": 403
+  },
+  {
+   "faqja": "/nderrim-tastiere-laptopi/",
+   "shfaqje": 4,
+   "klikime": 1,
+   "fjale": 335
+  },
+  {
+   "faqja": "/cmimet/",
+   "shfaqje": 38,
+   "klikime": 1,
+   "fjale": 671
+  },
+  {
+   "faqja": "/servis-laptop-dell/",
+   "shfaqje": 6,
+   "klikime": 1,
+   "fjale": 471
+  },
+  {
+   "faqja": "/instalim-programesh-inxhinierike/",
+   "shfaqje": 14,
+   "klikime": 1,
+   "fjale": 434
+  },
+  {
+   "faqja": "/servis-laptop-hp/",
+   "shfaqje": 11,
+   "klikime": 1,
+   "fjale": 485
+  },
+  {
+   "faqja": "/dixhitalizim-arkivash/",
+   "shfaqje": 18,
+   "klikime": 1,
+   "fjale": 400
+  },
+  {
+   "faqja": "/servis-macbook-tirane/",
+   "shfaqje": 5,
+   "klikime": 1,
+   "fjale": 444
+  },
+  {
+   "faqja": "/kamera-sigurie-per-pallat-hyrje/",
+   "shfaqje": 9,
+   "klikime": 1,
+   "fjale": 477
+  },
+  {
+   "faqja": "/rikuperim-te-dhenash/",
+   "shfaqje": 7,
+   "klikime": 1,
+   "fjale": 354
+  },
+  {
+   "faqja": "/servis-printerash-termike-tirane/",
+   "shfaqje": 22,
+   "klikime": 1,
+   "fjale": 453
+  },
+  {
+   "faqja": "/printeri-nuk-printon/",
+   "shfaqje": 40,
+   "klikime": 1,
+   "fjale": 712
+  },
+  {
+   "faqja": "/servis-laptop-asus-acer/",
+   "shfaqje": 10,
+   "klikime": 1,
+   "fjale": 463
+  },
+  {
+   "faqja": "/riparim-printeri-per-shtepi/",
+   "shfaqje": 20,
+   "klikime": 1,
+   "fjale": 499
+  },
+  {
+   "faqja": "/instalim-kamerash-dyqani/",
+   "shfaqje": 50,
+   "klikime": 1,
+   "fjale": 322
+  },
+  {
+   "faqja": "/servis-epson-tirane/",
+   "shfaqje": 13,
+   "klikime": 1,
+   "fjale": 441
+  },
+  {
+   "faqja": "/printeri-ngadalte-ose-ngec/",
+   "shfaqje": 1,
+   "klikime": 1,
+   "fjale": 605
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-supplies-pulson-kuq/",
+   "shfaqje": 4,
+   "klikime": 1,
+   "fjale": 316
+  },
+  {
+   "faqja": "/kodet-e-gabimit/laptopi-nuk-ndizet/",
+   "shfaqje": 51,
+   "klikime": 1,
+   "fjale": 379
+  },
+  {
+   "faqja": "/keshilla/sa-kushton-riparimi-i-printerit/",
+   "shfaqje": 4,
+   "klikime": 1,
+   "fjale": 398
+  },
+  {
+   "faqja": "/en/",
+   "shfaqje": 151,
+   "klikime": 1,
+   "fjale": 548
+  },
+  {
+   "faqja": "/en/security-cameras-tirana/",
+   "shfaqje": 62,
+   "klikime": 1,
+   "fjale": 562
+  },
+  {
+   "faqja": "/riparim-monitori-tirane/",
+   "shfaqje": 1,
+   "klikime": 1,
+   "fjale": 382
+  }
+ ],
+ "te_gjalla": [
+  {
+   "faqja": "/en/laptop-repair-tirana/",
+   "shfaqje": 272,
+   "fjale": 543
+  },
+  {
+   "faqja": "/servis-sharp-konica-tirane/",
+   "shfaqje": 51,
+   "fjale": 400
+  },
+  {
+   "faqja": "/en/document-scanning-tirana/",
+   "shfaqje": 48,
+   "fjale": 468
+  },
+  {
+   "faqja": "/en/it-support-tirana/",
+   "shfaqje": 35,
+   "fjale": 483
+  },
+  {
+   "faqja": "/servis-ne-gjithe-shqiperine/",
+   "shfaqje": 33,
+   "fjale": 707
+  },
+  {
+   "faqja": "/en/copier-service-tirana/",
+   "shfaqje": 33,
+   "fjale": 465
+  },
+  {
+   "faqja": "/nderrim-ekrani-laptopi/",
+   "shfaqje": 27,
+   "fjale": 376
+  },
+  {
+   "faqja": "/kamera-sigurie-me-wifi/",
+   "shfaqje": 27,
+   "fjale": 486
+  },
+  {
+   "faqja": "/llogaritesi-i-kostos/",
+   "shfaqje": 26,
+   "fjale": 831
+  },
+  {
+   "faqja": "/printeri-eshte-offline/",
+   "shfaqje": 25,
+   "fjale": 658
+  },
+  {
+   "faqja": "/riparim-skaneri-tirane/",
+   "shfaqje": 23,
+   "fjale": 444
+  },
+  {
+   "faqja": "/kodet-e-gabimit/",
+   "shfaqje": 22,
+   "fjale": 3725
+  },
+  {
+   "faqja": "/servis-brother-tirane/",
+   "shfaqje": 17,
+   "fjale": 395
+  },
+  {
+   "faqja": "/toner-dhe-konsumabel-tirane/",
+   "shfaqje": 16,
+   "fjale": 8761
+  },
+  {
+   "faqja": "/bllokim-letre-printeri/",
+   "shfaqje": 14,
+   "fjale": 749
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-lsu-error/",
+   "shfaqje": 13,
+   "fjale": 326
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printeri-nuk-printon-me-ngjyra/",
+   "shfaqje": 13,
+   "fjale": 483
+  },
+  {
+   "faqja": "/keshilla/",
+   "shfaqje": 13,
+   "fjale": 412
+  },
+  {
+   "faqja": "/keshilla/si-te-ruani-dokumentet-e-skanuara/",
+   "shfaqje": 13,
+   "fjale": 271
+  },
+  {
+   "faqja": "/kodet-e-gabimit/toneri-bosh-por-ka-toner/",
+   "shfaqje": 12,
+   "fjale": 417
+  },
+  {
+   "faqja": "/keshilla/riparim-apo-printer-i-ri/",
+   "shfaqje": 12,
+   "fjale": 348
+  },
+  {
+   "faqja": "/keshilla/sa-kushton-printimi-ne-vit/",
+   "shfaqje": 12,
+   "fjale": 280
+  },
+  {
+   "faqja": "/sherbimet/",
+   "shfaqje": 11,
+   "fjale": 671
+  },
+  {
+   "faqja": "/printeri-printon-me-vija/",
+   "shfaqje": 11,
+   "fjale": 705
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printeri-ben-zhurme/",
+   "shfaqje": 10,
+   "fjale": 379
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printimi-ngec-ne-pritje/",
+   "shfaqje": 9,
+   "fjale": 400
+  },
+  {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "shfaqje": 9,
+   "fjale": 349
+  },
+  {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "shfaqje": 9,
+   "fjale": 245
+  },
+  {
+   "faqja": "/rreth-nesh/",
+   "shfaqje": 8,
+   "fjale": 302
+  },
+  {
+   "faqja": "/instalim-kamerash-shtepie/",
+   "shfaqje": 7,
+   "fjale": 285
+  },
+  {
+   "faqja": "/kodet-e-gabimit/laptopi-mbinxehet/",
+   "shfaqje": 7,
+   "fjale": 347
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-head-element-bad/",
+   "shfaqje": 7,
+   "fjale": 332
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-98-xx/",
+   "shfaqje": 7,
+   "fjale": 250
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kompjuteri-nuk-e-gjen-printerin/",
+   "shfaqje": 7,
+   "fjale": 436
+  },
+  {
+   "faqja": "/servis-samsung-lexmark-tirane/",
+   "shfaqje": 7,
+   "fjale": 412
+  },
+  {
+   "faqja": "/diagnoza/",
+   "shfaqje": 7,
+   "fjale": 867
+  },
+  {
+   "faqja": "/formatim-laptopi-windows/",
+   "shfaqje": 6,
+   "fjale": 327
+  },
+  {
+   "faqja": "/ocr-dokumentesh/",
+   "shfaqje": 6,
+   "fjale": 302
+  },
+  {
+   "faqja": "/ngjyrat-dalin-gabim/",
+   "shfaqje": 6,
+   "fjale": 554
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-faqe-e-zeze/",
+   "shfaqje": 6,
+   "fjale": 352
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-head-open/",
+   "shfaqje": 6,
+   "fjale": 292
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-defragmenting/",
+   "shfaqje": 6,
+   "fjale": 301
+  },
+  {
+   "faqja": "/kodet-e-gabimit/bateria-nuk-mban/",
+   "shfaqje": 6,
+   "fjale": 342
+  },
+  {
+   "faqja": "/kodet-e-gabimit/laptopi-nuk-lidhet-me-wifi/",
+   "shfaqje": 6,
+   "fjale": 350
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ekrani-i-zi-laptop/",
+   "shfaqje": 6,
+   "fjale": 369
+  },
+  {
+   "faqja": "/keshilla/si-ta-mbani-printerin-pa-u-prishur/",
+   "shfaqje": 6,
+   "fjale": 399
+  },
+  {
+   "faqja": "/en/document-digitisation-albania/",
+   "shfaqje": 6,
+   "fjale": 505
+  },
+  {
+   "faqja": "/programim-software/",
+   "shfaqje": 5,
+   "fjale": 247
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printeri-nxjerr-faqe-bosh/",
+   "shfaqje": 5,
+   "fjale": 432
+  },
+  {
+   "faqja": "/keshilla/toner-origjinal-apo-alternativ/",
+   "shfaqje": 5,
+   "fjale": 304
+  },
+  {
+   "faqja": "/keshilla/sa-shpesh-mirembajtje-printeri/",
+   "shfaqje": 5,
+   "fjale": 280
+  },
+  {
+   "faqja": "/keshilla/cilat-kamera-per-dyqan/",
+   "shfaqje": 5,
+   "fjale": 371
+  },
+  {
+   "faqja": "/servis-pantum-brenda-tirane/",
+   "shfaqje": 4,
+   "fjale": 386
+  },
+  {
+   "faqja": "/upgrade-ssd-ram/",
+   "shfaqje": 4,
+   "fjale": 284
+  },
+  {
+   "faqja": "/printeri-termik-nuk-printon/",
+   "shfaqje": 4,
+   "fjale": 525
+  },
+  {
+   "faqja": "/fotokopja-del-e-erret-ose-e-zbehte/",
+   "shfaqje": 4,
+   "fjale": 548
+  },
+  {
+   "faqja": "/kamera-per-biznes-magazine/",
+   "shfaqje": 4,
+   "fjale": 296
+  },
+  {
+   "faqja": "/pyetje-te-shpeshta/",
+   "shfaqje": 4,
+   "fjale": 746
+  },
+  {
+   "faqja": "/dixhitalizim-arkivash-projekte/",
+   "shfaqje": 4,
+   "fjale": 594
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc543/",
+   "shfaqje": 4,
+   "fjale": 326
+  },
+  {
+   "faqja": "/kodet-e-gabimit/toneri-fshihet-me-gisht/",
+   "shfaqje": 4,
+   "fjale": 389
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-celesi-erresires/",
+   "shfaqje": 4,
+   "fjale": 370
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-low-heat/",
+   "shfaqje": 4,
+   "fjale": 327
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kopjet-dalin-te-erreta/",
+   "shfaqje": 4,
+   "fjale": 392
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-replace-drum/",
+   "shfaqje": 4,
+   "fjale": 364
+  },
+  {
+   "faqja": "/kodet-e-gabimit/skanimi-ne-email-nuk-punon/",
+   "shfaqje": 4,
+   "fjale": 418
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-thermistor-fault/",
+   "shfaqje": 4,
+   "fjale": 269
+  },
+  {
+   "faqja": "/skanimi-del-shume-i-madh/",
+   "shfaqje": 3,
+   "fjale": 443
+  },
+  {
+   "faqja": "/mirembajtje-kamerash/",
+   "shfaqje": 3,
+   "fjale": 294
+  },
+  {
+   "faqja": "/printeri-ben-zhurme/",
+   "shfaqje": 3,
+   "fjale": 522
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printeri-merr-dy-flete/",
+   "shfaqje": 3,
+   "fjale": 437
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-unable-to-print-35/",
+   "shfaqje": 3,
+   "fjale": 291
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printim-me-sfond-gri/",
+   "shfaqje": 3,
+   "fjale": 421
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-ribbon-out/",
+   "shfaqje": 3,
+   "fjale": 321
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-open-fuser/",
+   "shfaqje": 3,
+   "fjale": 330
+  },
+  {
+   "faqja": "/keshilla/cila-leter-e-prish-printerin/",
+   "shfaqje": 3,
+   "fjale": 267
+  },
+  {
+   "faqja": "/keshilla/ssd-ne-kompjuter-te-vjeter/",
+   "shfaqje": 3,
+   "fjale": 334
+  },
+  {
+   "faqja": "/printeri-nxjerr-fleta-bosh/",
+   "shfaqje": 3,
+   "fjale": 625
+  },
+  {
+   "faqja": "/printeri-printon-vetem-bardhezi/",
+   "shfaqje": 3,
+   "fjale": 519
+  },
+  {
+   "faqja": "/rrjeta-dhe-internet-zyre/",
+   "shfaqje": 2,
+   "fjale": 471
+  },
+  {
+   "faqja": "/skaneri-nuk-skanon/",
+   "shfaqje": 2,
+   "fjale": 610
+  },
+  {
+   "faqja": "/leter-termike-dhe-etiketa-tirane/",
+   "shfaqje": 2,
+   "fjale": 484
+  },
+  {
+   "faqja": "/skanim-planimetrish/",
+   "shfaqje": 2,
+   "fjale": 274
+  },
+  {
+   "faqja": "/servis-kyocera-tirane/",
+   "shfaqje": 2,
+   "fjale": 372
+  },
+  {
+   "faqja": "/letra-nuk-merret-nga-tabaka/",
+   "shfaqje": 2,
+   "fjale": 562
+  },
+  {
+   "faqja": "/printeri-nuk-ndizet/",
+   "shfaqje": 2,
+   "fjale": 543
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-ghosting/",
+   "shfaqje": 2,
+   "fjale": 423
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-invalid-toner/",
+   "shfaqje": 2,
+   "fjale": 333
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-open-heat/",
+   "shfaqje": 2,
+   "fjale": 381
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-low-heat/",
+   "shfaqje": 2,
+   "fjale": 365
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-paper-out/",
+   "shfaqje": 2,
+   "fjale": 298
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc202/",
+   "shfaqje": 2,
+   "fjale": 286
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-koka-ngjitet/",
+   "shfaqje": 2,
+   "fjale": 369
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-njolla-ana-pasme/",
+   "shfaqje": 2,
+   "fjale": 435
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-bypass-jam/",
+   "shfaqje": 2,
+   "fjale": 318
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-drum/",
+   "shfaqje": 2,
+   "fjale": 472
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printeri-i-lene-pa-perdorim/",
+   "shfaqje": 2,
+   "fjale": 547
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-machine-error-e52/",
+   "shfaqje": 2,
+   "fjale": 302
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-njolla/",
+   "shfaqje": 2,
+   "fjale": 325
+  },
+  {
+   "faqja": "/mirembajtje-it-per-zyra/",
+   "shfaqje": 2,
+   "fjale": 482
+  },
+  {
+   "faqja": "/arkive-elektronike/",
+   "shfaqje": 1,
+   "fjale": 280
+  },
+  {
+   "faqja": "/montim-kompjuteri/",
+   "shfaqje": 1,
+   "fjale": 251
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-paper-jam-duplex/",
+   "shfaqje": 1,
+   "fjale": 330
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-thika-bllokohet/",
+   "shfaqje": 1,
+   "fjale": 343
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc554/",
+   "shfaqje": 1,
+   "fjale": 330
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-09-900/",
+   "shfaqje": 1,
+   "fjale": 384
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-52/",
+   "shfaqje": 1,
+   "fjale": 305
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-pastrimi-i-koks/",
+   "shfaqje": 1,
+   "fjale": 366
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc997/",
+   "shfaqje": 1,
+   "fjale": 276
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-e064/",
+   "shfaqje": 1,
+   "fjale": 267
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-jam1/",
+   "shfaqje": 1,
+   "fjale": 329
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-cru-fuse/",
+   "shfaqje": 1,
+   "fjale": 409
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-e-01/",
+   "shfaqje": 1,
+   "fjale": 275
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-03-410/",
+   "shfaqje": 1,
+   "fjale": 364
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-jam0/",
+   "shfaqje": 1,
+   "fjale": 380
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-service-required/",
+   "shfaqje": 1,
+   "fjale": 408
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-head-cold/",
+   "shfaqje": 1,
+   "fjale": 318
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kyocera-c3100/",
+   "shfaqje": 1,
+   "fjale": 284
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-cutter-jam/",
+   "shfaqje": 1,
+   "fjale": 304
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-1486/",
+   "shfaqje": 1,
+   "fjale": 371
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-000023/",
+   "shfaqje": 1,
+   "fjale": 291
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc553/",
+   "shfaqje": 1,
+   "fjale": 330
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc541/",
+   "shfaqje": 1,
+   "fjale": 282
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printimi-eshte-i-ngadalte/",
+   "shfaqje": 1,
+   "fjale": 414
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-14-100/",
+   "shfaqje": 1,
+   "fjale": 298
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-rivendosje/",
+   "shfaqje": 1,
+   "fjale": 331
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-06-100/",
+   "shfaqje": 1,
+   "fjale": 288
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-ribbon-in/",
+   "shfaqje": 1,
+   "fjale": 304
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc546/",
+   "shfaqje": 1,
+   "fjale": 330
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-hsync/",
+   "shfaqje": 1,
+   "fjale": 417
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-08-600/",
+   "shfaqje": 1,
+   "fjale": 295
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-09-550/",
+   "shfaqje": 1,
+   "fjale": 358
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-49/",
+   "shfaqje": 1,
+   "fjale": 332
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kyocera-f000/",
+   "shfaqje": 1,
+   "fjale": 269
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-09-300/",
+   "shfaqje": 1,
+   "fjale": 407
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-0x97/",
+   "shfaqje": 1,
+   "fjale": 297
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-17-100/",
+   "shfaqje": 1,
+   "fjale": 314
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-sfond-gri-mbulim/",
+   "shfaqje": 1,
+   "fjale": 401
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc545/",
+   "shfaqje": 1,
+   "fjale": 330
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc555/",
+   "shfaqje": 1,
+   "fjale": 330
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-zbehte-njera-ane/",
+   "shfaqje": 1,
+   "fjale": 358
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-vija-bardha/",
+   "shfaqje": 1,
+   "fjale": 345
+  }
+ ],
+ "te_heshtura": [
+  {
+   "faqja": "/kodet-e-gabimit/epson-000040/",
+   "fjale": 248
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-e225/",
+   "fjale": 250
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-20-500/",
+   "fjale": 255
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-1250/",
+   "fjale": 257
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kyocera-c4000/",
+   "fjale": 262
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kyocera-c0180/",
+   "fjale": 262
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-000020/",
+   "fjale": 265
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-6a80/",
+   "fjale": 267
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-58-xx/",
+   "fjale": 268
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc322/",
+   "fjale": 268
+  },
+  {
+   "faqja": "/skanim-dosjesh-personeli/",
+   "fjale": 270
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-60-xx/",
+   "fjale": 271
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-invalid-head/",
+   "fjale": 271
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-30-xx/",
+   "fjale": 272
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc501/",
+   "fjale": 273
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-000025/",
+   "fjale": 274
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-51-xx/",
+   "fjale": 276
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-17-700/",
+   "fjale": 276
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-e202/",
+   "fjale": 277
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-20-600/",
+   "fjale": 277
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-20-700/",
+   "fjale": 278
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc990/",
+   "fjale": 279
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kyocera-c6000/",
+   "fjale": 280
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc400/",
+   "fjale": 280
+  },
+  {
+   "faqja": "/skanim-dokumentesh/",
+   "fjale": 282
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kyocera-c2500/",
+   "fjale": 282
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kyocera-c6030/",
+   "fjale": 282
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc670/",
+   "fjale": 282
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-20-900/",
+   "fjale": 283
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-1403/",
+   "fjale": 284
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc101/",
+   "fjale": 284
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-03-900/",
+   "fjale": 284
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kyocera-c6020/",
+   "fjale": 284
+  },
+  {
+   "faqja": "/kontrata-mirembajtje-printerash/",
+   "fjale": 285
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-55-xx/",
+   "fjale": 285
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-20-400/",
+   "fjale": 285
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-17-800/",
+   "fjale": 288
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-08-700/",
+   "fjale": 291
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-07-530/",
+   "fjale": 293
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-20-120/",
+   "fjale": 294
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-koka-jo-origjinale/",
+   "fjale": 295
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-lready/",
+   "fjale": 295
+  },
+  {
+   "faqja": "/xerox-workcentre-5945-5955/",
+   "fjale": 296
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-head-too-hot/",
+   "fjale": 297
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-20/",
+   "fjale": 297
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-shirita-horizontale/",
+   "fjale": 297
+  },
+  {
+   "faqja": "/xerox-workcentre-6515-phaser-6510/",
+   "fjale": 298
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-09-450/",
+   "fjale": 298
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-1000/",
+   "fjale": 298
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-1300/",
+   "fjale": 300
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc899/",
+   "fjale": 300
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-memoria/",
+   "fjale": 301
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-network-kuq/",
+   "fjale": 302
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-000041/",
+   "fjale": 302
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-unable-to-print-30/",
+   "fjale": 303
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-status-pulson-kuq/",
+   "fjale": 303
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-41-03/",
+   "fjale": 304
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-17-310/",
+   "fjale": 304
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-over-heat/",
+   "fjale": 305
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-e003/",
+   "fjale": 306
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-e001/",
+   "fjale": 306
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-05-500/",
+   "fjale": 306
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-e000/",
+   "fjale": 306
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-000024/",
+   "fjale": 308
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-e002/",
+   "fjale": 309
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc542/",
+   "fjale": 310
+  },
+  {
+   "faqja": "/riparim-menteshash-laptopi/",
+   "fjale": 310
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-status-verdhe/",
+   "fjale": 311
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-duplex-jam/",
+   "fjale": 312
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-17-910/",
+   "fjale": 312
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-e007/",
+   "fjale": 312
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-6000/",
+   "fjale": 313
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-5100/",
+   "fjale": 314
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-79/",
+   "fjale": 316
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-50/",
+   "fjale": 317
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-07-110/",
+   "fjale": 317
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-koka-hapur/",
+   "fjale": 318
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-ngec/",
+   "fjale": 320
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-gabim-komunikimi-me-skanerin/",
+   "fjale": 320
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-memory-full/",
+   "fjale": 320
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-000021/",
+   "fjale": 323
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-57/",
+   "fjale": 324
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-20-100/",
+   "fjale": 326
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-01-100/",
+   "fjale": 327
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc552/",
+   "fjale": 327
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-document-jam/",
+   "fjale": 327
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-supplies-kuq/",
+   "fjale": 327
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-barkodi/",
+   "fjale": 329
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-13/",
+   "fjale": 329
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-thika/",
+   "fjale": 334
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-supplies-pulson-verdhe/",
+   "fjale": 334
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-vazhdueshme/",
+   "fjale": 335
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc544/",
+   "fjale": 336
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-kapercen/",
+   "fjale": 336
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-shiriti/",
+   "fjale": 336
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-jam2/",
+   "fjale": 337
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-power-failure/",
+   "fjale": 338
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-b200/",
+   "fjale": 338
+  },
+  {
+   "faqja": "/xerox-altalink-c8030-c8035-c8045/",
+   "fjale": 339
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-jam2/",
+   "fjale": 339
+  },
+  {
+   "faqja": "/xerox-versalink-b7125-b7130-b7135/",
+   "fjale": 341
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zt-status-pulson-verdhe/",
+   "fjale": 342
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-bateria/",
+   "fjale": 342
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-08-500/",
+   "fjale": 344
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-09-800/",
+   "fjale": 345
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-vija-te-zeza/",
+   "fjale": 346
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-07-130/",
+   "fjale": 346
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-59/",
+   "fjale": 350
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-sfond-gri/",
+   "fjale": 351
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-09-100/",
+   "fjale": 353
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-vija-te-bardha/",
+   "fjale": 353
+  },
+  {
+   "faqja": "/fotokopje-e-noterizuar-tirane/",
+   "fjale": 357
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-nuk-printon/",
+   "fjale": 357
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-10-200/",
+   "fjale": 358
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-05-100/",
+   "fjale": 358
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-jam1/",
+   "fjale": 360
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-e019/",
+   "fjale": 363
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-ingranazhi-i-shkrire/",
+   "fjale": 364
+  },
+  {
+   "faqja": "/xerox-versalink-c7020-c7025-c7030/",
+   "fjale": 365
+  },
+  {
+   "faqja": "/xerox-phaser-3052-3260-wc-3215-3225/",
+   "fjale": 365
+  },
+  {
+   "faqja": "/kodet-e-gabimit/zebra-zd-zbehte-erret/",
+   "fjale": 365
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-erresire-e-pabarabarte/",
+   "fjale": 365
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-over-heat/",
+   "fjale": 367
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-faqja-e-pastrimit/",
+   "fjale": 372
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-drum-end-soon/",
+   "fjale": 372
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-10-100/",
+   "fjale": 372
+  },
+  {
+   "faqja": "/kodet-e-gabimit/kyocera-c7990/",
+   "fjale": 373
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-e-11/",
+   "fjale": 374
+  },
+  {
+   "faqja": "/xerox-altalink-b8145-b8155-b8170/",
+   "fjale": 375
+  },
+  {
+   "faqja": "/xerox-workcentre-3020-3025/",
+   "fjale": 375
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-faqe-e-bardhe/",
+   "fjale": 376
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3250-jam0/",
+   "fjale": 377
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-54-xx/",
+   "fjale": 377
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-ink-absorber-full/",
+   "fjale": 379
+  },
+  {
+   "faqja": "/fotokopje-diplome-tirane/",
+   "fjale": 381
+  },
+  {
+   "faqja": "/xerox-versalink-b7025-b7030-b7035/",
+   "fjale": 381
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-pjese-qe-mungojne/",
+   "fjale": 382
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-toner-life-end/",
+   "fjale": 387
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-000022/",
+   "fjale": 388
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-1700/",
+   "fjale": 390
+  },
+  {
+   "faqja": "/kodet-e-gabimit/hp-10/",
+   "fjale": 391
+  },
+  {
+   "faqja": "/fotokopje-karte-identiteti-tirane/",
+   "fjale": 392
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-1688-1689/",
+   "fjale": 392
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-5200/",
+   "fjale": 397
+  },
+  {
+   "faqja": "/xerox-altalink-b8045-b8055-b8065/",
+   "fjale": 399
+  },
+  {
+   "faqja": "/printera-etiketash-dhe-kartash/",
+   "fjale": 400
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-printim-i-zbehte/",
+   "fjale": 403
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-5b02/",
+   "fjale": 404
+  },
+  {
+   "faqja": "/kodet-e-gabimit/printimi-nga-telefoni/",
+   "fjale": 405
+  },
+  {
+   "faqja": "/kodet-e-gabimit/etiketat-dalin-te-zbehta/",
+   "fjale": 406
+  },
+  {
+   "faqja": "/fotokopje-a3-tirane/",
+   "fjale": 409
+  },
+  {
+   "faqja": "/kodet-e-gabimit/brother-46/",
+   "fjale": 412
+  },
+  {
+   "faqja": "/kodet-e-gabimit/canon-5b00/",
+   "fjale": 413
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-04-500/",
+   "fjale": 424
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-intervalet-e-defekteve/",
+   "fjale": 427
+  },
+  {
+   "faqja": "/tabaka-automatike-bllokohet/",
+   "fjale": 435
+  },
+  {
+   "faqja": "/kodet-e-gabimit/epson-dritat-pulsojne/",
+   "fjale": 442
+  },
+  {
+   "faqja": "/ndihme-nga-larg/",
+   "fjale": 467
+  },
+  {
+   "faqja": "/sa-kushton-sistemi-i-kamerave/",
+   "fjale": 499
+  },
+  {
+   "faqja": "/kodet-e-gabimit/testi-i-grykave/",
+   "fjale": 510
+  },
+  {
+   "faqja": "/printimi-del-i-shtremer/",
+   "fjale": 515
+  },
+  {
+   "faqja": "/toner-origjinal-kompatibel-rigjeneruar/",
+   "fjale": 568
+  },
+  {
+   "faqja": "/bojra-printeri-tirane/",
+   "fjale": 1570
+  },
+  {
+   "faqja": "/bojra-epson-tirane/",
+   "fjale": 1642
+  },
+  {
+   "faqja": "/toner-xerox-tirane/",
+   "fjale": 1850
+  },
+  {
+   "faqja": "/kartuca-canon-tirane/",
+   "fjale": 1999
+  },
+  {
+   "faqja": "/toner-hp-tirane/",
+   "fjale": 2719
+  },
+  {
+   "faqja": "/toner-brother-kyocera-ricoh-tirane/",
+   "fjale": 3417
+  }
+ ],
+ "binjake": [
+  {
+   "tema": "altalink+xerox",
+   "faqet": [
+    "/xerox-altalink-b8045-b8055-b8065/",
+    "/xerox-altalink-b8145-b8155-b8170/",
+    "/xerox-altalink-c8030-c8035-c8045/"
+   ]
+  },
+  {
+   "tema": "arkivash+dixhitalizim",
+   "faqet": [
+    "/dixhitalizim-arkivash-projekte/",
+    "/dixhitalizim-arkivash/"
+   ]
+  },
+  {
+   "tema": "instalim+kamerash",
+   "faqet": [
+    "/instalim-kamerash-dyqani/",
+    "/instalim-kamerash-shtepie/",
+    "/instalim-kamerash-tirane/"
+   ]
+  },
+  {
+   "tema": "kamera+sigurie",
+   "faqet": [
+    "/kamera-sigurie-me-wifi/",
+    "/kamera-sigurie-per-pallat-hyrje/"
+   ]
+  },
+  {
+   "tema": "keshilla+kushton",
+   "faqet": [
+    "/keshilla/sa-kushton-printimi-ne-vit/",
+    "/keshilla/sa-kushton-riparimi-i-printerit/"
+   ]
+  },
+  {
+   "tema": "laptop+servis",
+   "faqet": [
+    "/servis-laptop-asus-acer/",
+    "/servis-laptop-dell/",
+    "/servis-laptop-hp/",
+    "/servis-laptop-lenovo/"
+   ]
+  },
+  {
+   "tema": "printerash+servis",
+   "faqet": [
+    "/servis-printerash-termike-tirane/",
+    "/servis-printerash-tirane/"
+   ]
+  },
+  {
+   "tema": "printeri+printon",
+   "faqet": [
+    "/printeri-nuk-printon/",
+    "/printeri-printon-me-vija/",
+    "/printeri-printon-vetem-bardhezi/"
+   ]
+  },
+  {
+   "tema": "versalink+xerox",
+   "faqet": [
+    "/xerox-versalink-b7025-b7030-b7035/",
+    "/xerox-versalink-b7125-b7130-b7135/",
+    "/xerox-versalink-c7020-c7025-c7030/"
+   ]
+  },
+  {
+   "tema": "workcentre+xerox",
+   "faqet": [
+    "/xerox-workcentre-3020-3025/",
+    "/xerox-workcentre-5945-5955/",
+    "/xerox-workcentre-6515-phaser-6510/"
+   ]
+  }
+ ],
+ "familje": [
+  {
+   "tema": "gabimit+kodet",
+   "faqet": [
+    "/kodet-e-gabimit/",
+    "/kodet-e-gabimit/bateria-nuk-mban/",
+    "/kodet-e-gabimit/brother-46/",
+    "/kodet-e-gabimit/brother-drum-end-soon/",
+    "/kodet-e-gabimit/brother-ink-absorber-full/",
+    "/kodet-e-gabimit/brother-machine-error-e52/",
+    "/kodet-e-gabimit/brother-paper-jam-duplex/",
+    "/kodet-e-gabimit/brother-replace-drum/",
+    "/kodet-e-gabimit/brother-toner-life-end/",
+    "/kodet-e-gabimit/brother-unable-to-print-30/",
+    "/kodet-e-gabimit/brother-unable-to-print-35/",
+    "/kodet-e-gabimit/canon-1000/",
+    "/kodet-e-gabimit/canon-1250/",
+    "/kodet-e-gabimit/canon-1300/",
+    "/kodet-e-gabimit/canon-1403/",
+    "/kodet-e-gabimit/canon-1486/",
+    "/kodet-e-gabimit/canon-1688-1689/",
+    "/kodet-e-gabimit/canon-1700/",
+    "/kodet-e-gabimit/canon-5100/",
+    "/kodet-e-gabimit/canon-5200/",
+    "/kodet-e-gabimit/canon-5b00/",
+    "/kodet-e-gabimit/canon-5b02/",
+    "/kodet-e-gabimit/canon-6000/",
+    "/kodet-e-gabimit/canon-6a80/",
+    "/kodet-e-gabimit/canon-b200/",
+    "/kodet-e-gabimit/canon-e000/",
+    "/kodet-e-gabimit/canon-e001/",
+    "/kodet-e-gabimit/canon-e002/",
+    "/kodet-e-gabimit/canon-e003/",
+    "/kodet-e-gabimit/canon-e007/",
+    "/kodet-e-gabimit/canon-e019/",
+    "/kodet-e-gabimit/canon-e064/",
+    "/kodet-e-gabimit/canon-e202/",
+    "/kodet-e-gabimit/canon-e225/",
+    "/kodet-e-gabimit/ekrani-i-zi-laptop/",
+    "/kodet-e-gabimit/epson-000020/",
+    "/kodet-e-gabimit/epson-000021/",
+    "/kodet-e-gabimit/epson-000022/",
+    "/kodet-e-gabimit/epson-000023/",
+    "/kodet-e-gabimit/epson-000024/",
+    "/kodet-e-gabimit/epson-000025/",
+    "/kodet-e-gabimit/epson-000040/",
+    "/kodet-e-gabimit/epson-000041/",
+    "/kodet-e-gabimit/epson-0x97/",
+    "/kodet-e-gabimit/epson-dritat-pulsojne/",
+    "/kodet-e-gabimit/epson-e-01/",
+    "/kodet-e-gabimit/epson-e-11/",
+    "/kodet-e-gabimit/epson-gabim-komunikimi-me-skanerin/",
+    "/kodet-e-gabimit/epson-service-required/",
+    "/kodet-e-gabimit/etiketat-dalin-te-zbehta/",
+    "/kodet-e-gabimit/hp-10/",
+    "/kodet-e-gabimit/hp-13/",
+    "/kodet-e-gabimit/hp-20/",
+    "/kodet-e-gabimit/hp-30-xx/",
+    "/kodet-e-gabimit/hp-41-03/",
+    "/kodet-e-gabimit/hp-49/",
+    "/kodet-e-gabimit/hp-50/",
+    "/kodet-e-gabimit/hp-51-xx/",
+    "/kodet-e-gabimit/hp-52/",
+    "/kodet-e-gabimit/hp-54-xx/",
+    "/kodet-e-gabimit/hp-55-xx/",
+    "/kodet-e-gabimit/hp-57/",
+    "/kodet-e-gabimit/hp-58-xx/",
+    "/kodet-e-gabimit/hp-59/",
+    "/kodet-e-gabimit/hp-60-xx/",
+    "/kodet-e-gabimit/hp-79/",
+    "/kodet-e-gabimit/hp-98-xx/",
+    "/kodet-e-gabimit/kompjuteri-nuk-e-gjen-printerin/",
+    "/kodet-e-gabimit/kopjet-dalin-te-erreta/",
+    "/kodet-e-gabimit/kyocera-c0180/",
+    "/kodet-e-gabimit/kyocera-c2500/",
+    "/kodet-e-gabimit/kyocera-c3100/",
+    "/kodet-e-gabimit/kyocera-c4000/",
+    "/kodet-e-gabimit/kyocera-c6000/",
+    "/kodet-e-gabimit/kyocera-c6020/",
+    "/kodet-e-gabimit/kyocera-c6030/",
+    "/kodet-e-gabimit/kyocera-c7990/",
+    "/kodet-e-gabimit/kyocera-f000/",
+    "/kodet-e-gabimit/laptopi-mbinxehet/",
+    "/kodet-e-gabimit/laptopi-nuk-lidhet-me-wifi/",
+    "/kodet-e-gabimit/laptopi-nuk-ndizet/",
+    "/kodet-e-gabimit/printeri-ben-zhurme/",
+    "/kodet-e-gabimit/printeri-i-lene-pa-perdorim/",
+    "/kodet-e-gabimit/printeri-merr-dy-flete/",
+    "/kodet-e-gabimit/printeri-nuk-printon-me-ngjyra/",
+    "/kodet-e-gabimit/printeri-nxjerr-faqe-bosh/",
+    "/kodet-e-gabimit/printim-me-sfond-gri/",
+    "/kodet-e-gabimit/printimi-eshte-i-ngadalte/",
+    "/kodet-e-gabimit/printimi-nga-telefoni/",
+    "/kodet-e-gabimit/printimi-ngec-ne-pritje/",
+    "/kodet-e-gabimit/ricoh-sc101/",
+    "/kodet-e-gabimit/ricoh-sc202/",
+    "/kodet-e-gabimit/ricoh-sc322/",
+    "/kodet-e-gabimit/ricoh-sc400/",
+    "/kodet-e-gabimit/ricoh-sc501/",
+    "/kodet-e-gabimit/ricoh-sc541/",
+    "/kodet-e-gabimit/ricoh-sc542/",
+    "/kodet-e-gabimit/ricoh-sc543/",
+    "/kodet-e-gabimit/ricoh-sc544/",
+    "/kodet-e-gabimit/ricoh-sc545/",
+    "/kodet-e-gabimit/ricoh-sc546/",
+    "/kodet-e-gabimit/ricoh-sc552/",
+    "/kodet-e-gabimit/ricoh-sc553/",
+    "/kodet-e-gabimit/ricoh-sc554/",
+    "/kodet-e-gabimit/ricoh-sc555/",
+    "/kodet-e-gabimit/ricoh-sc670/",
+    "/kodet-e-gabimit/ricoh-sc899/",
+    "/kodet-e-gabimit/ricoh-sc990/",
+    "/kodet-e-gabimit/ricoh-sc997/",
+    "/kodet-e-gabimit/skanimi-ne-email-nuk-punon/",
+    "/kodet-e-gabimit/testi-i-grykave/",
+    "/kodet-e-gabimit/toneri-bosh-por-ka-toner/",
+    "/kodet-e-gabimit/toneri-fshihet-me-gisht/",
+    "/kodet-e-gabimit/xerox-01-100/",
+    "/kodet-e-gabimit/xerox-03-410/",
+    "/kodet-e-gabimit/xerox-03-900/",
+    "/kodet-e-gabimit/xerox-04-500/",
+    "/kodet-e-gabimit/xerox-05-100/",
+    "/kodet-e-gabimit/xerox-05-500/",
+    "/kodet-e-gabimit/xerox-06-100/",
+    "/kodet-e-gabimit/xerox-07-110/",
+    "/kodet-e-gabimit/xerox-07-130/",
+    "/kodet-e-gabimit/xerox-07-530/",
+    "/kodet-e-gabimit/xerox-08-500/",
+    "/kodet-e-gabimit/xerox-08-600/",
+    "/kodet-e-gabimit/xerox-08-700/",
+    "/kodet-e-gabimit/xerox-09-100/",
+    "/kodet-e-gabimit/xerox-09-300/",
+    "/kodet-e-gabimit/xerox-09-450/",
+    "/kodet-e-gabimit/xerox-09-550/",
+    "/kodet-e-gabimit/xerox-09-800/",
+    "/kodet-e-gabimit/xerox-09-900/",
+    "/kodet-e-gabimit/xerox-10-100/",
+    "/kodet-e-gabimit/xerox-10-200/",
+    "/kodet-e-gabimit/xerox-14-100/",
+    "/kodet-e-gabimit/xerox-17-100/",
+    "/kodet-e-gabimit/xerox-17-310/",
+    "/kodet-e-gabimit/xerox-17-700/",
+    "/kodet-e-gabimit/xerox-17-800/",
+    "/kodet-e-gabimit/xerox-17-910/",
+    "/kodet-e-gabimit/xerox-20-100/",
+    "/kodet-e-gabimit/xerox-20-120/",
+    "/kodet-e-gabimit/xerox-20-400/",
+    "/kodet-e-gabimit/xerox-20-500/",
+    "/kodet-e-gabimit/xerox-20-600/",
+    "/kodet-e-gabimit/xerox-20-700/",
+    "/kodet-e-gabimit/xerox-20-900/",
+    "/kodet-e-gabimit/xerox-3200-bypass-jam/",
+    "/kodet-e-gabimit/xerox-3200-cru-fuse/",
+    "/kodet-e-gabimit/xerox-3200-document-jam/",
+    "/kodet-e-gabimit/xerox-3200-drum/",
+    "/kodet-e-gabimit/xerox-3200-ingranazhi-i-shkrire/",
+    "/kodet-e-gabimit/xerox-3200-jam0/",
+    "/kodet-e-gabimit/xerox-3200-jam1/",
+    "/kodet-e-gabimit/xerox-3200-jam2/",
+    "/kodet-e-gabimit/xerox-3200-low-heat/",
+    "/kodet-e-gabimit/xerox-3200-lsu-error/",
+    "/kodet-e-gabimit/xerox-3200-memory-full/",
+    "/kodet-e-gabimit/xerox-3200-open-fuser/",
+    "/kodet-e-gabimit/xerox-3200-over-heat/",
+    "/kodet-e-gabimit/xerox-3200-power-failure/",
+    "/kodet-e-gabimit/xerox-3200-sfond-gri-mbulim/",
+    "/kodet-e-gabimit/xerox-3250-duplex-jam/",
+    "/kodet-e-gabimit/xerox-3250-faqja-e-pastrimit/",
+    "/kodet-e-gabimit/xerox-3250-hsync/",
+    "/kodet-e-gabimit/xerox-3250-invalid-toner/",
+    "/kodet-e-gabimit/xerox-3250-jam0/",
+    "/kodet-e-gabimit/xerox-3250-jam1/",
+    "/kodet-e-gabimit/xerox-3250-jam2/",
+    "/kodet-e-gabimit/xerox-3250-low-heat/",
+    "/kodet-e-gabimit/xerox-3250-lready/",
+    "/kodet-e-gabimit/xerox-3250-open-heat/",
+    "/kodet-e-gabimit/xerox-3250-over-heat/",
+    "/kodet-e-gabimit/xerox-erresire-e-pabarabarte/",
+    "/kodet-e-gabimit/xerox-faqe-e-bardhe/",
+    "/kodet-e-gabimit/xerox-faqe-e-zeze/",
+    "/kodet-e-gabimit/xerox-ghosting/",
+    "/kodet-e-gabimit/xerox-intervalet-e-defekteve/",
+    "/kodet-e-gabimit/xerox-njolla-ana-pasme/",
+    "/kodet-e-gabimit/xerox-njolla/",
+    "/kodet-e-gabimit/xerox-pjese-qe-mungojne/",
+    "/kodet-e-gabimit/xerox-printim-i-zbehte/",
+    "/kodet-e-gabimit/xerox-sfond-gri/",
+    "/kodet-e-gabimit/xerox-shirita-horizontale/",
+    "/kodet-e-gabimit/xerox-vija-te-bardha/",
+    "/kodet-e-gabimit/xerox-vija-te-zeza/",
+    "/kodet-e-gabimit/zebra-cutter-jam/",
+    "/kodet-e-gabimit/zebra-defragmenting/",
+    "/kodet-e-gabimit/zebra-head-cold/",
+    "/kodet-e-gabimit/zebra-head-element-bad/",
+    "/kodet-e-gabimit/zebra-head-open/",
+    "/kodet-e-gabimit/zebra-head-too-hot/",
+    "/kodet-e-gabimit/zebra-invalid-head/",
+    "/kodet-e-gabimit/zebra-paper-out/",
+    "/kodet-e-gabimit/zebra-ribbon-in/",
+    "/kodet-e-gabimit/zebra-ribbon-out/",
+    "/kodet-e-gabimit/zebra-thermistor-fault/",
+    "/kodet-e-gabimit/zebra-zd-barkodi/",
+    "/kodet-e-gabimit/zebra-zd-bateria/",
+    "/kodet-e-gabimit/zebra-zd-celesi-erresires/",
+    "/kodet-e-gabimit/zebra-zd-kapercen/",
+    "/kodet-e-gabimit/zebra-zd-koka-ngjitet/",
+    "/kodet-e-gabimit/zebra-zd-memoria/",
+    "/kodet-e-gabimit/zebra-zd-ngec/",
+    "/kodet-e-gabimit/zebra-zd-nuk-printon/",
+    "/kodet-e-gabimit/zebra-zd-pastrimi-i-koks/",
+    "/kodet-e-gabimit/zebra-zd-rivendosje/",
+    "/kodet-e-gabimit/zebra-zd-shiriti/",
+    "/kodet-e-gabimit/zebra-zd-thika-bllokohet/",
+    "/kodet-e-gabimit/zebra-zd-vazhdueshme/",
+    "/kodet-e-gabimit/zebra-zd-vija-bardha/",
+    "/kodet-e-gabimit/zebra-zd-zbehte-erret/",
+    "/kodet-e-gabimit/zebra-zt-koka-hapur/",
+    "/kodet-e-gabimit/zebra-zt-koka-jo-origjinale/",
+    "/kodet-e-gabimit/zebra-zt-network-kuq/",
+    "/kodet-e-gabimit/zebra-zt-status-pulson-kuq/",
+    "/kodet-e-gabimit/zebra-zt-status-pulson-verdhe/",
+    "/kodet-e-gabimit/zebra-zt-status-verdhe/",
+    "/kodet-e-gabimit/zebra-zt-supplies-kuq/",
+    "/kodet-e-gabimit/zebra-zt-supplies-pulson-kuq/",
+    "/kodet-e-gabimit/zebra-zt-supplies-pulson-verdhe/",
+    "/kodet-e-gabimit/zebra-zt-thika/",
+    "/kodet-e-gabimit/zebra-zt-zbehte-njera-ane/"
+   ]
+  }
+ ]
+}
