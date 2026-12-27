@@ -1,0 +1,52 @@
+name: Matësi (ngarko worker-in e klikimeve)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "matesi-worker/**"
+      - ".github/workflows/matesi.yml"
+
+jobs:
+  ngarko:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: matesi-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Krijo tabelën te Turso
+        env:
+          TURSO_URL: ${{ secrets.TURSO_URL }}
+          TURSO_TOKEN: ${{ secrets.TURSO_TOKEN }}
+        run: |
+          if [ -z "$TURSO_URL" ]; then echo "Pa TURSO_URL — kalohet."; exit 0; fi
+          curl -sS -X POST "$TURSO_URL/v2/pipeline" \
+            -H "Authorization: Bearer $TURSO_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data '{"requests":[{"type":"execute","stmt":{"sql":"CREATE TABLE IF NOT EXISTS klikimet (id INTEGER PRIMARY KEY AUTOINCREMENT, ngjarja TEXT NOT NULL, faqja TEXT NOT NULL, vendi TEXT, koha TEXT NOT NULL)"}},{"type":"execute","stmt":{"sql":"CREATE INDEX IF NOT EXISTS idx_klikimet_koha ON klikimet(koha)"}},{"type":"close"}]}' \
+            | head -c 300
+          echo
+
+      - name: Vendos çelësat te Worker-i
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          printf '%s' "${{ secrets.TURSO_URL }}"   | npx --yes wrangler@latest secret put TURSO_URL
+          printf '%s' "${{ secrets.TURSO_TOKEN }}" | npx --yes wrangler@latest secret put TURSO_TOKEN
+
+      - name: Ngarko Worker-in
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@latest deploy
+
+      - name: Pa çelës
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' }}
+        run: echo "CLOUDFLARE_API_TOKEN nuk është vendosur — Worker-i duhet ngarkuar me dorë."
