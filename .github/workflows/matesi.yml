@@ -36,6 +36,12 @@ jobs:
             | head -c 300
           echo
 
+      - name: Ngarko Worker-in
+        if: env.KA_CF == 'po'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@latest deploy
+
       - name: Vendos çelësat te Worker-i
         if: env.KA_CF == 'po'
         env:
@@ -43,12 +49,6 @@ jobs:
         run: |
           printf '%s' "${{ secrets.TURSO_URL }}"   | npx --yes wrangler@latest secret put TURSO_URL
           printf '%s' "${{ secrets.TURSO_TOKEN }}" | npx --yes wrangler@latest secret put TURSO_TOKEN
-
-      - name: Ngarko Worker-in
-        if: env.KA_CF == 'po'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx --yes wrangler@latest deploy
 
       - name: Pa çelës
         if: env.KA_CF != 'po'
