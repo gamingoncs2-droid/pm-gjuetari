@@ -36,6 +36,9 @@ from src.report import executive as rap
 from src.sourcing_margin import margin, rfq as rfq_mod
 
 DIR = os.path.dirname(os.path.abspath(__file__))
+# config_costs.json, thresholds.json, costs_ledger.csv dhe profili.json NUK rrine
+# ne depo (eshte publike). Rrine te GitHub Secrets dhe fshehtesirat.py i shkruan
+# ne disk ne fillim te punes. Lokalisht lexohen drejt nga disku, si gjithmone.
 CFG = os.path.join(DIR, "config", "config_costs.json")
 THR = os.path.join(DIR, "config", "thresholds.json")
 DATA = os.path.join(DIR, "data")
