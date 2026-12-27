@@ -47,9 +47,15 @@ FARAT = [
     "servis laptopi tirane",
     "riparim laptopi tirane",
     "servis kompjuteri tirane",
-    "printer nuk",
     "instalim kamerash tirane",
     "mirembajtje printerash",
+    # Faqet sipas shenjes ("printeri ben zhurme") sjellin 10 here me shume se
+    # faqet sipas kodit ("Xerox 3200 LSU error"): 7.29 shfaqje per faqe kunder
+    # 0.70. Prandaj korrim shenjat ashtu si i shkruan njeriu.
+    "printeri nuk",
+    "printeri ben",
+    "fotokopja nuk",
+    "laptopi nuk",
 ]
 
 # Qytete jashte tregut tone — sugjerimet me to nuk na hyjne ne pune.
@@ -60,6 +66,7 @@ JASHTE_TREGUT = {
     "mitrovice", "drenas", "dragodan", "fushe", "kosove", "kosovo",
     "beograd", "zagreb", "osijek", "sarajevo", "podgorica", "athina",
     "surabaya", "jakarta", "bandung", "terdekat", "jogja", "malang",
+    "kolkata", "bahawalpur", "lahore", "karachi", "delhi", "mumbai",
 }
 
 # Nje sugjerim e mbajme vetem nese flet per punen tone — ndryshe hyn
@@ -81,6 +88,10 @@ JO_TONAT = {
     "lyrics", "song", "music", "movie", "film", "gif", "meme", "game",
     "recipe", "hotel", "aruba", "language", "meaning", "translate", "wiki",
     "muscle", "tone", "toning", "workout", "body",
+    # "printer uk amazon", "printer tesco uk" — dyqane te huaj, jo tregu yne
+    "amazon", "ebay", "tesco", "argos", "currys", "walmart", "alibaba",
+    "deals", "sale", "offers", "reviews", "jobs", "brands", "filament",
+    "nukkad",
 }
 
 SHKRONJAT = "abcdefghijklmnoprstuvz"   # alfabeti shqip, pa ato qe s'nisin fjale
