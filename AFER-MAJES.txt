@@ -1,0 +1,68 @@
+AFËR MAJËS — 90 ditë (2026-09-25 → 2026-12-24)
+
+  afër majës (poz. 3–20): 17 kërkime
+  tashmë lart (poz. ≤3):        4 kërkime
+  shumë larg (poz. >20):          6 kërkime
+
+── Në faqen e parë, po pa klikime (14) ──
+Këta na shohin tashmë. Titulli dhe përshkrimi vendosin a na klikojnë.
+
+  poz  6.1 ·   58 panë ·  0 klikuan   “fotokopje near me”
+             /
+  poz  6.3 ·   54 panë ·  0 klikuan   “servis kompjuterash”
+             /servis-kompjuterash-tirane/
+  poz  5.3 ·   53 panë ·  1 klikuan   “servis laptopi”
+             /riparim-laptopesh-tirane/
+  poz  7.8 ·   47 panë ·  2 klikuan   “servis kompjuterash”
+             /riparim-laptopesh-tirane/
+  poz  7.0 ·   31 panë ·  2 klikuan   “servis printerash”
+             /servis-printerash-tirane/
+  poz  7.1 ·   26 panë ·  1 klikuan   “instalim kamerash”
+             /instalim-kamerash-tirane/
+  poz  8.4 ·   24 panë ·  5 klikuan   “printera te perdorur”
+             /shitje-printerash-tirane/
+  poz  7.2 ·   17 panë ·  0 klikuan   “servis kompjuterash tirane”
+             /servis-kompjuterash-tirane/
+  poz  8.0 ·   11 panë ·  0 klikuan   “montim kamerash”
+             /instalim-kamerash-tirane/
+  poz  9.8 ·   10 panë ·  0 klikuan   “servis printerash”
+             /servis-ne-gjithe-shqiperine/
+  poz  6.7 ·    7 panë ·  0 klikuan   “laptop repair near me”
+             /riparim-laptopesh-tirane/
+  poz  6.4 ·    7 panë ·  0 klikuan   “servis printerash”
+             /en/
+  poz  8.0 ·    5 panë ·  0 klikuan   “dyqan kamerash”
+             /instalim-kamerash-dyqani/
+  poz  9.0 ·    5 panë ·  0 klikuan   “servis pc”
+             /riparim-laptopesh-tirane/
+
+── Në prag të faqes së parë (3) ──
+Këta duan përmbajtje më të fortë te faqja, jo vetëm titull.
+
+  poz 10.5 ·    8 panë ·  0 klikuan   “fotokopje near me”
+             /servis-fotokopje-tirane/
+  poz 17.4 ·    7 panë ·  0 klikuan   “hp 98”
+             /kodet-e-gabimit/hp-98-xx/
+  poz 10.6 ·    5 panë ·  0 klikuan   “servis kompjuterash tirane”
+             /riparim-laptopesh-tirane/
+
+── Kërkime ku dalim me disa faqe (5) ──
+Google-i duhet të zgjedhë një; kur ngatërrohet, na ul të dyja.
+
+  “fotokopje near me”
+       /
+       /servis-fotokopje-tirane/
+  “p&m services”
+       /
+       /kontakt/
+  “servis kompjuterash”
+       /riparim-laptopesh-tirane/
+       /servis-kompjuterash-tirane/
+  “servis kompjuterash tirane”
+       /riparim-laptopesh-tirane/
+       /servis-kompjuterash-tirane/
+  “servis printerash”
+       /
+       /en/
+       /servis-ne-gjithe-shqiperine/
+       /servis-printerash-tirane/

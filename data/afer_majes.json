@@ -1,0 +1,181 @@
+{
+ "nga": "2026-09-25",
+ "deri": "2026-12-24",
+ "ne_faqen_e_pare_pa_klikime": [
+  {
+   "kerkimi": "fotokopje near me",
+   "faqja": "/",
+   "shfaqje": 58,
+   "klikime": 0,
+   "pozicioni": 6.1
+  },
+  {
+   "kerkimi": "servis kompjuterash",
+   "faqja": "/servis-kompjuterash-tirane/",
+   "shfaqje": 54,
+   "klikime": 0,
+   "pozicioni": 6.3
+  },
+  {
+   "kerkimi": "servis laptopi",
+   "faqja": "/riparim-laptopesh-tirane/",
+   "shfaqje": 53,
+   "klikime": 1,
+   "pozicioni": 5.3
+  },
+  {
+   "kerkimi": "servis kompjuterash",
+   "faqja": "/riparim-laptopesh-tirane/",
+   "shfaqje": 47,
+   "klikime": 2,
+   "pozicioni": 7.8
+  },
+  {
+   "kerkimi": "servis printerash",
+   "faqja": "/servis-printerash-tirane/",
+   "shfaqje": 31,
+   "klikime": 2,
+   "pozicioni": 7.0
+  },
+  {
+   "kerkimi": "instalim kamerash",
+   "faqja": "/instalim-kamerash-tirane/",
+   "shfaqje": 26,
+   "klikime": 1,
+   "pozicioni": 7.1
+  },
+  {
+   "kerkimi": "printera te perdorur",
+   "faqja": "/shitje-printerash-tirane/",
+   "shfaqje": 24,
+   "klikime": 5,
+   "pozicioni": 8.4
+  },
+  {
+   "kerkimi": "servis kompjuterash tirane",
+   "faqja": "/servis-kompjuterash-tirane/",
+   "shfaqje": 17,
+   "klikime": 0,
+   "pozicioni": 7.2
+  },
+  {
+   "kerkimi": "montim kamerash",
+   "faqja": "/instalim-kamerash-tirane/",
+   "shfaqje": 11,
+   "klikime": 0,
+   "pozicioni": 8.0
+  },
+  {
+   "kerkimi": "servis printerash",
+   "faqja": "/servis-ne-gjithe-shqiperine/",
+   "shfaqje": 10,
+   "klikime": 0,
+   "pozicioni": 9.8
+  },
+  {
+   "kerkimi": "laptop repair near me",
+   "faqja": "/riparim-laptopesh-tirane/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 6.7
+  },
+  {
+   "kerkimi": "servis printerash",
+   "faqja": "/en/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 6.4
+  },
+  {
+   "kerkimi": "dyqan kamerash",
+   "faqja": "/instalim-kamerash-dyqani/",
+   "shfaqje": 5,
+   "klikime": 0,
+   "pozicioni": 8.0
+  },
+  {
+   "kerkimi": "servis pc",
+   "faqja": "/riparim-laptopesh-tirane/",
+   "shfaqje": 5,
+   "klikime": 0,
+   "pozicioni": 9.0
+  }
+ ],
+ "ne_prag": [
+  {
+   "kerkimi": "fotokopje near me",
+   "faqja": "/servis-fotokopje-tirane/",
+   "shfaqje": 8,
+   "klikime": 0,
+   "pozicioni": 10.5
+  },
+  {
+   "kerkimi": "hp 98",
+   "faqja": "/kodet-e-gabimit/hp-98-xx/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 17.4
+  },
+  {
+   "kerkimi": "servis kompjuterash tirane",
+   "faqja": "/riparim-laptopesh-tirane/",
+   "shfaqje": 5,
+   "klikime": 0,
+   "pozicioni": 10.6
+  }
+ ],
+ "tashme_lart": [
+  {
+   "kerkimi": "servis printerash",
+   "faqja": "/",
+   "shfaqje": 34,
+   "klikime": 3,
+   "pozicioni": 2.0
+  },
+  {
+   "kerkimi": "p&m services",
+   "faqja": "/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 1.0
+  },
+  {
+   "kerkimi": "p&m services",
+   "faqja": "/kontakt/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 3.0
+  },
+  {
+   "kerkimi": "servis printer",
+   "faqja": "/",
+   "shfaqje": 6,
+   "klikime": 0,
+   "pozicioni": 1.0
+  }
+ ],
+ "me_disa_faqe": {
+  "fotokopje near me": [
+   "/",
+   "/servis-fotokopje-tirane/"
+  ],
+  "servis kompjuterash": [
+   "/riparim-laptopesh-tirane/",
+   "/servis-kompjuterash-tirane/"
+  ],
+  "servis printerash": [
+   "/",
+   "/en/",
+   "/servis-ne-gjithe-shqiperine/",
+   "/servis-printerash-tirane/"
+  ],
+  "servis kompjuterash tirane": [
+   "/riparim-laptopesh-tirane/",
+   "/servis-kompjuterash-tirane/"
+  ],
+  "p&m services": [
+   "/",
+   "/kontakt/"
+  ]
+ }
+}
