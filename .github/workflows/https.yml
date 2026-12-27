@@ -1,6 +1,3 @@
-# Nje here: http dhe www kalojne te https://teknoservis.al.
-# Ruan kopjen e .htaccess ne server, shton vetem rregullin, provon faqen,
-# dhe e kthen vete origjinalin nese ndonje faqe nuk hapet.
 name: Kalimi te https
 on:
   workflow_dispatch:
@@ -10,11 +7,11 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  https:
+  pastro:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - name: Shto rregullin, provo, kthe nese prishet
+      - name: Hiq kopjen e perkohshme te .htaccess
         env:
           S: ${{ secrets.FTP_SERVER }}
           U: ${{ secrets.FTP_USER }}
@@ -23,38 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           printf 'user = "%s:%s"\n' "$U" "$P" > "$RUNNER_TEMP/c"; chmod 600 "$RUNNER_TEMP/c"
-          B="ftp://$S/${D#/}"; B="${B%/}"
-          ftp() { curl -sS --ssl --retry 3 -m 60 -K "$RUNNER_TEMP/c" "$@"; }
-          cd "$RUNNER_TEMP"
-          ftp "$B/.htaccess" -o para
-          test -s para
-          echo "rreshta tani: $(wc -l < para)"
-          if grep -qiE '^[^#]*RewriteCond.*HTTPS' para; then echo "rregulli eshte tashme"; exit 0; fi
-          ftp -T para "$B/.htaccess.kopje-20261227"
-          cat > rregulli <<'R'
-          # --- https (27.12.2026) ---
-          <IfModule mod_rewrite.c>
-          RewriteEngine On
-          RewriteCond %{REQUEST_URI} !^/\.well-known/
-          RewriteCond %{HTTPS} !=on [OR]
-          RewriteCond %{HTTP_HOST} ^www\. [NC]
-          RewriteRule ^ https://teknoservis.al%{REQUEST_URI} [R=301,L]
-          </IfModule>
-          # --- fund https ---
-
-          R
-          cat rregulli para > pas
-          ftp -T pas "$B/.htaccess"
-          sleep 5
-          keq=0
-          for u in / /cmimet/ /kontakt/ /kodet-e-gabimit/hp-49/ /robots.txt; do
-            k=$(curl -sS -o /dev/null -m 30 -w '%{http_code}' "https://teknoservis.al$u" || echo 000)
-            h=$(curl -sS -o /dev/null -m 30 -w '%{http_code} %{redirect_url}' "http://teknoservis.al$u" || echo 000)
-            echo "$u  https=$k  http=$h"
-            [ "$k" = 200 ] || keq=1
-            [ "$h" = "301 https://teknoservis.al$u" ] || keq=1
-          done
-          if [ "$keq" = 1 ]; then
-            ftp -T para "$B/.htaccess"; echo "U KTHYE origjinali"; exit 1
-          fi
-          echo "U BE"
+          D="${D%/}"
+          curl -sS --ssl -m 60 -K "$RUNNER_TEMP/c" -o /dev/null -Q "DELE $D/.htaccess.kopje-20261227" "ftp://$S/"
+          curl -sS -o /dev/null -w 'kopja %{http_code}\n' https://teknoservis.al/.htaccess.kopje-20261227
+          curl -sS -o /dev/null -w 'http %{http_code}\n' http://teknoservis.al/
