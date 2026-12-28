@@ -1,11 +1,10 @@
 name: Matësi (ngarko worker-in e klikimeve)
 
+# Matja tani bëhet te serveri ynë me faqja/matesi.php — pa Cloudflare dhe
+# pa token. Kjo rrugë mbetet këtu po nuk niset më vetë, që të mos japë
+# dështime kot. Nisej me dorë nëse ndonjëherë duhet Worker-i.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "matesi-worker/**"
-      - ".github/workflows/matesi.yml"
 
 jobs:
   ngarko:
