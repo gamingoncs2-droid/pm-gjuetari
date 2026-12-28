@@ -7589,6 +7589,7 @@
   "REF-13675-12-22-2026",
   "REF-13676-12-22-2026",
   "REF-13677-12-22-2026",
+  "REF-13678-12-22-2026",
   "REF-13679-12-22-2026",
   "REF-13681-12-22-2026",
   "REF-13683-12-22-2026",
@@ -23285,7 +23286,13 @@
   "Ndermarrja e Sherbimeve Publike Fier|2027": "2026-12-23",
   "Inspektori i Larte i Drejtesise|2027": "2026-12-26",
   "Drejtoria e Arkivit Qendror te Sigurimeve Shoqerore|2027": "2026-12-26",
-  "Inspektorati Larte Deklarimit dhe Kontrollit Pasurive|2027": "2026-12-26"
+  "Inspektorati Larte Deklarimit dhe Kontrollit Pasurive|2027": "2026-12-26",
+  "Keshilli i Larte i Prokurorise|2027": "2026-12-28",
+  "Spitali Psikiatrik Ali Mihali Vlore|2027": "2026-12-28",
+  "Ndermarrja e Pastrimit Kamez|2027": "2026-12-28",
+  "Shkolla e Mesme Profesionale Stiliano Bandilli Berat|2027": "2026-12-28",
+  "Bashkia Dimal|2026": "2026-12-28",
+  "Qendra Spitalore Rajonale e Tiranes Shefqet Ndroqi|2027": "2026-12-28"
  },
  "tender_pare": [
   "REF-00001-09-16-2026",
@@ -26019,5 +26026,5 @@
   "REF-99945-09-16-2026",
   "REF-99981-09-16-2026"
  ],
- "tender_dita": "2026-12-27"
+ "tender_dita": "2026-12-28"
 }
