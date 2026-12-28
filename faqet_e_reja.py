@@ -275,6 +275,82 @@ FAQET = [
             ]),
         ],
     },
+    {
+        "slug": "printer-me-qera-tirane",
+        "titulli": "Printer me qira në Tiranë — toneri brenda",
+        "h1": "Printer me qira për zyra",
+        "pershkrimi": (
+            "Makina, toneri, servisi dhe pjesët në një shumë fikse në muaj. Pa blerje "
+            "në fillim dhe pa faturë surprizë kur prishet. Tiranë."
+        ),
+        "hyrje": (
+            "Një zyrë e vogël nuk e ndien koston e printerit kur e blen. E ndien dy vjet "
+            "më vonë, kur fuseri shkon dhe toneri kushton sa gjysma e makinës. Me qira "
+            "ajo kosto bëhet një shifër e njëjtë çdo muaj, dhe mbaron aty."
+        ),
+        "trupi": [
+            seksioni("Çfarë hyn brenda", [
+                "Makinën e sjellim, e instalojmë në rrjetin tuaj dhe e lidhim me kompjuterat "
+                "që printojnë. Ajo mbetet e jona — ju paguani përdorimin, jo pronësinë.",
+                "Brenda shumës mujore hyjnë toneri, servisi, pjesët që konsumohen dhe dalja "
+                "jonë te zyra juaj kur diçka nuk shkon. Nuk ka faturë veç për fuserin, veç "
+                "për drumin, veç për rrotullat.",
+                "Nëse makina prishet dhe nuk rregullohet po atë ditë, ju lëmë një tjetër në "
+                "vend të saj derisa të kthehet e juaja. Zyra nuk rri pa printuar.",
+            ]),
+            lista(
+                "Kujt i del llogaria",
+                "Qiraja nuk është për këdo. Ka kuptim kur printoni çdo ditë dhe kur një "
+                "ditë pa printer ju ndal punën:",
+                [
+                    "Agjenci udhëtimi dhe zyra aplikimesh — bileta, formularë, kopje pasaportash",
+                    "Zyra përkthimesh dhe noterë — volum i lartë, çdo ditë",
+                    "Studio kontabiliteti — fatura, bilance, deklarata në afat",
+                    "Studio avokatie — dosje të trasha që duan printim e skanim",
+                    "Klinika dhe laboratorë — rezultate që dalin në çast",
+                    "Dyqane me faturim — ku printeri është pjesë e arkës",
+                ],
+            ),
+            seksioni("Pse zyrat e zgjedhin para blerjes", [
+                "Arsyeja e parë është që paraja nuk del e gjitha në fillim. Një multifunksional "
+                "zyre i mirë kushton sa disa muaj qira; me qira ato para ju mbeten në biznes.",
+                "E dyta është që kostoja bëhet e parashikueshme. Kur blini, nuk dini sa do t'ju "
+                "dalë viti: varet nga sa printoni dhe çfarë prishet. Me qira e dini që në fillim.",
+                "E treta është që makina nuk plaket në duart tuaja. Kur modeli vjetrohet ose "
+                "volumi juaj rritet, e ndërrojmë me një tjetër që ju del. Ju nuk mbeteni me një "
+                "makinë që s'e shet dot dhe s'e përballon dot punën.",
+            ]),
+            seksioni("Si e nisim", [
+                "Hapi i parë është një vizitë. Shohim sa printoni në muaj — kjo lexohet nga "
+                "numëruesi i makinës që keni tani — dhe çfarë ju duhet: bardhezi apo me ngjyra, "
+                "A4 apo edhe A3, me skanim në email apo pa të.",
+                "Nga ai numër del makina e duhur dhe shuma mujore. Pa e parë volumin, çdo çmim "
+                "që ju jep dikush është hamendje: një zyrë që nxjerr 500 faqe në muaj dhe një "
+                "që nxjerr 5000 nuk mund të kenë të njëjtin kontratë.",
+                "Pastaj e sjellim makinën, e lidhim dhe e lëmë duke punuar. Faturimi nis kur "
+                "nis printimi, jo kur nënshkruhet letra.",
+            ]),
+            seksioni("Çfarë mbetet jashtë", [
+                "Letra nuk hyn brenda — atë e blini ju, ose e merrni te ne bashkë me të tjerat. "
+                "E mbajmë jashtë sepse secila zyrë ka preferencën e vet dhe nuk duam ta paguani "
+                "dy herë.",
+                "Jashtë mbetet edhe dëmtimi nga përdorimi i gabuar: letër e lagur, kapëse të "
+                "harruara brenda, derdhje mbi makinë. Këto i rregullojmë, por i faturojmë veç, "
+                "dhe jua themi sa kushtojnë para se t'i prekim.",
+                "Nëse zhvendoseni në një adresë tjetër, makinën e transportojmë e rilidhim ne. "
+                "Mos e lëvizni vetë: një multifunksional zyre dëmtohet lehtë nga ngritja e "
+                "gabuar dhe nga transporti pa e bllokuar skanerin.",
+            ]),
+            seksioni("Edhe nëse keni makinën tuaj", [
+                "Jo çdo zyrë do të heqë dorë nga makina që ka blerë. Për ato bëjmë kontratë "
+                "mirëmbajtjeje: e njëjta logjikë — një shumë fikse në muaj për toner, servis "
+                "dhe pjesë — vetëm se makina mbetet e juaja.",
+                "Kjo ka kuptim kur makina është ende e re dhe pjesët gjenden. Kur ajo ka hyrë "
+                "në moshë dhe pjesët nisin të mungojnë, jua themi hapur: atëherë qiraja ju del "
+                "më lirë sesa mbajtja e saj gjallë.",
+            ]),
+        ],
+    },
 ]
 
 
