@@ -1,37 +1,41 @@
 {
- "perditesuar": "2026-12-27T16:17:08+00:00",
+ "perditesuar": "2026-12-28T18:55:30+00:00",
  "gjetjet": [
   {
    "fraza": "servis kompjuterash",
    "faqja": "/servis-kompjuterash-tirane/",
    "vendi": 6.8,
-   "shfaqje": 99,
+   "shfaqje": 100,
    "lloji": "E KA FJALËN",
-   "cfare": "teksti s'është problemi — shiko titullin që s'klikohet"
+   "cfare": "teksti s'është problemi — shiko titullin që s'klikohet",
+   "ngjitje": 0
   },
   {
    "fraza": "fotokopje near me",
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
+   "faqja": "/fotokopje-a3-tirane/",
    "vendi": 6.6,
    "shfaqje": 66,
    "lloji": "FRAZË ANGLEZE",
-   "cfare": "s'fitohet me tekst shqip — e vendos profili i Google Biznesit"
+   "cfare": "s'fitohet me tekst shqip — e vendos profili i Google Biznesit",
+   "ngjitje": 0
   },
   {
    "fraza": "servis laptopi",
    "faqja": "/servis-hp-tirane/",
-   "vendi": 7.8,
-   "shfaqje": 52,
+   "vendi": 7.7,
+   "shfaqje": 55,
    "lloji": "FAQJA E GABUAR",
-   "cfare": "ose harta është e vjetër dhe ndreqet të hënën, ose faqja e duhur mungon"
+   "cfare": "ose harta është e vjetër dhe ndreqet të hënën, ose faqja e duhur mungon",
+   "ngjitje": 0
   },
   {
    "fraza": "servis printerash",
    "faqja": "/servis-printerash-tirane/",
-   "vendi": 9,
-   "shfaqje": 40,
+   "vendi": 8.8,
+   "shfaqje": 41,
    "lloji": "E KA FJALËN",
-   "cfare": "teksti s'është problemi — shiko titullin që s'klikohet"
+   "cfare": "teksti s'është problemi — shiko titullin që s'klikohet",
+   "ngjitje": 0
   },
   {
    "fraza": "instalim kamerash",
@@ -39,15 +43,17 @@
    "vendi": 10.0,
    "shfaqje": 27,
    "lloji": "E KA FJALËN",
-   "cfare": "teksti s'është problemi — shiko titullin që s'klikohet"
+   "cfare": "teksti s'është problemi — shiko titullin që s'klikohet",
+   "ngjitje": 0
   },
   {
    "fraza": "printera te perdorur",
-   "faqja": "/printera-etiketash-dhe-kartash/",
+   "faqja": "/printera-te-perdorur-tirane/",
    "vendi": 8.4,
    "shfaqje": 24,
-   "lloji": "FAQJA E GABUAR",
-   "cfare": "ose harta është e vjetër dhe ndreqet të hënën, ose faqja e duhur mungon"
+   "lloji": "E KA FJALËN",
+   "cfare": "teksti s'është problemi — shiko titullin që s'klikohet",
+   "ngjitje": 0
   },
   {
    "fraza": "servis kompjuterash tirane",
@@ -55,15 +61,17 @@
    "vendi": 9.3,
    "shfaqje": 22,
    "lloji": "MUNGON FJALA",
-   "cfare": "ndreqet me një fjali — puna më e shpejtë"
+   "cfare": "ndreqet me një fjali — puna më e shpejtë",
+   "ngjitje": 0
   },
   {
    "fraza": "montim kamerash",
-   "faqja": "/mirembajtje-kamerash/",
+   "faqja": "/montim-kompjuteri/",
    "vendi": 7.3,
    "shfaqje": 11,
    "lloji": "FAQJA E GABUAR",
-   "cfare": "ose harta është e vjetër dhe ndreqet të hënën, ose faqja e duhur mungon"
+   "cfare": "ose harta është e vjetër dhe ndreqet të hënën, ose faqja e duhur mungon",
+   "ngjitje": 0
   },
   {
    "fraza": "servis kompjuterash near me",
@@ -71,7 +79,8 @@
    "vendi": 9,
    "shfaqje": 8,
    "lloji": "FRAZË ANGLEZE",
-   "cfare": "s'fitohet me tekst shqip — e vendos profili i Google Biznesit"
+   "cfare": "s'fitohet me tekst shqip — e vendos profili i Google Biznesit",
+   "ngjitje": 0
   },
   {
    "fraza": "laptop repair near me",
@@ -79,7 +88,17 @@
    "vendi": 6.7,
    "shfaqje": 7,
    "lloji": "FRAZË ANGLEZE",
-   "cfare": "s'fitohet me tekst shqip — e vendos profili i Google Biznesit"
+   "cfare": "s'fitohet me tekst shqip — e vendos profili i Google Biznesit",
+   "ngjitje": 0
+  },
+  {
+   "fraza": "servis laptop",
+   "faqja": "/servis-laptop-hp/",
+   "vendi": 4.8,
+   "shfaqje": 6,
+   "lloji": "FRAZË ANGLEZE",
+   "cfare": "s'fitohet me tekst shqip — e vendos profili i Google Biznesit",
+   "ngjitje": 0
   },
   {
    "fraza": "servis pc",
@@ -87,7 +106,8 @@
    "vendi": 9,
    "shfaqje": 6,
    "lloji": "MUNGON FJALA",
-   "cfare": "ndreqet me një fjali — puna më e shpejtë"
+   "cfare": "ndreqet me një fjali — puna më e shpejtë",
+   "ngjitje": 0
   },
   {
    "fraza": "dyqan kamerash",
@@ -95,15 +115,8 @@
    "vendi": 8,
    "shfaqje": 5,
    "lloji": "FAQJA E GABUAR",
-   "cfare": "ose harta është e vjetër dhe ndreqet të hënën, ose faqja e duhur mungon"
-  },
-  {
-   "fraza": "servis laptop",
-   "faqja": "/servis-laptop-hp/",
-   "vendi": 4.8,
-   "shfaqje": 5,
-   "lloji": "FRAZË ANGLEZE",
-   "cfare": "s'fitohet me tekst shqip — e vendos profili i Google Biznesit"
+   "cfare": "ose harta është e vjetër dhe ndreqet të hënën, ose faqja e duhur mungon",
+   "ngjitje": 0
   }
  ]
 }
