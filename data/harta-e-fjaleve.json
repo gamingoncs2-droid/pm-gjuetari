@@ -1,9 +1,9 @@
 {
- "perditesuar": "2026-12-26",
+ "perditesuar": "2026-12-28",
  "harta": {
   "printera te perdorur": {
-   "faqja": "/printera-etiketash-dhe-kartash/",
-   "perputhje": 0.5,
+   "faqja": "/printera-te-perdorur-tirane/",
+   "perputhje": 1.0,
    "vendi": 8.4,
    "shfaqje": 24,
    "burimi": "google"
@@ -11,19 +11,19 @@
   "servis printerash": {
    "faqja": "/servis-printerash-tirane/",
    "perputhje": 1.0,
-   "vendi": 9,
-   "shfaqje": 40,
+   "vendi": 8.8,
+   "shfaqje": 41,
    "burimi": "google"
   },
   "servis kompjuterash": {
    "faqja": "/servis-kompjuterash-tirane/",
    "perputhje": 1.0,
    "vendi": 6.8,
-   "shfaqje": 99,
+   "shfaqje": 100,
    "burimi": "google"
   },
   "canon shop near me": {
-   "faqja": "/kartuca-canon-tirane/",
+   "faqja": "/servis-canon-tirane/",
    "perputhje": 0.5,
    "vendi": 9.3,
    "shfaqje": 3,
@@ -39,15 +39,15 @@
   "servis laptopi": {
    "faqja": "/servis-hp-tirane/",
    "perputhje": 0.5,
-   "vendi": 7.8,
-   "shfaqje": 52,
+   "vendi": 7.7,
+   "shfaqje": 55,
    "burimi": "google"
   },
   "bad zebra": {
    "faqja": "/kodet-e-gabimit/zebra-head-element-bad/",
    "perputhje": 1.0,
-   "vendi": 6.3,
-   "shfaqje": 3,
+   "vendi": 6.2,
+   "shfaqje": 4,
    "burimi": "google"
   },
   "computer repair": {
@@ -93,7 +93,7 @@
    "burimi": "google"
   },
   "fotokopje near me": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
+   "faqja": "/fotokopje-a3-tirane/",
    "perputhje": 1.0,
    "vendi": 6.6,
    "shfaqje": 66,
@@ -149,7 +149,7 @@
    "burimi": "google"
   },
   "montim kamerash": {
-   "faqja": "/mirembajtje-kamerash/",
+   "faqja": "/montim-kompjuteri/",
    "perputhje": 0.5,
    "vendi": 7.3,
    "shfaqje": 11,
@@ -229,7 +229,7 @@
    "faqja": "/servis-laptop-hp/",
    "perputhje": 1.0,
    "vendi": 4.8,
-   "shfaqje": 5,
+   "shfaqje": 6,
    "burimi": "google"
   },
   "servis pc": {
@@ -260,1045 +260,23 @@
    "shfaqje": 3,
    "burimi": "google"
   },
-  "toner vs micellar water": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis hotspot reviews": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop kota wisata": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop hp": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer argos": {
+  "printer cabinet uk": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner near me": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner skintific": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri hp 652": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop marina": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner purpose": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop citayam": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje blendi": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer toshiba": {
-   "faqja": "/servis-toshiba-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop harga": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner kb use krte h": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer gif": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis fleksibel laptop": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer ne shitje te perdorur": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer usb cable": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptopi durres": {
-   "faqja": "/servis-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje iliri": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer exchange offer": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "kartuce": {
-   "faqja": null,
-   "perputhje": 0.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner per fytyren": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer test page": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer usb port": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner spray": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer near me": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer keeps saying offline": {
-   "faqja": "/printeri-eshte-offline/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner dot and key": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner hair color": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner benefits": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis fontana": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop blok m": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop cibubur": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop itc fatmawati": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje skopje": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer head": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer fiskal": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner japanese": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner na vlasy": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop jelambar": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop nis": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis novo naselje": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner rice": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner meaning in tamil": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop hp center": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner za kosa dm": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje librash": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri tetovo": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop skopje": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop hp bandung": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop galaxy": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer images": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printera 3d": {
-   "faqja": "/printera-etiketash-dhe-kartash/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner and serum": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner za kosa": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer bluetooth": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer good guys": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer zebra zt411": {
-   "faqja": "/servis-zebra-etiketash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer video download link": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop mangga dua": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje dragodan": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer kmart": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop jakarta barat": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner vs serum": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner per floke": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer albania": {
-   "faqja": "/en/document-digitisation-albania/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer canon": {
-   "faqja": "/kartuca-canon-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer zonder inkt": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer zarna": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner nivea": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer head price": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner joseon": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop solo": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje a3": {
-   "faqja": "/fotokopje-a3-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop gaming": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer a4": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer epson price": {
-   "faqja": "/bojra-epson-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop asus terdekat": {
-   "faqja": "/servis-laptop-asus-acer/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop hp di bogor": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner shampoo": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer jam": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner blonde": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner for sensitive skin": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner vs cartridge": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner or moisturizer first at night": {
+  "toner printer hp laserjet 107a": {
    "faqja": "/toner-hp-tirane/",
    "perputhje": 0.25,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer shop near me": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop pondok gede": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner brands": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop kalibata": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer me qera": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop kragujevac": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje tirana": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje te qafa": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner cosrx": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner nz": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop surabaya": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje dardani": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis kompjuteri skopje": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop tanjung duren": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop bintaro": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop osijek": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner za kosu dm": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner lagane ke fayde": {
+  "toner printer m102a": {
    "faqja": "/toner-hp-tirane/",
    "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje tirane": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis krusevac": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "teknik fotokopje": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner la roche posay": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop jogja terdekat": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner glad2glow": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri stip": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer video download hd": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop di bogor": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer thermal": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner then moisturizer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner group": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "foto kopje thee": {
-   "faqja": "/kodet-e-gabimit/kopjet-dalin-te-erreta/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis hdmi laptop": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer driver": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri bitola": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer colour": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner pads": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner refilling hsn code": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer offline": {
-   "faqja": "/printeri-eshte-offline/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer ink shop near me": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer dtf ne shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer bardh e zi": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer epson ne shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer repair near me": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje treni": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop lenovo surabaya": {
-   "faqja": "/servis-laptop-lenovo/",
-   "perputhje": 0.75,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer laser me ngjyra": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer zyre": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis kompjuteri": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer driver is unavailable": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer gun": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer me lazer": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service engsel laptop surabaya": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer used": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer roll": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje printer scanner": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner flokesh": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner skin care": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje elbasan": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner avenue primary school": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri prilep": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop unair": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
@@ -1310,639 +288,184 @@
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner cartridge refilling": {
+  "printer toner uk": {
    "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer rental uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer reviews uk 2026": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.33,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "boje printeri me ngjyra": {
+  "boje per printer canon": {
+   "faqja": "/servis-canon-tirane/",
+   "perputhje": 0.33,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer filament uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer brands uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer cartridges uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer hp laser mfp 137fnw": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.2,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer companies uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer samsung m2070": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer under 5000": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje za printer epson": {
+   "faqja": "/bojra-epson-tirane/",
+   "perputhje": 0.33,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer labels uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri canon pixma": {
    "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer keeps going offline": {
-   "faqja": "/printeri-eshte-offline/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner usage": {
-   "faqja": "/toner-hp-tirane/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "laptop servis vrsac": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer fotokopje": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje te cunat": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner dulu atau serum dulu": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner and probe": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer me ngjyra ne shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner imprimanta": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer valve": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner low in printer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje per printer hp": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer termik me bluetooth": {
+  "nukkad printer photos": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.33,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "fotokopje astir": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer johnson": {
+  "printer base uk": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "service laptop manado": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop klampis": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer jokes": {
+  "printer salary uk": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "service laptop itc depok": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner beauty of joseon": {
+  "toner printer canon lbp 2900": {
    "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
+   "perputhje": 0.2,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "servis laptop semarang": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop unila": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop cempaka mas": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner hp": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer te perdorur": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ic power": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner taxi": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner kiehl's": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "instalim kamera": {
-   "faqja": "/instalim-kamerash-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner garnier": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner electrical tool": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop advan": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri brother": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis obrenovac": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "foto kopje koffie": {
-   "faqja": "/kodet-e-gabimit/kopjet-dalin-te-erreta/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner target": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner minimalist": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje idea": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje arberi": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer hp neptun": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner uses for skin": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer kyocera": {
-   "faqja": "/servis-kyocera-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer machine": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop kemanggisan": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje ne peje": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop prishtine": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer me bluetooth": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis na laptop": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop infinix": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer cmimi": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer per fatura": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis novi sad narodnog fronta": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop di surabaya": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "rimbushje boje printeri": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner & toner": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer kitne ka aata hai": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner ink printer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner lancome": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis zeleni venac": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop alam sutera": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis na kompjuteri skopje": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer drum": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner use korle ki hoy": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner brother mfc-l2800dw": {
+  "toner printer brother hl 1201": {
    "faqja": "/toner-brother-kyocera-ricoh-tirane/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer fotografish": {
+  "printer tesco uk": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer termik a4": {
+  "printer land uk": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
+   "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner gloss": {
+  "dcp l2540dw printer toner": {
    "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
+   "perputhje": 0.25,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer g2010": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop di medan": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "riparim printeri": {
-   "faqja": "/riparim-printeri-per-shtepi/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer head cleaning": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptopi tirane": {
-   "faqja": "/servis-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop asus surabaya": {
-   "faqja": "/servis-laptop-asus-acer/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer under 10000": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer za sliki": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner before and after": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop lumajang": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri 305": {
+  "boje za printer hp 305": {
    "faqja": "/keshilla/printeri-me-boje-apo-laser/",
    "perputhje": 0.67,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner recycling": {
+  "toner printer hp 107a": {
    "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop els": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop open now": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner japan": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer label machine": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.33,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner house": {
+  "printer uk a3": {
+   "faqja": "/fotokopje-a3-tirane/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer epson l360": {
    "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner in printer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop kranggan": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer game": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop jakpus": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
+   "perputhje": 0.25,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
@@ -1954,56 +477,28 @@
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "servis laptop foto": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner and moisturizer": {
-   "faqja": "/toner-hp-tirane/",
+  "printer maintenance uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer in error state": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+  "toner printer hp p1102": {
+   "faqja": "/toner-hp-tirane/",
    "perputhje": 0.33,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner hatomugi": {
-   "faqja": "/toner-hp-tirane/",
+  "toner printer brother hl 1110": {
+   "faqja": "/toner-brother-kyocera-ricoh-tirane/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "laptop servis valjevo": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop kulim": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner jepang": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer dore": {
+  "printer cost uk": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
@@ -2017,3439 +512,16 @@
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer a3 ne shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop novi beograd": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop kelapa gading": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner vs ink": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer epson l3210": {
-   "faqja": "/bojra-epson-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner impressora": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner korean skincare": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje miri prizren": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer hp laserjet": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje prishtine": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop lemot": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer offline issue": {
-   "faqja": "/printeri-eshte-offline/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer za slike": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri lexmark": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer on sale": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner or serum": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje open now": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner kya kaam karta hai": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.2,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner niacinamide": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner do włosów": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner npure": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop beograd": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer vending machine": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje prishtine near me": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop jakarta timur": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner de impresora": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer stand": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner serum moisturizer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner near me hair": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ptc": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer video": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje niku": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop macbook": {
-   "faqja": "/servis-macbook-tirane/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer ka photo": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner per floke bjonde": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje za printer hp 305": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje himare": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop depok": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop pancevo": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop black screen": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop itc bsd": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop terdekat": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer canon pixma ts4150i": {
-   "faqja": "/kartuca-canon-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner vs essence": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer faturash": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner use for face": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer for sale": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za laptopi": {
+  "servis laptopi tirane": {
    "faqja": "/servis-hp-tirane/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "laptop servis vidikovac": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis engsel laptop berapa lama": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.4,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer job stuck in queue": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri cmimi": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner za plavu kosu": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner jumiso": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje vushtrri": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer resetter": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer video download app": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service resmi laptop msi": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner for acne prone skin": {
+  "toner za printer hp laserjet m111a": {
    "faqja": "/toner-hp-tirane/",
    "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer repair": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer and scanner for home": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis format laptop": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer za naljepnice": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje peje": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer grease": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer shop": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop near me": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner chemist warehouse": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner recycling near me": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer offline fix": {
-   "faqja": "/printeri-eshte-offline/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis sewa laptop": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner loreal": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printerval": {
-   "faqja": null,
-   "perputhje": 0.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner essence": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service engsel laptop jogja": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje albi mall": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner avenue": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner per printer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje niku fier": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis ilidza": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer globe": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner is used for": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop di madiun": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer ne shitje neptun": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer video download free": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer app": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri kavadarci": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri aerodrom": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer hp smart tank 580": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer shpresa al": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer kopen": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje ne shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner moisturizer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop malang": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer under 5000": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer logic": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner for face": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ambassador": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje rruga b": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer spooler": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner before or after moisturizer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop lamongan": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner tony moly": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis herceg novi": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop asus": {
-   "faqja": "/servis-laptop-asus-acer/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner za lice": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer ricoh": {
-   "faqja": "/servis-ricoh-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer samsung": {
-   "faqja": "/servis-samsung-lexmark-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer best buy": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop lamongan kota": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop shah alam": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner law": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer dimensions in cm": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer brother": {
-   "faqja": "/servis-brother-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner emina": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner luxe organix": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop mall ambassador": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop victus": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer jobs": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer black friday deals": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje kabashi": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer xerox 3025": {
-   "faqja": "/xerox-workcentre-3020-3025/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop rempoa": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ram.ditukar": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer drawing": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner jewelry": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop di bandung": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner dry skin": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop apple": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje za printer canon": {
-   "faqja": "/kartuca-canon-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje za printer": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop tangcity": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri hp": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner cartridge": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop citraland": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "tenor gif": {
-   "faqja": null,
-   "perputhje": 0.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner rose water": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje me ngjyra": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer canon pixma mg2551s eur": {
-   "faqja": "/kartuca-canon-tirane/",
-   "perputhje": 0.2,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner medicube": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service pinjam laptop": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop overheat": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer ribbon": {
-   "faqja": "/kodet-e-gabimit/zebra-ribbon-in/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner cartridge recycling": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner uses in hindi": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis kompjuteri near me": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop bandung": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop itc": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner mist": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner ziaja": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer ink": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje te perdorura": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop jalan pramuka": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje xerox gjilan": {
-   "faqja": "/servis-xerox-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje ricoh prishtine": {
-   "faqja": "/servis-ricoh-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer good quality": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner vs ink printer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer portativ": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopi language": {
-   "faqja": null,
-   "perputhje": 0.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop bali": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer repair shop near me": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner caudalie": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop upn": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje studenti": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer epson l3250": {
-   "faqja": "/bojra-epson-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop engsel": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop terbaik di jakarta": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer under 500": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop elang laut": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer logo": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner uses": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner per floket rossmann": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner cartridge price": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za laptopi skopje": {
-   "faqja": "/servis-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje profesionale": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje per printer canon": {
-   "faqja": "/kartuca-canon-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner za lase": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri xerox 3025": {
-   "faqja": "/xerox-workcentre-3020-3025/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje za printer epson": {
-   "faqja": "/bojra-epson-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer nearby": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje za printer osijek": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje e kartes se identitetit": {
-   "faqja": "/fotokopje-karte-identiteti-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop di solo": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner pads korean": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop umbulsari": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "instalim kamera makine": {
-   "faqja": "/instalim-kamerash-tirane/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop bsd": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer officeworks": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer skaner": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "riparim laptopi": {
-   "faqja": "/riparim-menteshash-laptopi/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer epson": {
-   "faqja": "/bojra-epson-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer under 3000": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop lenovo semarang": {
-   "faqja": "/servis-laptop-lenovo/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptopi elbasan": {
-   "faqja": "/servis-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop vozdovac": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner anua 77": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje hp": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner numbuzin": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop meruya": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za laptop beograd": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer cable usb": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje podujeve": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri ricoh": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop semboro": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop tulungagung": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer black and white": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop gaming surabaya": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop sidoarjo": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop hp jogja": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje saraj": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis vranje": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner za printer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis rs": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer merrjep": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop jagakarsa": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner electronics": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop online": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer a3 me ngjyra": {
-   "faqja": "/fotokopje-a3-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje e noterizuar": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner under 200": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop cinere": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner eucerin": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje per printer brother": {
-   "faqja": "/servis-brother-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje canon": {
-   "faqja": "/kartuca-canon-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer keeps jamming": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop tanggul": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje za printer varaždin": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner for printer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop plaza marina": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner hydrating": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer online": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje aruba": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje drenas": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis repaste laptop": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner hyphen": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje universiteti": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje korce": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer labels": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer termik per fatura": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner refilling near me": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer per etiketa": {
-   "faqja": "/leter-termike-dhe-etiketa-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner for hair": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop unnes": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner or moisturizer first": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje ne prishtine": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop lemot berapa": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer i perdorur": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer usb": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner klairs": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner reactive foil": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje miri": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer ink near me": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje gjilan": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop cepat panas": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer termik ne shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner under 100": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer jiji": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer video download": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje suharek": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer not working": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner for blonde hair": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis engsel laptop berapa": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer dhe skaner": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner ordinary": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop lenovo terdekat": {
-   "faqja": "/servis-laptop-lenovo/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer laser ne shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje vlera": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner torriden": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri canon pixma": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis na kompjuteri": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner ended error in brother printer": {
-   "faqja": "/toner-brother-kyocera-ricoh-tirane/",
-   "perputhje": 0.4,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop razer": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje tetove": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer gst rate": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer jet": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer per foto": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner gmc": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop buaran": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner meaning": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje kancelari": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer jobs near me": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis narodnog fronta": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner kya hota hai": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner vs gloss": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer under 1000": {
-   "faqja": "/kodet-e-gabimit/canon-1000/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner se kya hota hai": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer etiketash": {
-   "faqja": "/servis-zebra-etiketash-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje ricoh": {
-   "faqja": "/servis-ricoh-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printeri bez boje": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner depot": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer repair service near me": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje vlore": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop taman palem": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner glow recipe": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje za printer canon pixma": {
-   "faqja": "/kartuca-canon-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner jewelers": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner or serum first": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje pashaporte": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service engsel laptop asus": {
-   "faqja": "/servis-laptop-asus-acer/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje lipjan": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "sprinter van": {
-   "faqja": null,
-   "perputhje": 0.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis na laptopi": {
-   "faqja": "/servis-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner vs cleanser": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop acer": {
-   "faqja": "/servis-laptop-asus-acer/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer ne shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner milky": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner rice water": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner for combination skin": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner joseon beauty": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop fatmawati": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service lcd laptop": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner giant": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer hp laserjet mfp m141w": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop putrajaya": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner laneige": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje poli berat": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer price": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer in spanish": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop gebang": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje bregu i diellit": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer per fotografi": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje ne gjilan": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje hapur": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje mitrovice": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop gejayan": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer laser": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje muharrem fejza": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer zone": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop harco": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer foto": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner on wet or dry hair": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer brands": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner electrical": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner neutrogena": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner buzz": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner za kosu": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop rawamangun": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner glycolic acid": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer big w": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop tebet": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop comtech": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer canon pixma mg2551s": {
-   "faqja": "/kartuca-canon-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner toner": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje za printer pevex": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis na laptopi skopje": {
-   "faqja": "/servis-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service engsel laptop terdekat": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer hp": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer not printing": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner or cleanser first": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje prizren": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer recycling near me": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner korean": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis novi pazar": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "riparim fotokopje & printer": {
-   "faqja": "/keshilla/riparim-apo-printer-i-ri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner vs hair dye": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis vracar": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer amazon": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer kya hai": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ultra": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje shkup": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis vojislava ilica": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje za printer hp": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner dm": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop pogung": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner er kaj ki": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za laptop lenovo": {
-   "faqja": "/servis-laptop-lenovo/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri strumica": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer hp deskjet": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop kota bharu": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer brother laser hl1112eyj1": {
-   "faqja": "/servis-brother-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer mini": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner for dry skin": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner printer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje flori": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje near me open now": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer ink price": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop gading serpong": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje gjakove": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer hsn code": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer me wifi": {
-   "faqja": "/printeri-nuk-lidhet-me-wifi/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis ic laptop berapa": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner thayers": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop lenovo": {
-   "faqja": "/servis-laptop-lenovo/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer epson l3110": {
-   "faqja": "/bojra-epson-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner to developer ratio": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis repair laptop": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner nedir": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje durres": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer fotokopje ne shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service fan laptop": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop di palembang": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer etiketash me ngjitje": {
-   "faqja": "/servis-zebra-etiketash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner transfer paper": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop mangga dua square": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.4,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner g2g": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje printime": {
-   "faqja": "/fotokopje-a3-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop jogja tronik": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop zrenjanin": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer profesional ne shitje": {
-   "faqja": "/shitje-printerash-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ganti thermal paste": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.4,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis ustanicka": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer under 2000": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer neptun": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje vlera pristina": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer for home use": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ciracas": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje ulpiane": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner drum": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer i vogel": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ums": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner jovees": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer fotokopje skaner": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner for oily skin": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer offline hp": {
-   "faqja": "/printeri-eshte-offline/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za laptopi bitola": {
-   "faqja": "/servis-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer jb hi fi": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner ink": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner hada labo": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer machine price": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer per shtepi": {
-   "faqja": "/riparim-printeri-per-shtepi/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "tre kartuce": {
-   "faqja": null,
-   "perputhje": 0.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer not connecting to wifi": {
-   "faqja": "/printeri-nuk-lidhet-me-wifi/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner legal": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis vga laptop": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner japanese brand": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner milk": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner direct": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer photos": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner colors": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje afer meje": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop zagreb": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje qytet studenti": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner hair": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop melaka": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri kisela voda": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop jogja": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer driver download": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer on rent": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner makeup": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop bec": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner definition": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner kaise use karte hain": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.2,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop jakarta selatan": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop rawang": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop uns": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner express": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer dhe fotokopje": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje skenderaj": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ambasador": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner uses and benefits": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner za stampac": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop pik": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje fushe kosove": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner or hyaluronic acid first": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner the ordinary": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer professional": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner meaning in hindi": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer zebra": {
-   "faqja": "/servis-zebra-etiketash-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer error": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop di malang": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner in chinese": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri hp 305": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner printeri": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje diplome": {
-   "faqja": "/fotokopje-diplome-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner round lab": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop margonda": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri skopje": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop indramayu": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner untuk apa": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ceger": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje kamez": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri samsung": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner shop": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer scanner": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis adaptor laptop": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner at home": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop ratu plaza": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer a3": {
-   "faqja": "/fotokopje-a3-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner hp laserjet p1005": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer for phone": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer near me open now": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer canon ne shitje": {
-   "faqja": "/kartuca-canon-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis vojvode stepe": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer g3010": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner kyu use karte hai": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.2,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer refill near me": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop plaza uny": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.25,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer laserjet": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer kosove": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
@@ -5461,294 +533,63 @@
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer zebra zd230": {
-   "faqja": "/servis-zebra-etiketash-tirane/",
+  "toner printer hp 108a": {
+   "faqja": "/toner-hp-tirane/",
    "perputhje": 0.33,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer buy": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer and scanner": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer on sale near me": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner in spanish": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer termik kosove": {
+  "printer studio uk mtg": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.33,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "servis za kompjuteri ohrid": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
+  "toner printer brother mfc l3760cdw": {
+   "faqja": "/toner-brother-kyocera-ricoh-tirane/",
+   "perputhje": 0.4,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner bottle": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri kumanovo": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop bandar lampung": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop cyber mall": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "laptop servis zarkovo": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner before or after serum": {
+  "epson l3210 printer toner": {
    "faqja": "/toner-hp-tirane/",
    "perputhje": 0.25,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "fotokopje multifunksionale": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop ungaran": {
-   "faqja": "/en/laptop-repair-tirana/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop gorontalo": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer dwg": {
+  "printer jobs uk": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner anua": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
+  "boje za printer canon": {
+   "faqja": "/servis-canon-tirane/",
+   "perputhje": 0.33,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner exfoliating": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za kompjuteri veles": {
-   "faqja": "/montim-kompjuteri/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner and toner": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner hsn code": {
+  "toner printer mf3010": {
    "faqja": "/toner-hp-tirane/",
    "perputhje": 0.33,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner là gì": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje ferizaj": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner imprimante": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis za laptop": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toneri": {
-   "faqja": "/kodet-e-gabimit/toneri-fshihet-me-gisht/",
-   "perputhje": 1.0,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje koka": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje me qera": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner is for what": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner aha bha": {
+  "toner printer m283fdw": {
    "faqja": "/toner-hp-tirane/",
    "perputhje": 0.33,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer ink cartridges": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner skin": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "fotokopje ne fushe kosove": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop graha raya": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner centella": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer cartridge": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer per stikera": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "boje printeri canon": {
-   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner vs moisturizer": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner refilling": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer l3210": {
+  "printer machine uk": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
@@ -5762,114 +603,604 @@
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "rikon fotokopje": {
-   "faqja": "/fotokopje-e-noterizuar-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop fujitsu": {
-   "faqja": "/servis-laptop-hp/",
+  "boje printeri hp 305": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
    "perputhje": 0.67,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner onlybio": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer cable": {
+  "uk printer rai": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer olx": {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "toner oily skin": {
+  "toner printer hp laserjet 108a": {
    "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.33,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "servis laptop tembalang": {
-   "faqja": "/servis-laptop-hp/",
-   "perputhje": 0.67,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "printer lexmark": {
-   "faqja": "/servis-samsung-lexmark-tirane/",
-   "perputhje": 0.5,
-   "vendi": null,
-   "shfaqje": 0,
-   "burimi": "sugjerim"
-  },
-  "service laptop gaming terdekat": {
-   "faqja": "/en/laptop-repair-tirana/",
    "perputhje": 0.25,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner salicylic acid": {
+  "toner printer brother dcp l2540dw": {
+   "faqja": "/toner-brother-kyocera-ricoh-tirane/",
+   "perputhje": 0.4,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer contracts uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer epson uk": {
+   "faqja": "/bojra-epson-tirane/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer scanner uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje za printer hp": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 1.0,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer best uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer canon uk": {
+   "faqja": "/servis-canon-tirane/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer repair uk": {
+   "faqja": "/en/laptop-repair-tirana/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer laser uk": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 1.0,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer uk cheap": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer uk amazon": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "rimbushje boje printeri": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "uk printer bahawalpur": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje za printer varaždin": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer uk sale": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer table uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer leasing uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner za printer hp laserjet 1018": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer epson l5290": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri hp": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 1.0,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri ricoh": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer currys uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje za printer": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 1.0,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer studio uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje per printer brother": {
+   "faqja": "/servis-brother-tirane/",
+   "perputhje": 0.33,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer hp 135a": {
    "faqja": "/toner-hp-tirane/",
    "perputhje": 0.33,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer just printing blank pages": {
+  "printer uk hp": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 1.0,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri brother": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri cmimi": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer canon 6030": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "nukkad printer pvt ltd": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje za printer pevex": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer costco uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer recycling uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "fotokopje ne tirane": {
+   "faqja": "/fotokopje-a3-tirane/",
+   "perputhje": 1.0,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer manufacturers uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer inks uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri samsung": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer buy uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "fotokopje tirane": {
+   "faqja": "/fotokopje-a3-tirane/",
+   "perputhje": 1.0,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer brother mfc l2700dw": {
+   "faqja": "/toner-brother-kyocera-ricoh-tirane/",
+   "perputhje": 0.4,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer cable uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer helpline uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer lbp6030": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.33,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer deals uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "nukkad printer": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer samsung ml 1640": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer epson l3110": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "nukkad printer kolkata": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.33,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer p1102": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.33,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printeri": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer reviews uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer canon mf3010": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer in uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 1.0,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer uk price": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer trolley uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri 305": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printeri bez boje": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje za printer canon pixma": {
+   "faqja": "/kartuca-canon-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer hp laserjet p1102": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer subscription uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer setup uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer ebay uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer epson l3250": {
+   "faqja": "/toner-hp-tirane/",
+   "perputhje": 0.25,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri xerox 3025": {
+   "faqja": "/xerox-workcentre-3020-3025/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer brother uk": {
+   "faqja": "/servis-brother-tirane/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri lexmark": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer argos uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer support uk": {
+   "faqja": "/en/it-support-tirana/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer canon lbp 6030": {
+   "faqja": "/toner-hp-tirane/",
    "perputhje": 0.2,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner kise kahate hain": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
+  "boje per printer hp": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 1.0,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "printer meme": {
+  "printer offers uk": {
    "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "servis laptop itu apa": {
-   "faqja": "/servis-laptop-hp/",
+  "printer paper uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner cartridge hsn code": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
+  "boje printeri canon": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
   },
-  "toner serum moisturizer order": {
-   "faqja": "/toner-hp-tirane/",
-   "perputhje": 0.25,
+  "printer online uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri hp 652": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "toner printer brother dcp l3560cdw": {
+   "faqja": "/toner-brother-kyocera-ricoh-tirane/",
+   "perputhje": 0.4,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "uk printer paper size": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.33,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "boje printeri me ngjyra": {
+   "faqja": "/keshilla/printeri-me-boje-apo-laser/",
+   "perputhje": 0.67,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer stand uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "fotokopje celsash tirane": {
+   "faqja": "/fotokopje-a3-tirane/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "printer hire uk": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
+   "vendi": null,
+   "shfaqje": 0,
+   "burimi": "sugjerim"
+  },
+  "uk printer store": {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "perputhje": 0.5,
    "vendi": null,
    "shfaqje": 0,
    "burimi": "sugjerim"
