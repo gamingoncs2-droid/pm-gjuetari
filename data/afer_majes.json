@@ -1,6 +1,6 @@
 {
- "nga": "2026-09-25",
- "deri": "2026-12-24",
+ "nga": "2026-09-26",
+ "deri": "2026-12-25",
  "ne_faqen_e_pare_pa_klikime": [
   {
    "kerkimi": "fotokopje near me",
@@ -157,45 +157,45 @@
  "sipas_faqes": [
   {
    "faqja": "/",
-   "shfaqje": 567,
+   "shfaqje": 570,
    "klikime": 25,
    "pozicioni": 4.0
   },
   {
    "faqja": "/riparim-laptopesh-tirane/",
-   "shfaqje": 332,
+   "shfaqje": 336,
    "klikime": 19,
    "pozicioni": 5.9
   },
   {
    "faqja": "/en/laptop-repair-tirana/",
-   "shfaqje": 272,
+   "shfaqje": 274,
    "klikime": 0,
-   "pozicioni": 11.7
+   "pozicioni": 11.6
   },
   {
    "faqja": "/instalim-kamerash-tirane/",
-   "shfaqje": 256,
+   "shfaqje": 267,
    "klikime": 7,
-   "pozicioni": 6.9
+   "pozicioni": 6.7
   },
   {
    "faqja": "/servis-kompjuterash-tirane/",
-   "shfaqje": 238,
-   "klikime": 3,
+   "shfaqje": 242,
+   "klikime": 4,
    "pozicioni": 7.4
   },
   {
    "faqja": "/servis-printerash-tirane/",
-   "shfaqje": 162,
+   "shfaqje": 163,
    "klikime": 13,
    "pozicioni": 5.8
   },
   {
    "faqja": "/en/",
-   "shfaqje": 151,
+   "shfaqje": 153,
    "klikime": 1,
-   "pozicioni": 15.6
+   "pozicioni": 15.5
   },
   {
    "faqja": "/servis-fotokopje-tirane/",
@@ -205,7 +205,7 @@
   },
   {
    "faqja": "/shitje-printerash-tirane/",
-   "shfaqje": 69,
+   "shfaqje": 70,
    "klikime": 10,
    "pozicioni": 8.1
   },
@@ -216,28 +216,28 @@
    "pozicioni": 9.6
   },
   {
+   "faqja": "/servis-sharp-konica-tirane/",
+   "shfaqje": 52,
+   "klikime": 0,
+   "pozicioni": 3.3
+  },
+  {
+   "faqja": "/instalim-kamerash-dyqani/",
+   "shfaqje": 51,
+   "klikime": 1,
+   "pozicioni": 8.4
+  },
+  {
    "faqja": "/kodet-e-gabimit/laptopi-nuk-ndizet/",
    "shfaqje": 51,
    "klikime": 1,
    "pozicioni": 3.9
   },
   {
-   "faqja": "/servis-sharp-konica-tirane/",
-   "shfaqje": 51,
-   "klikime": 0,
-   "pozicioni": 3.3
-  },
-  {
-   "faqja": "/instalim-kamerash-dyqani/",
-   "shfaqje": 50,
-   "klikime": 1,
-   "pozicioni": 8.3
-  },
-  {
    "faqja": "/en/document-scanning-tirana/",
-   "shfaqje": 48,
+   "shfaqje": 49,
    "klikime": 0,
-   "pozicioni": 10.7
+   "pozicioni": 10.6
   },
   {
    "faqja": "/printeri-nuk-printon/",
@@ -247,9 +247,9 @@
   },
   {
    "faqja": "/cmimet/",
-   "shfaqje": 38,
+   "shfaqje": 39,
    "klikime": 1,
-   "pozicioni": 5.6
+   "pozicioni": 5.5
   },
   {
    "faqja": "/kontakt/",
@@ -258,16 +258,16 @@
    "pozicioni": 9.6
   },
   {
-   "faqja": "/en/it-support-tirana/",
-   "shfaqje": 35,
+   "faqja": "/en/copier-service-tirana/",
+   "shfaqje": 36,
    "klikime": 0,
-   "pozicioni": 30.1
+   "pozicioni": 10.1
   },
   {
-   "faqja": "/en/copier-service-tirana/",
-   "shfaqje": 33,
+   "faqja": "/en/it-support-tirana/",
+   "shfaqje": 36,
    "klikime": 0,
-   "pozicioni": 10.6
+   "pozicioni": 29.3
   },
   {
    "faqja": "/servis-ne-gjithe-shqiperine/",
@@ -294,16 +294,16 @@
    "pozicioni": 32.6
   },
   {
+   "faqja": "/llogaritesi-i-kostos/",
+   "shfaqje": 27,
+   "klikime": 0,
+   "pozicioni": 5.3
+  },
+  {
    "faqja": "/nderrim-ekrani-laptopi/",
    "shfaqje": 27,
    "klikime": 0,
    "pozicioni": 9.6
-  },
-  {
-   "faqja": "/llogaritesi-i-kostos/",
-   "shfaqje": 26,
-   "klikime": 0,
-   "pozicioni": 5.3
   },
   {
    "faqja": "/printeri-eshte-offline/",
@@ -324,6 +324,12 @@
    "pozicioni": 6.7
   },
   {
+   "faqja": "/servis-hp-tirane/",
+   "shfaqje": 22,
+   "klikime": 5,
+   "pozicioni": 5.6
+  },
+  {
    "faqja": "/servis-printerash-termike-tirane/",
    "shfaqje": 22,
    "klikime": 1,
@@ -336,12 +342,6 @@
    "pozicioni": 5.8
   },
   {
-   "faqja": "/servis-hp-tirane/",
-   "shfaqje": 21,
-   "klikime": 5,
-   "pozicioni": 5.8
-  },
-  {
    "faqja": "/riparim-printeri-per-shtepi/",
    "shfaqje": 20,
    "klikime": 1,
@@ -349,9 +349,9 @@
   },
   {
    "faqja": "/nderrim-baterie-laptopi/",
-   "shfaqje": 18,
+   "shfaqje": 19,
    "klikime": 2,
-   "pozicioni": 5.7
+   "pozicioni": 5.4
   },
   {
    "faqja": "/dixhitalizim-arkivash/",
@@ -390,6 +390,12 @@
    "pozicioni": 3.9
   },
   {
+   "faqja": "/kodet-e-gabimit/xerox-3200-lsu-error/",
+   "shfaqje": 14,
+   "klikime": 0,
+   "pozicioni": 17.2
+  },
+  {
    "faqja": "/pastrim-laptopi-paste-termike/",
    "shfaqje": 13,
    "klikime": 3,
@@ -408,6 +414,12 @@
    "pozicioni": 8.8
   },
   {
+   "faqja": "/keshilla/sa-kushton-printimi-ne-vit/",
+   "shfaqje": 13,
+   "klikime": 0,
+   "pozicioni": 5.5
+  },
+  {
    "faqja": "/keshilla/si-te-ruani-dokumentet-e-skanuara/",
    "shfaqje": 13,
    "klikime": 0,
@@ -420,28 +432,34 @@
    "pozicioni": 3.5
   },
   {
-   "faqja": "/kodet-e-gabimit/xerox-3200-lsu-error/",
-   "shfaqje": 13,
-   "klikime": 0,
-   "pozicioni": 16.8
-  },
-  {
    "faqja": "/keshilla/riparim-apo-printer-i-ri/",
    "shfaqje": 12,
    "klikime": 0,
    "pozicioni": 5.8
   },
   {
-   "faqja": "/keshilla/sa-kushton-printimi-ne-vit/",
-   "shfaqje": 12,
-   "klikime": 0,
-   "pozicioni": 5.7
-  },
-  {
    "faqja": "/kodet-e-gabimit/toneri-bosh-por-ka-toner/",
    "shfaqje": 12,
    "klikime": 0,
    "pozicioni": 5.0
+  },
+  {
+   "faqja": "/sherbimet/",
+   "shfaqje": 12,
+   "klikime": 0,
+   "pozicioni": 14.6
+  },
+  {
+   "faqja": "/printeri-nuk-lidhet-me-wifi/",
+   "shfaqje": 11,
+   "klikime": 2,
+   "pozicioni": 4.8
+  },
+  {
+   "faqja": "/servis-laptop-asus-acer/",
+   "shfaqje": 11,
+   "klikime": 1,
+   "pozicioni": 12.8
   },
   {
    "faqja": "/servis-laptop-hp/",
@@ -456,28 +474,16 @@
    "pozicioni": 3.2
   },
   {
-   "faqja": "/sherbimet/",
-   "shfaqje": 11,
-   "klikime": 0,
-   "pozicioni": 15.1
-  },
-  {
-   "faqja": "/printeri-nuk-lidhet-me-wifi/",
-   "shfaqje": 10,
-   "klikime": 2,
-   "pozicioni": 4.7
-  },
-  {
    "faqja": "/servis-zebra-etiketash-tirane/",
    "shfaqje": 10,
    "klikime": 2,
    "pozicioni": 7.2
   },
   {
-   "faqja": "/servis-laptop-asus-acer/",
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
    "shfaqje": 10,
-   "klikime": 1,
-   "pozicioni": 14.0
+   "klikime": 0,
+   "pozicioni": 5.2
   },
   {
    "faqja": "/kodet-e-gabimit/printeri-ben-zhurme/",
@@ -504,12 +510,6 @@
    "pozicioni": 11.2
   },
   {
-   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
-   "shfaqje": 9,
-   "klikime": 0,
-   "pozicioni": 4.8
-  },
-  {
    "faqja": "/kodet-e-gabimit/printimi-ngec-ne-pritje/",
    "shfaqje": 9,
    "klikime": 0,
@@ -520,6 +520,12 @@
    "shfaqje": 8,
    "klikime": 0,
    "pozicioni": 18.4
+  },
+  {
+   "faqja": "/servis-samsung-lexmark-tirane/",
+   "shfaqje": 8,
+   "klikime": 0,
+   "pozicioni": 8.2
   },
   {
    "faqja": "/servis-xerox-tirane/",
@@ -564,16 +570,22 @@
    "pozicioni": 4.1
   },
   {
+   "faqja": "/kodet-e-gabimit/xerox-3200-low-heat/",
+   "shfaqje": 7,
+   "klikime": 0,
+   "pozicioni": 33.9
+  },
+  {
    "faqja": "/kodet-e-gabimit/zebra-head-element-bad/",
    "shfaqje": 7,
    "klikime": 0,
    "pozicioni": 20.3
   },
   {
-   "faqja": "/servis-samsung-lexmark-tirane/",
+   "faqja": "/kodet-e-gabimit/zebra-head-open/",
    "shfaqje": 7,
    "klikime": 0,
-   "pozicioni": 8.1
+   "pozicioni": 21.7
   },
   {
    "faqja": "/servis-plotter-dhe-printera-a3/",
@@ -634,12 +646,6 @@
    "shfaqje": 6,
    "klikime": 0,
    "pozicioni": 34.0
-  },
-  {
-   "faqja": "/kodet-e-gabimit/zebra-head-open/",
-   "shfaqje": 6,
-   "klikime": 0,
-   "pozicioni": 19.0
   },
   {
    "faqja": "/ngjyrat-dalin-gabim/",
@@ -774,10 +780,10 @@
    "pozicioni": 5.5
   },
   {
-   "faqja": "/kodet-e-gabimit/xerox-3200-low-heat/",
+   "faqja": "/kodet-e-gabimit/xerox-3250-open-heat/",
    "shfaqje": 4,
    "klikime": 0,
-   "pozicioni": 54.2
+   "pozicioni": 42.0
   },
   {
    "faqja": "/kodet-e-gabimit/xerox-b4-010-105/",
@@ -852,6 +858,12 @@
    "pozicioni": 8.7
   },
   {
+   "faqja": "/kodet-e-gabimit/xerox-3200-drum/",
+   "shfaqje": 3,
+   "klikime": 0,
+   "pozicioni": 17.3
+  },
+  {
    "faqja": "/kodet-e-gabimit/xerox-3200-open-fuser/",
    "shfaqje": 3,
    "klikime": 0,
@@ -862,18 +874,6 @@
    "shfaqje": 3,
    "klikime": 0,
    "pozicioni": 6.3
-  },
-  {
-   "faqja": "/kodet-e-gabimit/zebra-ribbon-out/",
-   "shfaqje": 3,
-   "klikime": 0,
-   "pozicioni": 36.0
-  },
-  {
-   "faqja": "/mirembajtje-kamerash/",
-   "shfaqje": 3,
-   "klikime": 0,
-   "pozicioni": 4.7
   }
  ],
  "me_disa_faqe": {

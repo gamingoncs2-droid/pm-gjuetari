@@ -1,4 +1,4 @@
-AFËR MAJËS — 90 ditë (2026-09-25 → 2026-12-24)
+AFËR MAJËS — 90 ditë (2026-09-26 → 2026-12-25)
 
   afër majës (poz. 3–20): 17 kërkime
   tashmë lart (poz. ≤3):        4 kërkime
@@ -71,30 +71,29 @@ Google-i duhet të zgjedhë një; kur ngatërrohet, na ul të dyja.
 Pozicioni tregon ç'duhet ndrequr: nën 10 faji është fjalia jonë;
 mbi 15 faji është renditja, dhe fjalia s'e ndryshon dot.
 
-   272 panë · 0 klikuan · poz  11.7 → kufi         /en/laptop-repair-tirana/
-    51 panë · 0 klikuan · poz   3.3 → fjalia jonë  /servis-sharp-konica-tirane/
-    48 panë · 0 klikuan · poz  10.7 → kufi         /en/document-scanning-tirana/
+   274 panë · 0 klikuan · poz  11.6 → kufi         /en/laptop-repair-tirana/
+    52 panë · 0 klikuan · poz   3.3 → fjalia jonë  /servis-sharp-konica-tirane/
+    49 panë · 0 klikuan · poz  10.6 → kufi         /en/document-scanning-tirana/
     37 panë · 0 klikuan · poz   9.6 → fjalia jonë  /kontakt/
-    35 panë · 0 klikuan · poz  30.1 → renditja     /en/it-support-tirana/
-    33 panë · 0 klikuan · poz  10.6 → kufi         /en/copier-service-tirana/
+    36 panë · 0 klikuan · poz  10.1 → kufi         /en/copier-service-tirana/
+    36 panë · 0 klikuan · poz  29.3 → renditja     /en/it-support-tirana/
     33 panë · 0 klikuan · poz   8.2 → fjalia jonë  /servis-ne-gjithe-shqiperine/
     27 panë · 0 klikuan · poz  32.6 → renditja     /kamera-sigurie-me-wifi/
+    27 panë · 0 klikuan · poz   5.3 → fjalia jonë  /llogaritesi-i-kostos/
     27 panë · 0 klikuan · poz   9.6 → fjalia jonë  /nderrim-ekrani-laptopi/
-    26 panë · 0 klikuan · poz   5.3 → fjalia jonë  /llogaritesi-i-kostos/
     25 panë · 0 klikuan · poz   5.5 → fjalia jonë  /printeri-eshte-offline/
     23 panë · 0 klikuan · poz   6.7 → fjalia jonë  /riparim-skaneri-tirane/
-    22 panë · 0 klikuan · poz   5.8 → fjalia jonë  /kodet-e-gabimit/
 
 ── 12 faqet me më shumë shfaqje ──
-   567 panë ·  25 klikuan · poz   4.0  /
-   332 panë ·  19 klikuan · poz   5.9  /riparim-laptopesh-tirane/
-   272 panë ·   0 klikuan · poz  11.7  /en/laptop-repair-tirana/
-   256 panë ·   7 klikuan · poz   6.9  /instalim-kamerash-tirane/
-   238 panë ·   3 klikuan · poz   7.4  /servis-kompjuterash-tirane/
-   162 panë ·  13 klikuan · poz   5.8  /servis-printerash-tirane/
-   151 panë ·   1 klikuan · poz  15.6  /en/
+   570 panë ·  25 klikuan · poz   4.0  /
+   336 panë ·  19 klikuan · poz   5.9  /riparim-laptopesh-tirane/
+   274 panë ·   0 klikuan · poz  11.6  /en/laptop-repair-tirana/
+   267 panë ·   7 klikuan · poz   6.7  /instalim-kamerash-tirane/
+   242 panë ·   4 klikuan · poz   7.4  /servis-kompjuterash-tirane/
+   163 panë ·  13 klikuan · poz   5.8  /servis-printerash-tirane/
+   153 panë ·   1 klikuan · poz  15.5  /en/
    104 panë ·   3 klikuan · poz   6.1  /servis-fotokopje-tirane/
-    69 panë ·  10 klikuan · poz   8.1  /shitje-printerash-tirane/
+    70 panë ·  10 klikuan · poz   8.1  /shitje-printerash-tirane/
     62 panë ·   1 klikuan · poz   9.6  /en/security-cameras-tirana/
-    51 panë ·   1 klikuan · poz   3.9  /kodet-e-gabimit/laptopi-nuk-ndizet/
-    51 panë ·   0 klikuan · poz   3.3  /servis-sharp-konica-tirane/
+    52 panë ·   0 klikuan · poz   3.3  /servis-sharp-konica-tirane/
+    51 panë ·   1 klikuan · poz   8.4  /instalim-kamerash-dyqani/
