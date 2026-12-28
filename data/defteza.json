@@ -119,7 +119,205 @@
     "klikime": 0
    },
    "gjendja": "pritje"
+  },
+  {
+   "faqja": "/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "lidhje+titulli",
+   "para": {
+    "vendi": 5.0,
+    "shfaqje": 107,
+    "klikime": 8
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc543/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/kodet-e-gabimit/ricoh-sc544/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-20-120/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "lidhje",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/kodet-e-gabimit/xerox-3200-ingranazhi-i-shkrire/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "permbajtje",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/printera-te-perdorur-tirane/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/printeri-bllokon-letren/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "permbajtje+titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/riparim-laptopesh-tirane/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": 5.0,
+    "shfaqje": 107,
+    "klikime": 8
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/servis-fotokopje-tirane/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "lidhje+titulli",
+   "para": {
+    "vendi": 7.1,
+    "shfaqje": 33,
+    "klikime": 1
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/servis-kompjuterash-durres/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/servis-kompjuterash-elbasan/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/servis-kompjuterash-fier/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/servis-kompjuterash-lezhe/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/servis-kompjuterash-shkoder/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/servis-kompjuterash-tirane/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "lidhje+titulli",
+   "para": {
+    "vendi": 5.6,
+    "shfaqje": 80,
+    "klikime": 1
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/servis-kompjuterash-vlore/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/servis-ne-gjithe-shqiperine/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "lidhje",
+   "para": {
+    "vendi": 7.4,
+    "shfaqje": 24,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/servis-printerash-tirane/",
+   "ndryshuar": "2026-12-28",
+   "lloji": "titulli",
+   "para": {
+    "vendi": 5.9,
+    "shfaqje": 49,
+    "klikime": 3
+   },
+   "gjendja": "pritje"
   }
  ],
- "perditesuar": "2026-12-27T16:12:31+00:00"
+ "perditesuar": "2026-12-28T18:13:27+00:00"
 }
