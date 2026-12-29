@@ -317,7 +317,40 @@
     "klikime": 3
    },
    "gjendja": "pritje"
+  },
+  {
+   "faqja": "/keshilla/si-te-zgjidhni-printer-per-zyre/",
+   "ndryshuar": "2026-12-29",
+   "lloji": "lidhje",
+   "para": {
+    "vendi": 5.4,
+    "shfaqje": 5,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/printer-me-qera-tirane/",
+   "ndryshuar": "2026-12-29",
+   "lloji": "titulli",
+   "para": {
+    "vendi": null,
+    "shfaqje": 0,
+    "klikime": 0
+   },
+   "gjendja": "pritje"
+  },
+  {
+   "faqja": "/shitje-printerash-tirane/",
+   "ndryshuar": "2026-12-29",
+   "lloji": "lidhje",
+   "para": {
+    "vendi": 7.6,
+    "shfaqje": 16,
+    "klikime": 3
+   },
+   "gjendja": "pritje"
   }
  ],
- "perditesuar": "2026-12-28T18:13:27+00:00"
+ "perditesuar": "2026-12-29T15:58:40+00:00"
 }
