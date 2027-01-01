@@ -1,4 +1,4 @@
-# Kontroll i bazës — 31.12.2026 09:36 UTC
+# Kontroll i bazës — 01.01.2027 09:57 UTC
 
 ## 1. Tabelat — 21 (plus 5 të brendshme të FTS-së)
 
