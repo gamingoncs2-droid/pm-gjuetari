@@ -23518,7 +23518,9 @@
   "Ndermarrja e Pastrimit Kamez|2027": "2026-12-28",
   "Shkolla e Mesme Profesionale Stiliano Bandilli Berat|2027": "2026-12-28",
   "Bashkia Dimal|2026": "2026-12-28",
-  "Qendra Spitalore Rajonale e Tiranes Shefqet Ndroqi|2027": "2026-12-28"
+  "Qendra Spitalore Rajonale e Tiranes Shefqet Ndroqi|2027": "2026-12-28",
+  "Qendra Shendetesore Nr.4  Tirane|2027": "2027-01-01",
+  "Qendra e Pritjes per Azil Tirane|2027": "2027-01-01"
  },
  "tender_pare": [
   "REF-00001-09-16-2026",
@@ -26278,5 +26280,5 @@
   "REF-99945-09-16-2026",
   "REF-99981-09-16-2026"
  ],
- "tender_dita": "2026-12-31"
+ "tender_dita": "2027-01-01"
 }
