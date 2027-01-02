@@ -249,9 +249,24 @@ button{padding:.6rem 1rem;border:0;border-radius:9px;background:#111;color:#fff;
   <label style="display:flex;gap:.5rem;align-items:center;margin-top:.7rem;font-size:.88rem;color:#14161a">
     <input type="checkbox" id="vetemoferta" style="width:auto"> Vetëm ata që pranuan ofertat
   </label>
+  <label for="gati">Mesazhe të gatshme</label>
+  <select id="gati">
+    <option value="">— zgjidh një —</option>
+    <option value="cross">Nuk e dinë që ndreqim edhe PC e laptop</option>
+    <option value="toner">Toner dhe bojra për modelin e tyre</option>
+    <option value="dram">Drami i ka ardhur radha</option>
+    <option value="kontrate">Kontratë mirëmbajtjeje për zyra</option>
+    <option value="kamera">Kamera sigurie</option>
+    <option value="fotokopje">Fotokopje dhe printime në banak</option>
+    <option value="qera">Printer me qira për zyra</option>
+  </select>
   <label for="oferta">Teksti i ofertës</label>
-  <textarea id="oferta" rows="3">Përshëndetje! Kemi një ofertë për {MODELI}: toner me çmim të ulët këtë muaj. P&amp;M Servis, Rruga 5 Maji, Zogu i Zi. Hapur edhe të dielën.</textarea>
-  <p style="font-size:.8rem;color:#6b7280;margin:.4rem 0 0">{MODELI} zëvendësohet vetë me modelin e secilit.</p>
+  <textarea id="oferta" rows="5">Përshëndetje! Jemi P&amp;M Servis, te Rruga 5 Maji, Zogu i Zi.
+
+Shumë klientë nuk e dinë: përveç printerave, ne ndreqim edhe kompjutera, laptopë dhe fotokopje, montojmë kamera sigurie dhe bëjmë fotokopje e printime në banak.
+
+Nëse ju prishet ndonjë pajisje, na kujtoni. Hapur çdo ditë 08:30–20:30, edhe të dielën 09:00–17:00.</textarea>
+  <p style="font-size:.8rem;color:#6b7280;margin:.4rem 0 0">Nëse shkruan {MODELI}, zëvendësohet vetë me modelin e secilit klient.</p>
 </div>
 
 <div class="kuti">
@@ -343,6 +358,33 @@ $('#shto').onclick = async () => {
     ngarko();
   } catch (e) { trego('Nuk u ruajt: ' + e.message, false); }
   $('#shto').disabled = false;
+};
+const GATI = {
+  cross: 'Përshëndetje! Jemi P&M Servis, te Rruga 5 Maji, Zogu i Zi.\n\n'
+    + 'Shumë klientë nuk e dinë: përveç printerave, ne ndreqim edhe kompjutera, laptopë dhe fotokopje, '
+    + 'montojmë kamera sigurie dhe bëjmë fotokopje e printime në banak.\n\n'
+    + 'Nëse ju prishet ndonjë pajisje, na kujtoni. Hapur çdo ditë 08:30–20:30, edhe të dielën 09:00–17:00.',
+  toner: 'Përshëndetje! Kemi toner dhe bojra për {MODELI}, me çmim më të mirë se dyqanet.\n\n'
+    + 'Nëse ju ka mbaruar ose po mbaron, na shkruani dhe jua themi çmimin menjëherë.\n\n'
+    + 'P&M Servis, Rruga 5 Maji, Zogu i Zi. Hapur edhe të dielën.',
+  dram: 'Përshëndetje! Drami i {MODELI} harxhohet pas një numri faqesh, dhe juve po i vjen radha.\n\n'
+    + 'Nëse kopjet kanë nisur të dalin me vija ose me sfond gri, është ai. E kemi gati dhe e ndërrojmë brenda ditës.\n\n'
+    + 'P&M Servis, Rruga 5 Maji, Zogu i Zi.',
+  kontrate: 'Përshëndetje! Për zyra me disa printera a fotokopje, kemi kontratë mirëmbajtjeje: '
+    + 'kontroll i rregullt, ndërhyrje kur prishet, dhe çmim i ditur që në fillim — jo faturë surprizë çdo herë.\n\n'
+    + 'Nëse ju intereson, na shkruani sa pajisje keni dhe jua themi.\n\nP&M Servis, Rruga 5 Maji, Zogu i Zi.',
+  kamera: 'Përshëndetje! Montojmë kamera sigurie për shtëpi, dyqan dhe zyrë, me shikim nga telefoni.\n\n'
+    + 'Vijmë, e shohim vendin, ju themi sa kushton, pastaj vendosni ju.\n\nP&M Servis, Rruga 5 Maji, Zogu i Zi.',
+  fotokopje: 'Përshëndetje! Te banaku ynë bëjmë fotokopje dhe printime — nga një fletë te mijëra, '
+    + 'bardhezi e me ngjyra, A4 dhe A3. Edhe kopje për noterizim, diploma dhe karta identiteti.\n\n'
+    + 'Rruga 5 Maji, Zogu i Zi. Hapur çdo ditë 08:30–20:30, edhe të dielën.',
+  qera: 'Përshëndetje! Kemi printera me qira për zyra: toneri, servisi dhe pjesët brenda një pagese mujore. '
+    + 'Nuk blini makinë, nuk blini toner, nuk paguani riparime veç.\n\n'
+    + 'Na shkruani sa printoni në muaj dhe jua themi sa ju del.\n\nP&M Servis, Rruga 5 Maji, Zogu i Zi.',
+};
+$('#gati').onchange = () => {
+  const v = $('#gati').value;
+  if (v && GATI[v]) $('#oferta').value = GATI[v];
 };
 let afati;
 $('#kerko').oninput = () => { clearTimeout(afati); afati = setTimeout(ngarko, 300); };
