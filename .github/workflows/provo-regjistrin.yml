@@ -1,0 +1,20 @@
+name: Provo regjistrin
+on: { workflow_dispatch: {} }
+jobs:
+  provo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "1) faqja e regjistrit duhet 401 (kerkon fjalekalim)"
+          curl -sS -o /dev/null -w "   -> %{http_code}\n" https://teknoservis.al/regjistri.php
+          echo "2) skedari i formes duhet 200"
+          curl -sS -o /dev/null -w "   -> %{http_code}\n" https://teknoservis.al/regjistri.js
+          echo "3) ruajtja me te dhena te gabuara duhet 400 (s'ruan gje)"
+          curl -sS -X POST -H 'content-type: application/json' -d '{"telefoni":"12"}' \
+            "https://teknoservis.al/regjistri.php?veprim=ruaj"
+          echo ""
+          echo "4) a eshte skripti te faqja"
+          curl -sS https://teknoservis.al/ | grep -c 'regjistri.js' | sed 's/^/   here: /'
+          echo "5) a shihet baza nga interneti (duhet 403/404)"
+          curl -sS -o /dev/null -w "   -> %{http_code}\n" https://teknoservis.al/rg_data/regjistri.db
+          curl -sS -o /dev/null -w "   -> %{http_code}\n" https://teknoservis.al/../rg_data/regjistri.db
