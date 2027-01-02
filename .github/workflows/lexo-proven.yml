@@ -1,0 +1,9 @@
+name: Lexo proven e PHP-se
+on: { workflow_dispatch: {} }
+jobs:
+  lexo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "--- prova-php.php ---"
+          curl -sS --max-time 30 "https://teknoservis.al/prova-php.php" || echo "s'u arrit"
