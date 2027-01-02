@@ -4,19 +4,28 @@
    "data": "2026-12-26",
    "tema": "servis kompjuterash",
    "poz": 5.2,
-   "faqja": "/servis-kompjuterash-tirane/"
+   "faqja": "/servis-kompjuterash-tirane/",
+   "matur": true
   },
   {
    "data": "2026-12-26",
    "tema": "servis printerash",
    "poz": 7.2,
-   "faqja": "/servis-printerash-tirane/"
+   "faqja": "/servis-printerash-tirane/",
+   "matur": true
   },
   {
    "data": "2026-12-26",
    "tema": "instalim kamerash",
    "poz": 6.9,
-   "faqja": "/instalim-kamerash-tirane/"
+   "faqja": "/instalim-kamerash-tirane/",
+   "matur": true
+  },
+  {
+   "data": "2027-01-02",
+   "tema": "servis printerash",
+   "poz": 3.5,
+   "faqja": "/servis-printerash-tirane/"
   }
  ],
  "te_bera": [
@@ -422,14 +431,30 @@
   ],
   [
    "servis printerash",
+   "faqja/printera-etiketash-dhe-kartash/index.html"
+  ],
+  [
+   "servis printerash",
    "faqja/printeri-ben-zhurme/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/printeri-ngadalte-ose-ngec/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/printeri-nuk-lidhet-me-wifi/index.html"
+  ],
+  [
+   "servis printerash",
+   "faqja/printeri-nuk-ndizet/index.html"
   ]
  ],
  "sa_lidhje": {
   "/servis-kompjuterash-tirane/": 3,
-  "/servis-printerash-tirane/": 3,
+  "/servis-printerash-tirane/": 6,
   "/instalim-kamerash-tirane/": 2,
   "/servis-ne-gjithe-shqiperine/": 2
  },
- "heren_e_fundit": "2027-01-01"
+ "heren_e_fundit": "2027-01-02"
 }
