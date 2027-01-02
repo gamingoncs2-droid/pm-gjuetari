@@ -252,20 +252,25 @@ button{padding:.6rem 1rem;border:0;border-radius:9px;background:#111;color:#fff;
   <label for="gati">Mesazhe të gatshme</label>
   <select id="gati">
     <option value="">— zgjidh një —</option>
+    <option value="arkiv">Dixhitalizim arkivash (zyra me letra)</option>
+    <option value="itzyre">Mirëmbajtje IT për zyra</option>
+    <option value="qera">Printer me qira — toneri e servisi brenda</option>
+    <option value="kontrate">Kontratë mirëmbajtjeje printerash</option>
     <option value="cross">Nuk e dinë që ndreqim edhe PC e laptop</option>
-    <option value="toner">Toner dhe bojra për modelin e tyre</option>
-    <option value="dram">Drami i ka ardhur radha</option>
-    <option value="kontrate">Kontratë mirëmbajtjeje për zyra</option>
+    <option value="tedhena">Rikuperim të dhënash</option>
     <option value="kamera">Kamera sigurie</option>
-    <option value="fotokopje">Fotokopje dhe printime në banak</option>
-    <option value="qera">Printer me qira për zyra</option>
+    <option value="rrjet">Rrjet dhe internet për zyra</option>
+    <option value="toner">Toner për modelin e tyre</option>
+    <option value="dram">Drami i ka ardhur radha</option>
   </select>
   <label for="oferta">Teksti i ofertës</label>
-  <textarea id="oferta" rows="5">Përshëndetje! Jemi P&amp;M Servis, te Rruga 5 Maji, Zogu i Zi.
+  <textarea id="oferta" rows="5">Përshëndetje! Jemi P&amp;M Servis.
 
-Shumë klientë nuk e dinë: përveç printerave, ne ndreqim edhe kompjutera, laptopë dhe fotokopje, montojmë kamera sigurie dhe bëjmë fotokopje e printime në banak.
+Nëse keni dhoma ose rafte me dosje letre — kontrata, praktika, arkiv i vjetër — ne i skanojmë, i emërtojmë dhe i bëjmë të kërkueshme, që të gjenden për dy sekonda nga kompjuteri.
 
-Nëse ju prishet ndonjë pajisje, na kujtoni. Hapur çdo ditë 08:30–20:30, edhe të dielën 09:00–17:00.</textarea>
+Kemi bërë arkiva të mëdha institucionesh. Na shkruani sa dosje keni afërsisht dhe jua themi.
+
+P&amp;M Servis, Rruga 5 Maji, Zogu i Zi.</textarea>
   <p style="font-size:.8rem;color:#6b7280;margin:.4rem 0 0">Nëse shkruan {MODELI}, zëvendësohet vetë me modelin e secilit klient.</p>
 </div>
 
@@ -360,27 +365,43 @@ $('#shto').onclick = async () => {
   $('#shto').disabled = false;
 };
 const GATI = {
+  arkiv: 'Përshëndetje! Jemi P&M Servis.\n\n'
+    + 'Nëse keni dhoma ose rafte me dosje letre — kontrata, praktika, arkiv i vjetër — ne i skanojmë, '
+    + 'i emërtojmë dhe i bëjmë të kërkueshme, që të gjenden për dy sekonda nga kompjuteri.\n\n'
+    + 'Kemi bërë arkiva të mëdha institucionesh. Na shkruani sa dosje keni afërsisht dhe jua themi.\n\n'
+    + 'P&M Servis, Rruga 5 Maji, Zogu i Zi.',
+  itzyre: 'Përshëndetje! Për zyra, ne mbajmë gjithçka teknike në një dorë: kompjuterat, printerat, '
+    + 'rrjetin, kamerat dhe kopjet rezervë.\n\n'
+    + 'Në vend që të kërkoni dikë sa herë prishet diçka, keni një numër dhe një çmim të ditur.\n\n'
+    + 'Na shkruani sa pajisje keni dhe jua themi sa ju del në muaj.\n\nP&M Servis, Rruga 5 Maji, Zogu i Zi.',
+  qera: 'Përshëndetje! Kemi printera me qira për zyra: toneri, servisi dhe pjesët brenda një pagese mujore.\n\n'
+    + 'Nuk blini makinë, nuk blini toner, nuk paguani riparime veç. Kur prishet, e ndërrojmë ne.\n\n'
+    + 'Na shkruani sa printoni në muaj dhe jua themi sa ju del.\n\nP&M Servis, Rruga 5 Maji, Zogu i Zi.',
+  kontrate: 'Përshëndetje! Për zyra me disa printera a fotokopje, kemi kontratë mirëmbajtjeje: kontroll i '
+    + 'rregullt, ndërhyrje kur prishet, dhe çmim i ditur që në fillim — jo faturë surprizë çdo herë.\n\n'
+    + 'Na shkruani sa pajisje keni dhe jua themi.\n\nP&M Servis, Rruga 5 Maji, Zogu i Zi.',
   cross: 'Përshëndetje! Jemi P&M Servis, te Rruga 5 Maji, Zogu i Zi.\n\n'
-    + 'Shumë klientë nuk e dinë: përveç printerave, ne ndreqim edhe kompjutera, laptopë dhe fotokopje, '
-    + 'montojmë kamera sigurie dhe bëjmë fotokopje e printime në banak.\n\n'
-    + 'Nëse ju prishet ndonjë pajisje, na kujtoni. Hapur çdo ditë 08:30–20:30, edhe të dielën 09:00–17:00.',
+    + 'Shumë klientë na njohin vetëm për printera. Ne ndreqim edhe kompjutera e laptopë, montojmë kamera '
+    + 'sigurie, ngremë rrjete zyrash dhe dixhitalizojmë arkiva.\n\n'
+    + 'Nëse ju prishet ndonjë pajisje ose ju duhet ndonjë nga këto, na kujtoni. '
+    + 'Hapur çdo ditë 08:30–20:30, edhe të dielën 09:00–17:00.',
+  tedhena: 'Përshëndetje! Nëse ju ka ndodhur të humbisni dokumente — disku nuk lexohet, kompjuteri nuk ndizet, '
+    + 'ose u fshinë pa dashje — mos e përdorni më atë pajisje dhe na sillni sa më shpejt.\n\n'
+    + 'Sa më pak të punojë disku pas problemit, aq më shumë nxirret. E shohim dhe ju themi çfarë del.\n\n'
+    + 'P&M Servis, Rruga 5 Maji, Zogu i Zi.',
+  kamera: 'Përshëndetje! Montojmë kamera sigurie për shtëpi, dyqan, zyrë dhe magazinë, me shikim nga telefoni.\n\n'
+    + 'Vijmë, e shohim vendin, ju themi sa kamera duhen dhe sa kushton. Pastaj vendosni ju.\n\n'
+    + 'P&M Servis, Rruga 5 Maji, Zogu i Zi.',
+  rrjet: 'Përshëndetje! Ngremë rrjete për zyra: kabllim, switch, Wi-Fi që mbulon gjithë ambientin, '
+    + 'printim e skanim nga çdo kompjuter, dhe dosje të përbashkëta.\n\n'
+    + 'Nëse interneti ju bie ose Wi-Fi nuk kap në një pjesë të zyrës, na shkruani.\n\n'
+    + 'P&M Servis, Rruga 5 Maji, Zogu i Zi.',
   toner: 'Përshëndetje! Kemi toner dhe bojra për {MODELI}, me çmim më të mirë se dyqanet.\n\n'
     + 'Nëse ju ka mbaruar ose po mbaron, na shkruani dhe jua themi çmimin menjëherë.\n\n'
     + 'P&M Servis, Rruga 5 Maji, Zogu i Zi. Hapur edhe të dielën.',
   dram: 'Përshëndetje! Drami i {MODELI} harxhohet pas një numri faqesh, dhe juve po i vjen radha.\n\n'
     + 'Nëse kopjet kanë nisur të dalin me vija ose me sfond gri, është ai. E kemi gati dhe e ndërrojmë brenda ditës.\n\n'
     + 'P&M Servis, Rruga 5 Maji, Zogu i Zi.',
-  kontrate: 'Përshëndetje! Për zyra me disa printera a fotokopje, kemi kontratë mirëmbajtjeje: '
-    + 'kontroll i rregullt, ndërhyrje kur prishet, dhe çmim i ditur që në fillim — jo faturë surprizë çdo herë.\n\n'
-    + 'Nëse ju intereson, na shkruani sa pajisje keni dhe jua themi.\n\nP&M Servis, Rruga 5 Maji, Zogu i Zi.',
-  kamera: 'Përshëndetje! Montojmë kamera sigurie për shtëpi, dyqan dhe zyrë, me shikim nga telefoni.\n\n'
-    + 'Vijmë, e shohim vendin, ju themi sa kushton, pastaj vendosni ju.\n\nP&M Servis, Rruga 5 Maji, Zogu i Zi.',
-  fotokopje: 'Përshëndetje! Te banaku ynë bëjmë fotokopje dhe printime — nga një fletë te mijëra, '
-    + 'bardhezi e me ngjyra, A4 dhe A3. Edhe kopje për noterizim, diploma dhe karta identiteti.\n\n'
-    + 'Rruga 5 Maji, Zogu i Zi. Hapur çdo ditë 08:30–20:30, edhe të dielën.',
-  qera: 'Përshëndetje! Kemi printera me qira për zyra: toneri, servisi dhe pjesët brenda një pagese mujore. '
-    + 'Nuk blini makinë, nuk blini toner, nuk paguani riparime veç.\n\n'
-    + 'Na shkruani sa printoni në muaj dhe jua themi sa ju del.\n\nP&M Servis, Rruga 5 Maji, Zogu i Zi.',
 };
 $('#gati').onchange = () => {
   const v = $('#gati').value;
