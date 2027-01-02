@@ -47,6 +47,46 @@
   ].join('');
   document.head.appendChild(stil);
 
+
+  var VAPID = null;  // merret nga serveri
+
+  function nga64(b64) {
+    var p = '='.repeat((4 - b64.length % 4) % 4);
+    var r = (b64 + p).replace(/-/g, '+').replace(/_/g, '/');
+    var q = atob(r), u = new Uint8Array(q.length);
+    for (var i = 0; i < q.length; i++) u[i] = q.charCodeAt(i);
+    return u;
+  }
+
+  function pajtoNjoftimet() {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+    if (!VAPID) {
+      return fetch('/regjistri.php?veprim=celesi').then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.celesi) { VAPID = d.celesi; pajtoNjoftimet(); } })
+        .catch(function () {});
+    }
+    if (!window.isSecureContext) return;
+    if (Notification.permission === 'denied') return;
+    navigator.serviceWorker.register('/sw.js').then(function (reg) {
+      return Notification.requestPermission().then(function (leja) {
+        if (leja !== 'granted') return;
+        return reg.pushManager.getSubscription().then(function (ekzistuese) {
+          return ekzistuese || reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: nga64(VAPID)
+          });
+        });
+      });
+    }).then(function (pajtimi) {
+      if (!pajtimi) return;
+      return fetch('/regjistri.php?veprim=pajto', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ pajtimi: pajtimi.toJSON(), faqja: emriFaqes() })
+      });
+    }).catch(function () {});
+  }
+
   function hapFormen(lidhjaFillestare) {
     var mbi = document.createElement('div');
     mbi.className = 'rg-mbi';
@@ -164,6 +204,7 @@
         fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: trup,
           keepalive: true }).catch(function () {});
       }
+      if (cb.checked) pajtoNjoftimet();
       setTimeout(function () { shko(mesazhi); }, 120);
     };
   }

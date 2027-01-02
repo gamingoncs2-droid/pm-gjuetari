@@ -32,10 +32,25 @@ function baza(): PDO {
         oferta_ok INTEGER NOT NULL DEFAULT 0, krijuar TEXT NOT NULL,
         shenime TEXT NOT NULL DEFAULT "", UNIQUE(telefoni, modeli))');
     $b->exec('CREATE INDEX IF NOT EXISTS idx_marka ON klientet(marka)');
+    $b->exec('CREATE TABLE IF NOT EXISTS pajtimet (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        endpoint TEXT NOT NULL UNIQUE, p256dh TEXT NOT NULL, auth TEXT NOT NULL,
+        faqja TEXT NOT NULL DEFAULT "", krijuar TEXT NOT NULL,
+        deshtime INTEGER NOT NULL DEFAULT 0)');
     $b->exec('CREATE TABLE IF NOT EXISTS derguar (
         id INTEGER PRIMARY KEY AUTOINCREMENT, klienti INTEGER NOT NULL,
         teksti TEXT NOT NULL, kur TEXT NOT NULL)');
     return $b;
+}
+
+function celesiIDergesave(): string {
+    $rr = DOSJA . '/celesi.txt';
+    if (!is_dir(DOSJA)) @mkdir(DOSJA, 0700, true);
+    if (!is_file($rr)) {
+        @file_put_contents($rr, bin2hex(random_bytes(24)));
+        @chmod($rr, 0600);
+    }
+    return trim((string)@file_get_contents($rr));
 }
 
 function pastro($v, int $gjat): string {
@@ -75,6 +90,110 @@ function jep(array $d, int $kod = 200): never {
 
 function hyreBrenda(): bool { return !empty($_SESSION['rg_hyre']); }
 
+
+// ---------------------------------------------------- dërgimi i njoftimeve
+// RFC 8291 (aes128gcm) + VAPID. Çelësat prodhohen vetë dhe rrijnë te rg_data.
+
+function b64u(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); }
+function nga64u(string $s): string {
+    return base64_decode(strtr($s, '-_', '+/') . str_repeat('=', (4 - strlen($s) % 4) % 4));
+}
+
+function vapidCelesat(): array {
+    $rr = DOSJA . '/vapid.json';
+    if (!is_dir(DOSJA)) @mkdir(DOSJA, 0700, true);
+    if (is_file($rr)) {
+        $d = json_decode((string)@file_get_contents($rr), true);
+        if (is_array($d) && !empty($d['pub']) && !empty($d['priv'])) return $d;
+    }
+    $k = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);
+    $d = openssl_pkey_get_details($k);
+    $pub = "\x04" . str_pad($d['ec']['x'], 32, "\0", STR_PAD_LEFT) . str_pad($d['ec']['y'], 32, "\0", STR_PAD_LEFT);
+    $out = ['pub' => b64u($pub), 'priv' => b64u(str_pad($d['ec']['d'], 32, "\0", STR_PAD_LEFT))];
+    @file_put_contents($rr, json_encode($out));
+    @chmod($rr, 0600);
+    return $out;
+}
+
+function celesiNgaVlerat(string $x, string $y, ?string $d = null) {
+    $seq = "\x30\x59\x30\x13\x06\x07\x2a\x86\x48\xce\x3d\x02\x01"
+         . "\x06\x08\x2a\x86\x48\xce\x3d\x03\x01\x07\x03\x42\x00\x04" . $x . $y;
+    if ($d === null) {
+        return openssl_pkey_get_public("-----BEGIN PUBLIC KEY-----\n"
+            . chunk_split(base64_encode($seq), 64, "\n") . "-----END PUBLIC KEY-----\n");
+    }
+    $priv = "\x30\x77\x02\x01\x01\x04\x20" . $d
+          . "\xa0\x0a\x06\x08\x2a\x86\x48\xce\x3d\x03\x01\x07"
+          . "\xa1\x44\x03\x42\x00\x04" . $x . $y;
+    return openssl_pkey_get_private("-----BEGIN EC PRIVATE KEY-----\n"
+        . chunk_split(base64_encode($priv), 64, "\n") . "-----END EC PRIVATE KEY-----\n");
+}
+
+function nenshkrimiJose(string $der): string {
+    // DER (r,s) -> 64 bajt të rrafshët, siç i do JWS-ja
+    $o = 3 + (ord($der[3]) > 0x80 ? 1 : 0);
+    $gjr = ord($der[$o]); $r = substr($der, $o + 1, $gjr);
+    $o2 = $o + 1 + $gjr + 1; $gjs = ord($der[$o2]); $s = substr($der, $o2 + 1, $gjs);
+    $r = str_pad(ltrim($r, "\0"), 32, "\0", STR_PAD_LEFT);
+    $s = str_pad(ltrim($s, "\0"), 32, "\0", STR_PAD_LEFT);
+    return $r . $s;
+}
+
+function vapidKoka(string $endpoint): string {
+    $v = vapidCelesat();
+    $u = parse_url($endpoint);
+    $aud = $u['scheme'] . '://' . $u['host'];
+    $koka = b64u(json_encode(['typ' => 'JWT', 'alg' => 'ES256']));
+    $trupi = b64u(json_encode(['aud' => $aud, 'exp' => time() + 43200, 'sub' => 'mailto:printertechn@gmail.com']));
+    $pub = nga64u($v['pub']);
+    $k = celesiNgaVlerat(substr($pub, 1, 32), substr($pub, 33, 32), nga64u($v['priv']));
+    openssl_sign("$koka.$trupi", $der, $k, OPENSSL_ALGO_SHA256);
+    return 'vapid t=' . $koka . '.' . $trupi . '.' . b64u(nenshkrimiJose($der)) . ', k=' . $v['pub'];
+}
+
+function fshehTrupin(string $teksti, string $p256dh, string $auth): string {
+    $klienti = nga64u($p256dh);
+    $authS = nga64u($auth);
+    $ef = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);
+    $ed = openssl_pkey_get_details($ef);
+    $epub = "\x04" . str_pad($ed['ec']['x'], 32, "\0", STR_PAD_LEFT) . str_pad($ed['ec']['y'], 32, "\0", STR_PAD_LEFT);
+    $kPub = celesiNgaVlerat(substr($klienti, 1, 32), substr($klienti, 33, 32));
+    $ecdh = openssl_pkey_derive($kPub, $ef, 32);
+    if ($ecdh === false) throw new RuntimeException('ecdh');
+
+    $prk = hash_hkdf('sha256', $ecdh, 32, "WebPush: info\0" . $klienti . $epub, $authS);
+    $kripa = random_bytes(16);
+    $cek = hash_hkdf('sha256', $prk, 16, "Content-Encoding: aes128gcm\0", $kripa);
+    $nonce = hash_hkdf('sha256', $prk, 12, "Content-Encoding: nonce\0", $kripa);
+
+    $pt = $teksti . "\x02";
+    $ct = openssl_encrypt($pt, 'aes-128-gcm', $cek, OPENSSL_RAW_DATA, $nonce, $tag);
+    if ($ct === false) throw new RuntimeException('aes');
+    return $kripa . pack('N', 4096) . chr(strlen($epub)) . $epub . $ct . $tag;
+}
+
+function dergoNjoftimin(string $endpoint, string $p256dh, string $auth, array $permbajtja): int {
+    $trupi = fshehTrupin(json_encode($permbajtja, JSON_UNESCAPED_UNICODE), $p256dh, $auth);
+    $c = curl_init($endpoint);
+    curl_setopt_array($c, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $trupi,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 20,
+        CURLOPT_HTTPHEADER => [
+            'Authorization: ' . vapidKoka($endpoint),
+            'Content-Encoding: aes128gcm',
+            'Content-Type: application/octet-stream',
+            'TTL: 86400',
+            'Urgency: normal',
+        ],
+    ]);
+    curl_exec($c);
+    $kod = (int)curl_getinfo($c, CURLINFO_HTTP_CODE);
+    curl_close($c);
+    return $kod;
+}
+
 // ---------------------------------------------------------------- ruajtja
 // Thirret nga vetë sajti (origjinë e njëjtë), pa fjalëkalim.
 if (($_GET['veprim'] ?? '') === 'ruaj' && $_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -106,6 +225,52 @@ if (($_GET['veprim'] ?? '') === 'ruaj' && $_SERVER['REQUEST_METHOD'] === 'POST')
         jep(['gabim' => 'nuk u ruajt'], 500);
     }
     jep(['ok' => true]);
+}
+
+if (($_GET['veprim'] ?? '') === 'celesi') {
+    jep(['celesi' => vapidCelesat()['pub']]);
+}
+
+// ------------------------------------------------------- njoftimet (pajtimi)
+// Nga vetë sajti, pa fjalëkalim.
+if (($_GET['veprim'] ?? '') === 'pajto' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $t = json_decode(file_get_contents('php://input') ?: '', true);
+    $pj = is_array($t) ? ($t['pajtimi'] ?? null) : null;
+    $ep = is_array($pj) ? (string)($pj['endpoint'] ?? '') : '';
+    $k  = is_array($pj) ? ($pj['keys'] ?? []) : [];
+    if (!$ep || !str_starts_with($ep, 'https://') || strlen($ep) > 600
+        || empty($k['p256dh']) || empty($k['auth'])) {
+        jep(['gabim' => 'pajtim i pavlefshëm'], 400);
+    }
+    try {
+        $q = baza()->prepare('INSERT INTO pajtimet (endpoint,p256dh,auth,faqja,krijuar)
+            VALUES (?,?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET
+              p256dh = excluded.p256dh, auth = excluded.auth, deshtime = 0');
+        $q->execute([$ep, pastro($k['p256dh'], 200), pastro($k['auth'], 80),
+            pastro($t['faqja'] ?? '', 120), gmdate('c')]);
+        jep(['ok' => true]);
+    } catch (Throwable $e) { jep(['gabim' => 'nuk u ruajt'], 500); }
+}
+
+// Lexohet nga dërguesi automatik, me çelësin e vet. Nuk varet nga sesioni.
+if (in_array($_GET['veprim'] ?? '', ['pajtimet', 'hiqpajtimin'], true)) {
+    $celesi = celesiIDergesave();
+    $dhene = (string)($_SERVER['HTTP_X_CELESI'] ?? '');
+    if ($celesi === '' || strlen($dhene) !== strlen($celesi) || !hash_equals($celesi, $dhene)) {
+        jep(['gabim' => 'pa çelës'], 401);
+    }
+    try {
+        $b = baza();
+        if (($_GET['veprim'] ?? '') === 'pajtimet') {
+            jep(['pajtimet' => $b->query('SELECT id,endpoint,p256dh,auth FROM pajtimet WHERE deshtime < 3')->fetchAll()]);
+        }
+        $t = json_decode(file_get_contents('php://input') ?: '', true);
+        $id = isset($t['id']) ? (int)$t['id'] : 0;
+        if ($id < 1) jep(['gabim' => 'pa id'], 400);
+        if (!empty($t['fshije'])) $b->prepare('DELETE FROM pajtimet WHERE id = ?')->execute([$id]);
+        else $b->prepare('UPDATE pajtimet SET deshtime = deshtime + 1 WHERE id = ?')->execute([$id]);
+        jep(['ok' => true]);
+    } catch (Throwable $e) { jep(['gabim' => 'deshtoi'], 500); }
 }
 
 // ---------------------------------------------------------------- hyrja
@@ -166,7 +331,8 @@ if (($_GET['veprim'] ?? '') === 'lista') {
         $q->execute($args);
         $klientet = $q->fetchAll();
         $markat = $b->query('SELECT marka, COUNT(*) sa FROM klientet WHERE marka <> "" GROUP BY marka ORDER BY sa DESC')->fetchAll();
-        jep(['klientet' => $klientet, 'markat' => $markat]);
+        $pajtimtare = (int)$b->query('SELECT COUNT(*) FROM pajtimet WHERE deshtime < 3')->fetchColumn();
+        jep(['klientet' => $klientet, 'markat' => $markat, 'pajtimtare' => $pajtimtare]);
     } catch (Throwable $e) { jep(['gabim' => 'nuk u lexua'], 500); }
 }
 
@@ -199,6 +365,34 @@ if (($_GET['veprim'] ?? '') === 'shenoderguar' && $_SERVER['REQUEST_METHOD'] ===
     } catch (Throwable $e) { jep(['gabim' => 'nuk u shënua'], 500); }
 }
 
+if (($_GET['veprim'] ?? '') === 'njofto' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $t = json_decode(file_get_contents('php://input') ?: '', true);
+    $titulli = pastro($t['titulli'] ?? 'P&M Servis', 60);
+    $teksti  = pastro($t['teksti'] ?? '', 300);
+    if ($teksti === '') jep(['gabim' => 'teksti është bosh'], 400);
+    $lidhja  = pastro($t['lidhja'] ?? '/', 120);
+    if (!str_starts_with($lidhja, '/')) $lidhja = '/';
+    try {
+        $b = baza();
+        $lista = $b->query('SELECT id,endpoint,p256dh,auth FROM pajtimet WHERE deshtime < 3')->fetchAll();
+        $ok = 0; $hequr = 0; $deshtuan = 0;
+        foreach ($lista as $pj) {
+            try {
+                $kod = dergoNjoftimin($pj['endpoint'], $pj['p256dh'], $pj['auth'],
+                    ['titulli' => $titulli, 'teksti' => $teksti, 'lidhja' => $lidhja]);
+            } catch (Throwable $e) { $kod = 0; }
+            if ($kod >= 200 && $kod < 300) { $ok++; }
+            elseif ($kod === 404 || $kod === 410) {
+                $b->prepare('DELETE FROM pajtimet WHERE id = ?')->execute([$pj['id']]); $hequr++;
+            } else {
+                $b->prepare('UPDATE pajtimet SET deshtime = deshtime + 1 WHERE id = ?')->execute([$pj['id']]);
+                $deshtuan++;
+            }
+        }
+        jep(['ok' => true, 'derguar' => $ok, 'hequr' => $hequr, 'deshtuan' => $deshtuan, 'gjithsej' => count($lista)]);
+    } catch (Throwable $e) { jep(['gabim' => 'dërgimi dështoi'], 500); }
+}
+
 header('Content-Type: text/html; charset=utf-8');
 ?><!doctype html><html lang="sq"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -229,6 +423,12 @@ button{padding:.6rem 1rem;border:0;border-radius:9px;background:#111;color:#fff;
 <header><h1>Regjistri i klientëve</h1><a class="dil" href="?veprim=dil">Dil</a></header>
 <main>
 <div id="njoftimi"></div>
+
+<details class="kuti" style="padding:.7rem 1rem">
+  <summary style="cursor:pointer;font-size:.88rem;color:#6b7280">Çelësi i dërguesit automatik</summary>
+  <p style="font-size:.85rem;color:#14161a;margin:.7rem 0 .3rem">Ky çelës i lejon dërguesit automatik të lexojë kush pret njoftime. Mos ia jep askujt.</p>
+  <code style="display:block;word-break:break-all;background:#f6f7f9;padding:.6rem;border-radius:8px;font-size:.8rem"><?= ilac(celesiIDergesave()) ?></code>
+</details>
 
 <div class="kuti">
   <h2>Shto klient nga banaku</h2>
@@ -272,10 +472,15 @@ Kemi bërë arkiva të mëdha institucionesh. Na shkruani sa dosje keni afërsis
 
 P&amp;M Servis, Rruga 5 Maji, Zogu i Zi.</textarea>
   <p style="font-size:.8rem;color:#6b7280;margin:.4rem 0 0">Nëse shkruan {MODELI}, zëvendësohet vetë me modelin e secilit klient.</p>
+  <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #eef0f3">
+    <button id="njofto" style="background:#4169F5">Dërgo njoftim në ekran te të gjithë</button>
+    <p style="font-size:.8rem;color:#6b7280;margin:.5rem 0 0">Shkon vetë te kushdo që ka pranuar njoftimet, me një shtypje. Te njoftimi hyjnë dy rreshtat e parë — {MODELI} nuk zëvendësohet këtu.</p>
+  </div>
 </div>
 
 <div class="kuti">
   <h2>Klientët <span id="sa" style="color:#6b7280;font-weight:400"></span></h2>
+  <p style="font-size:.82rem;color:#6b7280;margin:0 0 .6rem" id="pajtimtaret"></p>
   <div id="lista"><p class="bosh">Po ngarkohet…</p></div>
 </div>
 </main>
@@ -305,6 +510,11 @@ async function ngarko() {
     $('#lista').replaceChildren(x); return;
   }
   vizatoMarkat(d.markat || []); vizatoKlientet(d.klientet || []);
+  if (typeof d.pajtimtare === 'number') {
+    $('#pajtimtaret').textContent = d.pajtimtare
+      ? d.pajtimtare + ' veta marrin njoftime automatike në ekran.'
+      : 'Askush s\'ka pranuar ende njoftimet në ekran.';
+  }
 }
 function vizatoMarkat(markat) {
   const c = $('#markat'); c.replaceChildren();
@@ -406,6 +616,26 @@ const GATI = {
 $('#gati').onchange = () => {
   const v = $('#gati').value;
   if (v && GATI[v]) $('#oferta').value = GATI[v];
+};
+$('#njofto').onclick = async () => {
+  const teksti = $('#oferta').value.trim().split('\n').filter(Boolean).slice(0, 2).join(' ');
+  if (!teksti) { trego('Shkruaj tekstin e ofertës së pari.', false); return; }
+  if (teksti.includes('{MODELI}')) { trego('Hiq {MODELI} — te njoftimi nuk zëvendësohet.', false); return; }
+  $('#njofto').disabled = true;
+  const para = $('#njofto').textContent;
+  $('#njofto').textContent = 'Po dërgohet…';
+  try {
+    const r = await fetch('regjistri.php?veprim=njofto', { method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ titulli: 'P&M Servis', teksti: teksti.slice(0, 300), lidhja: '/' }) });
+    const d = await r.json();
+    if (d.gabim) throw new Error(d.gabim);
+    trego('U dërgua te ' + d.derguar + ' nga ' + d.gjithsej + '.' +
+      (d.hequr ? ' ' + d.hequr + ' u hoqën se s\'ekzistojnë më.' : ''), true);
+    ngarko();
+  } catch (e) { trego('Nuk u dërgua: ' + e.message, false); }
+  $('#njofto').disabled = false;
+  $('#njofto').textContent = para;
 };
 let afati;
 $('#kerko').oninput = () => { clearTimeout(afati); afati = setTimeout(ngarko, 300); };
